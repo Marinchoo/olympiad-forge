@@ -19,7 +19,7 @@ def _checkpointer(cfg, run_id_holder: dict, mode: str):
     if mode in ("", "off", "0"):
         return None
     from .gitsync import GitCheckpointer
-    paths = [cfg.data["paths"]["state"], cfg.data["paths"]["collection"]]
+    paths = [cfg.data["paths"]["state"], cfg.data["paths"]["collection"], cfg.data["paths"].get("failed", "failed_attempts")]
     cp = GitCheckpointer(cfg.root, paths, run_id_holder.get("id", "run"), push=mode != "local")
     return cp
 
@@ -51,10 +51,13 @@ def _report(rec: dict) -> int:
         print("  not accepted: " + ", ".join(f"{k} x{v}" for k, v in rec["rejection_summary"].items()))
     if rec.get("pending_left"):
         print(f"  pending for `forge resume`: {', '.join(rec['pending_left'])}")
+    fa = rec.get("failed_attempts") or {}
+    if fa.get("attempts"):
+        print(f"  {fa['attempts']} attempt(s) not accepted so far; reasons and reviews in failed_attempts/INDEX.md")
     for e in rec.get("errors", [])[:3]:
         print(f"  error: {e.get('error')}")
     if os.environ.get("FORGE_GIT_CHECKPOINT", "off") in ("", "off", "0"):
-        print("  state is saved on disk but not committed: `git add state problems && git commit` (and push), "
+        print("  state is saved on disk but not committed: `git add state problems failed_attempts && git commit` (and push), "
               "or run with FORGE_GIT_CHECKPOINT=stage to commit and push automatically")
     return 0 if rec["outcome"] in ("completed", "nothing_to_do", "goal_reached", "budget_exhausted",
                                    "monthly_ceiling_reached", "shortfall", "paused", "no_seeds") else 1
@@ -313,7 +316,25 @@ def cmd_retire(a) -> int:
         cand["status"] = "rejected"
         cand["decision"] = {**(cand.get("decision") or {}), "outcome": "retired", "reasons": [f"retired by a human: {a.reason}"]}
         store.save_candidate(cand)
+    _refresh_failures(cfg, store)
     print(f"retired {a.id}: moved to {dst.relative_to(cfg.root)}; it still blocks exact repeats")
+    return 0
+
+
+def _refresh_failures(cfg, store) -> dict:
+    from .failures import sync
+    from .ideas import CardStore
+    return sync(cfg, store, CardStore(cfg.state_dir / "ideas" / "cards.jsonl"))
+
+
+def cmd_failures(a) -> int:
+    """Rebuild failed_attempts/ from state and print the breakdown by reason."""
+    from .store import Store
+    cfg = load_config()
+    res = _refresh_failures(cfg, Store(cfg))
+    print(f"{res['attempts']} failed attempt(s) written to {Path(res['path']).relative_to(cfg.root)}/")
+    for cat, n in sorted(res["by_category"].items(), key=lambda kv: -kv[1]):
+        print(f"  {n} x {cat}")
     return 0
 
 
@@ -339,6 +360,7 @@ def cmd_reopen(a) -> int:
                 print(str(e), file=sys.stderr)
                 return 1
             print(f"{cand['id']}: pending again at stage {stage}")
+        _refresh_failures(cfg, store)
     finally:
         store.release_lock()
     print("run `forge resume --max-cost-usd N` to continue them")
@@ -440,6 +462,9 @@ def build_parser() -> argparse.ArgumentParser:
     rt.add_argument("id")
     rt.add_argument("--reason", required=True)
     rt.set_defaults(fn=cmd_retire)
+
+    fl = sub.add_parser("failures", help="rebuild failed_attempts/ (why each candidate was not accepted)")
+    fl.set_defaults(fn=cmd_failures)
 
     ro = sub.add_parser("reopen", help="send quarantined candidates back into the pipeline")
     ro.add_argument("ids", nargs="*")

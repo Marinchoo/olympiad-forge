@@ -1,0 +1,51 @@
+{
+  "at": "2026-11-10T20:02:29Z",
+  "candidate_id": "c-aae7a1da33",
+  "cost_usd": 0.182564,
+  "effort": "high",
+  "evidence": {},
+  "input_sha256": "79bb1d075021bc74979a5c2d7b8f8f9d0a828006a2d5497bdf055e11f4980e78",
+  "model": "claude-opus-5-5",
+  "model_served": "claude-opus-5-5",
+  "output": {
+    "experiments": [
+      {
+        "code": "from math import comb, factorial\ndef seqs(k,R,limit=10**6):\n    out=[]\n    def rec(vals):\n        if len(out)>=limit: return\n        j=len(vals)\n        if j==k:\n            if min(vals)==0 and max(vals)==R: out.append(tuple(vals))\n            return\n        m=factorial(j)\n        s=sum((-1)**(j-i)*comb(j,i)*vals[i] for i in range(j))\n        r=(-s)%m\n        v=r\n        while v<=R:\n            rec(vals+[v]); v+=m\n    rec([])\n    return out\nfor k in range(2,12):\n    R=1\n    while True:\n        S=seqs(k,R)\n        if S: break\n        R+=1\n    print('k=%d R(k)=%d count=%d examples=%s'%(k,R,len(S),S[:4]))",
+        "purpose": "Compute the exact minimal spread R(k) for k=2..11 by DFS over value sequences in [0,R]. The next value at index j is forced modulo j! by integrality of the j-th Newton coefficient. Print R(k), the number of extremal sequences and a few examples."
+      },
+      {
+        "code": "from math import comb, factorial\ndef find(k,M,limit=50):\n    out=[]\n    def rec(vals):\n        if len(out)>=limit: return\n        j=len(vals)\n        if j==k:\n            if any(vals) and max(abs(x) for x in vals)==M: out.append(tuple(vals))\n            return\n        m=factorial(j)\n        s=sum((-1)**(j-i)*comb(j,i)*vals[i] for i in range(j))\n        r=(-s)%m\n        v=r-m*((r+M)//m)\n        while v<=M:\n            if v>=-M: rec(vals+[v])\n            v+=m\n    rec([])\n    return out\nfor k in range(2,12):\n    M=1\n    while True:\n        S=find(k,M)\n        if S: break\n        M+=1\n    print('k=%d M(k)=%d n_examples=%d first=%s'%(k,M,len(S),S[:3]))",
+        "purpose": "Symmetric version: the minimal M(k) such that some integer-coefficient P has |P(i)|<=M on k consecutive integers with the values not all zero. Print extremal patterns, to compare with R(k) and to check whether an alternating or central pattern is extremal."
+      },
+      {
+        "code": "from math import factorial, gcd\nfrom fractions import Fraction\ndef lcm(a,b): return a*b//gcd(a,b)\nfor k in range(2,16):\n    alt=1\n    for i in range(1,k):\n        f=Fraction(factorial(i),2**(i-1))\n        alt=lcm(alt,f.numerator)\n    spike=min(factorial(t-1)*factorial(k-t) for t in range(1,k+1))\n    print(k,'linear',k-1,'half',(k)//2,'alternating',alt,'spike',spike)",
+        "purpose": "Compare R(k) with natural candidate formulas. These are k−1; ceil((k−1)/2); the alternating-pattern constant lcm over i<k of i!/2^(i−1), i.e. the minimal c with c·(−2)^i/2 divisible by i!; and the single-spike value min over t of (t−1)!(k−t)!. This shows which family is extremal and where the linear example stops being optimal."
+      }
+    ],
+    "notes": [
+      "Starting object: integer polynomials at consecutive integers. I settled on the minimal spread of P(1..k) when the values are not all equal.",
+      "I used the criterion that values at 0..k−1 come from an integer-coefficient polynomial iff every Δ^i f(0)/i! is an integer. With this criterion each next value is forced modulo j!, so the DFS stays cheap.",
+      "By hand: 0,3,0,3,0 has Newton coefficients 3,−3,2,−1, all integers, so R(5)≤3 < 4. This refutes the guess that P(x)=x is optimal.",
+      "By hand: the pairwise divisibility rule alone gives only R(k) ≥ about (k−1)/2. For k=5 the full criterion is needed to exclude spread 2 (0,3,2,3,0 fails at Δ^4/4! = −1/2).",
+      "I avoided permutation-of-values and ±1-values questions because they are standard exercises.",
+      "I considered and rejected two other questions. One was values all powers of 2, which is unbounded via a CRT-style construction. The other was values in {0,1}, which is trivial with maximum length 3."
+    ],
+    "question": "Let P be a polynomial with integer coefficients, and suppose the values P(1), P(2), ..., P(k) are not all equal. How small can their spread max P(i) − min P(i) be, as a function of k? What do the extremal value patterns look like? A symmetric version asks for the smallest possible max |P(i)| when the values are not all zero.",
+    "tempting_claim": "If P(1),...,P(k) are not all equal, then max − min ≥ k−1, with P(x)=x optimal. A weaker tempting claim is that the pairwise rule alone settles the bound, giving about (k−1)/2.",
+    "why_worth_answering": "The obvious guess is that the linear polynomial P(x)=x, with spread k−1, is optimal. A hand check already breaks this at k=5: the pattern 0,3,0,3,0 is realised by an integer polynomial, so the spread can be 3 < 4. The true answer therefore comes from the full criterion for integer coefficients, Δ^i P(1)/i! ∈ Z for every i, and not only from the pairwise rule (i−j) | P(i)−P(j). That makes it a plausible one-idea problem: find the right lower-bound argument and the right construction. Coordinates or brute force do not obviously give a general k."
+  },
+  "prompt_version": "setter-plan/2",
+  "provider": "anthropic",
+  "provider_request_id": "",
+  "request_id": "rq-4a65762540c5fe80febd",
+  "role": "setter",
+  "stage": "develop",
+  "status": "completed",
+  "step": "setter-plan",
+  "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 2491,
+    "output_tokens": 8630
+  }
+}

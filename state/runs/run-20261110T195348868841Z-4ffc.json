@@ -1,0 +1,58 @@
+{
+  "accepted": [],
+  "accepted_other_band": [],
+  "args": {},
+  "batch": {
+    "accepted": 0,
+    "band": "national-easy",
+    "id": "b-6e957edd",
+    "requested": 1,
+    "shortfall": 1
+  },
+  "closed_candidates": {
+    "c-0149ec5331": {
+      "outcome": "quarantined",
+      "reasons": [
+        "editorial: ablation calls the statement clean but lists unneeded elements: restatement 'a block of one colour followed by a block of the other colour'"
+      ],
+      "status": "quarantined"
+    },
+    "c-aae7a1da33": {
+      "outcome": "rejected",
+      "reasons": [
+        "originality: the problem is already public at https://prase.cz/kalva/short/soln/sh9710.html (IMO shortlist 1997/10 solution): Set N = k+2, shift x→x−1 and subtract the minimum value. 'Values in [0,k] at k+2 points' becomes 'spread ≤ N−2 at N points forces all values equal', which is th",
+        "originality: the problem is already public at https://yufeizhao.com/olympiad/intpoly.pdf: The same ISL 1997 problem, reproduced as a training exercise in Zhao's MOP handout. It differs from the new problem only by the reparametrisation n = k+2, a shi",
+        "originality: the problem is already public at https://artofproblemsolving.com/downloads/printable_post_collections/3948 (AoPS Community 1997 IMO Shortlist IMO Shortlist 1997): The report says the search snippet shows the same ISL 1997/10 statement, but the page was not fetched or read. The relation rests on the snippet and on the conf"
+      ],
+      "status": "rejected"
+    },
+    "c-deaf3f2357": {
+      "outcome": "rejected",
+      "reasons": [
+        "originality: originality reviewer: close match with a known problem (originals only). Five of the six neighbours are unrelated, including Putnam 2023 B6, which the card also lists as a source but which shares nothing with the new problem. The only real relative is ISL 2022 A7, the idea",
+        "originality: online prior-art search has not been run"
+      ],
+      "status": "rejected"
+    }
+  },
+  "detail": "run budget exhausted: need $1.8201, $0.8510 remaining",
+  "ended": "2026-11-10T20:18:00Z",
+  "errors": [],
+  "id": "run-20261110T195348868841Z-4ffc",
+  "kind": "resume",
+  "limit_usd": 8.0,
+  "month_spent_usd": 13.5119,
+  "outcome": "budget_exhausted",
+  "pending_left": [
+    "c-75f00a93d9"
+  ],
+  "provider": "anthropic",
+  "rejection_summary": {
+    "editorial": 1,
+    "originality": 2
+  },
+  "spent_usd": 7.149,
+  "started": "2026-11-10T19:53:49Z",
+  "status": "closed",
+  "uncertain_requests_found": 0
+}

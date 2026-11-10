@@ -1,0 +1,51 @@
+{
+  "band_committee": "",
+  "band_requested": "national-easy",
+  "band_setter": "national-easy",
+  "batch_id": "b-6e957edd",
+  "category": "close variant of a known problem",
+  "closed": "2026-11-10T20:00:58Z",
+  "cost_usd": 0.6273,
+  "created": "2026-11-10T19:56:40Z",
+  "fixture": false,
+  "id": "c-deaf3f2357",
+  "idea_family": "digit-sum carries under multiplication",
+  "opening": "For a positive integer $z$ let $s(z)$ denote the sum of its decimal digits. Let $q\\ge 2$ be an integer. Determine all positive integers $n$ ...",
+  "outcome": "rejected",
+  "parent": "",
+  "reasons": [
+    "originality: originality reviewer: close match with a known problem (originals only). Five of the six neighbours are unrelated, including Putnam 2023 B6, which the card also lists as a source but which shares nothing with the new problem. The only real relative is ISL 2022 A7, the idea",
+    "originality: online prior-art search has not been run"
+  ],
+  "reopen_stage": null,
+  "route": "combination",
+  "seed": {
+    "cards": [
+      {
+        "card_id": "k-41f6fe2b89",
+        "idea_family": "shift by a power of the base to toggle exactly one carry",
+        "links": [
+          "https://www.imo-official.org/problems/IMO2022SL.pdf"
+        ],
+        "source": "IMO Shortlist 2022 A7"
+      },
+      {
+        "card_id": "k-e73d6f5dfc",
+        "idea_family": "maximal minors via linear relation of the extra column",
+        "links": [
+          "https://kskedlaya.org/putnam-archive/2023.tex"
+        ],
+        "source": "Putnam 2023 B6"
+      }
+    ],
+    "object": ""
+  },
+  "stages_run": [
+    "develop",
+    "static",
+    "originality"
+  ],
+  "statement_form": "classify all n for each modulus q",
+  "stopped_at": "originality",
+  "subject": "number_theory"
+}

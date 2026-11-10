@@ -1,0 +1,68 @@
+{
+  "at": "2026-11-10T20:07:55Z",
+  "candidate_id": "c-aae7a1da33",
+  "cost_usd": 0.054836,
+  "effort": "high",
+  "evidence": {},
+  "input_sha256": "96c716bffbc8aae0987d3fcad845ed6b0de4f1d07604e51a30566b84f2e61503",
+  "model": "claude-opus-5-5",
+  "model_served": "claude-opus-5-5",
+  "output": {
+    "matches": [
+      {
+        "confidence": 0.95,
+        "quoted_statement": "Find all positive integers n such that if p(x) is a polynomial with integer coefficients such that 0 ≤ p(k) ≤ n for k = 0, 1, 2, ... , n+1 then p(0) = p(1) = ... = p(n+1).",
+        "relation": "disguised_copy",
+        "title": "IMO shortlist 1997/10 solution",
+        "translatable": true,
+        "url": "https://prase.cz/kalva/short/soln/sh9710.html",
+        "what_differs": "Set N = k+2, shift x→x−1 and subtract the minimum value. 'Values in [0,k] at k+2 points' becomes 'spread ≤ N−2 at N points forces all values equal', which is the new problem. The answer k≥4 maps to N≥6, and the failures k=1,2,3 map to N=3,4,5. The only addition is N=2 (k=0), which is trivial. The proof on the page (divisibility gives p(0)=p(n+1), interior factor bound, second factorisation near the endpoints) is the same as the new solution. Its k=3 counterexample is the new n=5 example after the shift."
+      },
+      {
+        "confidence": 0.9,
+        "quoted_statement": "(IMO Shortlist 1997) Find all positive integers k for which the following statement is true: if P (x) is a polynomial with integer coefficients satisfying the condition 0 ≤ P (c) ≤ k for c = 0, 1, . . . , k + 1, then F (0) = F (1) = · · · = F (k + 1).",
+        "relation": "disguised_copy",
+        "title": "",
+        "translatable": true,
+        "url": "https://yufeizhao.com/olympiad/intpoly.pdf",
+        "what_differs": "The same ISL 1997 problem, reproduced as a training exercise in Zhao's MOP handout. It differs from the new problem only by the reparametrisation n = k+2, a shift, and the trivial added case n=2. The page is in the retrieved list but has an empty title."
+      },
+      {
+        "confidence": 0.6,
+        "quoted_statement": "",
+        "relation": "disguised_copy",
+        "title": "AoPS Community 1997 IMO Shortlist IMO Shortlist 1997",
+        "translatable": true,
+        "url": "https://artofproblemsolving.com/downloads/printable_post_collections/3948",
+        "what_differs": "The report says the search snippet shows the same ISL 1997/10 statement, but the page was not fetched or read. The relation rests on the snippet and on the confirmed Kalva page."
+      },
+      {
+        "confidence": 0.6,
+        "quoted_statement": "",
+        "relation": "disguised_copy",
+        "title": "38th IMO 1997 shortlist",
+        "translatable": true,
+        "url": "https://prase.cz/kalva/short/sh97.html",
+        "what_differs": "This is the Kalva index page listing the ISL 1997 problems. The report saw only a snippet with the same statement and did not fetch the page."
+      }
+    ],
+    "search_gaps": "Only 3 distinct searches were executed, below the required minimum of 5. The AoPS collection and the Kalva index were not fetched. No AoPS discussion thread was checked, and later contests that may have reused the problem were not searched. The match itself is nonetheless confirmed by two pages that were read.",
+    "searched_adequately": false,
+    "summary": "The new problem is ISL 1997 Problem 10 reparametrised: n = k+2, the points shifted, and the minimum value subtracted. The answer n≥6 (plus the trivial n=2) and the proof structure are the same, and the n=5 counterexample is identical after the shift. Kalva's solution page and Yufei Zhao's MOP handout were both read and both contain the problem. The search fell short of the 5-search minimum, but the match is decisive, so the problem is already public.",
+    "verdict": "already_public"
+  },
+  "prompt_version": "prior-art-judge/2",
+  "provider": "anthropic",
+  "provider_request_id": "",
+  "request_id": "rq-2241544d9539692e7fe9",
+  "role": "online_judge",
+  "stage": "prior_art",
+  "status": "completed",
+  "step": "prior-art-judge",
+  "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 6039,
+    "output_tokens": 1534
+  }
+}

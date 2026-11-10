@@ -1,0 +1,54 @@
+{
+  "at": "2026-11-10T19:57:50Z",
+  "candidate_id": "c-deaf3f2357",
+  "cost_usd": 0.15306,
+  "effort": "high",
+  "evidence": {},
+  "input_sha256": "15386acc08b3fb325d3c08a34bf9e4bf444d8ab0ed15b6bd36a0992de6fda2c4",
+  "model": "claude-opus-5-5",
+  "model_served": "claude-opus-5-5",
+  "output": {
+    "experiments": [
+      {
+        "code": "def s(x):\n    t=0\n    while x:\n        t+=x%10; x//=10\n    return t\nfrom collections import Counter\nnone=[];wit={}\nfor n in range(1,3001):\n    w=None\n    for k in range(1,100001):\n        if (s(n*k)-s(k))&1: w=k;break\n    if w is None: none.append(n)\n    else: wit[n]=w\nprint('no witness <=1e5:',none)\nc=Counter(wit.values())\nprint('min-witness distribution (top):',sorted(c.items(),key=lambda x:-x[1])[:15])\nworst=sorted(wit.items(),key=lambda x:-x[1])[:15]\nprint('largest minimal witnesses:',worst)\nprint('n with witness >20:',[n for n,w in wit.items() if w>20][:40])",
+        "purpose": "For each n ≤ 3000, find the minimal k with s(nk) ≢ s(k) (mod 2). List the n with no witness up to the bound, and show the distribution of minimal witnesses and the worst cases. This tells us whether tiny k always suffice."
+      },
+      {
+        "code": "def sb(x,b):\n    t=0\n    while x:\n        t+=x%b; x//=b\n    return t\nfor b in range(2,13):\n    surv=[]\n    for n in range(1,301):\n        ok=True\n        for k in range(1,5001):\n            if (sb(n*k,b)-sb(k,b))&1: ok=False;break\n        if ok: surv.append(n)\n    print('base',b,'survivors:',surv[:20],'count',len(surv))",
+        "purpose": "Same parity question in other bases b from 2 to 12, for n ≤ 300 and k ≤ 5000. Confirm that odd bases admit all odd n and see which n survive in even bases."
+      },
+      {
+        "code": "def s(x):\n    t=0\n    while x:\n        t+=x%10; x//=10\n    return t\nfor q in range(2,13):\n    surv=[]\n    for n in range(1,301):\n        if all((s(n*k)-s(k))%q==0 for k in range(1,5001)): surv.append(n)\n    print('q',q,'survivors:',surv[:25],'count',len(surv))",
+        "purpose": "Other moduli q in base 10: which n ≤ 300 satisfy s(nk) ≡ s(k) (mod q) for all k ≤ 5000? Check whether mod 2 is the only interesting modulus besides the trivial mod 3 and mod 9 behaviour."
+      },
+      {
+        "code": "def s(x):\n    t=0\n    while x:\n        t+=x%10; x//=10\n    return t\nbad=[]\nfor m in range(2,3001):\n    if m%10==0: continue\n    if (s(m)-1)&1: continue  # k=1 already works\n    if (s(2*m)-2)&1: continue\n    if (s(5*m)-5)&1: continue\n    found=None\n    for k in range(1,1000):\n        if (s(m*k)-s(k))&1: found=k;break\n    bad.append((m,found))\nprint('m surviving k=1,2,5 (count):',len(bad))\nprint(bad[:40])",
+        "purpose": "Test the candidate witness families for n = 10^a·m with m > 1 and 10 ∤ m. Check how often k = 2, k = 5, k = 10^j − 1 type values, or k = 10^N + r with one engineered carry give a mismatch. This points toward a uniform proof."
+      }
+    ],
+    "notes": [
+      "I chose the carry-toggle card (k-41f6fe2b89) as the main idea. I could not find a natural genuine combination with the Möbius/Mertens minor card, so the second idea is instead an exact-multiple construction (10^j − 1 multiples, completing 2^a·5^b to a power of 10).",
+      "I moved away from the source's monic polynomials of degree ≥ 2 to multiplication maps k ↦ nk and asked for a full classification. The source excluded the linear case and never asked a classification over n. There is still some risk that the committee sees this as close to the source's neighbourhood.",
+      "I observed that the equality version s(nk) = s(k) is trivial via k = 1, and that 'always opposite parity' is impossible via k = 10^N + 1. That leaves the parity-preservation question as the nontrivial one.",
+      "I noted that in odd bases every odd n preserves parity, because s_b(k) ≡ k (mod 2) when b − 1 is even.",
+      "I planned experiments to check whether tiny witnesses always suffice, which would make the problem too cheap, and to look at other bases and moduli."
+    ],
+    "question": "For which positive integers n is the parity of the decimal digit sum preserved under multiplication by n, that is, s(nk) ≡ s(k) (mod 2) for every positive integer k? The conjectured answer is exactly the powers of 10. The proof would combine two ideas. First, the carry lemma s(A+B) = s(A) + s(B) − 9·(#carries); since 9 is odd, each carry flips parity. Second, a construction that fixes nk exactly, for instance a multiple of the form 10^j − 1, or a factor 2^a·5^b completed to a power of 10, together with sliding a block by one decimal place so that exactly one carry is toggled.",
+    "tempting_claim": "Only powers of 10 preserve digit-sum parity, and a small universal witness such as k ≤ 20 or k ∈ {2, 5, 11, ...} always exists. If tiny k always suffice, the problem is regional-level brute force. If the minimal witnesses are large or irregular, a genuine construction is needed.",
+    "why_worth_answering": "The equality version s(nk) = s(k) dies at k = 1. The parity version survives k = 1 and many small k, because it only needs s(n) odd, an even number of digits ≥ 5 in n, and similar conditions. So the solver has to produce a witness k for every n that is not a power of 10. The second idea is what makes the first usable: once nk has a known digit pattern, a single shifted block creates a controlled carry. There is also a clean contrast to probe. In odd bases b − 1 is even and s_b(k) ≡ k (mod 2), so every odd n would work. That shows the statement really depends on the base."
+  },
+  "prompt_version": "setter-plan/2",
+  "provider": "anthropic",
+  "provider_request_id": "",
+  "request_id": "rq-16f37225f35f4c660148",
+  "role": "setter",
+  "stage": "develop",
+  "status": "completed",
+  "step": "setter-plan",
+  "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 4645,
+    "output_tokens": 6724
+  }
+}

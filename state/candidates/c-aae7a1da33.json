@@ -1,0 +1,3037 @@
+{
+  "artifacts": {
+    "develop": {
+      "brief": {
+        "calibration": [
+          {
+            "committee_rated": "regional",
+            "easiest_route": "direct_computation",
+            "objection": "The problem is too easy for a national final. Once the conclusion is restated as a power-of-a-point statement, which the wording invites, a three-line coordinate computation finishes it with no case analysis. It works in every configuration. There is no real ...",
+            "problem": "Circles $\\omega_1$ and $\\omega_2$ touch each other externally at $T$. Both lie on the same side of a line $\\ell$ and touch $\\ell$ at $A$ and $B$ respectively. A circle $\\omega_3$ lies on the same ...",
+            "setter_rated": "national-easy"
+          },
+          {
+            "committee_rated": "regional",
+            "easiest_route": "direct_computation",
+            "objection": "Essentially the whole problem is a mechanical Newton-identity computation plus a discriminant bound. The only 'difficulty' is that q_3 through q_5 give just 3t ∈ Z and one must compute q_6. That is a hidden trap rather than an idea. Sufficiency is immediate ...",
+            "problem": "Real numbers $a,b,c$ satisfy $$a+b+c=0\\qquad\\text{and}\\qquad a^2+b^2+c^2=6 .$$ Suppose that $a^{2n}+b^{2n}+c^{2n}$ is an integer for every positive integer $n$. Determine all possible values of $abc$.",
+            "setter_rated": "national-easy"
+          },
+          {
+            "committee_rated": "national-easy",
+            "easiest_route": "genuine_insight",
+            "objection": "After the single natural idea, most of the work is bookkeeping. One must handle degree-4 vertices, not double count straight lines (H/V vs corner paths), exclude touching pairs in exactly one of the two opposite-corner orientations, and grind double ...",
+            "problem": "Let $m,n$ be positive integers. Each cell of a board with $n$ rows and $m$ columns is coloured black or white so that, reading along any row or any column, the colour changes at most once. In other ...",
+            "setter_rated": "national-hard"
+          }
+        ],
+        "cards": [],
+        "earlier_attempts": []
+      },
+      "experiments": [
+        {
+          "code": "from math import comb, factorial\ndef seqs(k,R,limit=10**6):\n    out=[]\n    def rec(vals):\n        if len(out)>=limit: return\n        j=len(vals)\n        if j==k:\n            if min(vals)==0 and max(vals)==R: out.append(tuple(vals))\n            return\n        m=factorial(j)\n        s=sum((-1)**(j-i)*comb(j,i)*vals[i] for i in range(j))\n        r=(-s)%m\n        v=r\n        while v<=R:\n            rec(vals+[v]); v+=m\n    rec([])\n    return out\nfor k in range(2,12):\n    R=1\n    while True:\n        S=seqs(k,R)\n        if S: break\n        R+=1\n    print('k=%d R(k)=%d count=%d examples=%s'%(k,R,len(S),S[:4]))",
+          "purpose": "Compute the exact minimal spread R(k) for k=2..11 by DFS over value sequences in [0,R]. The next value at index j is forced modulo j! by integrality of the j-th Newton coefficient. Print R(k), the number of extremal sequences and a few examples.",
+          "ran_at": "2026-11-10T20:02:29Z",
+          "result": {
+            "ok": true,
+            "rejected": "",
+            "seconds": 0.052,
+            "stderr": "",
+            "stdout": "k=2 R(k)=1 count=2 examples=[(0, 1), (1, 0)]\nk=3 R(k)=1 count=2 examples=[(0, 1, 0), (1, 0, 1)]\nk=4 R(k)=2 count=6 examples=[(0, 0, 2, 0), (0, 2, 0, 0), (0, 2, 2, 0), (2, 0, 0, 2)]\nk=5 R(k)=3 count=2 examples=[(0, 3, 0, 3, 0), (3, 0, 3, 0, 3)]\nk=6 R(k)=5 count=2 examples=[(0, 1, 2, 3, 4, 5), (5, 4, 3, 2, 1, 0)]\nk=7 R(k)=6 count=2 examples=[(0, 1, 2, 3, 4, 5, 6), (6, 5, 4, 3, 2, 1, 0)]\nk=8 R(k)=7 count=2 examples=[(0, 1, 2, 3, 4, 5, 6, 7), (7, 6, 5, 4, 3, 2, 1, 0)]\nk=9 R(k)=8 count=2 examples=[(0, 1, 2, 3, 4, 5, 6, 7, 8), (8, 7, 6, 5, 4, 3, 2, 1, 0)]\nk=10 R(k)=9 count=2 examples=[(0, 1, 2, 3, 4, 5, 6, 7, 8, 9), (9, 8, 7, 6, 5, 4, 3, 2, 1, 0)]\nk=11 R(k)=10 count=2 examples=[(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10), (10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0)]\n",
+            "timed_out": false
+          },
+          "round": 0
+        },
+        {
+          "code": "from math import comb, factorial\ndef find(k,M,limit=50):\n    out=[]\n    def rec(vals):\n        if len(out)>=limit: return\n        j=len(vals)\n        if j==k:\n            if any(vals) and max(abs(x) for x in vals)==M: out.append(tuple(vals))\n            return\n        m=factorial(j)\n        s=sum((-1)**(j-i)*comb(j,i)*vals[i] for i in range(j))\n        r=(-s)%m\n        v=r-m*((r+M)//m)\n        while v<=M:\n            if v>=-M: rec(vals+[v])\n            v+=m\n    rec([])\n    return out\nfor k in range(2,12):\n    M=1\n    while True:\n        S=find(k,M)\n        if S: break\n        M+=1\n    print('k=%d M(k)=%d n_examples=%d first=%s'%(k,M,len(S),S[:3]))",
+          "purpose": "Symmetric version: the minimal M(k) such that some integer-coefficient P has |P(i)|<=M on k consecutive integers with the values not all zero. Print extremal patterns, to compare with R(k) and to check whether an alternating or central pattern is extremal.",
+          "ran_at": "2026-11-10T20:02:29Z",
+          "result": {
+            "ok": true,
+            "rejected": "",
+            "seconds": 0.013,
+            "stderr": "",
+            "stdout": "k=2 M(k)=1 n_examples=8 first=[(-1, -1), (-1, 0), (-1, 1)]\nk=3 M(k)=1 n_examples=14 first=[(-1, -1, -1), (-1, -1, 1), (-1, 0, -1)]\nk=4 M(k)=1 n_examples=8 first=[(-1, -1, -1, -1), (-1, -1, 1, -1), (-1, 1, -1, -1)]\nk=5 M(k)=1 n_examples=2 first=[(-1, -1, -1, -1, -1), (1, 1, 1, 1, 1)]\nk=6 M(k)=1 n_examples=2 first=[(-1, -1, -1, -1, -1, -1), (1, 1, 1, 1, 1, 1)]\nk=7 M(k)=1 n_examples=2 first=[(-1, -1, -1, -1, -1, -1, -1), (1, 1, 1, 1, 1, 1, 1)]\nk=8 M(k)=1 n_examples=2 first=[(-1, -1, -1, -1, -1, -1, -1, -1), (1, 1, 1, 1, 1, 1, 1, 1)]\nk=9 M(k)=1 n_examples=2 first=[(-1, -1, -1, -1, -1, -1, -1, -1, -1), (1, 1, 1, 1, 1, 1, 1, 1, 1)]\nk=10 M(k)=1 n_examples=2 first=[(-1, -1, -1, -1, -1, -1, -1, -1, -1, -1), (1, 1, 1, 1, 1, 1, 1, 1, 1, 1)]\nk=11 M(k)=1 n_examples=2 first=[(-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1), (1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1)]\n",
+            "timed_out": false
+          },
+          "round": 0
+        },
+        {
+          "code": "from math import factorial, gcd\nfrom fractions import Fraction\ndef lcm(a,b): return a*b//gcd(a,b)\nfor k in range(2,16):\n    alt=1\n    for i in range(1,k):\n        f=Fraction(factorial(i),2**(i-1))\n        alt=lcm(alt,f.numerator)\n    spike=min(factorial(t-1)*factorial(k-t) for t in range(1,k+1))\n    print(k,'linear',k-1,'half',(k)//2,'alternating',alt,'spike',spike)",
+          "purpose": "Compare R(k) with natural candidate formulas. These are k−1; ceil((k−1)/2); the alternating-pattern constant lcm over i<k of i!/2^(i−1), i.e. the minimal c with c·(−2)^i/2 divisible by i!; and the single-spike value min over t of (t−1)!(k−t)!. This shows which family is extremal and where the linear example stops being optimal.",
+          "ran_at": "2026-11-10T20:02:29Z",
+          "result": {
+            "ok": true,
+            "rejected": "",
+            "seconds": 0.021,
+            "stderr": "",
+            "stdout": "2 linear 1 half 1 alternating 1 spike 1\n3 linear 2 half 1 alternating 1 spike 1\n4 linear 3 half 2 alternating 3 spike 2\n5 linear 4 half 2 alternating 3 spike 4\n6 linear 5 half 3 alternating 15 spike 12\n7 linear 6 half 3 alternating 45 spike 36\n8 linear 7 half 4 alternating 315 spike 144\n9 linear 8 half 4 alternating 315 spike 576\n10 linear 9 half 5 alternating 2835 spike 2880\n11 linear 10 half 5 alternating 14175 spike 14400\n12 linear 11 half 6 alternating 155925 spike 86400\n13 linear 12 half 6 alternating 467775 spike 518400\n14 linear 13 half 7 alternating 6081075 spike 3628800\n15 linear 14 half 7 alternating 42567525 spike 25401600\n",
+            "timed_out": false
+          },
+          "round": 0
+        }
+      ],
+      "final_request": "rq-46018494eace5bf6b9ed",
+      "notes": [
+        "Starting object: integer polynomials at consecutive integers. I settled on the minimal spread of P(1..k) when the values are not all equal.",
+        "I used the criterion that values at 0..k−1 come from an integer-coefficient polynomial iff every Δ^i f(0)/i! is an integer. With this criterion each next value is forced modulo j!, so the DFS stays cheap.",
+        "By hand: 0,3,0,3,0 has Newton coefficients 3,−3,2,−1, all integers, so R(5)≤3 < 4. This refutes the guess that P(x)=x is optimal.",
+        "By hand: the pairwise divisibility rule alone gives only R(k) ≥ about (k−1)/2. For k=5 the full criterion is needed to exclude spread 2 (0,3,2,3,0 fails at Δ^4/4! = −1/2).",
+        "I avoided permutation-of-values and ±1-values questions because they are standard exercises.",
+        "I considered and rejected two other questions. One was values all powers of 2, which is unbounded via a CRT-style construction. The other was values in {0,1}, which is trivial with maximum length 3.",
+        "Experiment 0 computed the exact minimal spread R(k) of P(1),...,P(k) (values not all equal) by DFS. The DFS used the integrality of the divided differences Δ^j/j!. It gave R(2..11) = 1,1,2,3,5,6,7,8,9,10. So R(k)=k−1 for k=2 and for all k≥6, and R(k)<k−1 exactly for k=3,4,5. For k≥6 the only extremal patterns found were the linear ones.",
+        "Experiment 1 (the symmetric version) was badly posed. 'Not all zero' allows nonzero constants, so M(k)=1 trivially. I discarded that direction.",
+        "Experiment 2 showed that the alternating and single-spike families grow far faster than k−1. The linear polynomial is extremal for k≥6, and the exotic patterns only win for k≤5.",
+        "By reasoning I found a short complete proof for k≥6. If the spread D<k−1, then (k−1) | P(k)−P(1) forces P(1)=P(k). Write P(x)−P(1)=(x−1)(x−k)Q(x). The size bound kills Q on 3..k−2. A second factorisation gives Q(2)=±(k−4)!S(2) with |Q(2)|≤1, which forces Q(2)=0 once (k−4)!≥2.",
+        "The same factoring argument gives the small-case lower bounds R(4)≥2 and R(5)≥3. Explicit integer polynomials realise spreads 1,2,3 for k=3,4,5. The k=5 example is −(x−1)(x−3)^2(x−5), with values 0,3,0,3,0.",
+        "I chose the 'find all n' formulation because it hides the exceptional set {3,4,5}. Honest worry: the core argument is short, so the committee may judge it regional.",
+        "Proof corrected after refereeing: Removed the second solution entirely. It was a non-rigorous sketch appealing to an unshown exhaustive search, and the first proof does not use it. In the first proof, no step was weakened. Small clarifications only: (b) now states explicitly how it iterates over several distinct integer roots, which Steps 1 and 3 use. The sign in Q(2) is written as (-1)^{n-4}. The integrality argument forcing Q(i)=0, S(2)=0 and S(n-1)=0 is spelled out. The remark about sharpness via P(x)=x was dropped as unnecessary."
+      ],
+      "plan": {
+        "experiments": [
+          {
+            "code": "from math import comb, factorial\ndef seqs(k,R,limit=10**6):\n    out=[]\n    def rec(vals):\n        if len(out)>=limit: return\n        j=len(vals)\n        if j==k:\n            if min(vals)==0 and max(vals)==R: out.append(tuple(vals))\n            return\n        m=factorial(j)\n        s=sum((-1)**(j-i)*comb(j,i)*vals[i] for i in range(j))\n        r=(-s)%m\n        v=r\n        while v<=R:\n            rec(vals+[v]); v+=m\n    rec([])\n    return out\nfor k in range(2,12):\n    R=1\n    while True:\n        S=seqs(k,R)\n        if S: break\n        R+=1\n    print('k=%d R(k)=%d count=%d examples=%s'%(k,R,len(S),S[:4]))",
+            "purpose": "Compute the exact minimal spread R(k) for k=2..11 by DFS over value sequences in [0,R]. The next value at index j is forced modulo j! by integrality of the j-th Newton coefficient. Print R(k), the number of extremal sequences and a few examples."
+          },
+          {
+            "code": "from math import comb, factorial\ndef find(k,M,limit=50):\n    out=[]\n    def rec(vals):\n        if len(out)>=limit: return\n        j=len(vals)\n        if j==k:\n            if any(vals) and max(abs(x) for x in vals)==M: out.append(tuple(vals))\n            return\n        m=factorial(j)\n        s=sum((-1)**(j-i)*comb(j,i)*vals[i] for i in range(j))\n        r=(-s)%m\n        v=r-m*((r+M)//m)\n        while v<=M:\n            if v>=-M: rec(vals+[v])\n            v+=m\n    rec([])\n    return out\nfor k in range(2,12):\n    M=1\n    while True:\n        S=find(k,M)\n        if S: break\n        M+=1\n    print('k=%d M(k)=%d n_examples=%d first=%s'%(k,M,len(S),S[:3]))",
+            "purpose": "Symmetric version: the minimal M(k) such that some integer-coefficient P has |P(i)|<=M on k consecutive integers with the values not all zero. Print extremal patterns, to compare with R(k) and to check whether an alternating or central pattern is extremal."
+          },
+          {
+            "code": "from math import factorial, gcd\nfrom fractions import Fraction\ndef lcm(a,b): return a*b//gcd(a,b)\nfor k in range(2,16):\n    alt=1\n    for i in range(1,k):\n        f=Fraction(factorial(i),2**(i-1))\n        alt=lcm(alt,f.numerator)\n    spike=min(factorial(t-1)*factorial(k-t) for t in range(1,k+1))\n    print(k,'linear',k-1,'half',(k)//2,'alternating',alt,'spike',spike)",
+            "purpose": "Compare R(k) with natural candidate formulas. These are k−1; ceil((k−1)/2); the alternating-pattern constant lcm over i<k of i!/2^(i−1), i.e. the minimal c with c·(−2)^i/2 divisible by i!; and the single-spike value min over t of (t−1)!(k−t)!. This shows which family is extremal and where the linear example stops being optimal."
+          }
+        ],
+        "notes": [
+          "Starting object: integer polynomials at consecutive integers. I settled on the minimal spread of P(1..k) when the values are not all equal.",
+          "I used the criterion that values at 0..k−1 come from an integer-coefficient polynomial iff every Δ^i f(0)/i! is an integer. With this criterion each next value is forced modulo j!, so the DFS stays cheap.",
+          "By hand: 0,3,0,3,0 has Newton coefficients 3,−3,2,−1, all integers, so R(5)≤3 < 4. This refutes the guess that P(x)=x is optimal.",
+          "By hand: the pairwise divisibility rule alone gives only R(k) ≥ about (k−1)/2. For k=5 the full criterion is needed to exclude spread 2 (0,3,2,3,0 fails at Δ^4/4! = −1/2).",
+          "I avoided permutation-of-values and ±1-values questions because they are standard exercises.",
+          "I considered and rejected two other questions. One was values all powers of 2, which is unbounded via a CRT-style construction. The other was values in {0,1}, which is trivial with maximum length 3."
+        ],
+        "question": "Let P be a polynomial with integer coefficients, and suppose the values P(1), P(2), ..., P(k) are not all equal. How small can their spread max P(i) − min P(i) be, as a function of k? What do the extremal value patterns look like? A symmetric version asks for the smallest possible max |P(i)| when the values are not all zero.",
+        "tempting_claim": "If P(1),...,P(k) are not all equal, then max − min ≥ k−1, with P(x)=x optimal. A weaker tempting claim is that the pairwise rule alone settles the bound, giving about (k−1)/2.",
+        "why_worth_answering": "The obvious guess is that the linear polynomial P(x)=x, with spread k−1, is optimal. A hand check already breaks this at k=5: the pattern 0,3,0,3,0 is realised by an integer polynomial, so the spread can be 3 < 4. The true answer therefore comes from the full criterion for integer coefficients, Δ^i P(1)/i! ∈ Z for every i, and not only from the pairwise rule (i−j) | P(i)−P(j). That makes it a plausible one-idea problem: find the right lower-bound argument and the right construction. Coordinates or brute force do not obviously give a general k."
+      },
+      "plan_request": "rq-4a65762540c5fe80febd",
+      "proposal": {
+        "abandon_reason": "",
+        "alternative_solution": "",
+        "answer": "$n=2$ and every $n\\ge 6$.",
+        "changed": "The question is the minimal spread of values at consecutive integers. Its answer is non-monotone in an unexpected way: the linear polynomial is optimal exactly for n=2 and n≥6, and the exceptional patterns 0,−1,0 / 0,2,0,0 / 0,3,0,3,0 beat it for n=3,4,5.",
+        "decision": "propose",
+        "decisive_observation": "A spread below $n-1$ forces $P(1)=P(n)$. Then $P(x)-P(1)=(x-1)(x-n)Q(x)$, and the large factors $(i-1)(n-i)$ crush $Q$ to zero in the middle. A second factorisation shows that $Q(2)$ and $Q(n-1)$ are multiples of $(n-4)!\\ge 2$.",
+        "experiments": [],
+        "extremal_example": "P(x)=x for n≥6; P(x)=−(x−1)(x−3)^2(x−5) with values 0,3,0,3,0 for n=5",
+        "failed_conjectures": [
+          {
+            "claim": "For every k≥2, if P has integer coefficients and P(1),...,P(k) are not all equal, then max−min ≥ k−1 (P(x)=x optimal).",
+            "counterexample": "k=5 R(k)=3 examples=[(0, 3, 0, 3, 0), ...]; also k=4 R(k)=2 with (0, 0, 2, 0), k=3 R(k)=1 with (0, 1, 0)",
+            "evidence_verified": true,
+            "experiment_index": 0,
+            "refuted_by": "experiment"
+          }
+        ],
+        "formal": {
+          "check_script": "from math import comb, factorial\nimport json\n# Values v_1..v_k come from an integer polynomial iff Delta^j v_1 divisible by j! for all j (Newton basis).\ndef exists(k,R):\n    # is there a non-constant pattern with values in [0,R], min 0, max R?\n    found=[False]\n    cnt=[0]\n    def rec(vals):\n        if found[0]: return\n        j=len(vals)\n        if j==k:\n            cnt[0]+=1\n            if min(vals)==0 and max(vals)==R: found[0]=True\n            return\n        m=factorial(j)\n        s=sum((-1)**(j-i)*comb(j,i)*vals[i] for i in range(j))\n        v=(-s)%m\n        while v<=R:\n            rec(vals+[v]); v+=m\n    rec([])\n    return found[0],cnt[0]\ncex=None; cases=0\nfor n in range(2,13):\n    R=1\n    while True:\n        f,c=exists(n,R); cases+=c\n        if f: break\n        R+=1\n    has_property = (R>=n-1)\n    predicted = (n==2 or n>=6)\n    if has_property!=predicted:\n        cex='n=%d minimal spread %d'%(n,R); break\nprint(json.dumps({\"counterexample\":cex,\"cases_checked\":cases,\"exhaustive\":False}))",
+          "claim_type": "none",
+          "domain": "none",
+          "lhs": "",
+          "relation": "none",
+          "rhs": "",
+          "variables": ""
+        },
+        "idea_family": "integer polynomial values at consecutive integers, forced root structure",
+        "ingredients": [
+          {
+            "enabling_line": "Step 1: n−1 | P(n)−P(1) and |P(n)−P(1)|<n−1",
+            "name": "Divisibility a−b | P(a)−P(b)",
+            "role": "Forces P(1)=P(n) when the spread is less than n−1",
+            "source_card": ""
+          },
+          {
+            "enabling_line": "Step 1 and Step 3 factorisations",
+            "name": "Factor theorem over Z (division by monic linear factors)",
+            "role": "Produces integer Q and S whose values can be bounded and forced to vanish",
+            "source_card": ""
+          },
+          {
+            "enabling_line": "Step 2: 2(n−3)>n−2",
+            "name": "Size bound on the product (i−1)(n−i)",
+            "role": "Shows Q(i)=0 on 3..n−2 and |Q(2)|,|Q(n−1)|≤1",
+            "source_card": ""
+          },
+          {
+            "enabling_line": "Step 3",
+            "name": "(n−4)! ≥ 2 for n ≥ 6",
+            "role": "Kills Q(2) and Q(n−1); this is exactly where n=5 escapes",
+            "source_card": ""
+          }
+        ],
+        "inherited": "Classical facts about integer polynomials: a−b | P(a)−P(b) and factoring off integer roots.",
+        "interaction": "In Step 3, the vanishing of Q on 3..n−2 obtained in Step 2 is what lets us factor Q further. This turns Q(2) into a multiple of (n−4)!. Without that vanishing, the bound |Q(2)|≤1 would not contradict anything.",
+        "notes": [
+          "Experiment 0 computed the exact minimal spread R(k) of P(1),...,P(k) (values not all equal) by DFS. The DFS used the integrality of the divided differences Δ^j/j!. It gave R(2..11) = 1,1,2,3,5,6,7,8,9,10. So R(k)=k−1 for k=2 and for all k≥6, and R(k)<k−1 exactly for k=3,4,5. For k≥6 the only extremal patterns found were the linear ones.",
+          "Experiment 1 (the symmetric version) was badly posed. 'Not all zero' allows nonzero constants, so M(k)=1 trivially. I discarded that direction.",
+          "Experiment 2 showed that the alternating and single-spike families grow far faster than k−1. The linear polynomial is extremal for k≥6, and the exotic patterns only win for k≤5.",
+          "By reasoning I found a short complete proof for k≥6. If the spread D<k−1, then (k−1) | P(k)−P(1) forces P(1)=P(k). Write P(x)−P(1)=(x−1)(x−k)Q(x). The size bound kills Q on 3..k−2. A second factorisation gives Q(2)=±(k−4)!S(2) with |Q(2)|≤1, which forces Q(2)=0 once (k−4)!≥2.",
+          "The same factoring argument gives the small-case lower bounds R(4)≥2 and R(5)≥3. Explicit integer polynomials realise spreads 1,2,3 for k=3,4,5. The k=5 example is −(x−1)(x−3)^2(x−5), with values 0,3,0,3,0.",
+          "I chose the 'find all n' formulation because it hides the exceptional set {3,4,5}. Honest worry: the core argument is short, so the committee may judge it regional."
+        ],
+        "proof_pattern": "forced equality from divisibility, factor, size bound, factor again",
+        "self_assessed_band": "national-easy",
+        "solution": "**Answer:** $n=2$ and every $n\\ge 6$.\n\nThroughout, $D$ denotes the spread $\\max P(i)-\\min P(i)$ over $i=1,\\dots,n$. Two standard facts are used.\n\n(a) $a-b\\mid P(a)-P(b)$ for integers $a,b$ and $P\\in\\mathbb Z[x]$.\n\n(b) If $P\\in\\mathbb Z[x]$ and $P(r)=0$ for an integer $r$, then $P(x)=(x-r)Q(x)$ with $Q\\in\\mathbb Z[x]$. This holds because division by the monic polynomial $x-r$ stays in $\\mathbb Z[x]$. Moreover, if $P(s)=0$ for another integer $s\\ne r$, then $(s-r)Q(s)=0$, so $Q(s)=0$. Iterating, if $P$ vanishes at distinct integers $r_1,\\dots,r_k$, then $P(x)=(x-r_1)\\cdots(x-r_k)R(x)$ with $R\\in\\mathbb Z[x]$.\n\n**$n=2$ works.** If $P(1)\\ne P(2)$, then $D=|P(2)-P(1)|\\ge 1=n-1$.\n\n**$n=3,4,5$ fail.**\n- $n=3$: $P(x)=(x-1)(x-3)$ has values $0,-1,0$, so $D=1<2$.\n- $n=4$: $P(x)=(x-1)(x-3)(x-4)$ has values $0,2,0,0$, since $P(2)=(1)(-1)(-2)=2$. So $D=2<3$.\n- $n=5$: $P(x)=-(x-1)(x-3)^2(x-5)$ has values $0,3,0,3,0$. Indeed $P(2)=-(1)(1)(-3)=3$ and $P(4)=-(3)(1)(-1)=3$. So $D=3<4$.\n\nIn each case the values are not all equal and $D<n-1$.\n\n**Every $n\\ge 6$ works.** Suppose $P\\in\\mathbb Z[x]$ satisfies $D\\le n-2$. We show that all $P(i)$ are equal; this proves the property.\n\n*Step 1.* By (a), $n-1\\mid P(n)-P(1)$, and $|P(n)-P(1)|\\le D<n-1$. Hence $P(n)=P(1)=:c$. The polynomial $P(x)-c$ vanishes at the distinct integers $1$ and $n$, so by (b)\n$$P(x)-c=(x-1)(x-n)Q(x),\\qquad Q\\in\\mathbb Z[x].$$\n\n*Step 2.* For $2\\le i\\le n-1$, both $P(i)$ and $c=P(1)$ are among the values, so $|P(i)-c|\\le D\\le n-2$. Hence\n$$(i-1)(n-i)\\,|Q(i)|\\le n-2.$$\nTake $3\\le i\\le n-2$; this range is nonempty since $n\\ge 6$. The function $(i-1)(n-i)$ is concave in $i$, so on this range it is at least its value at the endpoints. That value is $2(n-3)$ at both $i=3$ and $i=n-2$. Since $n>4$, we have $2(n-3)>n-2$. So $|Q(i)|<1$, and as $Q(i)$ is an integer, $Q(i)=0$ for $3\\le i\\le n-2$.\n\nFor $i=2$ and $i=n-1$ the factor $(i-1)(n-i)$ equals $n-2$. So $|Q(2)|\\le 1$ and $|Q(n-1)|\\le 1$.\n\n*Step 3.* By (b), applied to the distinct roots $3,4,\\dots,n-2$ of $Q$,\n$$Q(x)=(x-3)(x-4)\\cdots(x-(n-2))\\,S(x),\\qquad S\\in\\mathbb Z[x].$$\nHence\n$$Q(2)=\\prod_{j=3}^{n-2}(2-j)\\,S(2)=(-1)^{n-4}(n-4)!\\,S(2),$$\n$$Q(n-1)=\\prod_{j=3}^{n-2}(n-1-j)\\,S(n-1)=(n-4)!\\,S(n-1).$$\nSince $n\\ge 6$, we have $(n-4)!\\ge 2$. Both $S(2)$ and $S(n-1)$ are integers. If either were nonzero, the corresponding $|Q|$ would be at least $2$, contradicting $|Q(2)|,|Q(n-1)|\\le 1$. So $S(2)=S(n-1)=0$, and hence $Q(2)=Q(n-1)=0$.\n\nThus $Q(i)=0$ for every $2\\le i\\le n-1$. Therefore $P(i)=c$ for $2\\le i\\le n-1$, and also for $i=1,n$ by Step 1. So all values are equal. Consequently, whenever $P(1),\\dots,P(n)$ are not all equal, $D\\ge n-1$.\n\nCombining the three parts, the integers with the property are exactly $n=2$ and all $n\\ge 6$.",
+        "statement": "Determine all integers $n\\ge 2$ with the following property. Whenever $P$ is a polynomial with integer coefficients such that the numbers $P(1),P(2),\\dots,P(n)$ are not all equal, we have\n$$\\max_{1\\le i\\le n}P(i)-\\min_{1\\le i\\le n}P(i)\\;\\ge\\; n-1 .$$",
+        "statement_form": "find all n with exceptional small cases"
+      },
+      "round": 1
+    },
+    "originality": {
+      "neighbors_with_text": [
+        "p-8e08fe145202",
+        "p-d18802159c9e",
+        "p-02bec94ef2f6",
+        "p-3eae929b071f",
+        "p-03f19e0e9a28"
+      ],
+      "report": {
+        "comparisons": [
+          {
+            "independent_step": "Not applicable: no shared technique. The new problem needs the factorisation P(x)-c=(x-1)(x-n)Q(x) and the (n-4)! divisibility argument.",
+            "neighbor_id": "p-8e08fe145202",
+            "relation": "unrelated",
+            "translatable": false,
+            "what_differs": "Putnam 2023 B5 is about square roots of the multiplication-by-m permutation mod n, using cycle structure and CRT. It has no integer-polynomial divisibility and no bound on the spread of values."
+          },
+          {
+            "independent_step": "Not applicable.",
+            "neighbor_id": "p-d18802159c9e",
+            "relation": "unrelated",
+            "translatable": false,
+            "what_differs": "Putnam 2021 B2 is a weighted AM-GM optimisation over real sequences, with nothing number-theoretic."
+          },
+          {
+            "independent_step": "Not applicable.",
+            "neighbor_id": "p-02bec94ef2f6",
+            "relation": "unrelated",
+            "translatable": false,
+            "what_differs": "Putnam 2023 B1 is a combinatorial bijection between coin configurations and lattice paths."
+          },
+          {
+            "independent_step": "Not applicable.",
+            "neighbor_id": "p-3eae929b071f",
+            "relation": "unrelated",
+            "translatable": false,
+            "what_differs": "Putnam 2021 B6 is a probability estimate for iterated medians, handled through CDF iteration."
+          },
+          {
+            "independent_step": "Not applicable.",
+            "neighbor_id": "p-03f19e0e9a28",
+            "relation": "unrelated",
+            "translatable": false,
+            "what_differs": "Putnam 2022 A6 is about real roots and odd power sums, using rational functions or Newton identities. Its polynomials have real coefficients, and there is no integer divisibility."
+          }
+        ],
+        "confidence": 0.75,
+        "recalled_relatives": [
+          {
+            "confidence": 0.3,
+            "name": "Generic olympiad exercises of the form: an integer-coefficient polynomial whose values at consecutive integers lie in a short range must be constant there (proved via a-b | P(a)-P(b) and factoring out integer roots); no specific source can be named with confidence",
+            "relation": "Same toolkit: the divisibility fact and repeated factorisation by monic linear factors. The specific threshold n-1 and the exceptional cases n=3,4,5 are not recalled from any particular source.",
+            "translatable": false
+          }
+        ],
+        "same_discovery": false,
+        "sibling_of_output": "",
+        "summary": "None of the shown neighbours, all Putnam problems with low similarity scores, shares content or technique with the new problem. The new problem uses standard integer-polynomial tools: a-b | P(a)-P(b) and factorisation over Z. These are combined with a specific crushing argument, (i-1)(n-i)|Q(i) ≤ n-2, and a second factorisation that forces Q(2)=Q(n-1)=0 through (n-4)!. The answer also has a classification feature, with n=3,4,5 failing. Folklore problems with this flavour exist, but I cannot recall a specific problem whose proof translates directly. The collection was empty, so there is no sibling.",
+        "verdict": "no_close_match"
+      },
+      "request": "rq-8f36c3ffaebf8d981539"
+    },
+    "prior_art": {
+      "assessment": {
+        "checked_on": "2026-11-10",
+        "matches": [
+          {
+            "confidence": 0.95,
+            "quote_similarity": 0.1471,
+            "quoted_statement": "Find all positive integers n such that if p(x) is a polynomial with integer coefficients such that 0 ≤ p(k) ≤ n for k = 0, 1, 2, ... , n+1 then p(0) = p(1) = ... = p(n+1).",
+            "relation": "disguised_copy",
+            "title": "IMO shortlist 1997/10 solution",
+            "translatable": true,
+            "url": "https://prase.cz/kalva/short/soln/sh9710.html",
+            "url_retrieved": true,
+            "what_differs": "Set N = k+2, shift x→x−1 and subtract the minimum value. 'Values in [0,k] at k+2 points' becomes 'spread ≤ N−2 at N points forces all values equal', which is the new problem. The answer k≥4 maps to N≥6, and the failures k=1,2,3 map to N=3,4,5. The only addition is N=2 (k=0), which is trivial. The proof on the page (divisibility gives p(0)=p(n+1), interior factor bound, second factorisation near the endpoints) is the same as the new solution. Its k=3 counterexample is the new n=5 example after the shift."
+          },
+          {
+            "confidence": 0.9,
+            "quote_similarity": 0.1463,
+            "quoted_statement": "(IMO Shortlist 1997) Find all positive integers k for which the following statement is true: if P (x) is a polynomial with integer coefficients satisfying the condition 0 ≤ P (c) ≤ k for c = 0, 1, . . . , k + 1, then F (0) = F (1) = · · · = F (k + 1).",
+            "relation": "disguised_copy",
+            "title": "",
+            "translatable": true,
+            "url": "https://yufeizhao.com/olympiad/intpoly.pdf",
+            "url_retrieved": true,
+            "what_differs": "The same ISL 1997 problem, reproduced as a training exercise in Zhao's MOP handout. It differs from the new problem only by the reparametrisation n = k+2, a shift, and the trivial added case n=2. The page is in the retrieved list but has an empty title."
+          },
+          {
+            "confidence": 0.6,
+            "quote_similarity": 0.0,
+            "quoted_statement": "",
+            "relation": "disguised_copy",
+            "title": "AoPS Community 1997 IMO Shortlist IMO Shortlist 1997",
+            "translatable": true,
+            "url": "https://artofproblemsolving.com/downloads/printable_post_collections/3948",
+            "url_retrieved": true,
+            "what_differs": "The report says the search snippet shows the same ISL 1997/10 statement, but the page was not fetched or read. The relation rests on the snippet and on the confirmed Kalva page."
+          },
+          {
+            "confidence": 0.6,
+            "quote_similarity": 0.0,
+            "quoted_statement": "",
+            "relation": "disguised_copy",
+            "title": "38th IMO 1997 shortlist",
+            "translatable": true,
+            "url": "https://prase.cz/kalva/short/sh97.html",
+            "url_retrieved": true,
+            "what_differs": "This is the Kalva index page listing the ISL 1997 problems. The report saw only a snippet with the same statement and did not fetch the page."
+          }
+        ],
+        "page_similarity": [
+          {
+            "similarity": 0.1471,
+            "title": "IMO shortlist 1997/10 solution",
+            "url": "https://prase.cz/kalva/short/soln/sh9710.html"
+          }
+        ],
+        "pages_read": 2,
+        "queries": [
+          "polynomial integer coefficients P(1),...,P(n) max minus min at least n-1 not all equal",
+          "integer polynomial values P(1),P(2),...,P(n) lie in interval of length n-2 then all equal olympiad",
+          "IMO Shortlist 1997 \"0 ≤ P(c) ≤ k\" c = 0, 1, ..., k+1 P(0)=P(1)=...=P(k+1) solution k ≥ 4"
+        ],
+        "results_seen": 26,
+        "searches_billed": 3,
+        "searches_executed": 3,
+        "tool_errors": []
+      },
+      "enabled": true,
+      "judgment": {
+        "matches": [
+          {
+            "confidence": 0.95,
+            "quoted_statement": "Find all positive integers n such that if p(x) is a polynomial with integer coefficients such that 0 ≤ p(k) ≤ n for k = 0, 1, 2, ... , n+1 then p(0) = p(1) = ... = p(n+1).",
+            "relation": "disguised_copy",
+            "title": "IMO shortlist 1997/10 solution",
+            "translatable": true,
+            "url": "https://prase.cz/kalva/short/soln/sh9710.html",
+            "what_differs": "Set N = k+2, shift x→x−1 and subtract the minimum value. 'Values in [0,k] at k+2 points' becomes 'spread ≤ N−2 at N points forces all values equal', which is the new problem. The answer k≥4 maps to N≥6, and the failures k=1,2,3 map to N=3,4,5. The only addition is N=2 (k=0), which is trivial. The proof on the page (divisibility gives p(0)=p(n+1), interior factor bound, second factorisation near the endpoints) is the same as the new solution. Its k=3 counterexample is the new n=5 example after the shift."
+          },
+          {
+            "confidence": 0.9,
+            "quoted_statement": "(IMO Shortlist 1997) Find all positive integers k for which the following statement is true: if P (x) is a polynomial with integer coefficients satisfying the condition 0 ≤ P (c) ≤ k for c = 0, 1, . . . , k + 1, then F (0) = F (1) = · · · = F (k + 1).",
+            "relation": "disguised_copy",
+            "title": "",
+            "translatable": true,
+            "url": "https://yufeizhao.com/olympiad/intpoly.pdf",
+            "what_differs": "The same ISL 1997 problem, reproduced as a training exercise in Zhao's MOP handout. It differs from the new problem only by the reparametrisation n = k+2, a shift, and the trivial added case n=2. The page is in the retrieved list but has an empty title."
+          },
+          {
+            "confidence": 0.6,
+            "quoted_statement": "",
+            "relation": "disguised_copy",
+            "title": "AoPS Community 1997 IMO Shortlist IMO Shortlist 1997",
+            "translatable": true,
+            "url": "https://artofproblemsolving.com/downloads/printable_post_collections/3948",
+            "what_differs": "The report says the search snippet shows the same ISL 1997/10 statement, but the page was not fetched or read. The relation rests on the snippet and on the confirmed Kalva page."
+          },
+          {
+            "confidence": 0.6,
+            "quoted_statement": "",
+            "relation": "disguised_copy",
+            "title": "38th IMO 1997 shortlist",
+            "translatable": true,
+            "url": "https://prase.cz/kalva/short/sh97.html",
+            "what_differs": "This is the Kalva index page listing the ISL 1997 problems. The report saw only a snippet with the same statement and did not fetch the page."
+          }
+        ],
+        "search_gaps": "Only 3 distinct searches were executed, below the required minimum of 5. The AoPS collection and the Kalva index were not fetched. No AoPS discussion thread was checked, and later contests that may have reused the problem were not searched. The match itself is nonetheless confirmed by two pages that were read.",
+        "searched_adequately": false,
+        "summary": "The new problem is ISL 1997 Problem 10 reparametrised: n = k+2, the points shifted, and the minimum value subtracted. The answer n≥6 (plus the trivial n=2) and the proof structure are the same, and the n=5 counterexample is identical after the shift. Kalva's solution page and Yufei Zhao's MOP handout were both read and both contain the problem. The search fell short of the 5-search minimum, but the match is decisive, so the problem is already public.",
+        "verdict": "already_public"
+      },
+      "registered_relatives": [
+        "p-e0c8982bace2",
+        "p-0bc3bb862659"
+      ],
+      "report": "Let me read the solution page itself.**Verdict: not original.** The new problem is a lightly disguised copy of IMO Shortlist 1997, Problem 10. The answer, the counterexamples and the solution all match. The only new piece is the trivial case n=2.\n\n**1. Searches**\nI used 3 of 12 searches and 2 of 6 fetches.\n1. `polynomial integer coefficients P(1),...,P(n) max minus min at least n-1 not all equal`\n2. `integer polynomial values P(1),P(2),...,P(n) lie in interval of length n-2 then all equal olympiad`\n3. `IMO Shortlist 1997 \"0 ≤ P(c) ≤ k\" c = 0, 1, ..., k+1 P(0)=P(1)=...=P(k+1) solution k ≥ 4`\n\nFetched: https://yufeizhao.com/olympiad/intpoly.pdf and https://prase.cz/kalva/short/soln/sh9710.html\n\n**2. Findings**\n\n(a) https://prase.cz/kalva/short/soln/sh9710.html, \"IMO shortlist 1997/10 solution\"\nThe statement on the page reads: \"Find all positive integers n such that if p(x) is a polynomial with integer coefficients such that 0 ≤ p(k) ≤ n for k = 0, 1, 2, ... , n+1 then p(0) = p(1) = ... = p(n+1).\" The stated answer is n ≥ 4.\n\nHow it relates: this is a disguised copy. Call the shortlist parameter k, so it has k+2 points with values in [0,k]. Then:\n- Setting N = k+2, shifting x → x−1 and subtracting the minimum value from P turns it into the new problem: N points with spread ≤ N−2 forces all values equal.\n- The shortlist answer k ≥ 4 becomes N ≥ 6. The failures k = 1, 2, 3 become N = 3, 4, 5.\n- Only N = 2 (k = 0) is added, and it is trivial because the shortlist requires k to be positive.\n\nThe solution on the page uses the same argument as the new one:\n- p(n+1) = p(0) because the difference is divisible by n+1.\n- The factor x(n+1−x) is larger than n at the interior points, so p equals p(0) there.\n- A second factorisation handles the two points next to the ends.\n\nThe counterexamples overlap too. Theirs for k=3, x(4−x)(x−2)², is exactly the new n=5 example after shifting. Theirs for k=2, x(3−x), takes the values 0, 2, 2, 0. The new n=4 example is different but serves the same purpose.\n\n(b) https://yufeizhao.com/olympiad/intpoly.pdf, \"MOP 2007 Black Group Integer Polynomials Yufei Zhao Integer Polynomials\"\nThis handout lists the same problem as exercise 8. In the extracted text it reads: \"(IMO Shortlist 1997) Find all positive integers k for which the following statement is true: if P (x) is a polynomial with integer coefficients satisfying the condition 0 ≤ P (c) ≤ k for c = 0, 1, . . . , k + 1, then F (0) = F (1) = · · · = F (k + 1).\" It is the same source problem, used as a training exercise.\n\nSearch 3 also returned an AoPS printable collection of the 1997 Shortlist (https://artofproblemsolving.com/downloads/printable_post_collections/3948) and the Kalva index page (https://prase.cz/kalva/short/sh97.html). Their search snippets show the same statement, but I did not fetch either page.\n\nThe reviewer's lead was a generic description with no named source; it turns out to be exactly this shortlist problem.\n\n**3. Gaps**\nI did not fetch the AoPS collection or look for an AoPS discussion thread, and I did not look for later contests that reused the problem. Neither is needed: the match is exact and is confirmed by two pages I read in full.",
+      "requests": [
+        "rq-82fe645d925e5ab78494",
+        "rq-2241544d9539692e7fe9"
+      ]
+    },
+    "solve": {
+      "report": {
+        "answer": "n = 2 and all n ≥ 6",
+        "band_estimate": "national-easy",
+        "confidence": 0.93,
+        "effort_note": "I first checked small n by hand using divisibility constraints. That turned up counterexamples for n = 3, 4, 5 and showed n = 6, 7, 8, 9 work. Rewriting P(k) through the factorization P = (x−1)(x−n)Q replaced the casework with a two-step size bound. No real difficulty once the factorization is used.",
+        "key_step": "Write P = (x−1)(x−n)Q. Then |P(k)| = (k−1)(n−k)|Q(k)| exceeds n−2 for 3 ≤ k ≤ n−2 unless Q(k) = 0. Factoring out those roots too gives an extra factor (n−4)! at k = 2 and k = n−1.",
+        "recognized_source": "",
+        "route": "known_trick",
+        "route_description": "Force P(1) = P(n) using (a−b) | P(a)−P(b), factor out (x−1)(x−n) over Z, then bound the values by sizes of products.",
+        "solution": "Let r = max P(i) − min P(i) over i = 1,…,n.\n\nn = 2: if P(1) ≠ P(2), then r = |P(2) − P(1)| ≥ 1 = n − 1. So n = 2 works.\n\nCounterexamples for n = 3, 4, 5:\n- n = 3: P = (x−1)(x−3) gives the values 0, −1, 0. Here r = 1 < 2.\n- n = 4: P = (x−1)(x−4)(3−x) gives the values 0, −2, 0, 0. Here r = 2 < 3.\n- n = 5: P = (x−1)(x−5)(x−3)^2 gives the values 0, −3, 0, −3, 0. Here r = 3 < 4.\nSo n = 3, 4, 5 fail.\n\nn ≥ 6 works. Suppose P ∈ Z[x] satisfies r ≤ n − 2. We show P(1) = … = P(n).\n\nStep 1: P(1) = P(n). Since n − 1 divides P(n) − P(1) and |P(n) − P(1)| ≤ r < n − 1, the difference is 0.\n\nStep 2: factor P. Replacing P by P − P(1), assume P(1) = P(n) = 0. Then P(x) = (x−1)(x−n)Q(x) with Q ∈ Z[x], because the monic factors can be divided out over Z. Since 0 is among the values, |P(k)| ≤ r ≤ n − 2 for every k.\n\nStep 3: the middle values vanish. Take 3 ≤ k ≤ n − 2. Then |P(k)| = (k−1)(n−k)|Q(k)|. The product (k−1)(n−k) is concave in k, so on this range it is at least its value at the endpoints, namely 2(n−3). Since n > 4, we have 2(n−3) > n − 2, which forces Q(k) = 0. Hence Q(x) = (x−3)(x−4)…(x−(n−2))·R(x) with R ∈ Z[x].\n\nStep 4: the values at 2 and n − 1 vanish.\n- |Q(2)| = |R(2)|·∏_{j=3}^{n−2}(j−2) = (n−4)!·|R(2)|.\n- |Q(n−1)| = |R(n−1)|·∏_{j=3}^{n−2}(n−1−j) = (n−4)!·|R(n−1)|.\nTherefore |P(2)| = (n−2)(n−4)!·|R(2)| and |P(n−1)| = (n−2)(n−4)!·|R(n−1)|. For n ≥ 6 we have (n−4)! ≥ 2, so each of these is either 0 or at least 2(n−2) > n − 2. Hence P(2) = P(n−1) = 0.\n\nConclusion: P vanishes at 1, …, n, so the values are all equal. Contrapositively, non-equal values force r ≥ n − 1. The property holds exactly for n = 2 and n ≥ 6.",
+        "solved": true,
+        "suspected_error_in_statement": ""
+      },
+      "request": "rq-a8295382bec509006eed"
+    },
+    "static": {
+      "assessment": {
+        "counterexamples": [],
+        "difficulty_caps": [],
+        "notes": []
+      },
+      "earlier_duplicates": [],
+      "neighbors": [
+        {
+          "fixture": false,
+          "kind": "corpus",
+          "name": "Putnam 2023 B5",
+          "neighbor_id": "p-8e08fe145202",
+          "proof_score": 0.1127,
+          "score": 0.3441,
+          "statement": {
+            "enough_math": true,
+            "math_loose": 0.3441,
+            "math_strict": 0.3441,
+            "prose": 0.2,
+            "score": 0.3441
+          },
+          "text_available": true,
+          "urls": [
+            "https://kskedlaya.org/putnam-archive/2023.tex"
+          ]
+        },
+        {
+          "fixture": false,
+          "kind": "corpus",
+          "name": "Putnam 2021 B2",
+          "neighbor_id": "p-d18802159c9e",
+          "proof_score": 0.0722,
+          "score": 0.3301,
+          "statement": {
+            "enough_math": true,
+            "math_loose": 0.3301,
+            "math_strict": 0.3301,
+            "prose": 0.0286,
+            "score": 0.3301
+          },
+          "text_available": true,
+          "urls": [
+            "https://kskedlaya.org/putnam-archive/2021.tex"
+          ]
+        },
+        {
+          "fixture": false,
+          "kind": "corpus",
+          "name": "Putnam 2023 B1",
+          "neighbor_id": "p-02bec94ef2f6",
+          "proof_score": 0.1391,
+          "score": 0.3057,
+          "statement": {
+            "enough_math": true,
+            "math_loose": 0.3057,
+            "math_strict": 0.3057,
+            "prose": 0.0,
+            "score": 0.3057
+          },
+          "text_available": true,
+          "urls": [
+            "https://kskedlaya.org/putnam-archive/2023.tex"
+          ]
+        },
+        {
+          "fixture": false,
+          "kind": "corpus",
+          "name": "Putnam 2021 B6",
+          "neighbor_id": "p-3eae929b071f",
+          "proof_score": 0.0945,
+          "score": 0.2989,
+          "statement": {
+            "enough_math": true,
+            "math_loose": 0.3218,
+            "math_strict": 0.2989,
+            "prose": 0.0412,
+            "score": 0.2989
+          },
+          "text_available": true,
+          "urls": [
+            "https://kskedlaya.org/putnam-archive/2021.tex"
+          ]
+        },
+        {
+          "fixture": false,
+          "kind": "corpus",
+          "name": "Putnam 2022 A6",
+          "neighbor_id": "p-03f19e0e9a28",
+          "proof_score": 0.1526,
+          "score": 0.2968,
+          "statement": {
+            "enough_math": true,
+            "math_loose": 0.2839,
+            "math_strict": 0.2968,
+            "prose": 0.25,
+            "score": 0.2968
+          },
+          "text_available": true,
+          "urls": [
+            "https://kskedlaya.org/putnam-archive/2022.tex"
+          ]
+        }
+      ],
+      "proof_fp": {
+        "math": [
+          [
+            "v1",
+            "=",
+            "2"
+          ],
+          [
+            "v1",
+            "\\ge",
+            "6"
+          ],
+          [
+            "v2"
+          ],
+          [
+            "\\max",
+            "v3",
+            "v4",
+            "-",
+            "\\min",
+            "v3",
+            "v4"
+          ],
+          [
+            "v4",
+            "=",
+            "1",
+            ",",
+            "\\ldots",
+            ",",
+            "v1"
+          ],
+          [
+            "v5",
+            "-",
+            "v6",
+            "|",
+            "v3",
+            "v5",
+            "-",
+            "v3",
+            "v6"
+          ],
+          [
+            "v5",
+            ",",
+            "v6"
+          ],
+          [
+            "v3",
+            "\\in",
+            "\\mathbb",
+            "v7",
+            "[",
+            "v8",
+            "]"
+          ],
+          [
+            "v3",
+            "\\in",
+            "\\mathbb",
+            "v7",
+            "[",
+            "v8",
+            "]"
+          ],
+          [
+            "v3",
+            "v9",
+            "=",
+            "0"
+          ],
+          [
+            "v9"
+          ],
+          [
+            "v3",
+            "v8",
+            "=",
+            "(",
+            "v8",
+            "-",
+            "v9",
+            ")",
+            "v10",
+            "v8"
+          ],
+          [
+            "v10",
+            "\\in",
+            "\\mathbb",
+            "v7",
+            "[",
+            "v8",
+            "]"
+          ],
+          [
+            "v8",
+            "-",
+            "v9"
+          ],
+          [
+            "\\mathbb",
+            "v7",
+            "[",
+            "v8",
+            "]"
+          ],
+          [
+            "v3",
+            "v11",
+            "=",
+            "0"
+          ],
+          [
+            "v11",
+            "\\ne",
+            "v9"
+          ],
+          [
+            "(",
+            "v11",
+            "-",
+            "v9",
+            ")",
+            "v10",
+            "v11",
+            "=",
+            "0"
+          ],
+          [
+            "v10",
+            "v11",
+            "=",
+            "0"
+          ],
+          [
+            "v3"
+          ],
+          [
+            "v9",
+            "_",
+            "1",
+            ",",
+            "\\ldots",
+            ",",
+            "v9",
+            "_",
+            "v12"
+          ],
+          [
+            "v3",
+            "v8",
+            "=",
+            "(",
+            "v8",
+            "-",
+            "v9",
+            "_",
+            "1",
+            ")",
+            "\\ldots",
+            "(",
+            "v8",
+            "-",
+            "v9",
+            "_",
+            "v12",
+            ")",
+            "v13",
+            "v8"
+          ],
+          [
+            "v13",
+            "\\in",
+            "\\mathbb",
+            "v7",
+            "[",
+            "v8",
+            "]"
+          ],
+          [
+            "v1",
+            "=",
+            "2"
+          ],
+          [
+            "v3",
+            "1",
+            "\\ne",
+            "v3",
+            "2"
+          ],
+          [
+            "v2",
+            "=",
+            "|",
+            "v3",
+            "2",
+            "-",
+            "v3",
+            "1",
+            "|",
+            "\\ge",
+            "1",
+            "=",
+            "v1",
+            "-",
+            "1"
+          ],
+          [
+            "v1",
+            "=",
+            "3",
+            ",",
+            "4",
+            ",",
+            "5"
+          ],
+          [
+            "v1",
+            "=",
+            "3"
+          ],
+          [
+            "v3",
+            "v8",
+            "=",
+            "(",
+            "v8",
+            "-",
+            "1",
+            ")",
+            "(",
+            "v8",
+            "-",
+            "3",
+            ")"
+          ],
+          [
+            "0",
+            ",",
+            "-",
+            "1",
+            ",",
+            "0"
+          ],
+          [
+            "v2",
+            "=",
+            "1",
+            "<",
+            "2"
+          ],
+          [
+            "v1",
+            "=",
+            "4"
+          ],
+          [
+            "v3",
+            "v8",
+            "=",
+            "(",
+            "v8",
+            "-",
+            "1",
+            ")",
+            "(",
+            "v8",
+            "-",
+            "3",
+            ")",
+            "(",
+            "v8",
+            "-",
+            "4",
+            ")"
+          ],
+          [
+            "0",
+            ",",
+            "2",
+            ",",
+            "0",
+            ",",
+            "0"
+          ],
+          [
+            "v3",
+            "2",
+            "=",
+            "1",
+            "(",
+            "-",
+            "1",
+            ")",
+            "(",
+            "-",
+            "2",
+            ")",
+            "=",
+            "2"
+          ],
+          [
+            "v2",
+            "=",
+            "2",
+            "<",
+            "3"
+          ],
+          [
+            "v1",
+            "=",
+            "5"
+          ],
+          [
+            "v3",
+            "v8",
+            "=",
+            "-",
+            "(",
+            "v8",
+            "-",
+            "1",
+            ")",
+            "(",
+            "v8",
+            "-",
+            "3",
+            ")",
+            "^",
+            "2",
+            "(",
+            "v8",
+            "-",
+            "5",
+            ")"
+          ],
+          [
+            "0",
+            ",",
+            "3",
+            ",",
+            "0",
+            ",",
+            "3",
+            ",",
+            "0"
+          ],
+          [
+            "v3",
+            "2",
+            "=",
+            "-",
+            "1",
+            "1",
+            "(",
+            "-",
+            "3",
+            ")",
+            "=",
+            "3"
+          ],
+          [
+            "v3",
+            "4",
+            "=",
+            "-",
+            "3",
+            "1",
+            "(",
+            "-",
+            "1",
+            ")",
+            "=",
+            "3"
+          ],
+          [
+            "v2",
+            "=",
+            "3",
+            "<",
+            "4"
+          ],
+          [
+            "v2",
+            "<",
+            "v1",
+            "-",
+            "1"
+          ],
+          [
+            "v1",
+            "\\ge",
+            "6"
+          ],
+          [
+            "v3",
+            "\\in",
+            "\\mathbb",
+            "v7",
+            "[",
+            "v8",
+            "]"
+          ],
+          [
+            "v2",
+            "\\le",
+            "v1",
+            "-",
+            "2"
+          ],
+          [
+            "v3",
+            "v4"
+          ],
+          [
+            "v1",
+            "-",
+            "1",
+            "|",
+            "v3",
+            "v1",
+            "-",
+            "v3",
+            "1"
+          ],
+          [
+            "|",
+            "v3",
+            "v1",
+            "-",
+            "v3",
+            "1",
+            "|",
+            "\\le",
+            "v2",
+            "<",
+            "v1",
+            "-",
+            "1"
+          ],
+          [
+            "v3",
+            "v1",
+            "=",
+            "v3",
+            "1",
+            "=",
+            ":",
+            "v14"
+          ],
+          [
+            "v3",
+            "v8",
+            "-",
+            "v14"
+          ],
+          [
+            "1"
+          ],
+          [
+            "v1"
+          ],
+          [
+            "v3",
+            "v8",
+            "-",
+            "v14",
+            "=",
+            "(",
+            "v8",
+            "-",
+            "1",
+            ")",
+            "(",
+            "v8",
+            "-",
+            "v1",
+            ")",
+            "v10",
+            "v8",
+            ",",
+            "v10",
+            "\\in",
+            "\\mathbb",
+            "v7",
+            "[",
+            "v8",
+            "]",
+            "."
+          ],
+          [
+            "2",
+            "\\le",
+            "v4",
+            "\\le",
+            "v1",
+            "-",
+            "1"
+          ],
+          [
+            "v3",
+            "v4"
+          ],
+          [
+            "v14",
+            "=",
+            "v3",
+            "1"
+          ],
+          [
+            "|",
+            "v3",
+            "v4",
+            "-",
+            "v14",
+            "|",
+            "\\le",
+            "v2",
+            "\\le",
+            "v1",
+            "-",
+            "2"
+          ],
+          [
+            "(",
+            "v4",
+            "-",
+            "1",
+            ")",
+            "(",
+            "v1",
+            "-",
+            "v4",
+            ")",
+            "|",
+            "v10",
+            "v4",
+            "|",
+            "\\le",
+            "v1",
+            "-",
+            "2",
+            "."
+          ],
+          [
+            "3",
+            "\\le",
+            "v4",
+            "\\le",
+            "v1",
+            "-",
+            "2"
+          ],
+          [
+            "v1",
+            "\\ge",
+            "6"
+          ],
+          [
+            "(",
+            "v4",
+            "-",
+            "1",
+            ")",
+            "(",
+            "v1",
+            "-",
+            "v4",
+            ")"
+          ],
+          [
+            "v4"
+          ],
+          [
+            "2",
+            "(",
+            "v1",
+            "-",
+            "3",
+            ")"
+          ],
+          [
+            "v4",
+            "=",
+            "3"
+          ],
+          [
+            "v4",
+            "=",
+            "v1",
+            "-",
+            "2"
+          ],
+          [
+            "v1",
+            ">",
+            "4"
+          ],
+          [
+            "2",
+            "(",
+            "v1",
+            "-",
+            "3",
+            ")",
+            ">",
+            "v1",
+            "-",
+            "2"
+          ],
+          [
+            "|",
+            "v10",
+            "v4",
+            "|",
+            "<",
+            "1"
+          ],
+          [
+            "v10",
+            "v4"
+          ],
+          [
+            "v10",
+            "v4",
+            "=",
+            "0"
+          ],
+          [
+            "3",
+            "\\le",
+            "v4",
+            "\\le",
+            "v1",
+            "-",
+            "2"
+          ],
+          [
+            "v4",
+            "=",
+            "2"
+          ],
+          [
+            "v4",
+            "=",
+            "v1",
+            "-",
+            "1"
+          ],
+          [
+            "(",
+            "v4",
+            "-",
+            "1",
+            ")",
+            "(",
+            "v1",
+            "-",
+            "v4",
+            ")"
+          ],
+          [
+            "v1",
+            "-",
+            "2"
+          ],
+          [
+            "|",
+            "v10",
+            "2",
+            "|",
+            "\\le",
+            "1"
+          ],
+          [
+            "|",
+            "v10",
+            "(",
+            "v1",
+            "-",
+            "1",
+            ")",
+            "|",
+            "\\le",
+            "1"
+          ],
+          [
+            "3",
+            ",",
+            "4",
+            ",",
+            "\\ldots",
+            ",",
+            "v1",
+            "-",
+            "2"
+          ],
+          [
+            "v10"
+          ],
+          [
+            "v10",
+            "v8",
+            "=",
+            "(",
+            "v8",
+            "-",
+            "3",
+            ")",
+            "(",
+            "v8",
+            "-",
+            "4",
+            ")",
+            "\\ldots",
+            "(",
+            "v8",
+            "-",
+            "(",
+            "v1",
+            "-",
+            "2",
+            ")",
+            ")",
+            "v15",
+            "v8",
+            ",",
+            "v15",
+            "\\in",
+            "\\mathbb",
+            "v7",
+            "[",
+            "v8",
+            "]",
+            "."
+          ],
+          [
+            "v10",
+            "2",
+            "=",
+            "\\prod",
+            "_",
+            "v16",
+            "=",
+            "3",
+            "^",
+            "v1",
+            "-",
+            "2",
+            "(",
+            "2",
+            "-",
+            "v16",
+            ")",
+            "v15",
+            "2",
+            "=",
+            "(",
+            "-",
+            "1",
+            ")",
+            "^",
+            "v1",
+            "-",
+            "4",
+            "(",
+            "v1",
+            "-",
+            "4",
+            ")",
+            "!",
+            "v15",
+            "2",
+            ","
+          ],
+          [
+            "v10",
+            "(",
+            "v1",
+            "-",
+            "1",
+            ")",
+            "=",
+            "\\prod",
+            "_",
+            "v16",
+            "=",
+            "3",
+            "^",
+            "v1",
+            "-",
+            "2",
+            "(",
+            "v1",
+            "-",
+            "1",
+            "-",
+            "v16",
+            ")",
+            "v15",
+            "(",
+            "v1",
+            "-",
+            "1",
+            ")",
+            "=",
+            "(",
+            "v1",
+            "-",
+            "4",
+            ")",
+            "!",
+            "v15",
+            "(",
+            "v1",
+            "-",
+            "1",
+            ")",
+            "."
+          ],
+          [
+            "v1",
+            "\\ge",
+            "6"
+          ],
+          [
+            "(",
+            "v1",
+            "-",
+            "4",
+            ")",
+            "!",
+            "\\ge",
+            "2"
+          ],
+          [
+            "v15",
+            "2"
+          ],
+          [
+            "v15",
+            "(",
+            "v1",
+            "-",
+            "1",
+            ")"
+          ],
+          [
+            "|",
+            "v10",
+            "|"
+          ],
+          [
+            "2"
+          ],
+          [
+            "|",
+            "v10",
+            "2",
+            "|",
+            ",",
+            "|",
+            "v10",
+            "(",
+            "v1",
+            "-",
+            "1",
+            ")",
+            "|",
+            "\\le",
+            "1"
+          ],
+          [
+            "v15",
+            "2",
+            "=",
+            "v15",
+            "(",
+            "v1",
+            "-",
+            "1",
+            ")",
+            "=",
+            "0"
+          ],
+          [
+            "v10",
+            "2",
+            "=",
+            "v10",
+            "(",
+            "v1",
+            "-",
+            "1",
+            ")",
+            "=",
+            "0"
+          ],
+          [
+            "v10",
+            "v4",
+            "=",
+            "0"
+          ],
+          [
+            "2",
+            "\\le",
+            "v4",
+            "\\le",
+            "v1",
+            "-",
+            "1"
+          ],
+          [
+            "v3",
+            "v4",
+            "=",
+            "v14"
+          ],
+          [
+            "2",
+            "\\le",
+            "v4",
+            "\\le",
+            "v1",
+            "-",
+            "1"
+          ],
+          [
+            "v4",
+            "=",
+            "1",
+            ",",
+            "v1"
+          ],
+          [
+            "v3",
+            "1",
+            ",",
+            "\\ldots",
+            ",",
+            "v3",
+            "v1"
+          ],
+          [
+            "v2",
+            "\\ge",
+            "v1",
+            "-",
+            "1"
+          ],
+          [
+            "v1",
+            "=",
+            "2"
+          ],
+          [
+            "v1",
+            "\\ge",
+            "6"
+          ]
+        ],
+        "math_loose": [
+          [
+            "v1",
+            "=",
+            "#"
+          ],
+          [
+            "v1",
+            "\\ge",
+            "#"
+          ],
+          [
+            "v2"
+          ],
+          [
+            "\\max",
+            "v3",
+            "v4",
+            "-",
+            "\\min",
+            "v3",
+            "v4"
+          ],
+          [
+            "v4",
+            "=",
+            "#",
+            ",",
+            "\\ldots",
+            ",",
+            "v1"
+          ],
+          [
+            "v5",
+            "-",
+            "v6",
+            "|",
+            "v3",
+            "v5",
+            "-",
+            "v3",
+            "v6"
+          ],
+          [
+            "v5",
+            ",",
+            "v6"
+          ],
+          [
+            "v3",
+            "\\in",
+            "\\mathbb",
+            "v7",
+            "[",
+            "v8",
+            "]"
+          ],
+          [
+            "v3",
+            "\\in",
+            "\\mathbb",
+            "v7",
+            "[",
+            "v8",
+            "]"
+          ],
+          [
+            "v3",
+            "v9",
+            "=",
+            "#"
+          ],
+          [
+            "v9"
+          ],
+          [
+            "v3",
+            "v8",
+            "=",
+            "(",
+            "v8",
+            "-",
+            "v9",
+            ")",
+            "v10",
+            "v8"
+          ],
+          [
+            "v10",
+            "\\in",
+            "\\mathbb",
+            "v7",
+            "[",
+            "v8",
+            "]"
+          ],
+          [
+            "v8",
+            "-",
+            "v9"
+          ],
+          [
+            "\\mathbb",
+            "v7",
+            "[",
+            "v8",
+            "]"
+          ],
+          [
+            "v3",
+            "v11",
+            "=",
+            "#"
+          ],
+          [
+            "v11",
+            "\\ne",
+            "v9"
+          ],
+          [
+            "(",
+            "v11",
+            "-",
+            "v9",
+            ")",
+            "v10",
+            "v11",
+            "=",
+            "#"
+          ],
+          [
+            "v10",
+            "v11",
+            "=",
+            "#"
+          ],
+          [
+            "v3"
+          ],
+          [
+            "v9",
+            "_",
+            "#",
+            ",",
+            "\\ldots",
+            ",",
+            "v9",
+            "_",
+            "v12"
+          ],
+          [
+            "v3",
+            "v8",
+            "=",
+            "(",
+            "v8",
+            "-",
+            "v9",
+            "_",
+            "#",
+            ")",
+            "\\ldots",
+            "(",
+            "v8",
+            "-",
+            "v9",
+            "_",
+            "v12",
+            ")",
+            "v13",
+            "v8"
+          ],
+          [
+            "v13",
+            "\\in",
+            "\\mathbb",
+            "v7",
+            "[",
+            "v8",
+            "]"
+          ],
+          [
+            "v1",
+            "=",
+            "#"
+          ],
+          [
+            "v3",
+            "#",
+            "\\ne",
+            "v3",
+            "#"
+          ],
+          [
+            "v2",
+            "=",
+            "|",
+            "v3",
+            "#",
+            "-",
+            "v3",
+            "#",
+            "|",
+            "\\ge",
+            "#",
+            "=",
+            "v1",
+            "-",
+            "#"
+          ],
+          [
+            "v1",
+            "=",
+            "#",
+            ",",
+            "#",
+            ",",
+            "#"
+          ],
+          [
+            "v1",
+            "=",
+            "#"
+          ],
+          [
+            "v3",
+            "v8",
+            "=",
+            "(",
+            "v8",
+            "-",
+            "#",
+            ")",
+            "(",
+            "v8",
+            "-",
+            "#",
+            ")"
+          ],
+          [
+            "#",
+            ",",
+            "-",
+            "#",
+            ",",
+            "#"
+          ],
+          [
+            "v2",
+            "=",
+            "#",
+            "<",
+            "#"
+          ],
+          [
+            "v1",
+            "=",
+            "#"
+          ],
+          [
+            "v3",
+            "v8",
+            "=",
+            "(",
+            "v8",
+            "-",
+            "#",
+            ")",
+            "(",
+            "v8",
+            "-",
+            "#",
+            ")",
+            "(",
+            "v8",
+            "-",
+            "#",
+            ")"
+          ],
+          [
+            "#",
+            ",",
+            "#",
+            ",",
+            "#",
+            ",",
+            "#"
+          ],
+          [
+            "v3",
+            "#",
+            "=",
+            "#",
+            "(",
+            "-",
+            "#",
+            ")",
+            "(",
+            "-",
+            "#",
+            ")",
+            "=",
+            "#"
+          ],
+          [
+            "v2",
+            "=",
+            "#",
+            "<",
+            "#"
+          ],
+          [
+            "v1",
+            "=",
+            "#"
+          ],
+          [
+            "v3",
+            "v8",
+            "=",
+            "-",
+            "(",
+            "v8",
+            "-",
+            "#",
+            ")",
+            "(",
+            "v8",
+            "-",
+            "#",
+            ")",
+            "^",
+            "#",
+            "(",
+            "v8",
+            "-",
+            "#",
+            ")"
+          ],
+          [
+            "#",
+            ",",
+            "#",
+            ",",
+            "#",
+            ",",
+            "#",
+            ",",
+            "#"
+          ],
+          [
+            "v3",
+            "#",
+            "=",
+            "-",
+            "#",
+            "#",
+            "(",
+            "-",
+            "#",
+            ")",
+            "=",
+            "#"
+          ],
+          [
+            "v3",
+            "#",
+            "=",
+            "-",
+            "#",
+            "#",
+            "(",
+            "-",
+            "#",
+            ")",
+            "=",
+            "#"
+          ],
+          [
+            "v2",
+            "=",
+            "#",
+            "<",
+            "#"
+          ],
+          [
+            "v2",
+            "<",
+            "v1",
+            "-",
+            "#"
+          ],
+          [
+            "v1",
+            "\\ge",
+            "#"
+          ],
+          [
+            "v3",
+            "\\in",
+            "\\mathbb",
+            "v7",
+            "[",
+            "v8",
+            "]"
+          ],
+          [
+            "v2",
+            "\\le",
+            "v1",
+            "-",
+            "#"
+          ],
+          [
+            "v3",
+            "v4"
+          ],
+          [
+            "v1",
+            "-",
+            "#",
+            "|",
+            "v3",
+            "v1",
+            "-",
+            "v3",
+            "#"
+          ],
+          [
+            "|",
+            "v3",
+            "v1",
+            "-",
+            "v3",
+            "#",
+            "|",
+            "\\le",
+            "v2",
+            "<",
+            "v1",
+            "-",
+            "#"
+          ],
+          [
+            "v3",
+            "v1",
+            "=",
+            "v3",
+            "#",
+            "=",
+            ":",
+            "v14"
+          ],
+          [
+            "v3",
+            "v8",
+            "-",
+            "v14"
+          ],
+          [
+            "#"
+          ],
+          [
+            "v1"
+          ],
+          [
+            "v3",
+            "v8",
+            "-",
+            "v14",
+            "=",
+            "(",
+            "v8",
+            "-",
+            "#",
+            ")",
+            "(",
+            "v8",
+            "-",
+            "v1",
+            ")",
+            "v10",
+            "v8",
+            ",",
+            "v10",
+            "\\in",
+            "\\mathbb",
+            "v7",
+            "[",
+            "v8",
+            "]",
+            "."
+          ],
+          [
+            "#",
+            "\\le",
+            "v4",
+            "\\le",
+            "v1",
+            "-",
+            "#"
+          ],
+          [
+            "v3",
+            "v4"
+          ],
+          [
+            "v14",
+            "=",
+            "v3",
+            "#"
+          ],
+          [
+            "|",
+            "v3",
+            "v4",
+            "-",
+            "v14",
+            "|",
+            "\\le",
+            "v2",
+            "\\le",
+            "v1",
+            "-",
+            "#"
+          ],
+          [
+            "(",
+            "v4",
+            "-",
+            "#",
+            ")",
+            "(",
+            "v1",
+            "-",
+            "v4",
+            ")",
+            "|",
+            "v10",
+            "v4",
+            "|",
+            "\\le",
+            "v1",
+            "-",
+            "#",
+            "."
+          ],
+          [
+            "#",
+            "\\le",
+            "v4",
+            "\\le",
+            "v1",
+            "-",
+            "#"
+          ],
+          [
+            "v1",
+            "\\ge",
+            "#"
+          ],
+          [
+            "(",
+            "v4",
+            "-",
+            "#",
+            ")",
+            "(",
+            "v1",
+            "-",
+            "v4",
+            ")"
+          ],
+          [
+            "v4"
+          ],
+          [
+            "#",
+            "(",
+            "v1",
+            "-",
+            "#",
+            ")"
+          ],
+          [
+            "v4",
+            "=",
+            "#"
+          ],
+          [
+            "v4",
+            "=",
+            "v1",
+            "-",
+            "#"
+          ],
+          [
+            "v1",
+            ">",
+            "#"
+          ],
+          [
+            "#",
+            "(",
+            "v1",
+            "-",
+            "#",
+            ")",
+            ">",
+            "v1",
+            "-",
+            "#"
+          ],
+          [
+            "|",
+            "v10",
+            "v4",
+            "|",
+            "<",
+            "#"
+          ],
+          [
+            "v10",
+            "v4"
+          ],
+          [
+            "v10",
+            "v4",
+            "=",
+            "#"
+          ],
+          [
+            "#",
+            "\\le",
+            "v4",
+            "\\le",
+            "v1",
+            "-",
+            "#"
+          ],
+          [
+            "v4",
+            "=",
+            "#"
+          ],
+          [
+            "v4",
+            "=",
+            "v1",
+            "-",
+            "#"
+          ],
+          [
+            "(",
+            "v4",
+            "-",
+            "#",
+            ")",
+            "(",
+            "v1",
+            "-",
+            "v4",
+            ")"
+          ],
+          [
+            "v1",
+            "-",
+            "#"
+          ],
+          [
+            "|",
+            "v10",
+            "#",
+            "|",
+            "\\le",
+            "#"
+          ],
+          [
+            "|",
+            "v10",
+            "(",
+            "v1",
+            "-",
+            "#",
+            ")",
+            "|",
+            "\\le",
+            "#"
+          ],
+          [
+            "#",
+            ",",
+            "#",
+            ",",
+            "\\ldots",
+            ",",
+            "v1",
+            "-",
+            "#"
+          ],
+          [
+            "v10"
+          ],
+          [
+            "v10",
+            "v8",
+            "=",
+            "(",
+            "v8",
+            "-",
+            "#",
+            ")",
+            "(",
+            "v8",
+            "-",
+            "#",
+            ")",
+            "\\ldots",
+            "(",
+            "v8",
+            "-",
+            "(",
+            "v1",
+            "-",
+            "#",
+            ")",
+            ")",
+            "v15",
+            "v8",
+            ",",
+            "v15",
+            "\\in",
+            "\\mathbb",
+            "v7",
+            "[",
+            "v8",
+            "]",
+            "."
+          ],
+          [
+            "v10",
+            "#",
+            "=",
+            "\\prod",
+            "_",
+            "v16",
+            "=",
+            "#",
+            "^",
+            "v1",
+            "-",
+            "#",
+            "(",
+            "#",
+            "-",
+            "v16",
+            ")",
+            "v15",
+            "#",
+            "=",
+            "(",
+            "-",
+            "#",
+            ")",
+            "^",
+            "v1",
+            "-",
+            "#",
+            "(",
+            "v1",
+            "-",
+            "#",
+            ")",
+            "!",
+            "v15",
+            "#",
+            ","
+          ],
+          [
+            "v10",
+            "(",
+            "v1",
+            "-",
+            "#",
+            ")",
+            "=",
+            "\\prod",
+            "_",
+            "v16",
+            "=",
+            "#",
+            "^",
+            "v1",
+            "-",
+            "#",
+            "(",
+            "v1",
+            "-",
+            "#",
+            "-",
+            "v16",
+            ")",
+            "v15",
+            "(",
+            "v1",
+            "-",
+            "#",
+            ")",
+            "=",
+            "(",
+            "v1",
+            "-",
+            "#",
+            ")",
+            "!",
+            "v15",
+            "(",
+            "v1",
+            "-",
+            "#",
+            ")",
+            "."
+          ],
+          [
+            "v1",
+            "\\ge",
+            "#"
+          ],
+          [
+            "(",
+            "v1",
+            "-",
+            "#",
+            ")",
+            "!",
+            "\\ge",
+            "#"
+          ],
+          [
+            "v15",
+            "#"
+          ],
+          [
+            "v15",
+            "(",
+            "v1",
+            "-",
+            "#",
+            ")"
+          ],
+          [
+            "|",
+            "v10",
+            "|"
+          ],
+          [
+            "#"
+          ],
+          [
+            "|",
+            "v10",
+            "#",
+            "|",
+            ",",
+            "|",
+            "v10",
+            "(",
+            "v1",
+            "-",
+            "#",
+            ")",
+            "|",
+            "\\le",
+            "#"
+          ],
+          [
+            "v15",
+            "#",
+            "=",
+            "v15",
+            "(",
+            "v1",
+            "-",
+            "#",
+            ")",
+            "=",
+            "#"
+          ],
+          [
+            "v10",
+            "#",
+            "=",
+            "v10",
+            "(",
+            "v1",
+            "-",
+            "#",
+            ")",
+            "=",
+            "#"
+          ],
+          [
+            "v10",
+            "v4",
+            "=",
+            "#"
+          ],
+          [
+            "#",
+            "\\le",
+            "v4",
+            "\\le",
+            "v1",
+            "-",
+            "#"
+          ],
+          [
+            "v3",
+            "v4",
+            "=",
+            "v14"
+          ],
+          [
+            "#",
+            "\\le",
+            "v4",
+            "\\le",
+            "v1",
+            "-",
+            "#"
+          ],
+          [
+            "v4",
+            "=",
+            "#",
+            ",",
+            "v1"
+          ],
+          [
+            "v3",
+            "#",
+            ",",
+            "\\ldots",
+            ",",
+            "v3",
+            "v1"
+          ],
+          [
+            "v2",
+            "\\ge",
+            "v1",
+            "-",
+            "#"
+          ],
+          [
+            "v1",
+            "=",
+            "#"
+          ],
+          [
+            "v1",
+            "\\ge",
+            "#"
+          ]
+        ],
+        "n_math_tokens": 761,
+        "n_words": 190,
+        "prose": [
+          3178536713088,
+          6650414524089,
+          6733764955588,
+          10069761893025,
+          12417723982761,
+          15278773811385,
+          17654784937194,
+          19908083694928,
+          22617615005941,
+          24262987093978,
+          24309072057765,
+          28191604379088,
+          30232123195367,
+          30336284486612,
+          32123309688515,
+          34711155123422,
+          38344535699952,
+          38406068965845,
+          39923647196880,
+          40839608090750,
+          41054911086233,
+          42762937303042,
+          44557980940426,
+          45333631239131,
+          46963811661280,
+          48887401627964,
+          49192559226796,
+          49433939668199,
+          52407144466734,
+          52894430621166,
+          53553890302631,
+          54805726722448,
+          58487710125513,
+          60040874147559,
+          60595627183825,
+          61647149725755,
+          62025704107990,
+          62102810796648,
+          64415861203053,
+          65648013845521,
+          66766184873296,
+          67902495104448,
+          68666060706260,
+          71036946176916,
+          71048251720302,
+          74098776237472,
+          74144685636215,
+          77654898486752,
+          86803417440068,
+          90000933643913,
+          90905126498409,
+          91521122256810,
+          94281581394954,
+          95885613648262,
+          97996880082348,
+          98446998781793,
+          100244840111890,
+          100665226809200,
+          101144775935961,
+          101403949166027,
+          102525463489121,
+          105796982589512,
+          111765733754698,
+          112307829705692,
+          112873726710055,
+          113459648793896,
+          114129991001676,
+          116131228214292,
+          119748575716787,
+          122092317466588,
+          124002427206544,
+          127039015270217,
+          128987751512245,
+          129034557106957,
+          130835563774859,
+          139871241857349,
+          140350438183885,
+          140690736975775,
+          142063963929485,
+          143356074599534,
+          145679316376234,
+          147443946547694,
+          148949558406342,
+          153101915121620,
+          155082992713236,
+          156861672488437,
+          158337694739016,
+          161363015063044,
+          161500496129754,
+          162249079367904,
+          163175071862072,
+          163345412052301,
+          163871114485150,
+          167876609714485,
+          168484752121052,
+          170591811192715,
+          171323577473454,
+          175935467131514,
+          176909349868597,
+          177162312044785,
+          178709629033086,
+          178712748875699,
+          180845580997659,
+          182050016865735,
+          183646957178630,
+          185086374994564,
+          185472339355534,
+          185674962128565,
+          187499557897839,
+          189219759887805,
+          190403570476215,
+          191321906976850,
+          192984171727229,
+          193612041230614,
+          196669850066402,
+          204348660139642,
+          205449759353374,
+          208101019346022,
+          210859954602529,
+          211631947556331,
+          211802855155134,
+          215965026582682,
+          218680172200360,
+          221588677723890,
+          223672822498045,
+          225846037610289,
+          226369821755257,
+          228610350354668,
+          229471162189856,
+          230030444882415,
+          231004789914186,
+          232209611459898,
+          233435331699259,
+          234431680062491,
+          234474857908248,
+          244893585584223,
+          246633904125984,
+          246760781527142,
+          246792080824216,
+          248862807359262,
+          257708908358984,
+          260809488196479,
+          261781738414917,
+          262311788544639,
+          263220432104229,
+          264055515605118,
+          265943967885966,
+          268338376564285,
+          268543800110066,
+          268580655273159,
+          268925568395633,
+          270693234362443,
+          270959592185499,
+          275543727621396,
+          277084946028426,
+          281453715955852
+        ]
+      },
+      "scripts": [
+        {
+          "cases_checked": 288,
+          "counterexample": null,
+          "exhaustive": false,
+          "origin": "setter",
+          "ran": true,
+          "seconds": 0.042,
+          "stdout_tail": "{\"counterexample\": null, \"cases_checked\": 288, \"exhaustive\": false}\n"
+        }
+      ],
+      "search_scope": {
+        "collection_problems": 0,
+        "corpus": {
+          "by_source": {
+            "imo-shortlist": 63,
+            "putnam-archive": 36
+          },
+          "problems": 99
+        },
+        "earlier_candidates": 8
+      },
+      "sibling_suspects": [],
+      "statement_fp": {
+        "math": [
+          [
+            "v1",
+            "\\ge",
+            "2"
+          ],
+          [
+            "v2"
+          ],
+          [
+            "v2",
+            "1",
+            ",",
+            "v2",
+            "2",
+            ",",
+            "\\ldots",
+            ",",
+            "v2",
+            "v1"
+          ],
+          [
+            "\\max",
+            "_",
+            "1",
+            "\\le",
+            "v3",
+            "\\le",
+            "v1",
+            "v2",
+            "v3",
+            "-",
+            "\\min",
+            "_",
+            "1",
+            "\\le",
+            "v3",
+            "\\le",
+            "v1",
+            "v2",
+            "v3",
+            "\\ge",
+            "v1",
+            "-",
+            "1",
+            "."
+          ]
+        ],
+        "math_loose": [
+          [
+            "v1",
+            "\\ge",
+            "#"
+          ],
+          [
+            "v2"
+          ],
+          [
+            "v2",
+            "#",
+            ",",
+            "v2",
+            "#",
+            ",",
+            "\\ldots",
+            ",",
+            "v2",
+            "v1"
+          ],
+          [
+            "\\max",
+            "_",
+            "#",
+            "\\le",
+            "v3",
+            "\\le",
+            "v1",
+            "v2",
+            "v3",
+            "-",
+            "\\min",
+            "_",
+            "#",
+            "\\le",
+            "v3",
+            "\\le",
+            "v1",
+            "v2",
+            "v3",
+            "\\ge",
+            "v1",
+            "-",
+            "#",
+            "."
+          ]
+        ],
+        "n_math_tokens": 38,
+        "n_words": 12,
+        "prose": [
+          280165954039,
+          973482526983,
+          15278773811385,
+          34117315936838,
+          49433939668199,
+          51197628689625,
+          52894430621166,
+          60820308059656,
+          90000933643913,
+          129034557106957,
+          141318012251314,
+          209098081573385,
+          211631947556331,
+          231004789914186,
+          237911577969364,
+          246760781527142,
+          247959276599588,
+          270959592185499
+        ]
+      },
+      "statement_leaks": [],
+      "symbolic": {
+        "ran": false,
+        "skipped": "no symbolic claim"
+      }
+    },
+    "verify": {
+      "repair": {
+        "first_report": {
+          "adversarial": {
+            "boundary_and_degenerate": "At n=6 the range 3..n−2 is {3,4} and (n−4)!=2, so the argument is tight but valid. At n=5 the argument correctly breaks, since (n−4)!=1, and a counterexample exists. Constant P is excluded by the hypothesis.",
+            "converse_or_completeness": "The listed answers (n=2 and n≥6) are proven to work. The excluded values n=3,4,5 have explicit, checked counterexamples.",
+            "counterexample_search": "The script enumerates all value vectors with min 0 and spread ≤n−2 for n=2..7. It uses the exact criterion that vectors realisable by integer polynomials are those with j! dividing Δ^j v_1. It is designed to report any non-constant realisable vector for n=6,7 and to confirm that counterexamples exist for n=3,4,5.",
+            "equality_cases": "D=n−1 is attained by P(x)=x. This matters only for sharpness, not for the property.",
+            "extrema_attained": "Not applicable beyond the sharpness example P(x)=x."
+          },
+          "check_script": "import itertools, math, json\n\ndef realisable(v):\n    d=list(v); n=len(v)\n    for j in range(n):\n        if d[0]%math.factorial(j)!=0: return False\n        d=[d[k+1]-d[k] for k in range(len(d)-1)]\n    return True\n\ncases=0; bad=None\n# explicit counterexamples for n=3,4,5\nP3=lambda x:(x-1)*(x-3)\nP4=lambda x:(x-1)*(x-3)*(x-4)\nP5=lambda x:-(x-1)*(x-3)**2*(x-5)\nfor n,P in [(3,P3),(4,P4),(5,P5)]:\n    vals=[P(i) for i in range(1,n+1)]\n    assert len(set(vals))>1 and max(vals)-min(vals)<n-1, (n,vals)\nfor n in range(2,8):\n    found=False\n    for v in itertools.product(range(n-1),repeat=n):\n        if min(v)!=0 or len(set(v))==1: continue\n        cases+=1\n        if realisable(v):\n            found=True\n            if n==2 or n>=6:\n                bad=(n,v); break\n    if bad: break\n    if n in (3,4,5): assert found\nprint(json.dumps({\"counterexample\":None if bad is None else str(bad),\"cases_checked\":cases,\"exhaustive\":False}))",
+          "confidence": 0.96,
+          "formalization_faithful": "not_applicable",
+          "issues": [
+            {
+              "description": "The second solution is a non-rigorous sketch that appeals to an unshown computer search. It is superfluous because the first solution is complete.",
+              "severity": "minor"
+            }
+          ],
+          "line_checks": [
+            {
+              "comment": "Both are standard. (b) holds because division by the monic x−r keeps integer coefficients.",
+              "status": "ok",
+              "step": "Facts (a) and (b)"
+            },
+            {
+              "comment": "If P(1)≠P(2) then D=|P(2)−P(1)|≥1.",
+              "status": "ok",
+              "step": "n=2 works"
+            },
+            {
+              "comment": "(x−1)(x−3) gives the values 0,−1,0, so D=1<2.",
+              "status": "ok",
+              "step": "n=3 counterexample"
+            },
+            {
+              "comment": "(x−1)(x−3)(x−4) gives the values 0,2,0,0, so D=2<3.",
+              "status": "ok",
+              "step": "n=4 counterexample"
+            },
+            {
+              "comment": "−(x−1)(x−3)^2(x−5) gives the values 0,3,0,3,0, so D=3<4.",
+              "status": "ok",
+              "step": "n=5 counterexample"
+            },
+            {
+              "comment": "n−1 divides P(n)−P(1) and |P(n)−P(1)|<n−1, so P(n)=P(1). Fact (b) applied twice uses the distinct roots 1 and n.",
+              "status": "ok",
+              "step": "Step 1: P(1)=P(n) and factorisation"
+            },
+            {
+              "comment": "|P(i)−c|≤D because c is one of the values. (i−1)(n−i)≥2(n−3)>n−2 for n>4 by concavity. The range is nonempty for n≥6.",
+              "status": "ok",
+              "step": "Step 2: Q(i)=0 for 3≤i≤n−2"
+            },
+            {
+              "comment": "The coefficient (i−1)(n−i) equals n−2 at i=2 and at i=n−1.",
+              "status": "ok",
+              "step": "Step 2: |Q(2)|,|Q(n−1)|≤1"
+            },
+            {
+              "comment": "The roots are distinct integers, so (b) can be applied repeatedly. Q(2)=±(n−4)!S(2) and Q(n−1)=(n−4)!S(n−1), with (n−4)!≥2 for n≥6. This forces S(2)=S(n−1)=0.",
+              "status": "ok",
+              "step": "Step 3: factor out (x−3)…(x−(n−2))"
+            },
+            {
+              "comment": "All values are equal whenever D≤n−2. The polynomial P(x)=x shows the values can be distinct, though the property itself does not require sharpness.",
+              "status": "ok",
+              "step": "Conclusion and sharpness"
+            },
+            {
+              "comment": "This is only a sketch. The stated Newton-basis criterion is correct, but the argument and the cited exhaustive search are not a proof. The first solution does not depend on it.",
+              "status": "gap",
+              "step": "Second proposed solution"
+            }
+          ],
+          "summary": "The claimed answer, n=2 and all n≥6, is correct and the first proof is complete. The counterexamples for n=3,4,5 check out. The argument for n≥6 is valid: it forces P(1)=P(n), then Q(i)=0 in the middle range, then uses (n−4)!≥2 to kill Q(2) and Q(n−1). The second solution is only a sketch but is not needed.",
+          "verdict": "verified"
+        },
+        "first_script_result": {
+          "cases_checked": 214188,
+          "counterexample": null,
+          "exhaustive": false,
+          "origin": "verifier",
+          "ran": true,
+          "seconds": 0.245,
+          "stdout_tail": "{\"counterexample\": null, \"cases_checked\": 214188, \"exhaustive\": false}\n"
+        },
+        "reason": "The referee confirmed that the first proof is complete and correct. The only defect was the second solution, an unproved sketch relying on an unshown computer search. It has been removed rather than patched, since the first proof does not depend on it.",
+        "repaired": true,
+        "request": "rq-c85198028e94270c1459",
+        "what_changed": "Removed the second solution entirely. It was a non-rigorous sketch appealing to an unshown exhaustive search, and the first proof does not use it. In the first proof, no step was weakened. Small clarifications only: (b) now states explicitly how it iterates over several distinct integer roots, which Steps 1 and 3 use. The sign in Q(2) is written as (-1)^{n-4}. The integrality argument forcing Q(i)=0, S(2)=0 and S(n-1)=0 is spelled out. The remark about sharpness via P(x)=x was dropped as unnecessary."
+      },
+      "report": {
+        "adversarial": {
+          "boundary_and_degenerate": "At n=6 the range 3..n-2={3,4} is nonempty and (n-4)!=2, so both thresholds are tight but valid. For n=2 the argument is trivial.",
+          "converse_or_completeness": "Failures at n=3,4,5 are shown by explicit polynomials. Success for n=2 and all n≥6 is proven.",
+          "counterexample_search": "I checked the explicit examples for n=3,4,5. For n=6..9 I ran a random search over small-coefficient integer polynomials and found no violation, consistent with the proof.",
+          "equality_cases": "For n≥6 the bound D=n-1 is attained by P(x)=x. Attainment is not required by the statement in any case.",
+          "extrema_attained": "Not applicable beyond the remark that P(x)=x gives D=n-1."
+        },
+        "check_script": "import random, json\ndef ev(c,x):\n    return sum(a*x**k for k,a in enumerate(c))\nfrom functools import reduce\n# verify examples\nex={3:lambda x:(x-1)*(x-3),4:lambda x:(x-1)*(x-3)*(x-4),5:lambda x:-(x-1)*(x-3)**2*(x-5)}\nok=True\nfor n,f in ex.items():\n    v=[f(i) for i in range(1,n+1)]\n    if not (len(set(v))>1 and max(v)-min(v)<n-1): ok=False\ncnt=0;ce=None\nrandom.seed(1)\nfor n in range(6,10):\n    for _ in range(40000):\n        d=random.randint(1,7)\n        c=[random.randint(-3,3) for _ in range(d+1)]\n        # also shifted basis: product forms\n        v=[ev(c,i) for i in range(1,n+1)]\n        cnt+=1\n        if len(set(v))>1 and max(v)-min(v)<n-1:\n            ce=(n,c);break\n    # structured: (x-1)(x-n)*prod (x-a)^e * k\n    for _ in range(20000):\n        roots=[random.randint(0,n+1) for _ in range(random.randint(0,5))]\n        k=random.choice([-2,-1,1,2])\n        v=[]\n        for i in range(1,n+1):\n            p=k\n            for r in roots: p*=(i-r)\n            v.append(p)\n        cnt+=1\n        if len(set(v))>1 and max(v)-min(v)<n-1:\n            ce=(n,roots,k);break\nprint(\"examples ok\",ok)\nprint(json.dumps({\"counterexample\":None if ce is None else str(ce),\"cases_checked\":cnt,\"exhaustive\":False}))",
+        "confidence": 0.96,
+        "formalization_faithful": "not_applicable",
+        "issues": [],
+        "line_checks": [
+          {
+            "comment": "Standard results. The iteration in (b) uses that Z has no zero divisors, so (s-r)Q(s)=0 with s≠r forces Q(s)=0.",
+            "status": "ok",
+            "step": "Facts (a),(b)"
+          },
+          {
+            "comment": "If P(1)≠P(2), the spread is a positive integer, hence at least 1.",
+            "status": "ok",
+            "step": "n=2"
+          },
+          {
+            "comment": "The values are 0,-1,0, so D=1<2 and the values are not all equal.",
+            "status": "ok",
+            "step": "n=3 example"
+          },
+          {
+            "comment": "The values are 0,2,0,0, so D=2<3.",
+            "status": "ok",
+            "step": "n=4 example"
+          },
+          {
+            "comment": "The values are 0,3,0,3,0, so D=3<4.",
+            "status": "ok",
+            "step": "n=5 example"
+          },
+          {
+            "comment": "Since n-1 divides P(n)-P(1) and |P(n)-P(1)|≤n-2, we get P(n)=P(1). Factoring P(x)-c by (b) is valid.",
+            "status": "ok",
+            "step": "Step 1"
+          },
+          {
+            "comment": "The bound |P(i)-c|≤D holds. The quadratic (i-1)(n-i) is concave with minimum 2(n-3) on [3,n-2], and 2(n-3)>n-2 because n>4. Hence Q(i)=0 there. At i=2 and i=n-1 the factor is n-2, giving |Q|≤1.",
+            "status": "ok",
+            "step": "Step 2"
+          },
+          {
+            "comment": "The product evaluations are correct: (2-3)···(2-(n-2)) = (-1)^{n-4}(n-4)! and (n-4)···1=(n-4)!. Since (n-4)!≥2 for n≥6, Q(2)=Q(n-1)=0.",
+            "status": "ok",
+            "step": "Step 3"
+          },
+          {
+            "comment": "The contrapositive establishes the property for every n≥6. Combined with the counterexamples for n=3,4,5, the answer set is exactly {2}∪{n≥6}.",
+            "status": "ok",
+            "step": "Conclusion"
+          }
+        ],
+        "summary": "Every step checks and the claimed answer {2}∪{n≥6} is correct. The counterexamples for n=3,4,5 are correct, and the divisibility/factorization argument for n≥6 is complete and rigorous.",
+        "verdict": "verified"
+      },
+      "request": "rq-681b44279b36f4067a07",
+      "script_result": {
+        "cases_checked": 240000,
+        "counterexample": null,
+        "exhaustive": false,
+        "origin": "verifier",
+        "ran": true,
+        "seconds": 1.105,
+        "stdout_tail": "examples ok True\n{\"counterexample\": null, \"cases_checked\": 240000, \"exhaustive\": false}\n"
+      }
+    }
+  },
+  "band_target": "national-easy",
+  "batch_id": "b-6e957edd",
+  "closed": "2026-11-10T20:07:55Z",
+  "created": "2026-11-10T20:00:58Z",
+  "decision": {
+    "band_published": null,
+    "elegance_recorded_not_used": [],
+    "fills_requested_slot": false,
+    "gates": {
+      "correctness": {
+        "notes": [
+          "proof verified line by line by a separate verifier; searches found no counterexample (a search is not a proof)"
+        ],
+        "reasons": [],
+        "status": "pass"
+      },
+      "difficulty": {
+        "assessed_band": null,
+        "evidence": [],
+        "meets_target": false,
+        "notes": [],
+        "reasons": [
+          "difficulty has not been calibrated"
+        ],
+        "status": "quarantine"
+      },
+      "editorial": {
+        "notes": [],
+        "reasons": [
+          "ingredient and hypothesis ablation has not been run"
+        ],
+        "status": "quarantine"
+      },
+      "originality": {
+        "notes": [],
+        "reasons": [
+          "the problem is already public at https://prase.cz/kalva/short/soln/sh9710.html (IMO shortlist 1997/10 solution): Set N = k+2, shift x→x−1 and subtract the minimum value. 'Values in [0,k] at k+2 points' becomes 'spread ≤ N−2 at N points forces all values equal', which is th",
+          "the problem is already public at https://yufeizhao.com/olympiad/intpoly.pdf: The same ISL 1997 problem, reproduced as a training exercise in Zhao's MOP handout. It differs from the new problem only by the reparametrisation n = k+2, a shi",
+          "the problem is already public at https://artofproblemsolving.com/downloads/printable_post_collections/3948 (AoPS Community 1997 IMO Shortlist IMO Shortlist 1997): The report says the search snippet shows the same ISL 1997/10 statement, but the page was not fetched or read. The relation rests on the snippet and on the conf",
+          "the problem is already public at https://prase.cz/kalva/short/sh97.html (38th IMO 1997 shortlist): This is the Kalva index page listing the ISL 1997 problems. The report saw only a snippet with the same statement and did not fetch the page.",
+          "online search incomplete: 3 search(es) ran, at least 5 are required",
+          "online search judged inadequate: Only 3 distinct searches were executed, below the required minimum of 5. The AoPS collection and the Kalva index were not fetched. No AoPS discussion thread was checked, and later contests that may ha"
+        ],
+        "status": "reject"
+      }
+    },
+    "outcome": "rejected",
+    "reasons": [
+      "originality: the problem is already public at https://prase.cz/kalva/short/soln/sh9710.html (IMO shortlist 1997/10 solution): Set N = k+2, shift x→x−1 and subtract the minimum value. 'Values in [0,k] at k+2 points' becomes 'spread ≤ N−2 at N points forces all values equal', which is th",
+      "originality: the problem is already public at https://yufeizhao.com/olympiad/intpoly.pdf: The same ISL 1997 problem, reproduced as a training exercise in Zhao's MOP handout. It differs from the new problem only by the reparametrisation n = k+2, a shi",
+      "originality: the problem is already public at https://artofproblemsolving.com/downloads/printable_post_collections/3948 (AoPS Community 1997 IMO Shortlist IMO Shortlist 1997): The report says the search snippet shows the same ISL 1997/10 statement, but the page was not fetched or read. The relation rests on the snippet and on the conf",
+      "originality: the problem is already public at https://prase.cz/kalva/short/sh97.html (38th IMO 1997 shortlist): This is the Kalva index page listing the ISL 1997 problems. The report saw only a snippet with the same statement and did not fetch the page.",
+      "originality: online search incomplete: 3 search(es) ran, at least 5 are required",
+      "originality: online search judged inadequate: Only 3 distinct searches were executed, below the required minimum of 5. The AoPS collection and the Kalva index were not fetched. No AoPS discussion thread was checked, and later contests that may ha"
+    ]
+  },
+  "fixture": false,
+  "history": [
+    {
+      "at": "2026-11-10T20:03:47Z",
+      "outcome": "proposed",
+      "requests": [
+        "rq-4a65762540c5fe80febd",
+        "rq-46018494eace5bf6b9ed"
+      ],
+      "stage": "develop"
+    },
+    {
+      "at": "2026-11-10T20:03:48Z",
+      "outcome": "clear",
+      "requests": [],
+      "stage": "static"
+    },
+    {
+      "at": "2026-11-10T20:04:07Z",
+      "outcome": "no_close_match",
+      "requests": [
+        "rq-8f36c3ffaebf8d981539"
+      ],
+      "stage": "originality"
+    },
+    {
+      "at": "2026-11-10T20:05:21Z",
+      "outcome": "verified (after repair)",
+      "requests": [
+        "rq-8e422eb1f5990b9b116b",
+        "rq-c85198028e94270c1459",
+        "rq-681b44279b36f4067a07"
+      ],
+      "stage": "verify"
+    },
+    {
+      "at": "2026-11-10T20:06:51Z",
+      "outcome": "known_trick",
+      "requests": [
+        "rq-a8295382bec509006eed"
+      ],
+      "stage": "solve"
+    },
+    {
+      "at": "2026-11-10T20:07:55Z",
+      "outcome": "already_public",
+      "requests": [
+        "rq-82fe645d925e5ab78494",
+        "rq-2241544d9539692e7fe9"
+      ],
+      "stage": "prior_art"
+    },
+    {
+      "at": "2026-11-10T20:07:55Z",
+      "outcome": "rejected",
+      "requests": [],
+      "stage": "decide"
+    }
+  ],
+  "id": "c-aae7a1da33",
+  "parent": "",
+  "repairs": 1,
+  "route": "exploration",
+  "run_id": "run-20261110T195348868841Z-4ffc",
+  "seed": {
+    "avoid": {
+      "idea_families": [],
+      "proof_patterns": [],
+      "statement_forms": []
+    },
+    "card_ids": [],
+    "object": "polynomials with integer coefficients evaluated at consecutive integers"
+  },
+  "stage": "done",
+  "status": "rejected",
+  "subject": "algebra",
+  "transcript": "",
+  "updated": "2026-11-10T20:07:55Z"
+}

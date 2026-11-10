@@ -1,0 +1,63 @@
+{
+  "at": "2026-11-10T19:52:56Z",
+  "candidate_id": "s-89978bc184dd",
+  "cost_usd": 0.037332,
+  "effort": "medium",
+  "evidence": {},
+  "input_sha256": "3006472a9addec134085ef18db7e37485b3d5f632e4ff861efd406502b89631e",
+  "model": "claude-opus-5-5",
+  "model_served": "claude-opus-5-5",
+  "output": {
+    "cards": [
+      {
+        "enabling_feature": "Two figures with pairwise parallel corresponding sides (so they are homothetic), and the circles in question are the circumcircles of the two figures.",
+        "example_or_obstruction": "Two triangles inscribed in circles through a common point P that are homothetic from P: the homothety at P maps one circle to the other, so the circles touch at P. If the lines joining corresponding vertices were parallel, the triangles would be translates and the circles merely congruent.",
+        "failure_condition": "It fails if the figures are related by a translation, which gives equal circles with no centre, or if the homothety ratio is negative with H on the circle. A negative ratio still gives tangency, but internal versus external must be handled. It also stops helping if the corresponding sides are not parallel, since there is then no homothety.",
+        "idea_family": "homothety centre on circle implies tangency",
+        "move": "If two triangles are homothetic with centre H and H lies on the circumcircle of one of them, then the homothety carries that circle to the other circumcircle. Both circles then pass through H, and their centres are collinear with H, so the circles are tangent at H. To use this, first show the connecting lines D1D2, E1E2, F1F2 are not all parallel, which rules out a translation. Then show H is on one circumcircle by computing the angle (HE_i, HF_i) and comparing it with the angle (D_iE_i, D_iF_i).",
+        "obstacle": "Proving tangency directly needs the point of contact and a common tangent line, and neither is visible. Turning tangency into 'the homothety centre lies on one circle' reduces the problem to a single concyclicity check.",
+        "search_tags": [
+          "homothety",
+          "tangent circles",
+          "directed angles",
+          "perpendicular lines"
+        ],
+        "source_gist": "Two parallel lines meet the sides of triangle ABC. At each intersection point, erect the perpendicular to that side; the three perpendiculars for each line form a triangle. Prove that the circumcircles of the two resulting triangles are tangent.",
+        "source_step_quote": "@located:{\"offset_nows\": 1277, \"length_nows\": 115, \"sha256\": \"e07462e8ddd4d75ca4b1bc8a0e2ed980dca6386d58a327347e0d3efc7ddec628\"}",
+        "subject": "geometry"
+      },
+      {
+        "enabling_feature": "Two triangles that share a vertex position at the same point A, have one side lying on parallel lines, and have their other two sides respectively parallel.",
+        "example_or_obstruction": "",
+        "failure_condition": "It fails if the lines ℓ1 and ℓ2 are not parallel, because the small triangles are then no longer homothetic. It also fails if Y1 = Y2 and Z1 = Z2, a degenerate case.",
+        "idea_family": "parallel-sided triangles force collinearity through homothety centre",
+        "move": "Triangles D1Y1Z1 and D2Y2Z2 have all corresponding sides parallel. The vertices Y1, Y2 lie on line AC and Z1, Z2 lie on line AB, so the lines Y1Y2 and Z1Z2 meet at A, which is therefore the homothety centre. Hence the third pair of vertices is collinear with A, so D1D2 passes through A. Repeating at each vertex locates the joining lines of the two big triangles.",
+        "obstacle": "Without this, it is unclear how the lines D1D2, E1E2, F1F2 behave. This step pins each of them to a vertex of ABC, which makes the angle computation between them possible.",
+        "search_tags": [
+          "homothety",
+          "collinearity",
+          "parallel lines"
+        ],
+        "source_gist": "Two parallel lines meet the sides of triangle ABC. At each intersection point, erect the perpendicular to that side; the three perpendiculars for each line form a triangle. Prove that the circumcircles of the two resulting triangles are tangent.",
+        "source_step_quote": "@located:{\"offset_nows\": 372, \"length_nows\": 95, \"sha256\": \"d3a037f1ab737e8907030396b8ed2e8ce069199bb49eabbcccaf526c29b330c6\"}",
+        "subject": "geometry"
+      }
+    ],
+    "skip_reason": "",
+    "usable": true
+  },
+  "prompt_version": "miner/2",
+  "provider": "anthropic",
+  "provider_request_id": "",
+  "request_id": "rq-1f1d218c8baf93a5039f",
+  "role": "miner",
+  "stage": "mine",
+  "status": "completed",
+  "step": "miner",
+  "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 2678,
+    "output_tokens": 1331
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "at": "2026-11-10T19:52:42Z",
+  "candidate_id": "s-dc5ad97de7ad",
+  "cost_usd": 0.03318,
+  "effort": "medium",
+  "evidence": {},
+  "input_sha256": "182337a56120bf27f75caea108bd8743837a6264fee9e228afa6dcc82933fdbb",
+  "model": "claude-opus-5-5",
+  "model_served": "claude-opus-5-5",
+  "output": {
+    "cards": [
+      {
+        "enabling_feature": "The digit sum s(k) does not change when k is multiplied by a power of 10. So comparing P(10^a X) with P(10^{a-1} X) for one fixed X keeps s(k) the same and moves only the digit-sum side.",
+        "example_or_obstruction": "Take P(x) = x^2 + 9x and X = 1, so 9X has one digit and α = 1.\n\nAt k = 10: P(10) = 190, with digit sum 10.\n\nAt k = 1: P(1) = 10, with digit sum 1.\n\nThe difference is exactly 9, while s(10) = s(1) = 1. So the two inputs share a digit sum but their values have digit sums of opposite parity.",
+        "failure_condition": "The construction needs every a_i ≥ 1 with n ≥ 2, so that a nonzero second-highest term exists to collide with X^n. If a_{n-1} = 0, or there is no lower term at all (e.g. P(x) = x^n), there is nothing to place against the top block. The parity argument also uses that 9 is odd. In base b the carry changes the digit sum by b−1, which is even when b is odd, so the parity conclusion fails for odd bases.",
+        "idea_family": "shift by a power of the base to toggle exactly one carry",
+        "move": "Choose X so that the terms a_i X^i of P(X) have strictly increasing digit lengths, the second-highest term a_{n-1}X^{n-1} has leading digit 9, and X ≡ 1 (mod 100). Let α be the number of digits of a_{n-1}X^{n-1}.\n\nAt k = 10^α X, the terms a_i 10^{αi} X^i occupy disjoint digit blocks. Hence s(P(k)) = Σ s(a_i X^i).\n\nAt k = 10^{α-1} X, the blocks of the lower terms still do not overlap, except for one thing. The leading 9 of the (n-1)-th term lands exactly on the units digit 1 of the shifted X^n block, and this produces a single carry. Each carry lowers the digit sum by 9, so s(P(k)) drops by exactly 9 and its parity flips.\n\nGeneral lemma: s(A+B) = s(A) + s(B) − 9·(number of carries). Engineer two inputs with the same digit sum that differ by exactly one carry.",
+        "obstacle": "Digit sums of polynomial values are chaotic, so direct parity analysis is hopeless. The trick is to control carries completely: separate the monomials into non-overlapping digit blocks, then create exactly one carry by sliding the scale down by a single decimal place.",
+        "search_tags": [
+          "digit sum",
+          "carries",
+          "polynomial",
+          "parity",
+          "scaling by powers of 10"
+        ],
+        "source_gist": "P is a monic polynomial of degree n ≥ 2 whose other coefficients are all positive integers. Determine whether s(k) and s(P(k)) can have the same parity for every positive integer k, where s denotes the decimal digit sum.",
+        "source_step_quote": "@located:{\"offset_nows\": 1734, \"length_nows\": 86, \"sha256\": \"f9f9212be8c47499d617c150ba78474da381f466e6355a06062bfd530e3f48e3\"}",
+        "subject": "number_theory"
+      }
+    ],
+    "skip_reason": "",
+    "usable": true
+  },
+  "prompt_version": "miner/2",
+  "provider": "anthropic",
+  "provider_request_id": "",
+  "request_id": "rq-15dffc5e808be6c97776",
+  "role": "miner",
+  "stage": "mine",
+  "status": "completed",
+  "step": "miner",
+  "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 2835,
+    "output_tokens": 1092
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "at": "2026-11-10T19:53:21Z",
+  "candidate_id": "s-ef34bd56cbea",
+  "cost_usd": 0.054328,
+  "effort": "medium",
+  "evidence": {},
+  "input_sha256": "eb63660d7927040bf7f210d205b04ccf9aba1213196305a27f8352e267c757df",
+  "model": "claude-opus-5-5",
+  "model_served": "claude-opus-5-5",
+  "output": {
+    "cards": [
+      {
+        "enabling_feature": "A triangle DEF is built so that each of its sides is perpendicular to the corresponding side of a reference triangle ABC. A whole family of such triangles arises from a parameter (here, parallel lines), and the lines AD, BE, CF pass through one point H that does not depend on the parameter.",
+        "example_or_obstruction": "Check of the orthogonality: with centres O and O', the similarity has ratio k, so the radii are R and kR. Triangle MOO' has a right angle at M with MO = R and MO' = kR. Then OO'² = R² + k²R², which is exactly the condition for the two circles to be orthogonal.",
+        "failure_condition": "The rotation angle must be 90°. If the sides of DEF make some other fixed angle θ with those of ABC, the circles meet at angle θ, but members of the family are still mutually tangent provided H is fixed. The argument does break if the common point H moves with the parameter. It also breaks if the concurrency degenerates (for example H = B), because then M is no longer forced onto (ABC).",
+        "idea_family": "90° spiral similarity makes circumcircles orthogonal at a fixed common point",
+        "move": "Treat DEF as the image of ABC under a spiral similarity with centre M and rotation ±90°. If AD, BE and CF concur at H, the classical lemma for spiral similarities (H = AD ∩ BE lies on circles MAB and MDE) puts H on circles MAB, MBC and MCA, so M lies on circle (ABC) and also on circle (DEF). Two circles that meet at the centre of a spiral similarity carrying one onto the other cross at an angle equal to the rotation angle. Hence (DEF) is orthogonal to (ABC) and passes through H, so it is tangent at H to the radius OH of (ABC). Every member of the family is therefore tangent to the same line at the same point H, which makes any two members tangent to each other.",
+        "obstacle": "Comparing the circumcircles of two perpendicular-sided triangles directly, through their centres and radii, is messy. Reducing to orthogonality with one fixed circle at one fixed point turns the tangency into a single angle fact: the 90° rotation angle.",
+        "search_tags": [
+          "spiral similarity",
+          "orthogonal circles",
+          "tangent circles",
+          "perpendicular sides",
+          "fixed point"
+        ],
+        "source_gist": "Two parallel lines each cut lines BC, CA, AB of a triangle. At the three cut points of each line, erect perpendiculars to the respective sides, forming a triangle Δi. Prove that the circumcircles of Δ1 and Δ2 are tangent.",
+        "source_step_quote": "@located:{\"offset_nows\": 1041, \"length_nows\": 152, \"sha256\": \"6587b8de731b5772154f5bfeccd9527997327565a9d0c512324a8393321920e3\"}",
+        "subject": "geometry"
+      }
+    ],
+    "skip_reason": "",
+    "usable": true
+  },
+  "prompt_version": "miner/2",
+  "provider": "anthropic",
+  "provider_request_id": "",
+  "request_id": "rq-2337b6a1f56ed454a5b1",
+  "role": "miner",
+  "stage": "mine",
+  "status": "completed",
+  "step": "miner",
+  "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 2462,
+    "output_tokens": 2224
+  }
+}

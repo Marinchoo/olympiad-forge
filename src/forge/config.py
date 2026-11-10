@@ -14,7 +14,7 @@ SUBJECTS = ("algebra", "combinatorics", "geometry", "number_theory")
 ROUTES = ("single_idea", "combination", "exploration")
 
 DEFAULTS: dict[str, Any] = {
-    "paths": {"collection": "problems", "state": "state", "cache": ".cache"},
+    "paths": {"collection": "problems", "state": "state", "cache": ".cache", "failed": "failed_attempts"},
     "model": {
         "provider": "anthropic",
         "default": "claude-opus-5-5",
@@ -90,6 +90,10 @@ class Config:
     @property
     def state_dir(self) -> Path:
         return self.root / self.data["paths"]["state"]
+
+    @property
+    def failed_dir(self) -> Path:
+        return self.root / self.data["paths"].get("failed", "failed_attempts")
 
     @property
     def cache_dir(self) -> Path:

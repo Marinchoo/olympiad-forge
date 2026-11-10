@@ -1,0 +1,48 @@
+{
+  "at": "2026-11-10T19:50:59Z",
+  "candidate_id": "s-c7a8100983bc",
+  "cost_usd": 0.026084,
+  "effort": "medium",
+  "evidence": {},
+  "input_sha256": "9b48a2135057b066720c4bb79e8c30e24402ee212b0bf2bc2037c73a0ba6bae5",
+  "model": "claude-opus-5-5",
+  "model_served": "claude-opus-5-5",
+  "output": {
+    "cards": [
+      {
+        "enabling_feature": "The coefficients of a square are convolutions b_k = sum_{i+j=k} a_i a_j; the lowest middle coefficient is 2a_0a_1, and each b_k contains the term 2a_0a_k plus products of lower coefficients only.",
+        "example_or_obstruction": "n=2: if b_1,b_2,b_3<0 with a_0>0, then a_1<0, and 2a_0a_2 = b_2 - a_1^2 < 0 gives a_2<0. So b_3 = 2a_1a_2 > 0, a contradiction. The construction p = n(x^n+1) - 2(x^{n-1}+...+x) attains 2n-2 negatives, all except the coefficient of x^n.",
+        "failure_condition": "The argument needs the product to be a square (p·p), so that the same sign information propagates to both ends. For a product p·q of two different polynomials, the signs of q's coefficients can be chosen independently and the induction breaks. It also fails if b_1 is allowed to be nonnegative (a_0 may then be 0), or if only every other coefficient is required negative.",
+        "idea_family": "sign bootstrap through convolution of a square",
+        "move": "Assume b_1,...,b_{2n-1} are all negative and normalise a_0>0. Induct upward on k: 2a_0a_k = b_k - sum_{i=1}^{k-1} a_i a_{k-i}. The subtracted products are products of two negatives, so they are positive and 2a_0a_k < b_k < 0, which forces a_k<0. Hence all of a_1,...,a_n are negative. Then the top coefficient b_{2n-1}=2a_{n-1}a_n is a product of two same-sign numbers, so it is positive. This contradicts the assumption.",
+        "obstacle": "Bounding sign patterns of a product directly looks hopeless, because there are many free coefficients. The bootstrap pins down all signs of p from the low-order coefficients alone, and the high-order end then gives the contradiction.",
+        "search_tags": [
+          "polynomials",
+          "coefficients",
+          "sign pattern",
+          "induction",
+          "convolution"
+        ],
+        "source_gist": "Over real polynomials p of degree n≥2, find the maximum number of negative coefficients p(x)^2 can have (the answer is 2n-2).",
+        "source_step_quote": "@located:{\"offset_nows\": 525, \"length_nows\": 44, \"sha256\": \"90a8b3c491ff309fe8a3c8d71992d9cef757427c6eb41eabc5f416eb3e7134f5\"}",
+        "subject": "algebra"
+      }
+    ],
+    "skip_reason": "",
+    "usable": true
+  },
+  "prompt_version": "miner/2",
+  "provider": "anthropic",
+  "provider_request_id": "",
+  "request_id": "rq-42320f1f38594a96b4b1",
+  "role": "miner",
+  "stage": "mine",
+  "status": "completed",
+  "step": "miner",
+  "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 2281,
+    "output_tokens": 848
+  }
+}

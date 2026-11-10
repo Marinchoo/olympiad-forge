@@ -32,7 +32,8 @@ FIXTURE_DEVS = {
 def fixture_config(root: Path, out_dir: Path):
     rel = os.path.relpath(out_dir, root)
     return load_config(root, overrides={
-        "paths": {"state": f"{rel}/state", "collection": f"{rel}/problems", "cache": f"{rel}/.cache"},
+        "paths": {"state": f"{rel}/state", "collection": f"{rel}/problems", "cache": f"{rel}/.cache",
+                  "failed": f"{rel}/failed_attempts"},
         "model": {"provider": "replay"},
         "budget": {"monthly_ceiling_usd": 1000.0},
     })
@@ -100,7 +101,8 @@ def run_demo(root: Path, out_dir: Path, names: list[str], log=print, fresh: bool
     if mode not in ("", "off", "0"):
         from .gitsync import GitCheckpointer
         rel = os.path.relpath(out_dir, root)
-        checkpoint = GitCheckpointer(root, [f"{rel}/state", f"{rel}/problems"], "demo", push=mode != "local")
+        checkpoint = GitCheckpointer(root, [f"{rel}/state", f"{rel}/problems", f"{rel}/failed_attempts"], "demo",
+                                      push=mode != "local")
     run = Run(cfg, kind="demo", max_cost_usd=25.0, provider=ReplayProvider(root), log=log, args={"names": names},
               checkpoint=checkpoint, strict_checkpoint=mode == "strict")
     if checkpoint is not None:

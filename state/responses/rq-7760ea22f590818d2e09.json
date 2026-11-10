@@ -1,0 +1,65 @@
+{
+  "at": "2026-11-10T19:51:43Z",
+  "candidate_id": "s-58bb25306c96",
+  "cost_usd": 0.070028,
+  "effort": "medium",
+  "evidence": {},
+  "input_sha256": "b75637da3fdea65200e6ad408553cbad9286eba087bbeb4002b17b4b79a655b3",
+  "model": "claude-opus-5-5",
+  "model_served": "claude-opus-5-5",
+  "output": {
+    "cards": [
+      {
+        "enabling_feature": "A point D lies on the internal bisector from A of triangle ABC. Points F on AB and E on AC are defined by angle conditions ∠ADF = ∠DBC and ∠ADE = ∠DCB, which tie angles at D to the angles that D makes with BC.",
+        "example_or_obstruction": "Take D = incenter I. Its isogonal conjugate is I itself, so Q = D and the circles degenerate to circles tangent to AD at I. Then AF·AB = AI² = AE·AC, so BFEC is still cyclic.",
+        "failure_condition": "If D is not on the angle bisector, Q leaves line AD. AD·AQ is then no longer a common power along one line, the two circle conditions give unrelated products, and BFEC need not be cyclic. The same happens if the angle conditions are replaced by ones not matched to the isogonal angles at B and C.",
+        "idea_family": "isogonal conjugate on bisector converts angle conditions into equal powers",
+        "move": "Introduce Q, the isogonal conjugate of D in triangle ABC. Because D is on the A-bisector, Q also lies on line AD. Then ∠QBA = ∠DBC = ∠FDA, so B, F, D, Q are concyclic, and likewise C, E, D, Q are concyclic. The power of A with respect to these two circles gives AF·AB = AD·AQ = AE·AC. Hence B, F, E, C are concyclic, so EF is antiparallel to BC and the line AD makes equal angles with BC and EF.",
+        "obstacle": "The angle conditions defining E and F involve the external line BC and give no direct relation between E and F. Without a common auxiliary point on AD you cannot link the two separate constructions, and the hidden cyclic quadrilateral BFEC, which drives everything later, stays invisible.",
+        "search_tags": [
+          "isogonal conjugate",
+          "power of a point",
+          "antiparallel",
+          "cyclic quadrilateral"
+        ],
+        "source_gist": "Acute triangle ABC with D on the A-bisector; E on AC and F on AB are given by ∠ADE=∠DCB and ∠ADF=∠DBC; X on AC with XB=XC; O1 and O2 are the circumcentres of ADC and DXE. Prove that BC, EF and O1O2 are concurrent.",
+        "source_step_quote": "@located:null",
+        "subject": "geometry"
+      },
+      {
+        "enabling_feature": "The target point T = BC ∩ EF lies on the bisector of the angle between two lines that make equal angles with a fixed direction (EF antiparallel to BC with respect to AD). The two circumcentres in question each sit on a perpendicular bisector perpendicular to that same direction.",
+        "example_or_obstruction": "",
+        "failure_condition": "If EF is not antiparallel to BC, so that AD does not make equal angles with BC and EF, then TE ≠ TE1. T is then off the perpendicular bisector of DQ, the parallel lines UO1 and VT disappear, and the ratio reduction is unavailable.",
+        "idea_family": "parallel perpendicular bisectors reduce center-line concurrency to a ratio",
+        "move": "Let E1 be the second intersection of circle CDE with BC; then EE1 ∥ DQ ∥ AD. Triangle EE1T is isosceles, so T lies on the common perpendicular bisector of EE1 and DQ, which passes through V, the centre of circle CDQE. This line is parallel to the perpendicular bisector of AD, which contains O1 and U, the centre of circle ADE. Since U, V and O2 all lie on the perpendicular bisector of DE, the homothety centred at O2 sending U to V shows that O1, O2, T are collinear iff O2U/O2V = O1U/TV. Each length is then computed by projecting onto AC or by the sine law. A useful side fact: V lies both on the perpendicular bisector of CE and on the bisector of angle CTF, so V is the arc-midpoint of CE in circle TCE.",
+        "obstacle": "Proving directly that a line through two circumcentres passes through an intersection point is coordinate-heavy. Finding two parallel lines (one through O1, one through T) cut by a third line containing O2 reduces the collinearity to a single length ratio that trigonometry can handle.",
+        "search_tags": [
+          "concurrency",
+          "perpendicular bisector",
+          "homothety",
+          "circumcenter",
+          "arc midpoint"
+        ],
+        "source_gist": "Acute triangle ABC with D on the A-bisector; E on AC and F on AB are given by ∠ADE=∠DCB and ∠ADF=∠DBC; X on AC with XB=XC; O1 and O2 are the circumcentres of ADC and DXE. Prove that BC, EF and O1O2 are concurrent.",
+        "source_step_quote": "@located:{\"offset_nows\": 559, \"length_nows\": 83, \"sha256\": \"29a10356f6ebbe7786563186e544686b95f73064f5fd5e3b9884a88d72521ef2\"}",
+        "subject": "geometry"
+      }
+    ],
+    "skip_reason": "",
+    "usable": true
+  },
+  "prompt_version": "miner/2",
+  "provider": "anthropic",
+  "provider_request_id": "",
+  "request_id": "rq-7760ea22f590818d2e09",
+  "role": "miner",
+  "stage": "mine",
+  "status": "completed",
+  "step": "miner",
+  "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 4222,
+    "output_tokens": 2657
+  }
+}

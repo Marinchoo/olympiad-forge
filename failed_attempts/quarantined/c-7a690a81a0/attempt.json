@@ -1,0 +1,38 @@
+{
+  "band_committee": "regional",
+  "band_requested": "national-easy",
+  "band_setter": "national-easy",
+  "batch_id": "b-6e957edd",
+  "category": "online search incomplete",
+  "closed": "2026-11-10T18:01:51Z",
+  "cost_usd": 1.1583,
+  "created": "2026-11-10T17:56:28Z",
+  "fixture": false,
+  "id": "c-7a690a81a0",
+  "idea_family": "integrality of power sums under symmetric constraints",
+  "opening": "Real numbers $a,b,c$ satisfy $$a+b+c=0\\qquad\\text{and}\\qquad a^2+b^2+c^2=6 .$$ Suppose that $a^{2n}+b^{2n}+c^{2n}$ is an integer for every ...",
+  "outcome": "quarantined",
+  "parent": "",
+  "reasons": [
+    "originality: online search judged inadequate: In effect only one query was run and only its first result was read; the tool limit blocked everything else. The searches never covered the problem's angles: the exact conditions in other letters, the"
+  ],
+  "reopen_stage": "prior_art",
+  "route": "exploration",
+  "seed": {
+    "cards": [],
+    "object": "symmetric expressions in three real variables under a constraint on their sum and sum of squares"
+  },
+  "stages_run": [
+    "develop",
+    "static",
+    "verify",
+    "solve",
+    "originality",
+    "prior_art",
+    "ablation",
+    "difficulty"
+  ],
+  "statement_form": "determine all values of a symmetric function",
+  "stopped_at": "difficulty",
+  "subject": "algebra"
+}

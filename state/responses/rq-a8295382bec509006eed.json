@@ -1,0 +1,37 @@
+{
+  "at": "2026-11-10T20:06:51Z",
+  "candidate_id": "c-aae7a1da33",
+  "cost_usd": 0.198896,
+  "effort": "high",
+  "evidence": {},
+  "input_sha256": "4812d97f6778ebb6e9612662264b743c37506a8d2401c8790f9b923b9db31b6c",
+  "model": "claude-opus-5-5",
+  "model_served": "claude-opus-5-5",
+  "output": {
+    "answer": "n = 2 and all n ≥ 6",
+    "band_estimate": "national-easy",
+    "confidence": 0.93,
+    "effort_note": "I first checked small n by hand using divisibility constraints. That turned up counterexamples for n = 3, 4, 5 and showed n = 6, 7, 8, 9 work. Rewriting P(k) through the factorization P = (x−1)(x−n)Q replaced the casework with a two-step size bound. No real difficulty once the factorization is used.",
+    "key_step": "Write P = (x−1)(x−n)Q. Then |P(k)| = (k−1)(n−k)|Q(k)| exceeds n−2 for 3 ≤ k ≤ n−2 unless Q(k) = 0. Factoring out those roots too gives an extra factor (n−4)! at k = 2 and k = n−1.",
+    "recognized_source": "",
+    "route": "known_trick",
+    "route_description": "Force P(1) = P(n) using (a−b) | P(a)−P(b), factor out (x−1)(x−n) over Z, then bound the values by sizes of products.",
+    "solution": "Let r = max P(i) − min P(i) over i = 1,…,n.\n\nn = 2: if P(1) ≠ P(2), then r = |P(2) − P(1)| ≥ 1 = n − 1. So n = 2 works.\n\nCounterexamples for n = 3, 4, 5:\n- n = 3: P = (x−1)(x−3) gives the values 0, −1, 0. Here r = 1 < 2.\n- n = 4: P = (x−1)(x−4)(3−x) gives the values 0, −2, 0, 0. Here r = 2 < 3.\n- n = 5: P = (x−1)(x−5)(x−3)^2 gives the values 0, −3, 0, −3, 0. Here r = 3 < 4.\nSo n = 3, 4, 5 fail.\n\nn ≥ 6 works. Suppose P ∈ Z[x] satisfies r ≤ n − 2. We show P(1) = … = P(n).\n\nStep 1: P(1) = P(n). Since n − 1 divides P(n) − P(1) and |P(n) − P(1)| ≤ r < n − 1, the difference is 0.\n\nStep 2: factor P. Replacing P by P − P(1), assume P(1) = P(n) = 0. Then P(x) = (x−1)(x−n)Q(x) with Q ∈ Z[x], because the monic factors can be divided out over Z. Since 0 is among the values, |P(k)| ≤ r ≤ n − 2 for every k.\n\nStep 3: the middle values vanish. Take 3 ≤ k ≤ n − 2. Then |P(k)| = (k−1)(n−k)|Q(k)|. The product (k−1)(n−k) is concave in k, so on this range it is at least its value at the endpoints, namely 2(n−3). Since n > 4, we have 2(n−3) > n − 2, which forces Q(k) = 0. Hence Q(x) = (x−3)(x−4)…(x−(n−2))·R(x) with R ∈ Z[x].\n\nStep 4: the values at 2 and n − 1 vanish.\n- |Q(2)| = |R(2)|·∏_{j=3}^{n−2}(j−2) = (n−4)!·|R(2)|.\n- |Q(n−1)| = |R(n−1)|·∏_{j=3}^{n−2}(n−1−j) = (n−4)!·|R(n−1)|.\nTherefore |P(2)| = (n−2)(n−4)!·|R(2)| and |P(n−1)| = (n−2)(n−4)!·|R(n−1)|. For n ≥ 6 we have (n−4)! ≥ 2, so each of these is either 0 or at least 2(n−2) > n − 2. Hence P(2) = P(n−1) = 0.\n\nConclusion: P vanishes at 1, …, n, so the values are all equal. Contrapositively, non-equal values force r ≥ n − 1. The property holds exactly for n = 2 and n ≥ 6.",
+    "solved": true,
+    "suspected_error_in_statement": ""
+  },
+  "prompt_version": "solver/1",
+  "provider": "anthropic",
+  "provider_request_id": "",
+  "request_id": "rq-a8295382bec509006eed",
+  "role": "solver",
+  "stage": "solve",
+  "status": "completed",
+  "step": "solver",
+  "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 1314,
+    "output_tokens": 9682
+  }
+}

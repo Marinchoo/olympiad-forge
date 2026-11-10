@@ -1,0 +1,65 @@
+{
+  "at": "2026-11-10T19:51:18Z",
+  "candidate_id": "s-2723d2b6473c",
+  "cost_usd": 0.052532,
+  "effort": "medium",
+  "evidence": {},
+  "input_sha256": "e65531c578cbf98633e5f7ad5136de64e9f2d914d640621be1c0f34da1f5288a",
+  "model": "claude-opus-5-5",
+  "model_served": "claude-opus-5-5",
+  "output": {
+    "cards": [
+      {
+        "enabling_feature": "A point D on the A-bisector, with points F on AB and E on AC defined by angle conditions ∠ADF=∠DBC and ∠ADE=∠DCB. These are exactly the angles the isogonal conjugate of D makes with the sides.",
+        "example_or_obstruction": "",
+        "failure_condition": "If D is not on the bisector of angle A, then Q is not on AD. The power-of-A chain AD·AQ breaks, and BCEF need not be cyclic, so T loses its equal-power property.",
+        "idea_family": "isogonal conjugate on a cevian yields a common power and tangent circles",
+        "move": "Introduce Q, the isogonal conjugate of D. Since D lies on the bisector, Q lies on line AD. From ∠QBA=∠DBC=∠FDA, the points Q, D, F, B are concyclic, and likewise Q, D, E, C are concyclic. Power of A then gives AF·AB=AD·AQ=AE·AC, so B, F, E, C are concyclic. An angle chase then shows circles (DEF) and (BDC) are tangent at D. Since T=BC∩EF has equal power TB·TC=TF·TE with respect to both circles, T lies on their radical axis, which is the common tangent at D. Hence TD²=TB·TC=TE·TF.",
+        "obstacle": "E and F are defined only through angles at D, so there is no direct metric handle on them. Without the auxiliary conjugate point, neither the cyclic quadrilateral BCEF nor the length relation at T=BC∩EF is visible.",
+        "search_tags": [
+          "isogonal conjugate",
+          "power of a point",
+          "radical axis",
+          "tangent circles"
+        ],
+        "source_gist": "D lies on the A-bisector inside acute triangle ABC (AB>AC). E on AC and F on AB satisfy ∠ADE=∠DCB and ∠ADF=∠DBC, and X on AC has XB=XC. Prove that BC, EF and the line through the circumcentres of ADC and DXE are concurrent.",
+        "source_step_quote": "@located:null",
+        "subject": "geometry"
+      },
+      {
+        "enabling_feature": "A point T with TD² = TB·TC = TM·TA, and two circles through D whose line of centres must be shown to pass through T.",
+        "example_or_obstruction": "Inversion of power p swapping P↔P' and Q↔Q' maps circle (PQD) to (P'Q'D). If TD²=p, then D is fixed, so the other common point is fixed as well and lies on the circle of radius √p.",
+        "failure_condition": "If the products TA·TM and TB·TC differ from TD², there is no single inversion that fixes D and swaps the pairs. Then K need not satisfy TK=TD. Also, if the second circle does not pass through the same K, the common perpendicular bisector is lost.",
+        "idea_family": "centre line through T via inversion fixing both common points",
+        "move": "Invert about T with radius TD. This swaps A↔M and B↔C and fixes D, so circle (MBD) maps to circle (ADC). Their second intersection K therefore lies on the inversion circle, giving TK=TD. Hence T lies on the perpendicular bisector of DK. That bisector contains the centre of every circle through D and K. So to put T on a line of centres O1O2, it suffices to show that both circles pass through the same second point K. The remaining concyclicity (here D, K, E, X) is then proved by a radical-centre argument.",
+        "obstacle": "Showing directly that a point lies on a line joining two circumcentres means messy coordinates or lengths. Converting it to the condition TD=TK plus a concyclicity removes the centres from the problem entirely.",
+        "search_tags": [
+          "inversion",
+          "line of centres",
+          "perpendicular bisector",
+          "radical axis",
+          "concurrency"
+        ],
+        "source_gist": "D lies on the A-bisector inside acute triangle ABC (AB>AC). E on AC and F on AB satisfy ∠ADE=∠DCB and ∠ADF=∠DBC, and X on AC has XB=XC. Prove that BC, EF and the line through the circumcentres of ADC and DXE are concurrent.",
+        "source_step_quote": "@located:{\"offset_nows\": 282, \"length_nows\": 113, \"sha256\": \"06f18fcc8753f6d1475788518c1a0302866c110356f4bb94091306976d9db2fa\"}",
+        "subject": "geometry"
+      }
+    ],
+    "skip_reason": "",
+    "usable": true
+  },
+  "prompt_version": "miner/2",
+  "provider": "anthropic",
+  "provider_request_id": "",
+  "request_id": "rq-c4f0f876bd12aa6d4021",
+  "role": "miner",
+  "stage": "mine",
+  "status": "completed",
+  "step": "miner",
+  "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 3303,
+    "output_tokens": 1966
+  }
+}

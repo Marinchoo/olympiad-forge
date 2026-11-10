@@ -1,0 +1,2583 @@
+{
+  "artifacts": {
+    "develop": {
+      "brief": {
+        "calibration": [
+          {
+            "committee_rated": "regional",
+            "easiest_route": "direct_computation",
+            "objection": "The problem is too easy for a national final. Once the conclusion is restated as a power-of-a-point statement, which the wording invites, a three-line coordinate computation finishes it with no case analysis. It works in every configuration. There is no real ...",
+            "problem": "Circles $\\omega_1$ and $\\omega_2$ touch each other externally at $T$. Both lie on the same side of a line $\\ell$ and touch $\\ell$ at $A$ and $B$ respectively. A circle $\\omega_3$ lies on the same ...",
+            "setter_rated": "national-easy"
+          },
+          {
+            "committee_rated": "regional",
+            "easiest_route": "direct_computation",
+            "objection": "Essentially the whole problem is a mechanical Newton-identity computation plus a discriminant bound. The only 'difficulty' is that q_3 through q_5 give just 3t ∈ Z and one must compute q_6. That is a hidden trap rather than an idea. Sufficiency is immediate ...",
+            "problem": "Real numbers $a,b,c$ satisfy $$a+b+c=0\\qquad\\text{and}\\qquad a^2+b^2+c^2=6 .$$ Suppose that $a^{2n}+b^{2n}+c^{2n}$ is an integer for every positive integer $n$. Determine all possible values of $abc$.",
+            "setter_rated": "national-easy"
+          },
+          {
+            "committee_rated": "national-easy",
+            "easiest_route": "genuine_insight",
+            "objection": "After the single natural idea, most of the work is bookkeeping. One must handle degree-4 vertices, not double count straight lines (H/V vs corner paths), exclude touching pairs in exactly one of the two opposite-corner orientations, and grind double ...",
+            "problem": "Let $m,n$ be positive integers. Each cell of a board with $n$ rows and $m$ columns is coloured black or white so that, reading along any row or any column, the colour changes at most once. In other ...",
+            "setter_rated": "national-hard"
+          }
+        ],
+        "cards": [
+          {
+            "card_id": "k-41f6fe2b89",
+            "enabling_feature": "The digit sum s(k) does not change when k is multiplied by a power of 10. So comparing P(10^a X) with P(10^{a-1} X) for one fixed X keeps s(k) the same and moves only the digit-sum side.",
+            "example_or_obstruction": "Take P(x) = x^2 + 9x and X = 1, so 9X has one digit and α = 1.\n\nAt k = 10: P(10) = 190, with digit sum 10.\n\nAt k = 1: P(1) = 10, with digit sum 1.\n\nThe difference is exactly 9, while s(10) = s(1) = 1. So the two inputs share a digit sum but their values have digit sums of opposite parity.",
+            "failure_condition": "The construction needs every a_i ≥ 1 with n ≥ 2, so that a nonzero second-highest term exists to collide with X^n. If a_{n-1} = 0, or there is no lower term at all (e.g. P(x) = x^n), there is nothing to place against the top block. The parity argument also uses that 9 is odd. In base b the carry changes the digit sum by b−1, which is even when b is odd, so the parity conclusion fails for odd bases.",
+            "idea_family": "shift by a power of the base to toggle exactly one carry",
+            "move": "Choose X so that the terms a_i X^i of P(X) have strictly increasing digit lengths, the second-highest term a_{n-1}X^{n-1} has leading digit 9, and X ≡ 1 (mod 100). Let α be the number of digits of a_{n-1}X^{n-1}.\n\nAt k = 10^α X, the terms a_i 10^{αi} X^i occupy disjoint digit blocks. Hence s(P(k)) = Σ s(a_i X^i).\n\nAt k = 10^{α-1} X, the blocks of the lower terms still do not overlap, except for one thing. The leading 9 of the (n-1)-th term lands exactly on the units digit 1 of the shifted X^n block, and this produces a single carry. Each carry lowers the digit sum by 9, so s(P(k)) drops by exactly 9 and its parity flips.\n\nGeneral lemma: s(A+B) = s(A) + s(B) − 9·(number of carries). Engineer two inputs with the same digit sum that differ by exactly one carry.",
+            "obstacle": "Digit sums of polynomial values are chaotic, so direct parity analysis is hopeless. The trick is to control carries completely: separate the monomials into non-overlapping digit blocks, then create exactly one carry by sliding the scale down by a single decimal place.",
+            "search_tags": [
+              "digit sum",
+              "carries",
+              "polynomial",
+              "parity",
+              "scaling by powers of 10"
+            ],
+            "source_problem": "P is a monic polynomial of degree n ≥ 2 whose other coefficients are all positive integers. Determine whether s(k) and s(P(k)) can have the same parity for every positive integer k, where s denotes the decimal digit sum.",
+            "subject": "number_theory"
+          },
+          {
+            "card_id": "k-e73d6f5dfc",
+            "enabling_feature": "The columns v_k of the divisibility matrix satisfy v_k = Σ_{d|k} e_d for k ≥ 1. The extra column v_0 is the all-ones vector, since every i divides 0.",
+            "example_or_obstruction": "For n=2: v_0 = (1,1), v_1 = (1,0), v_2 = (1,1). Then C_1 = μ(1) + μ(2) = 0 and C_2 = 1, so v_0 = v_2. Consistently, deleting v_1 leaves two equal columns, and that minor is 0.",
+            "failure_condition": "The move requires the remaining columns to form a unitriangular (invertible) basis. If the rectangular matrix had two or more extra columns, the minors would involve 2×2 determinants of coefficients rather than single coefficients. The closed form Σ_{dk≤n} μ(d) = 1 relies on a full divisor-sum range; it breaks if the sum is restricted.",
+            "idea_family": "maximal minors via linear relation of the extra column",
+            "move": "Apply Möbius inversion to write e_k = Σ_{d|k} μ(d) v_{k/d}. Summing over k expresses v_0 = Σ_k C_k v_k with C_k = Σ_{d ≤ ⌊n/k⌋} μ(d), a Mertens-type sum. Then each maximal minor obtained by deleting column k equals ±C_k times the unipotent minor det(S_0) = 1, by multilinearity / Cramer. Finally Σ_k C_k is evaluated by swapping summation order: Σ_{dk≤n} μ(d) = Σ_{f≤n} Σ_{d|f} μ(d) = 1.",
+            "obstacle": "There are n+1 different minors, each with an irregular pattern. Expressing the one extra column linearly in terms of the others turns all of them into the coefficients of that single linear relation.",
+            "search_tags": [
+              "Mobius inversion",
+              "Mertens function",
+              "maximal minors",
+              "Cramer's rule"
+            ],
+            "source_problem": "Statement of the source problem: Let $n$ be a positive integer. For $i$ and $j$ in $\\{1,2,\\dots,n\\}$, let $s(i,j)$ be the number of pairs $(a,b)$ of nonnegative integers satisfying $ai +bj=n$. Let $S$ be the $n$-by-$n$ matrix whose $(i,j)$ entry is $s(i,j)$. For example, when $n=5$, we have $S = \\begin{bmatrix} 6 & 3 & 2 & 2 & 2 \\\\ 3 & 0 & 1 & 0 & 1 \\\\ 2 & 1 & 0 & 0 & 1 \\\\ 2 & 0 & 0 & 0 & 1 \\\\ 2 & 1 & 1 & 1 & 2 \\end{bmatrix}$. Compute the determinant of $S$.",
+            "subject": "number_theory"
+          }
+        ],
+        "earlier_attempts": []
+      },
+      "experiments": [
+        {
+          "code": "def s(x):\n    t=0\n    while x:\n        t+=x%10; x//=10\n    return t\nfrom collections import Counter\nnone=[];wit={}\nfor n in range(1,3001):\n    w=None\n    for k in range(1,100001):\n        if (s(n*k)-s(k))&1: w=k;break\n    if w is None: none.append(n)\n    else: wit[n]=w\nprint('no witness <=1e5:',none)\nc=Counter(wit.values())\nprint('min-witness distribution (top):',sorted(c.items(),key=lambda x:-x[1])[:15])\nworst=sorted(wit.items(),key=lambda x:-x[1])[:15]\nprint('largest minimal witnesses:',worst)\nprint('n with witness >20:',[n for n,w in wit.items() if w>20][:40])",
+          "purpose": "For each n ≤ 3000, find the minimal k with s(nk) ≢ s(k) (mod 2). List the n with no witness up to the bound, and show the distribution of minimal witnesses and the worst cases. This tells us whether tiny k always suffice.",
+          "ran_at": "2026-11-10T19:57:50Z",
+          "result": {
+            "ok": true,
+            "rejected": "",
+            "seconds": 0.203,
+            "stderr": "",
+            "stdout": "no witness <=1e5: [1, 10, 100, 1000]\nmin-witness distribution (top): [(1, 1499), (2, 752), (3, 325), (4, 178), (5, 110), (6, 60), (7, 23), (8, 17), (9, 9), (11, 8), (14, 4), (19, 3), (91, 2), (24, 2), (16, 1)]\nlargest minimal witnesses: [(111, 91), (1110, 91), (2021, 24), (2102, 24), (1981, 21), (1011, 19), (1099, 19), (1101, 19), (2971, 17), (331, 16), (221, 14), (1022, 14), (2201, 14), (2210, 14), (1033, 13)]\nn with witness >20: [111, 1110, 1981, 2021, 2102]\n",
+            "timed_out": false
+          },
+          "round": 0
+        },
+        {
+          "code": "def sb(x,b):\n    t=0\n    while x:\n        t+=x%b; x//=b\n    return t\nfor b in range(2,13):\n    surv=[]\n    for n in range(1,301):\n        ok=True\n        for k in range(1,5001):\n            if (sb(n*k,b)-sb(k,b))&1: ok=False;break\n        if ok: surv.append(n)\n    print('base',b,'survivors:',surv[:20],'count',len(surv))",
+          "purpose": "Same parity question in other bases b from 2 to 12, for n ≤ 300 and k ≤ 5000. Confirm that odd bases admit all odd n and see which n survive in even bases.",
+          "ran_at": "2026-11-10T19:57:52Z",
+          "result": {
+            "ok": true,
+            "rejected": "",
+            "seconds": 1.763,
+            "stderr": "",
+            "stdout": "base 2 survivors: [1, 2, 4, 8, 16, 32, 64, 128, 256] count 9\nbase 3 survivors: [1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31, 33, 35, 37, 39] count 150\nbase 4 survivors: [1, 4, 16, 64, 256] count 5\nbase 5 survivors: [1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31, 33, 35, 37, 39] count 150\nbase 6 survivors: [1, 6, 36, 216] count 4\nbase 7 survivors: [1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31, 33, 35, 37, 39] count 150\nbase 8 survivors: [1, 8, 64] count 3\nbase 9 survivors: [1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31, 33, 35, 37, 39] count 150\nbase 10 survivors: [1, 10, 100] count 3\nbase 11 survivors: [1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31, 33, 35, 37, 39] count 150\nbase 12 survivors: [1, 12, 144] count 3\n",
+            "timed_out": false
+          },
+          "round": 0
+        },
+        {
+          "code": "def s(x):\n    t=0\n    while x:\n        t+=x%10; x//=10\n    return t\nfor q in range(2,13):\n    surv=[]\n    for n in range(1,301):\n        if all((s(n*k)-s(k))%q==0 for k in range(1,5001)): surv.append(n)\n    print('q',q,'survivors:',surv[:25],'count',len(surv))",
+          "purpose": "Other moduli q in base 10: which n ≤ 300 satisfy s(nk) ≡ s(k) (mod q) for all k ≤ 5000? Check whether mod 2 is the only interesting modulus besides the trivial mod 3 and mod 9 behaviour.",
+          "ran_at": "2026-11-10T19:57:52Z",
+          "result": {
+            "ok": true,
+            "rejected": "",
+            "seconds": 0.305,
+            "stderr": "",
+            "stdout": "q 2 survivors: [1, 10, 100] count 3\nq 3 survivors: [1, 4, 7, 10, 13, 16, 19, 22, 25, 28, 31, 34, 37, 40, 43, 46, 49, 52, 55, 58, 61, 64, 67, 70, 73] count 100\nq 4 survivors: [1, 10, 100] count 3\nq 5 survivors: [1, 10, 100] count 3\nq 6 survivors: [1, 10, 100] count 3\nq 7 survivors: [1, 10, 100] count 3\nq 8 survivors: [1, 10, 100] count 3\nq 9 survivors: [1, 10, 19, 28, 37, 46, 55, 64, 73, 82, 91, 100, 109, 118, 127, 136, 145, 154, 163, 172, 181, 190, 199, 208, 217] count 34\nq 10 survivors: [1, 10, 100] count 3\nq 11 survivors: [1, 10, 100] count 3\nq 12 survivors: [1, 10, 100] count 3\n",
+            "timed_out": false
+          },
+          "round": 0
+        },
+        {
+          "code": "def s(x):\n    t=0\n    while x:\n        t+=x%10; x//=10\n    return t\nbad=[]\nfor m in range(2,3001):\n    if m%10==0: continue\n    if (s(m)-1)&1: continue  # k=1 already works\n    if (s(2*m)-2)&1: continue\n    if (s(5*m)-5)&1: continue\n    found=None\n    for k in range(1,1000):\n        if (s(m*k)-s(k))&1: found=k;break\n    bad.append((m,found))\nprint('m surviving k=1,2,5 (count):',len(bad))\nprint(bad[:40])",
+          "purpose": "Test the candidate witness families for n = 10^a·m with m > 1 and 10 ∤ m. Check how often k = 2, k = 5, k = 10^j − 1 type values, or k = 10^N + r with one engineered carry give a mismatch. This points toward a uniform proof.",
+          "ran_at": "2026-11-10T19:57:52Z",
+          "result": {
+            "ok": true,
+            "rejected": "",
+            "seconds": 0.012,
+            "stderr": "",
+            "stdout": "m surviving k=1,2,5 (count): 337\n[(14, 3), (23, 4), (32, 4), (41, 3), (58, 3), (67, 11), (76, 3), (85, 3), (89, 11), (98, 6), (104, 3), (111, 91), (122, 9), (133, 8), (144, 8), (155, 7), (159, 3), (166, 7), (177, 4), (188, 9), (195, 3), (199, 6), (203, 4), (212, 9), (221, 14), (234, 6), (243, 3), (256, 4), (265, 4), (269, 7), (278, 4), (287, 8), (296, 3), (302, 4), (313, 8), (324, 3), (331, 16), (342, 6), (357, 4), (368, 3)]\n",
+            "timed_out": false
+          },
+          "round": 0
+        }
+      ],
+      "final_request": "rq-0105b398ae04b26dc81c",
+      "notes": [
+        "I chose the carry-toggle card (k-41f6fe2b89) as the main idea. I could not find a natural genuine combination with the Möbius/Mertens minor card, so the second idea is instead an exact-multiple construction (10^j − 1 multiples, completing 2^a·5^b to a power of 10).",
+        "I moved away from the source's monic polynomials of degree ≥ 2 to multiplication maps k ↦ nk and asked for a full classification. The source excluded the linear case and never asked a classification over n. There is still some risk that the committee sees this as close to the source's neighbourhood.",
+        "I observed that the equality version s(nk) = s(k) is trivial via k = 1, and that 'always opposite parity' is impossible via k = 10^N + 1. That leaves the parity-preservation question as the nontrivial one.",
+        "I noted that in odd bases every odd n preserves parity, because s_b(k) ≡ k (mod 2) when b − 1 is even.",
+        "I planned experiments to check whether tiny witnesses always suffice, which would make the problem too cheap, and to look at other bases and moduli.",
+        "Experiment 0: for n ≤ 3000 the only n with no parity witness k ≤ 10^5 are 1, 10, 100, 1000. Minimal witnesses are usually tiny but irregular: n=111 needs k=91, n=2021 needs k=24. So no fixed finite witness set works and a construction is needed.",
+        "Experiment 1: in odd bases every odd n preserves digit-sum parity, since s_b(k) ≡ k (mod 2) when b−1 is even. In even bases only the powers of b survive. The statement is genuinely tied to b−1 being odd.",
+        "Experiment 2: for moduli q from 2 to 12 in base 10, the survivors are the powers of 10 except when q = 3 or 9. There the survivors are exactly n ≡ 1 (mod q). This suggested the natural full statement over pairs (n,q). The proof explains it: the construction changes s(nk) − s(k) by exactly 9, so the only obstruction is q | 9.",
+        "Experiment 3: 337 values m ≤ 3000 survive the candidate witnesses k = 1, 2, 5. So the cheap small-witness routes do not give a proof.",
+        "Final construction: k = 10^N x + y, with y chosen so that my has top block t, a prescribed digit below m. This splits g(k) = s(mk) − s(k) into g(x) + g(y) plus a single-carry term. Choosing mx modulo 100 (09, 08 or 75 according to gcd(m,10)) makes that carry term exactly −9. Hand-checked on m=111 (x=19, y=10, k=19010) and m=4 (k=25).",
+        "The Möbius/minor card was not used; the problem rests on the carry-toggle card plus a linear-congruence construction."
+      ],
+      "plan": {
+        "experiments": [
+          {
+            "code": "def s(x):\n    t=0\n    while x:\n        t+=x%10; x//=10\n    return t\nfrom collections import Counter\nnone=[];wit={}\nfor n in range(1,3001):\n    w=None\n    for k in range(1,100001):\n        if (s(n*k)-s(k))&1: w=k;break\n    if w is None: none.append(n)\n    else: wit[n]=w\nprint('no witness <=1e5:',none)\nc=Counter(wit.values())\nprint('min-witness distribution (top):',sorted(c.items(),key=lambda x:-x[1])[:15])\nworst=sorted(wit.items(),key=lambda x:-x[1])[:15]\nprint('largest minimal witnesses:',worst)\nprint('n with witness >20:',[n for n,w in wit.items() if w>20][:40])",
+            "purpose": "For each n ≤ 3000, find the minimal k with s(nk) ≢ s(k) (mod 2). List the n with no witness up to the bound, and show the distribution of minimal witnesses and the worst cases. This tells us whether tiny k always suffice."
+          },
+          {
+            "code": "def sb(x,b):\n    t=0\n    while x:\n        t+=x%b; x//=b\n    return t\nfor b in range(2,13):\n    surv=[]\n    for n in range(1,301):\n        ok=True\n        for k in range(1,5001):\n            if (sb(n*k,b)-sb(k,b))&1: ok=False;break\n        if ok: surv.append(n)\n    print('base',b,'survivors:',surv[:20],'count',len(surv))",
+            "purpose": "Same parity question in other bases b from 2 to 12, for n ≤ 300 and k ≤ 5000. Confirm that odd bases admit all odd n and see which n survive in even bases."
+          },
+          {
+            "code": "def s(x):\n    t=0\n    while x:\n        t+=x%10; x//=10\n    return t\nfor q in range(2,13):\n    surv=[]\n    for n in range(1,301):\n        if all((s(n*k)-s(k))%q==0 for k in range(1,5001)): surv.append(n)\n    print('q',q,'survivors:',surv[:25],'count',len(surv))",
+            "purpose": "Other moduli q in base 10: which n ≤ 300 satisfy s(nk) ≡ s(k) (mod q) for all k ≤ 5000? Check whether mod 2 is the only interesting modulus besides the trivial mod 3 and mod 9 behaviour."
+          },
+          {
+            "code": "def s(x):\n    t=0\n    while x:\n        t+=x%10; x//=10\n    return t\nbad=[]\nfor m in range(2,3001):\n    if m%10==0: continue\n    if (s(m)-1)&1: continue  # k=1 already works\n    if (s(2*m)-2)&1: continue\n    if (s(5*m)-5)&1: continue\n    found=None\n    for k in range(1,1000):\n        if (s(m*k)-s(k))&1: found=k;break\n    bad.append((m,found))\nprint('m surviving k=1,2,5 (count):',len(bad))\nprint(bad[:40])",
+            "purpose": "Test the candidate witness families for n = 10^a·m with m > 1 and 10 ∤ m. Check how often k = 2, k = 5, k = 10^j − 1 type values, or k = 10^N + r with one engineered carry give a mismatch. This points toward a uniform proof."
+          }
+        ],
+        "notes": [
+          "I chose the carry-toggle card (k-41f6fe2b89) as the main idea. I could not find a natural genuine combination with the Möbius/Mertens minor card, so the second idea is instead an exact-multiple construction (10^j − 1 multiples, completing 2^a·5^b to a power of 10).",
+          "I moved away from the source's monic polynomials of degree ≥ 2 to multiplication maps k ↦ nk and asked for a full classification. The source excluded the linear case and never asked a classification over n. There is still some risk that the committee sees this as close to the source's neighbourhood.",
+          "I observed that the equality version s(nk) = s(k) is trivial via k = 1, and that 'always opposite parity' is impossible via k = 10^N + 1. That leaves the parity-preservation question as the nontrivial one.",
+          "I noted that in odd bases every odd n preserves parity, because s_b(k) ≡ k (mod 2) when b − 1 is even.",
+          "I planned experiments to check whether tiny witnesses always suffice, which would make the problem too cheap, and to look at other bases and moduli."
+        ],
+        "question": "For which positive integers n is the parity of the decimal digit sum preserved under multiplication by n, that is, s(nk) ≡ s(k) (mod 2) for every positive integer k? The conjectured answer is exactly the powers of 10. The proof would combine two ideas. First, the carry lemma s(A+B) = s(A) + s(B) − 9·(#carries); since 9 is odd, each carry flips parity. Second, a construction that fixes nk exactly, for instance a multiple of the form 10^j − 1, or a factor 2^a·5^b completed to a power of 10, together with sliding a block by one decimal place so that exactly one carry is toggled.",
+        "tempting_claim": "Only powers of 10 preserve digit-sum parity, and a small universal witness such as k ≤ 20 or k ∈ {2, 5, 11, ...} always exists. If tiny k always suffice, the problem is regional-level brute force. If the minimal witnesses are large or irregular, a genuine construction is needed.",
+        "why_worth_answering": "The equality version s(nk) = s(k) dies at k = 1. The parity version survives k = 1 and many small k, because it only needs s(n) odd, an even number of digits ≥ 5 in n, and similar conditions. So the solver has to produce a witness k for every n that is not a power of 10. The second idea is what makes the first usable: once nk has a known digit pattern, a single shifted block creates a controlled carry. There is also a clean contrast to probe. In odd bases b − 1 is even and s_b(k) ≡ k (mod 2), so every odd n would work. That shows the statement really depends on the base."
+      },
+      "plan_request": "rq-16f37225f35f4c660148",
+      "proposal": {
+        "abandon_reason": "",
+        "alternative_solution": "",
+        "answer": "If $q=3$ or $q=9$: exactly the $n$ with $n\\equiv 1\\pmod q$. For every other $q\\ge2$: exactly the powers of ten $n=10^a$ ($a\\ge 0$).",
+        "changed": "The source fixes a monic polynomial of degree ≥2 and asks only about parity. Here the map is $k\\mapsto nk$ (a case the source excludes), the task is a full classification over $n$ and every modulus $q$, and the single carry is created by a congruence choice of the multiple rather than by sliding one block. The exceptional moduli $3,9$ appear naturally.",
+        "decision": "propose",
+        "decisive_observation": "Concatenating blocks, $k=10^Nx+y$, makes $s(mk)-s(k)$ additive over the blocks, except for the overlap of $mx$ with the top part $t<m$ of $my$. Choosing $mx$ modulo $100$ makes that overlap produce exactly one carry, so the defect is exactly $9$, and only $q\\mid 9$ can absorb it.",
+        "experiments": [],
+        "extremal_example": "n=111 has minimal parity witness k=91; the construction gives k=19010",
+        "failed_conjectures": [
+          {
+            "claim": "A small universal witness k ≤ 20 always exists when n is not a power of 10",
+            "counterexample": "(111, 91), (2021, 24), (2102, 24), (1981, 21): minimal witnesses exceed 20",
+            "evidence_verified": true,
+            "experiment_index": 0,
+            "refuted_by": "experiment"
+          },
+          {
+            "claim": "One of k = 1, 2, 5 is always a parity witness for m > 1 with 10 ∤ m",
+            "counterexample": "m surviving k=1,2,5 (count): 337, e.g. (14, 3), (67, 11), (111, 91)",
+            "evidence_verified": true,
+            "experiment_index": 3,
+            "refuted_by": "experiment"
+          }
+        ],
+        "formal": {
+          "check_script": "import json\ndef s(x):\n    return sum(map(int,str(x)))\ndef ispow10(n):\n    t=str(n); return t[0]=='1' and set(t[1:])<={'0'}\nce=None;cases=0\nfor q in range(2,16):\n    for n in range(1,301):\n        claim=(n%q==1) if q in (3,9) else ispow10(n)\n        cases+=1\n        if claim:\n            for k in range(1,2001):\n                if (s(n*k)-s(k))%q:\n                    ce='q=%d n=%d claimed good but k=%d fails'%(q,n,k);break\n        else:\n            ok=any((s(n*k)-s(k))%q for k in range(1,50001))\n            if not ok: ce='q=%d n=%d claimed bad but no witness k<=50000'%(q,n)\n        if ce: break\n    if ce: break\nprint(json.dumps({'counterexample':ce,'cases_checked':cases,'exhaustive':False}))",
+          "claim_type": "none",
+          "domain": "none",
+          "lhs": "",
+          "relation": "none",
+          "rhs": "",
+          "variables": ""
+        },
+        "idea_family": "digit-sum carries under multiplication",
+        "ingredients": [
+          {
+            "enabling_line": "Lemma: $s(k)=s(x)+s(y)$ and $s(mk)=s(mx+t)+s(r)$",
+            "name": "shift/concatenation invariance of digit sums",
+            "role": "Reduces $n=10^am$ to $m$, and splits $s(k)$ and $s(mk)$ over non-overlapping digit blocks",
+            "source_card": "k-41f6fe2b89"
+          },
+          {
+            "enabling_line": "Choice of $x,t$: $mx\\equiv 09,08,75 \\pmod{100}$ with $t=1,2,5$",
+            "name": "engineered single carry (defect exactly 9)",
+            "role": "Forces $g(k)=g(x)+g(y)-9$, so some value is not divisible by $q$ unless $q\\mid9$",
+            "source_card": "k-41f6fe2b89"
+          },
+          {
+            "enabling_line": "Lemma: the interval $[t10^N,(t+1)10^N)$ contains a multiple of $m$",
+            "name": "prescribed top block via a multiple in an interval",
+            "role": "Realises any $t<m$ as the top block of $my$ while keeping $y<10^N$",
+            "source_card": ""
+          },
+          {
+            "enabling_line": "cases (i)–(iii)",
+            "name": "solvability of the linear congruence $mx\\equiv c \\pmod{100}$",
+            "role": "Produces a multiple of $m$ with a prescribed last-two-digit pattern in each of the three cases for $\\gcd(m,10)$",
+            "source_card": ""
+          }
+        ],
+        "inherited": "From the carry-toggle card: a carry costs exactly 9 in digit sum, and blocks are separated by powers of 10 so that exactly one carry is created.",
+        "interaction": "The block construction of the Lemma reduces the defect $g(k)-g(x)-g(y)$ to the single addition $mx+t$ with $t<m$. Only then can the residue choice of $mx$ modulo $100$ control the carries completely. Without the Lemma, the carries in $mk$ are uncontrolled.",
+        "notes": [
+          "Experiment 0: for n ≤ 3000 the only n with no parity witness k ≤ 10^5 are 1, 10, 100, 1000. Minimal witnesses are usually tiny but irregular: n=111 needs k=91, n=2021 needs k=24. So no fixed finite witness set works and a construction is needed.",
+          "Experiment 1: in odd bases every odd n preserves digit-sum parity, since s_b(k) ≡ k (mod 2) when b−1 is even. In even bases only the powers of b survive. The statement is genuinely tied to b−1 being odd.",
+          "Experiment 2: for moduli q from 2 to 12 in base 10, the survivors are the powers of 10 except when q = 3 or 9. There the survivors are exactly n ≡ 1 (mod q). This suggested the natural full statement over pairs (n,q). The proof explains it: the construction changes s(nk) − s(k) by exactly 9, so the only obstruction is q | 9.",
+          "Experiment 3: 337 values m ≤ 3000 survive the candidate witnesses k = 1, 2, 5. So the cheap small-witness routes do not give a proof.",
+          "Final construction: k = 10^N x + y, with y chosen so that my has top block t, a prescribed digit below m. This splits g(k) = s(mk) − s(k) into g(x) + g(y) plus a single-carry term. Choosing mx modulo 100 (09, 08 or 75 according to gcd(m,10)) makes that carry term exactly −9. Hand-checked on m=111 (x=19, y=10, k=19010) and m=4 (k=25).",
+          "The Möbius/minor card was not used; the problem rests on the carry-toggle card plus a linear-congruence construction."
+        ],
+        "proof_pattern": "block concatenation lemma then single engineered carry",
+        "self_assessed_band": "national-easy",
+        "solution": "Write $g_m(z)=s(mz)-s(z)$.\n\n**Case $q\\in\\{3,9\\}$.** We have $s(z)\\equiv z\\pmod 9$, hence also modulo $3$. So $s(nk)-s(k)\\equiv (n-1)k\\pmod q$.\n- If $n\\equiv1\\pmod q$, this is $0$ for every $k$, so the condition holds.\n- Conversely, $k=1$ forces $q\\mid s(n)-1$, so $n\\equiv1\\pmod q$.\n\n**Case $q\\nmid 9$.** If $n=10^a$, then $s(nk)=s(k)$, so $n$ works. Now suppose $n$ is not a power of $10$. Write $n=10^a m$ with $10\\nmid m$; then $m\\ge2$. Since $s(nk)=s(mk)$, it suffices to find $k$ with $q\\nmid g_m(k)$.\n\nIf $m=2$, take $k=1$: $g_2(1)=2-1=1$. If $m=5$, take $k=2$: $g_5(2)=1-2=-1$. Neither is divisible by $q\\ge2$. From now on $m\\notin\\{2,5\\}$.\n\n*Lemma.* Let $x\\ge1$ and $1\\le t\\le m-1$. Then there exist positive integers $y,k$ with\n$$g_m(k)=g_m(x)+g_m(y)+\\big(s(mx+t)-s(mx)-s(t)\\big).$$\n\n*Proof.* Choose $N$ with $10^N\\ge m$. The interval $[t\\cdot10^N,(t+1)10^N)$ has length $10^N\\ge m$, so it contains a multiple $my$ of $m$, and $y\\ge1$. Then $y<(t+1)10^N/m\\le 10^N$.\n\nWrite $my=t\\cdot10^N+r$ with $0\\le r<10^N$; then $s(my)=s(t)+s(r)$. Put $k=10^Nx+y$.\n- Since $y<10^N$, the digits of $y$ do not overlap those of $10^N x$, so $s(k)=s(x)+s(y)$.\n- Also $mk=10^N(mx+t)+r$ with $r<10^N$, so $s(mk)=s(mx+t)+s(r)$.\n\nSubtracting gives $g_m(k)=g_m(x)+g_m(y)+s(mx+t)-s(mx)-s(t)$. $\\square$\n\n*Choice of $x,t$.* We make $s(mx+t)-s(mx)-s(t)=-9$. Recall that $mx\\equiv c\\pmod{100}$ is solvable in $x$ whenever $\\gcd(m,100)\\mid c$, and $x$ can be taken positive.\n- (i) $\\gcd(m,10)=1$. Take $mx\\equiv 9\\pmod{100}$ and $t=1\\le m-1$. With $mx=100Q+9$ we get $mx+1=100Q+10$, so the bracket is $(s(Q)+1)-(s(Q)+9)-1=-9$.\n- (ii) $2\\mid m$, $5\\nmid m$. Then $\\gcd(m,100)\\in\\{2,4\\}$ divides $8$. Take $mx=100Q+8$ and $t=2$; note $t\\le m-1$ because $m\\ge4$. Then $mx+2=100Q+10$, and the bracket is $(s(Q)+1)-(s(Q)+8)-2=-9$.\n- (iii) $5\\mid m$, $m$ odd. Then $\\gcd(m,100)\\in\\{5,25\\}$ divides $75$. Take $mx=100Q+75$ and $t=5$; note $t\\le m-1$ because $m\\ge15$. Then $mx+5=100Q+80$, and the bracket is $(s(Q)+8)-(s(Q)+12)-5=-9$.\n\nThe Lemma now gives $g_m(k)=g_m(x)+g_m(y)-9$. If $q$ divided all three of $g_m(x),g_m(y),g_m(k)$, it would divide $9$, which it does not. So one of $x,y,k$ is a $k$ violating the condition, and $n$ fails.\n\nCombining the two cases: for $q\\in\\{3,9\\}$ the answer is $n\\equiv1\\pmod q$. For all other $q$ it is exactly the powers of $10$, which do satisfy the condition.",
+        "statement": "For a positive integer $z$ let $s(z)$ denote the sum of its decimal digits. Let $q\\ge 2$ be an integer. Determine all positive integers $n$ such that\n$$q \\mid s(nk)-s(k)\\qquad\\text{for every positive integer }k.$$",
+        "statement_form": "classify all n for each modulus q"
+      },
+      "round": 1
+    },
+    "originality": {
+      "neighbors_with_text": [
+        "p-625dd2a90be4",
+        "p-f290064a3b55",
+        "p-47a3430858fc",
+        "p-b4b74ecfecd0",
+        "p-8a252a32aaaa",
+        "p-0a50a89a7093",
+        "p-0f678bdbf272"
+      ],
+      "report": {
+        "comparisons": [
+          {
+            "independent_step": "Everything: the digit-sum carry construction has no counterpart.",
+            "neighbor_id": "p-625dd2a90be4",
+            "relation": "unrelated",
+            "translatable": false,
+            "what_differs": "A combinatorial game about fixed points of a permutation built move by move. It has no digit sums, carries or divisibility."
+          },
+          {
+            "independent_step": "Everything.",
+            "neighbor_id": "p-f290064a3b55",
+            "relation": "unrelated",
+            "translatable": false,
+            "what_differs": "Real analysis of how a line meets the curve ln(1+x^2). The only link is the 'determine all' phrasing."
+          },
+          {
+            "independent_step": "Everything.",
+            "neighbor_id": "p-47a3430858fc",
+            "relation": "unrelated",
+            "translatable": false,
+            "what_differs": "Finite sets of vectors closed under the cross product. This is geometry and linear algebra, not number theory."
+          },
+          {
+            "independent_step": "Everything.",
+            "neighbor_id": "p-b4b74ecfecd0",
+            "relation": "unrelated",
+            "translatable": false,
+            "what_differs": "Second derivative of a product of cosines at 0. A calculus computation."
+          },
+          {
+            "independent_step": "Everything.",
+            "neighbor_id": "p-8a252a32aaaa",
+            "relation": "unrelated",
+            "translatable": false,
+            "what_differs": "A differential-inequality extremal problem."
+          },
+          {
+            "independent_step": "Everything.",
+            "neighbor_id": "p-0a50a89a7093",
+            "relation": "unrelated",
+            "translatable": false,
+            "what_differs": "Determinant of a matrix counting representations ai+bj=n, done by row reduction or Cauchy–Binet with Möbius inversion. The new problem is not this problem again, nor a special case, generalisation or re-parametrisation of it. They share neither a statement nor a technique."
+          },
+          {
+            "independent_step": "Three steps must be found independently. First, the Lemma: pick y so that my starts with a prescribed t<m and fits under 10^N, then set k=10^N x+y, giving g_m(k)=g_m(x)+g_m(y)+(overlap defect). Second, choose mx mod 100 in three cases according to gcd(m,10) so the defect is exactly -9. Third, the 'one of x, y, k must fail' argument. The q∈{3,9} classification via s(z)≡z mod 9 and the reduction to 10∤m are routine.",
+            "neighbor_id": "p-0f678bdbf272",
+            "relation": "shares_technique",
+            "translatable": false,
+            "what_differs": "ISL 2022 A7 asks about parity (q=2) of s(k) versus s(P(k)) for a monic polynomial of degree at least 2 with positive coefficients. The new problem replaces the polynomial with a fixed multiplier n, replaces parity with an arbitrary modulus q, and asks for a full classification. The decisive idea is the same: concatenated blocks make digit sums additive, and an engineered single carry costs exactly 9. In A7 the carry comes from a leading digit 9 meeting a block ending in 01. Here it must come from the overlap of mx with the top part t of my. So the new problem is neither A7 again nor a special case; it is a variant built on A7's mechanism. A7's proof does not translate directly: it relies on the polynomial's two top terms and on comparing P(10^α X) with P(10^{α-1} X), and it cannot be specialised to degree 1."
+          }
+        ],
+        "confidence": 0.75,
+        "recalled_relatives": [
+          {
+            "confidence": 0.9,
+            "name": "IMO Shortlist 2022 A7 (parity of s(k) and s(P(k)))",
+            "relation": "Same core mechanism: block concatenation plus a single engineered carry giving a defect of 9. This is the source of the idea card.",
+            "translatable": false
+          },
+          {
+            "confidence": 0.4,
+            "name": "Folklore exercise: find all n with s(nk)=s(k) for all k (answer: powers of 10)",
+            "relation": "The equality version. It is weaker because it only needs a single counterexample k, not control modulo q.",
+            "translatable": false
+          }
+        ],
+        "same_discovery": false,
+        "sibling_of_output": "",
+        "summary": "Five of the six neighbours are unrelated, including Putnam 2023 B6, which the card also lists as a source but which shares nothing with the new problem. The only real relative is ISL 2022 A7, the idea-card source. The new problem keeps A7's decisive observation: concatenated blocks are additive in digit sum, and exactly one forced carry produces a defect of 9, so only q|9 can absorb it. It moves this from a polynomial with parity to a linear multiplier with a general modulus and a full classification. A7's proof does not translate literally. The overlap construction (choosing y so that my has top part t, then fixing mx mod 100 in three cases) and the three-term argument that one of x, y, k fails must be found anew. The key insight is nonetheless the same, so this is a close match rather than an original problem.",
+        "verdict": "close_match"
+      },
+      "request": "rq-a992244b65473646ee96"
+    },
+    "static": {
+      "assessment": {
+        "counterexamples": [],
+        "difficulty_caps": [],
+        "notes": []
+      },
+      "earlier_duplicates": [],
+      "neighbors": [
+        {
+          "fixture": false,
+          "kind": "corpus",
+          "name": "Putnam 2023 A6",
+          "neighbor_id": "p-625dd2a90be4",
+          "proof_score": 0.0868,
+          "score": 0.4086,
+          "statement": {
+            "enough_math": true,
+            "math_loose": 0.4086,
+            "math_strict": 0.4086,
+            "prose": 0.0465,
+            "score": 0.4086
+          },
+          "text_available": true,
+          "urls": [
+            "https://kskedlaya.org/putnam-archive/2023.tex"
+          ]
+        },
+        {
+          "fixture": false,
+          "kind": "corpus",
+          "name": "Putnam 2022 A1",
+          "neighbor_id": "p-f290064a3b55",
+          "proof_score": 0.1591,
+          "score": 0.3099,
+          "statement": {
+            "enough_math": true,
+            "math_loose": 0.3099,
+            "math_strict": 0.3099,
+            "prose": 0.0,
+            "score": 0.3099
+          },
+          "text_available": true,
+          "urls": [
+            "https://kskedlaya.org/putnam-archive/2022.tex"
+          ]
+        },
+        {
+          "fixture": false,
+          "kind": "corpus",
+          "name": "Putnam 2022 B2",
+          "neighbor_id": "p-47a3430858fc",
+          "proof_score": 0.0909,
+          "score": 0.3,
+          "statement": {
+            "enough_math": true,
+            "math_loose": 0.325,
+            "math_strict": 0.3,
+            "prose": 0.1212,
+            "score": 0.3
+          },
+          "text_available": true,
+          "urls": [
+            "https://kskedlaya.org/putnam-archive/2022.tex"
+          ]
+        },
+        {
+          "fixture": false,
+          "kind": "corpus",
+          "name": "Putnam 2023 A1",
+          "neighbor_id": "p-b4b74ecfecd0",
+          "proof_score": 0.0478,
+          "score": 0.2941,
+          "statement": {
+            "enough_math": true,
+            "math_loose": 0.1628,
+            "math_strict": 0.186,
+            "prose": 0.2941,
+            "score": 0.2941
+          },
+          "text_available": true,
+          "urls": [
+            "https://kskedlaya.org/putnam-archive/2023.tex"
+          ]
+        },
+        {
+          "fixture": false,
+          "kind": "corpus",
+          "name": "Putnam 2023 A3",
+          "neighbor_id": "p-8a252a32aaaa",
+          "proof_score": 0.0701,
+          "score": 0.283,
+          "statement": {
+            "enough_math": true,
+            "math_loose": 0.3208,
+            "math_strict": 0.283,
+            "prose": 0.0625,
+            "score": 0.283
+          },
+          "text_available": true,
+          "urls": [
+            "https://kskedlaya.org/putnam-archive/2023.tex"
+          ]
+        },
+        {
+          "fixture": false,
+          "kind": "corpus",
+          "name": "Putnam 2023 B6",
+          "neighbor_id": "p-0a50a89a7093",
+          "proof_score": 0.0737,
+          "score": 0.2092,
+          "seed_source": true,
+          "statement": {
+            "enough_math": true,
+            "math_loose": 0.1961,
+            "math_strict": 0.2092,
+            "prose": 0.1163,
+            "score": 0.2092
+          },
+          "text_available": true,
+          "urls": [
+            "https://kskedlaya.org/putnam-archive/2023.tex"
+          ]
+        },
+        {
+          "fixture": false,
+          "kind": "corpus",
+          "name": "IMO Shortlist 2022 A7",
+          "neighbor_id": "p-0f678bdbf272",
+          "proof_score": 0.0288,
+          "score": 0.102,
+          "seed_source": true,
+          "statement": {
+            "enough_math": false,
+            "math_loose": 0.0,
+            "math_strict": 0.0,
+            "prose": 0.102,
+            "score": 0.102
+          },
+          "text_available": true,
+          "urls": [
+            "https://www.imo-official.org/problems/IMO2022SL.pdf"
+          ]
+        }
+      ],
+      "proof_fp": {
+        "math": [
+          [
+            "v1",
+            "_",
+            "v2",
+            "v3",
+            "=",
+            "v4",
+            "(",
+            "v2",
+            "v3",
+            ")",
+            "-",
+            "v4",
+            "v3"
+          ],
+          [
+            "v5",
+            "\\in",
+            "\\{",
+            "3",
+            ",",
+            "9",
+            "\\}"
+          ],
+          [
+            "v4",
+            "v3",
+            "\\equiv",
+            "v3",
+            "\\pmod",
+            "9"
+          ],
+          [
+            "3"
+          ],
+          [
+            "v4",
+            "(",
+            "v6",
+            "v7",
+            ")",
+            "-",
+            "v4",
+            "v7",
+            "\\equiv",
+            "(",
+            "v6",
+            "-",
+            "1",
+            ")",
+            "v7",
+            "\\pmod",
+            "v5"
+          ],
+          [
+            "v6",
+            "\\equiv",
+            "1",
+            "\\pmod",
+            "v5"
+          ],
+          [
+            "0"
+          ],
+          [
+            "v7"
+          ],
+          [
+            "v7",
+            "=",
+            "1"
+          ],
+          [
+            "v5",
+            "|",
+            "v4",
+            "v6",
+            "-",
+            "1"
+          ],
+          [
+            "v6",
+            "\\equiv",
+            "1",
+            "\\pmod",
+            "v5"
+          ],
+          [
+            "v5",
+            "\\nmid",
+            "9"
+          ],
+          [
+            "v6",
+            "=",
+            "#",
+            "^",
+            "v8"
+          ],
+          [
+            "v4",
+            "(",
+            "v6",
+            "v7",
+            ")",
+            "=",
+            "v4",
+            "v7"
+          ],
+          [
+            "v6"
+          ],
+          [
+            "v6"
+          ],
+          [
+            "#"
+          ],
+          [
+            "v6",
+            "=",
+            "#",
+            "^",
+            "v8",
+            "v2"
+          ],
+          [
+            "#",
+            "\\nmid",
+            "v2"
+          ],
+          [
+            "v2",
+            "\\ge",
+            "2"
+          ],
+          [
+            "v4",
+            "(",
+            "v6",
+            "v7",
+            ")",
+            "=",
+            "v4",
+            "(",
+            "v2",
+            "v7",
+            ")"
+          ],
+          [
+            "v7"
+          ],
+          [
+            "v5",
+            "\\nmid",
+            "v1",
+            "_",
+            "v2",
+            "v7"
+          ],
+          [
+            "v2",
+            "=",
+            "2"
+          ],
+          [
+            "v7",
+            "=",
+            "1"
+          ],
+          [
+            "v1",
+            "_",
+            "2",
+            "1",
+            "=",
+            "2",
+            "-",
+            "1",
+            "=",
+            "1"
+          ],
+          [
+            "v2",
+            "=",
+            "5"
+          ],
+          [
+            "v7",
+            "=",
+            "2"
+          ],
+          [
+            "v1",
+            "_",
+            "5",
+            "2",
+            "=",
+            "1",
+            "-",
+            "2",
+            "=",
+            "-",
+            "1"
+          ],
+          [
+            "v5",
+            "\\ge",
+            "2"
+          ],
+          [
+            "v2",
+            "\\notin",
+            "\\{",
+            "2",
+            ",",
+            "5",
+            "\\}"
+          ],
+          [
+            "v9",
+            "\\ge",
+            "1"
+          ],
+          [
+            "1",
+            "\\le",
+            "v10",
+            "\\le",
+            "v2",
+            "-",
+            "1"
+          ],
+          [
+            "v11",
+            ",",
+            "v7"
+          ],
+          [
+            "v1",
+            "_",
+            "v2",
+            "v7",
+            "=",
+            "v1",
+            "_",
+            "v2",
+            "v9",
+            "+",
+            "v1",
+            "_",
+            "v2",
+            "v11",
+            "+",
+            "(",
+            "v4",
+            "(",
+            "v2",
+            "v9",
+            "+",
+            "v10",
+            ")",
+            "-",
+            "v4",
+            "(",
+            "v2",
+            "v9",
+            ")",
+            "-",
+            "v4",
+            "v10",
+            ")",
+            "."
+          ],
+          [
+            "v12"
+          ],
+          [
+            "#",
+            "^",
+            "v12",
+            "\\ge",
+            "v2"
+          ],
+          [
+            "[",
+            "v10",
+            "*",
+            "#",
+            "^",
+            "v12",
+            ",",
+            "(",
+            "v10",
+            "+",
+            "1",
+            ")",
+            "#",
+            "^",
+            "v12",
+            ")"
+          ],
+          [
+            "#",
+            "^",
+            "v12",
+            "\\ge",
+            "v2"
+          ],
+          [
+            "v2",
+            "v11"
+          ],
+          [
+            "v2"
+          ],
+          [
+            "v11",
+            "\\ge",
+            "1"
+          ],
+          [
+            "v11",
+            "<",
+            "(",
+            "v10",
+            "+",
+            "1",
+            ")",
+            "#",
+            "^",
+            "v12",
+            "/",
+            "v2",
+            "\\le",
+            "#",
+            "^",
+            "v12"
+          ],
+          [
+            "v2",
+            "v11",
+            "=",
+            "v10",
+            "*",
+            "#",
+            "^",
+            "v12",
+            "+",
+            "v13"
+          ],
+          [
+            "0",
+            "\\le",
+            "v13",
+            "<",
+            "#",
+            "^",
+            "v12"
+          ],
+          [
+            "v4",
+            "(",
+            "v2",
+            "v11",
+            ")",
+            "=",
+            "v4",
+            "v10",
+            "+",
+            "v4",
+            "v13"
+          ],
+          [
+            "v7",
+            "=",
+            "#",
+            "^",
+            "v12",
+            "v9",
+            "+",
+            "v11"
+          ],
+          [
+            "v11",
+            "<",
+            "#",
+            "^",
+            "v12"
+          ],
+          [
+            "v11"
+          ],
+          [
+            "#",
+            "^",
+            "v12",
+            "v9"
+          ],
+          [
+            "v4",
+            "v7",
+            "=",
+            "v4",
+            "v9",
+            "+",
+            "v4",
+            "v11"
+          ],
+          [
+            "v2",
+            "v7",
+            "=",
+            "#",
+            "^",
+            "v12",
+            "(",
+            "v2",
+            "v9",
+            "+",
+            "v10",
+            ")",
+            "+",
+            "v13"
+          ],
+          [
+            "v13",
+            "<",
+            "#",
+            "^",
+            "v12"
+          ],
+          [
+            "v4",
+            "(",
+            "v2",
+            "v7",
+            ")",
+            "=",
+            "v4",
+            "(",
+            "v2",
+            "v9",
+            "+",
+            "v10",
+            ")",
+            "+",
+            "v4",
+            "v13"
+          ],
+          [
+            "v1",
+            "_",
+            "v2",
+            "v7",
+            "=",
+            "v1",
+            "_",
+            "v2",
+            "v9",
+            "+",
+            "v1",
+            "_",
+            "v2",
+            "v11",
+            "+",
+            "v4",
+            "(",
+            "v2",
+            "v9",
+            "+",
+            "v10",
+            ")",
+            "-",
+            "v4",
+            "(",
+            "v2",
+            "v9",
+            ")",
+            "-",
+            "v4",
+            "v10"
+          ],
+          [
+            "\\square"
+          ],
+          [
+            "v9",
+            ",",
+            "v10"
+          ],
+          [
+            "v4",
+            "(",
+            "v2",
+            "v9",
+            "+",
+            "v10",
+            ")",
+            "-",
+            "v4",
+            "(",
+            "v2",
+            "v9",
+            ")",
+            "-",
+            "v4",
+            "v10",
+            "=",
+            "-",
+            "9"
+          ],
+          [
+            "v2",
+            "v9",
+            "\\equiv",
+            "v14",
+            "\\pmod",
+            "#"
+          ],
+          [
+            "v9"
+          ],
+          [
+            "\\gcd",
+            "(",
+            "v2",
+            ",",
+            "#",
+            ")",
+            "|",
+            "v14"
+          ],
+          [
+            "v9"
+          ],
+          [
+            "\\gcd",
+            "(",
+            "v2",
+            ",",
+            "#",
+            ")",
+            "=",
+            "1"
+          ],
+          [
+            "v2",
+            "v9",
+            "\\equiv",
+            "9",
+            "\\pmod",
+            "#"
+          ],
+          [
+            "v10",
+            "=",
+            "1",
+            "\\le",
+            "v2",
+            "-",
+            "1"
+          ],
+          [
+            "v2",
+            "v9",
+            "=",
+            "#",
+            "v15",
+            "+",
+            "9"
+          ],
+          [
+            "v2",
+            "v9",
+            "+",
+            "1",
+            "=",
+            "#",
+            "v15",
+            "+",
+            "#"
+          ],
+          [
+            "(",
+            "v4",
+            "v15",
+            "+",
+            "1",
+            ")",
+            "-",
+            "(",
+            "v4",
+            "v15",
+            "+",
+            "9",
+            ")",
+            "-",
+            "1",
+            "=",
+            "-",
+            "9"
+          ],
+          [
+            "2",
+            "|",
+            "v2"
+          ],
+          [
+            "5",
+            "\\nmid",
+            "v2"
+          ],
+          [
+            "\\gcd",
+            "(",
+            "v2",
+            ",",
+            "#",
+            ")",
+            "\\in",
+            "\\{",
+            "2",
+            ",",
+            "4",
+            "\\}"
+          ],
+          [
+            "8"
+          ],
+          [
+            "v2",
+            "v9",
+            "=",
+            "#",
+            "v15",
+            "+",
+            "8"
+          ],
+          [
+            "v10",
+            "=",
+            "2"
+          ],
+          [
+            "v10",
+            "\\le",
+            "v2",
+            "-",
+            "1"
+          ],
+          [
+            "v2",
+            "\\ge",
+            "4"
+          ],
+          [
+            "v2",
+            "v9",
+            "+",
+            "2",
+            "=",
+            "#",
+            "v15",
+            "+",
+            "#"
+          ],
+          [
+            "(",
+            "v4",
+            "v15",
+            "+",
+            "1",
+            ")",
+            "-",
+            "(",
+            "v4",
+            "v15",
+            "+",
+            "8",
+            ")",
+            "-",
+            "2",
+            "=",
+            "-",
+            "9"
+          ],
+          [
+            "5",
+            "|",
+            "v2"
+          ],
+          [
+            "v2"
+          ],
+          [
+            "\\gcd",
+            "(",
+            "v2",
+            ",",
+            "#",
+            ")",
+            "\\in",
+            "\\{",
+            "5",
+            ",",
+            "#",
+            "\\}"
+          ],
+          [
+            "#"
+          ],
+          [
+            "v2",
+            "v9",
+            "=",
+            "#",
+            "v15",
+            "+",
+            "#"
+          ],
+          [
+            "v10",
+            "=",
+            "5"
+          ],
+          [
+            "v10",
+            "\\le",
+            "v2",
+            "-",
+            "1"
+          ],
+          [
+            "v2",
+            "\\ge",
+            "#"
+          ],
+          [
+            "v2",
+            "v9",
+            "+",
+            "5",
+            "=",
+            "#",
+            "v15",
+            "+",
+            "#"
+          ],
+          [
+            "(",
+            "v4",
+            "v15",
+            "+",
+            "8",
+            ")",
+            "-",
+            "(",
+            "v4",
+            "v15",
+            "+",
+            "#",
+            ")",
+            "-",
+            "5",
+            "=",
+            "-",
+            "9"
+          ],
+          [
+            "v1",
+            "_",
+            "v2",
+            "v7",
+            "=",
+            "v1",
+            "_",
+            "v2",
+            "v9",
+            "+",
+            "v1",
+            "_",
+            "v2",
+            "v11",
+            "-",
+            "9"
+          ],
+          [
+            "v5"
+          ],
+          [
+            "v1",
+            "_",
+            "v2",
+            "v9",
+            ",",
+            "v1",
+            "_",
+            "v2",
+            "v11",
+            ",",
+            "v1",
+            "_",
+            "v2",
+            "v7"
+          ],
+          [
+            "9"
+          ],
+          [
+            "v9",
+            ",",
+            "v11",
+            ",",
+            "v7"
+          ],
+          [
+            "v7"
+          ],
+          [
+            "v6"
+          ],
+          [
+            "v5",
+            "\\in",
+            "\\{",
+            "3",
+            ",",
+            "9",
+            "\\}"
+          ],
+          [
+            "v6",
+            "\\equiv",
+            "1",
+            "\\pmod",
+            "v5"
+          ],
+          [
+            "v5"
+          ],
+          [
+            "#"
+          ]
+        ],
+        "math_loose": [
+          [
+            "v1",
+            "_",
+            "v2",
+            "v3",
+            "=",
+            "v4",
+            "(",
+            "v2",
+            "v3",
+            ")",
+            "-",
+            "v4",
+            "v3"
+          ],
+          [
+            "v5",
+            "\\in",
+            "\\{",
+            "#",
+            ",",
+            "#",
+            "\\}"
+          ],
+          [
+            "v4",
+            "v3",
+            "\\equiv",
+            "v3",
+            "\\pmod",
+            "#"
+          ],
+          [
+            "#"
+          ],
+          [
+            "v4",
+            "(",
+            "v6",
+            "v7",
+            ")",
+            "-",
+            "v4",
+            "v7",
+            "\\equiv",
+            "(",
+            "v6",
+            "-",
+            "#",
+            ")",
+            "v7",
+            "\\pmod",
+            "v5"
+          ],
+          [
+            "v6",
+            "\\equiv",
+            "#",
+            "\\pmod",
+            "v5"
+          ],
+          [
+            "#"
+          ],
+          [
+            "v7"
+          ],
+          [
+            "v7",
+            "=",
+            "#"
+          ],
+          [
+            "v5",
+            "|",
+            "v4",
+            "v6",
+            "-",
+            "#"
+          ],
+          [
+            "v6",
+            "\\equiv",
+            "#",
+            "\\pmod",
+            "v5"
+          ],
+          [
+            "v5",
+            "\\nmid",
+            "#"
+          ],
+          [
+            "v6",
+            "=",
+            "#",
+            "^",
+            "v8"
+          ],
+          [
+            "v4",
+            "(",
+            "v6",
+            "v7",
+            ")",
+            "=",
+            "v4",
+            "v7"
+          ],
+          [
+            "v6"
+          ],
+          [
+            "v6"
+          ],
+          [
+            "#"
+          ],
+          [
+            "v6",
+            "=",
+            "#",
+            "^",
+            "v8",
+            "v2"
+          ],
+          [
+            "#",
+            "\\nmid",
+            "v2"
+          ],
+          [
+            "v2",
+            "\\ge",
+            "#"
+          ],
+          [
+            "v4",
+            "(",
+            "v6",
+            "v7",
+            ")",
+            "=",
+            "v4",
+            "(",
+            "v2",
+            "v7",
+            ")"
+          ],
+          [
+            "v7"
+          ],
+          [
+            "v5",
+            "\\nmid",
+            "v1",
+            "_",
+            "v2",
+            "v7"
+          ],
+          [
+            "v2",
+            "=",
+            "#"
+          ],
+          [
+            "v7",
+            "=",
+            "#"
+          ],
+          [
+            "v1",
+            "_",
+            "#",
+            "#",
+            "=",
+            "#",
+            "-",
+            "#",
+            "=",
+            "#"
+          ],
+          [
+            "v2",
+            "=",
+            "#"
+          ],
+          [
+            "v7",
+            "=",
+            "#"
+          ],
+          [
+            "v1",
+            "_",
+            "#",
+            "#",
+            "=",
+            "#",
+            "-",
+            "#",
+            "=",
+            "-",
+            "#"
+          ],
+          [
+            "v5",
+            "\\ge",
+            "#"
+          ],
+          [
+            "v2",
+            "\\notin",
+            "\\{",
+            "#",
+            ",",
+            "#",
+            "\\}"
+          ],
+          [
+            "v9",
+            "\\ge",
+            "#"
+          ],
+          [
+            "#",
+            "\\le",
+            "v10",
+            "\\le",
+            "v2",
+            "-",
+            "#"
+          ],
+          [
+            "v11",
+            ",",
+            "v7"
+          ],
+          [
+            "v1",
+            "_",
+            "v2",
+            "v7",
+            "=",
+            "v1",
+            "_",
+            "v2",
+            "v9",
+            "+",
+            "v1",
+            "_",
+            "v2",
+            "v11",
+            "+",
+            "(",
+            "v4",
+            "(",
+            "v2",
+            "v9",
+            "+",
+            "v10",
+            ")",
+            "-",
+            "v4",
+            "(",
+            "v2",
+            "v9",
+            ")",
+            "-",
+            "v4",
+            "v10",
+            ")",
+            "."
+          ],
+          [
+            "v12"
+          ],
+          [
+            "#",
+            "^",
+            "v12",
+            "\\ge",
+            "v2"
+          ],
+          [
+            "[",
+            "v10",
+            "*",
+            "#",
+            "^",
+            "v12",
+            ",",
+            "(",
+            "v10",
+            "+",
+            "#",
+            ")",
+            "#",
+            "^",
+            "v12",
+            ")"
+          ],
+          [
+            "#",
+            "^",
+            "v12",
+            "\\ge",
+            "v2"
+          ],
+          [
+            "v2",
+            "v11"
+          ],
+          [
+            "v2"
+          ],
+          [
+            "v11",
+            "\\ge",
+            "#"
+          ],
+          [
+            "v11",
+            "<",
+            "(",
+            "v10",
+            "+",
+            "#",
+            ")",
+            "#",
+            "^",
+            "v12",
+            "/",
+            "v2",
+            "\\le",
+            "#",
+            "^",
+            "v12"
+          ],
+          [
+            "v2",
+            "v11",
+            "=",
+            "v10",
+            "*",
+            "#",
+            "^",
+            "v12",
+            "+",
+            "v13"
+          ],
+          [
+            "#",
+            "\\le",
+            "v13",
+            "<",
+            "#",
+            "^",
+            "v12"
+          ],
+          [
+            "v4",
+            "(",
+            "v2",
+            "v11",
+            ")",
+            "=",
+            "v4",
+            "v10",
+            "+",
+            "v4",
+            "v13"
+          ],
+          [
+            "v7",
+            "=",
+            "#",
+            "^",
+            "v12",
+            "v9",
+            "+",
+            "v11"
+          ],
+          [
+            "v11",
+            "<",
+            "#",
+            "^",
+            "v12"
+          ],
+          [
+            "v11"
+          ],
+          [
+            "#",
+            "^",
+            "v12",
+            "v9"
+          ],
+          [
+            "v4",
+            "v7",
+            "=",
+            "v4",
+            "v9",
+            "+",
+            "v4",
+            "v11"
+          ],
+          [
+            "v2",
+            "v7",
+            "=",
+            "#",
+            "^",
+            "v12",
+            "(",
+            "v2",
+            "v9",
+            "+",
+            "v10",
+            ")",
+            "+",
+            "v13"
+          ],
+          [
+            "v13",
+            "<",
+            "#",
+            "^",
+            "v12"
+          ],
+          [
+            "v4",
+            "(",
+            "v2",
+            "v7",
+            ")",
+            "=",
+            "v4",
+            "(",
+            "v2",
+            "v9",
+            "+",
+            "v10",
+            ")",
+            "+",
+            "v4",
+            "v13"
+          ],
+          [
+            "v1",
+            "_",
+            "v2",
+            "v7",
+            "=",
+            "v1",
+            "_",
+            "v2",
+            "v9",
+            "+",
+            "v1",
+            "_",
+            "v2",
+            "v11",
+            "+",
+            "v4",
+            "(",
+            "v2",
+            "v9",
+            "+",
+            "v10",
+            ")",
+            "-",
+            "v4",
+            "(",
+            "v2",
+            "v9",
+            ")",
+            "-",
+            "v4",
+            "v10"
+          ],
+          [
+            "\\square"
+          ],
+          [
+            "v9",
+            ",",
+            "v10"
+          ],
+          [
+            "v4",
+            "(",
+            "v2",
+            "v9",
+            "+",
+            "v10",
+            ")",
+            "-",
+            "v4",
+            "(",
+            "v2",
+            "v9",
+            ")",
+            "-",
+            "v4",
+            "v10",
+            "=",
+            "-",
+            "#"
+          ],
+          [
+            "v2",
+            "v9",
+            "\\equiv",
+            "v14",
+            "\\pmod",
+            "#"
+          ],
+          [
+            "v9"
+          ],
+          [
+            "\\gcd",
+            "(",
+            "v2",
+            ",",
+            "#",
+            ")",
+            "|",
+            "v14"
+          ],
+          [
+            "v9"
+          ],
+          [
+            "\\gcd",
+            "(",
+            "v2",
+            ",",
+            "#",
+            ")",
+            "=",
+            "#"
+          ],
+          [
+            "v2",
+            "v9",
+            "\\equiv",
+            "#",
+            "\\pmod",
+            "#"
+          ],
+          [
+            "v10",
+            "=",
+            "#",
+            "\\le",
+            "v2",
+            "-",
+            "#"
+          ],
+          [
+            "v2",
+            "v9",
+            "=",
+            "#",
+            "v15",
+            "+",
+            "#"
+          ],
+          [
+            "v2",
+            "v9",
+            "+",
+            "#",
+            "=",
+            "#",
+            "v15",
+            "+",
+            "#"
+          ],
+          [
+            "(",
+            "v4",
+            "v15",
+            "+",
+            "#",
+            ")",
+            "-",
+            "(",
+            "v4",
+            "v15",
+            "+",
+            "#",
+            ")",
+            "-",
+            "#",
+            "=",
+            "-",
+            "#"
+          ],
+          [
+            "#",
+            "|",
+            "v2"
+          ],
+          [
+            "#",
+            "\\nmid",
+            "v2"
+          ],
+          [
+            "\\gcd",
+            "(",
+            "v2",
+            ",",
+            "#",
+            ")",
+            "\\in",
+            "\\{",
+            "#",
+            ",",
+            "#",
+            "\\}"
+          ],
+          [
+            "#"
+          ],
+          [
+            "v2",
+            "v9",
+            "=",
+            "#",
+            "v15",
+            "+",
+            "#"
+          ],
+          [
+            "v10",
+            "=",
+            "#"
+          ],
+          [
+            "v10",
+            "\\le",
+            "v2",
+            "-",
+            "#"
+          ],
+          [
+            "v2",
+            "\\ge",
+            "#"
+          ],
+          [
+            "v2",
+            "v9",
+            "+",
+            "#",
+            "=",
+            "#",
+            "v15",
+            "+",
+            "#"
+          ],
+          [
+            "(",
+            "v4",
+            "v15",
+            "+",
+            "#",
+            ")",
+            "-",
+            "(",
+            "v4",
+            "v15",
+            "+",
+            "#",
+            ")",
+            "-",
+            "#",
+            "=",
+            "-",
+            "#"
+          ],
+          [
+            "#",
+            "|",
+            "v2"
+          ],
+          [
+            "v2"
+          ],
+          [
+            "\\gcd",
+            "(",
+            "v2",
+            ",",
+            "#",
+            ")",
+            "\\in",
+            "\\{",
+            "#",
+            ",",
+            "#",
+            "\\}"
+          ],
+          [
+            "#"
+          ],
+          [
+            "v2",
+            "v9",
+            "=",
+            "#",
+            "v15",
+            "+",
+            "#"
+          ],
+          [
+            "v10",
+            "=",
+            "#"
+          ],
+          [
+            "v10",
+            "\\le",
+            "v2",
+            "-",
+            "#"
+          ],
+          [
+            "v2",
+            "\\ge",
+            "#"
+          ],
+          [
+            "v2",
+            "v9",
+            "+",
+            "#",
+            "=",
+            "#",
+            "v15",
+            "+",
+            "#"
+          ],
+          [
+            "(",
+            "v4",
+            "v15",
+            "+",
+            "#",
+            ")",
+            "-",
+            "(",
+            "v4",
+            "v15",
+            "+",
+            "#",
+            ")",
+            "-",
+            "#",
+            "=",
+            "-",
+            "#"
+          ],
+          [
+            "v1",
+            "_",
+            "v2",
+            "v7",
+            "=",
+            "v1",
+            "_",
+            "v2",
+            "v9",
+            "+",
+            "v1",
+            "_",
+            "v2",
+            "v11",
+            "-",
+            "#"
+          ],
+          [
+            "v5"
+          ],
+          [
+            "v1",
+            "_",
+            "v2",
+            "v9",
+            ",",
+            "v1",
+            "_",
+            "v2",
+            "v11",
+            ",",
+            "v1",
+            "_",
+            "v2",
+            "v7"
+          ],
+          [
+            "#"
+          ],
+          [
+            "v9",
+            ",",
+            "v11",
+            ",",
+            "v7"
+          ],
+          [
+            "v7"
+          ],
+          [
+            "v6"
+          ],
+          [
+            "v5",
+            "\\in",
+            "\\{",
+            "#",
+            ",",
+            "#",
+            "\\}"
+          ],
+          [
+            "v6",
+            "\\equiv",
+            "#",
+            "\\pmod",
+            "v5"
+          ],
+          [
+            "v5"
+          ],
+          [
+            "#"
+          ]
+        ],
+        "n_math_tokens": 646,
+        "n_words": 170,
+        "prose": [
+          628945349926,
+          1107483940112,
+          2309677253144,
+          4833883384182,
+          7216532794370,
+          7235421874603,
+          10069761893025,
+          11024438392704,
+          11316309830919,
+          14541877147047,
+          15061474945006,
+          15278773811385,
+          17072143867449,
+          17901116422397,
+          28837969856538,
+          29583951294328,
+          30107150592061,
+          33264082721950,
+          35498044926758,
+          40784719867648,
+          46119729105599,
+          51002155519878,
+          52672601343488,
+          56160777108061,
+          58341116330876,
+          60072385901834,
+          68708766142995,
+          70104229995174,
+          70157772637193,
+          71048251720302,
+          74014772994110,
+          74144685636215,
+          74739041260695,
+          75150669682424,
+          75869683627198,
+          77654898486752,
+          79706056317598,
+          81201121160260,
+          84057211987341,
+          87005163733427,
+          90000933643913,
+          90595549327583,
+          90905126498409,
+          92063988941341,
+          94067799055385,
+          94281581394954,
+          97627624396150,
+          100244840111890,
+          100665226809200,
+          101144775935961,
+          101403949166027,
+          102020922958195,
+          102424605191877,
+          103075964556838,
+          103790757619056,
+          104132787496453,
+          104972974660618,
+          105689721102739,
+          107123673042142,
+          113459648793896,
+          114825198705786,
+          118219681932512,
+          119407077322455,
+          122092317466588,
+          124147694413234,
+          126982859639219,
+          127039015270217,
+          128809842118377,
+          130291379611417,
+          130988256116408,
+          134625424870845,
+          135263742593875,
+          138091899377142,
+          139244349774372,
+          140292295304252,
+          142452526508490,
+          148949558406342,
+          151141982573327,
+          154148778567094,
+          158337694739016,
+          159058822618591,
+          160724504749372,
+          161363015063044,
+          162104100578830,
+          162633440751984,
+          163175071862072,
+          163427220213916,
+          163871114485150,
+          167243985348954,
+          167478500755236,
+          167962813294267,
+          168484752121052,
+          171488482427543,
+          172073777167309,
+          173656752185019,
+          174001724345028,
+          179020982999392,
+          179376147655416,
+          182680777527569,
+          185674962128565,
+          186707832880623,
+          187380378190311,
+          189138139880954,
+          190403570476215,
+          199849775752858,
+          200811090434656,
+          203280712573216,
+          204819926785100,
+          205449759353374,
+          211802855155134,
+          213645658823339,
+          213650916553272,
+          215280520205112,
+          217141844476740,
+          218727888778171,
+          219580532469262,
+          220538937372189,
+          222266345916235,
+          223840661798726,
+          226850342723324,
+          230263166782550,
+          230376376274935,
+          231321917076958,
+          233804128746657,
+          236830868896171,
+          237202127311228,
+          238215099318539,
+          239637633018002,
+          248234183137967,
+          249433258316598,
+          249857492725686,
+          250784764712594,
+          259897693867190,
+          261048442293789,
+          262727255816985,
+          265895515310854,
+          265943967885966,
+          266267891273611,
+          267417219869005,
+          268338376564285,
+          270884324734868,
+          270901925073775,
+          270998104548460,
+          272420823916982,
+          272850808687463,
+          277084946028426,
+          279154100653599,
+          281080901863230
+        ]
+      },
+      "scripts": [
+        {
+          "cases_checked": 4200,
+          "counterexample": null,
+          "exhaustive": false,
+          "origin": "setter",
+          "ran": true,
+          "seconds": 0.226,
+          "stdout_tail": "{\"counterexample\": null, \"cases_checked\": 4200, \"exhaustive\": false}\n"
+        }
+      ],
+      "search_scope": {
+        "collection_problems": 0,
+        "corpus": {
+          "by_source": {
+            "imo-shortlist": 63,
+            "putnam-archive": 36
+          },
+          "problems": 99
+        },
+        "earlier_candidates": 7
+      },
+      "sibling_suspects": [],
+      "statement_fp": {
+        "math": [
+          [
+            "v1"
+          ],
+          [
+            "v2",
+            "v1"
+          ],
+          [
+            "v3",
+            "\\ge",
+            "2"
+          ],
+          [
+            "v4"
+          ],
+          [
+            "v3",
+            "|",
+            "v2",
+            "(",
+            "v4",
+            "v5",
+            ")",
+            "-",
+            "v2",
+            "v5",
+            "v6",
+            "v7",
+            "v8",
+            "v9",
+            "v10",
+            "v9",
+            "v8",
+            "v11",
+            "v12",
+            "v7",
+            "v2",
+            "v13",
+            "v14",
+            "v13",
+            "v10",
+            "v9",
+            "v13",
+            "v4",
+            "v14",
+            "v9",
+            "v15",
+            "v9",
+            "v8",
+            "v5",
+            "."
+          ]
+        ],
+        "math_loose": [
+          [
+            "v1"
+          ],
+          [
+            "v2",
+            "v1"
+          ],
+          [
+            "v3",
+            "\\ge",
+            "#"
+          ],
+          [
+            "v4"
+          ],
+          [
+            "v3",
+            "|",
+            "v2",
+            "(",
+            "v4",
+            "v5",
+            ")",
+            "-",
+            "v2",
+            "v5",
+            "v6",
+            "v7",
+            "v8",
+            "v9",
+            "v10",
+            "v9",
+            "v8",
+            "v11",
+            "v12",
+            "v7",
+            "v2",
+            "v13",
+            "v14",
+            "v13",
+            "v10",
+            "v9",
+            "v13",
+            "v4",
+            "v14",
+            "v9",
+            "v15",
+            "v9",
+            "v8",
+            "v5",
+            "."
+          ]
+        ],
+        "n_math_tokens": 42,
+        "n_words": 13,
+        "prose": [
+          15278773811385,
+          90000933643913,
+          135104221254396,
+          136769263105070,
+          155847160511424,
+          158337694739016,
+          159058822618591,
+          163345412052301,
+          167243985348954,
+          194649574721906,
+          233804128746657,
+          236830868896171,
+          241011545922226,
+          277872860258726
+        ]
+      },
+      "statement_leaks": [],
+      "symbolic": {
+        "ran": false,
+        "skipped": "no symbolic claim"
+      }
+    }
+  },
+  "band_target": "national-easy",
+  "batch_id": "b-6e957edd",
+  "closed": "2026-11-10T20:00:58Z",
+  "created": "2026-11-10T19:56:40Z",
+  "decision": {
+    "band_published": null,
+    "elegance_recorded_not_used": [],
+    "fills_requested_slot": false,
+    "gates": {
+      "correctness": {
+        "notes": [],
+        "reasons": [
+          "proof has not been verified"
+        ],
+        "status": "quarantine"
+      },
+      "difficulty": {
+        "assessed_band": null,
+        "evidence": [],
+        "meets_target": false,
+        "notes": [],
+        "reasons": [
+          "difficulty has not been calibrated"
+        ],
+        "status": "quarantine"
+      },
+      "editorial": {
+        "notes": [],
+        "reasons": [
+          "ingredient and hypothesis ablation has not been run"
+        ],
+        "status": "quarantine"
+      },
+      "originality": {
+        "notes": [
+          "possible relative recalled by the reviewer (unverified): IMO Shortlist 2022 A7 (parity of s(k) and s(P(k))) - Same core mechanism: block concatenation plus a single engineered carry giving a defect of 9. This is the source of the idea card."
+        ],
+        "reasons": [
+          "originality reviewer: close match with a known problem (originals only). Five of the six neighbours are unrelated, including Putnam 2023 B6, which the card also lists as a source but which shares nothing with the new problem. The only real relative is ISL 2022 A7, the idea",
+          "online prior-art search has not been run"
+        ],
+        "status": "reject"
+      }
+    },
+    "outcome": "rejected",
+    "reasons": [
+      "originality: originality reviewer: close match with a known problem (originals only). Five of the six neighbours are unrelated, including Putnam 2023 B6, which the card also lists as a source but which shares nothing with the new problem. The only real relative is ISL 2022 A7, the idea",
+      "originality: online prior-art search has not been run"
+    ]
+  },
+  "fixture": false,
+  "history": [
+    {
+      "at": "2026-11-10T20:00:29Z",
+      "outcome": "proposed",
+      "requests": [
+        "rq-16f37225f35f4c660148",
+        "rq-0105b398ae04b26dc81c"
+      ],
+      "stage": "develop"
+    },
+    {
+      "at": "2026-11-10T20:00:30Z",
+      "outcome": "clear",
+      "requests": [],
+      "stage": "static"
+    },
+    {
+      "at": "2026-11-10T20:00:58Z",
+      "outcome": "close_match",
+      "requests": [
+        "rq-a992244b65473646ee96"
+      ],
+      "stage": "originality"
+    },
+    {
+      "at": "2026-11-10T20:00:58Z",
+      "outcome": "rejected",
+      "requests": [],
+      "stage": "decide"
+    }
+  ],
+  "id": "c-deaf3f2357",
+  "parent": "",
+  "route": "combination",
+  "run_id": "run-20261110T195348868841Z-4ffc",
+  "seed": {
+    "avoid": {
+      "idea_families": [],
+      "proof_patterns": [],
+      "statement_forms": []
+    },
+    "card_ids": [
+      "k-41f6fe2b89",
+      "k-e73d6f5dfc"
+    ]
+  },
+  "stage": "done",
+  "status": "rejected",
+  "subject": "number_theory",
+  "transcript": "",
+  "updated": "2026-11-10T20:00:58Z"
+}

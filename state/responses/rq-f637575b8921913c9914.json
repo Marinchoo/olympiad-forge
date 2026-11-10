@@ -1,0 +1,48 @@
+{
+  "at": "2026-11-10T19:52:30Z",
+  "candidate_id": "s-74f72ddf688c",
+  "cost_usd": 0.038396,
+  "effort": "medium",
+  "evidence": {},
+  "input_sha256": "40eb32eb21c7fc53507427e3119dff4010d362839e24bcfbfc0b201f8ce5ab3d",
+  "model": "claude-opus-5-5",
+  "model_served": "claude-opus-5-5",
+  "output": {
+    "cards": [
+      {
+        "enabling_feature": "Each window of three consecutive terms (taken cyclically) is a 3-term arithmetic progression in some order, and consecutive windows share two elements. The common differences of adjacent windows are therefore tied together multiplicatively.",
+        "example_or_obstruction": "Take n = 4 or 5. The windows force x_i ≡ x_{i+3}, which on a cycle of length 4 means x_i ≡ x_{i+1}. All terms then share one residue mod 3, impossible for an AP with difference 2^k. Valid examples exist for n = 9, 12, …, for instance 1, 3, 5, 6, 8, 4, 0, 2, 7 wrapping around for n = 9.",
+        "failure_condition": "The move fails if the windows are longer (k-term APs sharing k−1 terms allow other ratios, such as 3 or 3/2) or if the sharing pattern allows a ratio divisible by 3. It also fails if non-cyclic sequences are allowed, since then there is no wrap-around constraint. The argument only gives 3 | n: small cases such as n = 6 still need separate checking.",
+        "idea_family": "ratios restricted to powers of 2 give residue invariant mod 3",
+        "move": "Two 3-term APs that share two elements have common differences d' in {d, 2d, d/2}. Going around the cycle, every common difference equals d_min·2^k with k ≥ 0. Rescale so that d_min = 1 and translate so that one term is 0. Then all terms are integers and every window's difference is a power of 2, hence not divisible by 3. A 3-term AP whose difference is coprime to 3 hits all three residues mod 3. So each window is a full residue system mod 3, which gives x_{i+3} ≡ x_i (mod 3). On a cycle of length n this gives x_i ≡ x_{i+gcd(n,3)}. If 3 does not divide n, all terms share one residue, contradicting the first window, so 3 must divide n.",
+        "obstacle": "The terms are arbitrary reals, so no modular argument is available at first sight. Brute-force case analysis of the AP orderings around the cycle explodes. The normalization turns the problem into integers whose differences avoid a prime (3), and that prime then gives a period-3 residue pattern which clashes with the cycle length.",
+        "search_tags": [
+          "arithmetic progression",
+          "modular arithmetic",
+          "scaling normalization",
+          "cyclic sequence",
+          "powers of two"
+        ],
+        "source_gist": "Determine all n ≥ 4 for which there are n distinct reals arranged in a cycle so that every three cyclically consecutive terms form an arithmetic progression when sorted. The answer is multiples of 3 that are at least 9.",
+        "source_step_quote": "@located:{\"offset_nows\": 396, \"length_nows\": 172, \"sha256\": \"5477b51065ac50583df892c7a52734f7c4ff7ba23dd82d62ca63f775fb509e69\"}",
+        "subject": "number_theory"
+      }
+    ],
+    "skip_reason": "",
+    "usable": true
+  },
+  "prompt_version": "miner/2",
+  "provider": "anthropic",
+  "provider_request_id": "",
+  "request_id": "rq-f637575b8921913c9914",
+  "role": "miner",
+  "stage": "mine",
+  "status": "completed",
+  "step": "miner",
+  "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 2464,
+    "output_tokens": 1427
+  }
+}

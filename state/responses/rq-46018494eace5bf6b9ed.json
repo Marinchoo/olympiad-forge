@@ -1,0 +1,93 @@
+{
+  "at": "2026-11-10T20:03:47Z",
+  "candidate_id": "c-aae7a1da33",
+  "cost_usd": 0.207028,
+  "effort": "high",
+  "evidence": {},
+  "input_sha256": "7de3e2c792e4f5635d47ee0668a2d08938e0e6c70dd50b080b69d69daf66d697",
+  "model": "claude-opus-5-5",
+  "model_served": "claude-opus-5-5",
+  "output": {
+    "abandon_reason": "",
+    "alternative_solution": "A different route uses Newton interpolation. Values $v_1,\\dots,v_n$ arise from some $P\\in\\mathbb Z[x]$ if and only if every forward difference $\\Delta^j v_1$ is divisible by $j!$. This follows by writing $P$ in the basis $1,(x-1),(x-1)(x-2),\\dots$ with integer coefficients.\n\nOne can then argue directly on the differences. Pairwise divisibility forces $v_1=v_n$. The constraint $2\\mid\\Delta^2$, $6\\mid\\Delta^3,\\dots$ with all $|v_i-v_1|\\le n-2$ then forces successive equalities.\n\nThis route is much more computational. In effect it is the exhaustive search that confirmed $R(k)=1,1,2,3$ for $k=2,\\dots,5$ and $R(k)=k-1$ for $6\\le k\\le 11$.",
+    "answer": "$n=2$ and every $n\\ge 6$.",
+    "changed": "The question is the minimal spread of values at consecutive integers. Its answer is non-monotone in an unexpected way: the linear polynomial is optimal exactly for n=2 and n≥6, and the exceptional patterns 0,−1,0 / 0,2,0,0 / 0,3,0,3,0 beat it for n=3,4,5.",
+    "decision": "propose",
+    "decisive_observation": "A spread below $n-1$ forces $P(1)=P(n)$. Then $P(x)-P(1)=(x-1)(x-n)Q(x)$, and the large factors $(i-1)(n-i)$ crush $Q$ to zero in the middle. A second factorisation shows that $Q(2)$ and $Q(n-1)$ are multiples of $(n-4)!\\ge 2$.",
+    "experiments": [],
+    "extremal_example": "P(x)=x for n≥6; P(x)=−(x−1)(x−3)^2(x−5) with values 0,3,0,3,0 for n=5",
+    "failed_conjectures": [
+      {
+        "claim": "For every k≥2, if P has integer coefficients and P(1),...,P(k) are not all equal, then max−min ≥ k−1 (P(x)=x optimal).",
+        "counterexample": "k=5 R(k)=3 examples=[(0, 3, 0, 3, 0), ...]; also k=4 R(k)=2 with (0, 0, 2, 0), k=3 R(k)=1 with (0, 1, 0)",
+        "experiment_index": 0,
+        "refuted_by": "experiment"
+      }
+    ],
+    "formal": {
+      "check_script": "from math import comb, factorial\nimport json\n# Values v_1..v_k come from an integer polynomial iff Delta^j v_1 divisible by j! for all j (Newton basis).\ndef exists(k,R):\n    # is there a non-constant pattern with values in [0,R], min 0, max R?\n    found=[False]\n    cnt=[0]\n    def rec(vals):\n        if found[0]: return\n        j=len(vals)\n        if j==k:\n            cnt[0]+=1\n            if min(vals)==0 and max(vals)==R: found[0]=True\n            return\n        m=factorial(j)\n        s=sum((-1)**(j-i)*comb(j,i)*vals[i] for i in range(j))\n        v=(-s)%m\n        while v<=R:\n            rec(vals+[v]); v+=m\n    rec([])\n    return found[0],cnt[0]\ncex=None; cases=0\nfor n in range(2,13):\n    R=1\n    while True:\n        f,c=exists(n,R); cases+=c\n        if f: break\n        R+=1\n    has_property = (R>=n-1)\n    predicted = (n==2 or n>=6)\n    if has_property!=predicted:\n        cex='n=%d minimal spread %d'%(n,R); break\nprint(json.dumps({\"counterexample\":cex,\"cases_checked\":cases,\"exhaustive\":False}))",
+      "claim_type": "none",
+      "domain": "none",
+      "lhs": "",
+      "relation": "none",
+      "rhs": "",
+      "variables": ""
+    },
+    "idea_family": "integer polynomial values at consecutive integers, forced root structure",
+    "ingredients": [
+      {
+        "enabling_line": "Step 1: n−1 | P(n)−P(1) and |P(n)−P(1)|<n−1",
+        "name": "Divisibility a−b | P(a)−P(b)",
+        "role": "Forces P(1)=P(n) when the spread is less than n−1",
+        "source_card": ""
+      },
+      {
+        "enabling_line": "Step 1 and Step 3 factorisations",
+        "name": "Factor theorem over Z (division by monic linear factors)",
+        "role": "Produces integer Q and S whose values can be bounded and forced to vanish",
+        "source_card": ""
+      },
+      {
+        "enabling_line": "Step 2: 2(n−3)>n−2",
+        "name": "Size bound on the product (i−1)(n−i)",
+        "role": "Shows Q(i)=0 on 3..n−2 and |Q(2)|,|Q(n−1)|≤1",
+        "source_card": ""
+      },
+      {
+        "enabling_line": "Step 3",
+        "name": "(n−4)! ≥ 2 for n ≥ 6",
+        "role": "Kills Q(2) and Q(n−1); this is exactly where n=5 escapes",
+        "source_card": ""
+      }
+    ],
+    "inherited": "Classical facts about integer polynomials: a−b | P(a)−P(b) and factoring off integer roots.",
+    "interaction": "In Step 3, the vanishing of Q on 3..n−2 obtained in Step 2 is what lets us factor Q further. This turns Q(2) into a multiple of (n−4)!. Without that vanishing, the bound |Q(2)|≤1 would not contradict anything.",
+    "notes": [
+      "Experiment 0 computed the exact minimal spread R(k) of P(1),...,P(k) (values not all equal) by DFS. The DFS used the integrality of the divided differences Δ^j/j!. It gave R(2..11) = 1,1,2,3,5,6,7,8,9,10. So R(k)=k−1 for k=2 and for all k≥6, and R(k)<k−1 exactly for k=3,4,5. For k≥6 the only extremal patterns found were the linear ones.",
+      "Experiment 1 (the symmetric version) was badly posed. 'Not all zero' allows nonzero constants, so M(k)=1 trivially. I discarded that direction.",
+      "Experiment 2 showed that the alternating and single-spike families grow far faster than k−1. The linear polynomial is extremal for k≥6, and the exotic patterns only win for k≤5.",
+      "By reasoning I found a short complete proof for k≥6. If the spread D<k−1, then (k−1) | P(k)−P(1) forces P(1)=P(k). Write P(x)−P(1)=(x−1)(x−k)Q(x). The size bound kills Q on 3..k−2. A second factorisation gives Q(2)=±(k−4)!S(2) with |Q(2)|≤1, which forces Q(2)=0 once (k−4)!≥2.",
+      "The same factoring argument gives the small-case lower bounds R(4)≥2 and R(5)≥3. Explicit integer polynomials realise spreads 1,2,3 for k=3,4,5. The k=5 example is −(x−1)(x−3)^2(x−5), with values 0,3,0,3,0.",
+      "I chose the 'find all n' formulation because it hides the exceptional set {3,4,5}. Honest worry: the core argument is short, so the committee may judge it regional."
+    ],
+    "proof_pattern": "forced equality from divisibility, factor, size bound, factor again",
+    "self_assessed_band": "national-easy",
+    "solution": "Throughout, $D$ denotes the spread $\\max P(i)-\\min P(i)$ over $i=1,\\dots,n$. Two standard facts are used.\n\n(a) $a-b\\mid P(a)-P(b)$ for integers $a,b$.\n\n(b) If $P\\in\\mathbb Z[x]$ and $P(r)=0$ for an integer $r$, then $P(x)=(x-r)Q(x)$ with $Q\\in\\mathbb Z[x]$. This holds because we divide by a monic polynomial.\n\n**$n=2$ works.** If $P(1)\\ne P(2)$, then $D=|P(2)-P(1)|\\ge 1=n-1$.\n\n**$n=3,4,5$ fail.**\n- $n=3$: $P(x)=(x-1)(x-3)$ has values $0,-1,0$, so $D=1<2$.\n- $n=4$: $P(x)=(x-1)(x-3)(x-4)$ has values $0,2,0,0$, so $D=2<3$.\n- $n=5$: $P(x)=-(x-1)(x-3)^2(x-5)$ has values $0,3,0,3,0$. Indeed $P(2)=-(1)(1)(-3)=3$ and $P(4)=-(3)(1)(-1)=3$. So $D=3<4$.\n\n**Every $n\\ge 6$ works.** Suppose $P\\in\\mathbb Z[x]$ satisfies $D\\le n-2$. We show that all $P(i)$ are equal.\n\nStep 1. Since $n-1\\mid P(n)-P(1)$ and $|P(n)-P(1)|\\le D<n-1$, we get $P(n)=P(1)=:c$. By (b), applied twice,\n$$P(x)-c=(x-1)(x-n)Q(x),\\qquad Q\\in\\mathbb Z[x].$$\n\nStep 2. For $2\\le i\\le n-1$ we have $|P(i)-c|\\le D\\le n-2$. Hence\n$$(i-1)(n-i)\\,|Q(i)|\\le n-2.$$\nOn $3\\le i\\le n-2$ the concave function $(i-1)(n-i)$ is at least its value at the endpoints, namely $2(n-3)$. Since $n>4$, we have $2(n-3)>n-2$. Therefore $Q(i)=0$ for $3\\le i\\le n-2$; this range is nonempty since $n\\ge 6$.\n\nFor $i=2$ and $i=n-1$ the factor $(i-1)(n-i)$ equals $n-2$. So $|Q(2)|\\le 1$ and $|Q(n-1)|\\le 1$.\n\nStep 3. By (b),\n$$Q(x)=(x-3)(x-4)\\cdots(x-(n-2))\\,S(x),\\qquad S\\in\\mathbb Z[x].$$\nHence\n$$Q(2)=\\prod_{j=3}^{n-2}(2-j)\\,S(2)=\\pm (n-4)!\\,S(2),\\qquad Q(n-1)=\\prod_{j=3}^{n-2}(n-1-j)\\,S(n-1)=(n-4)!\\,S(n-1).$$\nSince $n\\ge 6$, we have $(n-4)!\\ge 2$. Together with $|Q(2)|,|Q(n-1)|\\le1$ this forces $S(2)=S(n-1)=0$. Hence $Q(2)=Q(n-1)=0$.\n\nThus $Q(i)=0$ for every $2\\le i\\le n-1$, so $P(i)=c$ for all $1\\le i\\le n$. Consequently, if the values are not all equal, then $D\\ge n-1$.\n\nThe bound is attained by $P(x)=x$, so the property is sharp for these $n$. Answer: $n=2$ and all $n\\ge 6$.",
+    "statement": "Determine all integers $n\\ge 2$ with the following property. Whenever $P$ is a polynomial with integer coefficients such that the numbers $P(1),P(2),\\dots,P(n)$ are not all equal, we have\n$$\\max_{1\\le i\\le n}P(i)-\\min_{1\\le i\\le n}P(i)\\;\\ge\\; n-1 .$$",
+    "statement_form": "find all n with exceptional small cases"
+  },
+  "prompt_version": "setter-final/2",
+  "provider": "anthropic",
+  "provider_request_id": "",
+  "request_id": "rq-46018494eace5bf6b9ed",
+  "role": "setter",
+  "stage": "develop",
+  "status": "completed",
+  "step": "setter-final-1",
+  "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 8692,
+    "output_tokens": 8613
+  }
+}

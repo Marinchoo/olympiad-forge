@@ -1,0 +1,51 @@
+{
+  "at": "2026-11-10T20:11:16Z",
+  "candidate_id": "c-75f00a93d9",
+  "cost_usd": 0.429612,
+  "effort": "high",
+  "evidence": {},
+  "input_sha256": "da58a4a3bb9e04edf5f75d382271ec75ff4c5f56cec84e6c84ffce305f35a116",
+  "model": "claude-opus-5-5",
+  "model_served": "claude-opus-5-5",
+  "output": {
+    "experiments": [
+      {
+        "code": "import math,random,itertools\nrandom.seed(1)\ndef inter(Oa,ra,Ob,rb,T):\n    dx,dy=Ob[0]-Oa[0],Ob[1]-Oa[1];d=math.hypot(dx,dy)\n    a=(ra*ra-rb*rb+d*d)/(2*d);h=math.sqrt(max(0.0,ra*ra-a*a))\n    bx,by=Oa[0]+a*dx/d,Oa[1]+a*dy/d\n    p1=(bx-h*dy/d,by+h*dx/d);p2=(bx+h*dy/d,by-h*dx/d)\n    return p1 if math.dist(p1,T)>math.dist(p2,T) else p2\ndef setup(r1,r2,c):\n    s=2*math.sqrt(r1*r2);A=(0.0,0.0);B=(s,0.0);O1=(0.0,r1);O2=(s,r2)\n    T=((O1[0]*r2+O2[0]*r1)/(r1+r2),(O1[1]*r2+O2[1]*r1)/(r1+r2))\n    Ts=(T[0],-T[1]);M=(s/2,0.0);S=((O1[0]*r2-O2[0]*r1)/(r2-r1),0.0)\n    C=(c,0.0);k=((c-T[0])**2+T[1]**2)/(2*T[1]);G=(c,k)\n    P=inter(O1,r1,G,k,T);Q=inter(O2,r2,G,k,T)\n    return dict(A=A,B=B,O1=O1,O2=O2,T=T,Ts=Ts,M=M,S=S,C=C,G=G,P=P,Q=Q,As=(0.0,2*r1),Bs=(s,2*r2))\ndef col(X,Y,Z):\n    u=(Y[0]-X[0],Y[1]-X[1]);v=(Z[0]-X[0],Z[1]-X[1])\n    n=math.hypot(*u)*math.hypot(*v)\n    return n<1e-12 or abs(u[0]*v[1]-u[1]*v[0])/n<1e-9\ndef cc(X,Y,Z,W):\n    ax,ay=X;bx,by=Y;cx,cy=Z\n    d=2*(ax*(by-cy)+bx*(cy-ay)+cx*(ay-by))\n    ux=((ax*ax+ay*ay)*(by-cy)+(bx*bx+by*by)*(cy-ay)+(cx*cx+cy*cy)*(ay-by))/d\n    uy=((ax*ax+ay*ay)*(cx-bx)+(bx*bx+by*by)*(ax-cx)+(cx*cx+cy*cy)*(bx-ax))/d\n    R=math.hypot(ax-ux,ay-uy)\n    return abs(math.hypot(W[0]-ux,W[1]-uy)-R)<1e-7*max(1,R)\ncolset=None;ccset=None\nfor it in range(40):\n    r1=random.uniform(0.5,3);r2=random.uniform(0.5,3)\n    if abs(r1-r2)<0.2: continue\n    s=2*math.sqrt(r1*r2);c=random.uniform(-s,2*s)\n    D=setup(r1,r2,c);names=sorted(D)\n    cs=set(t for t in itertools.combinations(names,3) if col(*[D[x] for x in t]))\n    qs=set()\n    for t in itertools.combinations(names,4):\n        if any(col(*[D[x] for x in u]) for u in itertools.combinations(t,3)): continue\n        if cc(*[D[x] for x in t]): qs.add(t)\n    colset=cs if colset is None else colset&cs\n    ccset=qs if ccset is None else ccset&qs\nprint('always collinear:',[t for t in sorted(colset) if 'P' in t or 'Q' in t])\nprint('always concyclic:',[t for t in sorted(ccset) if 'P' in t or 'Q' in t])\n",
+        "purpose": "Over many random configurations, find every concyclic quadruple and collinear triple involving P or Q that holds in all of them. This shows which relations are genuine invariants of the configuration."
+      },
+      {
+        "code": "import math\ndef inter(Oa,ra,Ob,rb,T):\n    dx,dy=Ob[0]-Oa[0],Ob[1]-Oa[1];d=math.hypot(dx,dy)\n    a=(ra*ra-rb*rb+d*d)/(2*d);h=math.sqrt(max(0.0,ra*ra-a*a))\n    bx,by=Oa[0]+a*dx/d,Oa[1]+a*dy/d\n    p1=(bx-h*dy/d,by+h*dx/d);p2=(bx+h*dy/d,by-h*dx/d)\n    return p1 if math.dist(p1,T)>math.dist(p2,T) else p2\ndef ang(X,Y,Z):\n    u=(X[0]-Y[0],X[1]-Y[1]);v=(Z[0]-Y[0],Z[1]-Y[1])\n    return math.degrees(math.acos(max(-1,min(1,(u[0]*v[0]+u[1]*v[1])/(math.hypot(*u)*math.hypot(*v))))))\nprint('r1 r2 c | PTQ PT*Q PCQ PMQ | PTQ-PT*Q PTQ+PT*Q | PT*C CT*Q')\nfor r1,r2 in [(1,2),(1,3.5),(2.5,0.7)]:\n    s=2*math.sqrt(r1*r2);O1=(0.0,r1);O2=(s,r2)\n    T=((O1[0]*r2+O2[0]*r1)/(r1+r2),(O1[1]*r2+O2[1]*r1)/(r1+r2));Ts=(T[0],-T[1]);M=(s/2,0.0)\n    for f in [-0.5,0.2,0.5,0.8,1.3,2.5]:\n        c=f*s;C=(c,0.0);k=((c-T[0])**2+T[1]**2)/(2*T[1]);G=(c,k)\n        P=inter(O1,r1,G,k,T);Q=inter(O2,r2,G,k,T)\n        a1=ang(P,T,Q);a2=ang(P,Ts,Q)\n        print(r1,r2,round(f,2),'|',round(a1,3),round(a2,3),round(ang(P,C,Q),3),round(ang(P,M,Q),3),'|',round(a1-a2,3),round(a1+a2,3),'|',round(ang(P,Ts,C),3),round(ang(C,Ts,Q),3))\n",
+        "purpose": "Tabulate the angles at T, T*, C, M and S subtending PQ, plus candidate combinations, to test the tempting claim ∠PTQ − ∠PT*Q = 90° and the claim that T*C bisects ∠PT*Q."
+      },
+      {
+        "code": "import math\ndef inter(Oa,ra,Ob,rb,T):\n    dx,dy=Ob[0]-Oa[0],Ob[1]-Oa[1];d=math.hypot(dx,dy)\n    a=(ra*ra-rb*rb+d*d)/(2*d);h=math.sqrt(max(0.0,ra*ra-a*a))\n    bx,by=Oa[0]+a*dx/d,Oa[1]+a*dy/d\n    p1=(bx-h*dy/d,by+h*dx/d);p2=(bx+h*dy/d,by-h*dx/d)\n    return p1 if math.dist(p1,T)>math.dist(p2,T) else p2\ndef lineint(P1,P2,P3,P4):\n    x1,y1=P1;x2,y2=P2;x3,y3=P3;x4,y4=P4\n    d=(x1-x2)*(y3-y4)-(y1-y2)*(x3-x4)\n    if abs(d)<1e-14: return None\n    a=x1*y2-y1*x2;b=x3*y4-y3*x4\n    return (round((a*(x3-x4)-(x1-x2)*b)/d,5),round((a*(y3-y4)-(y1-y2)*b)/d,5))\ndef dline(X,P,Q):\n    return abs((Q[0]-P[0])*(P[1]-X[1])-(P[0]-X[0])*(Q[1]-P[1]))/math.dist(P,Q)\nr1,r2=1.0,2.5;s=2*math.sqrt(r1*r2);A=(0.0,0.0);O1=(0.0,r1);O2=(s,r2)\nT=((O1[0]*r2+O2[0]*r1)/(r1+r2),(O1[1]*r2+O2[1]*r1)/(r1+r2));M=(s/2,0.0)\nlines=[]\nfor f in [-0.4,0.1,0.35,0.6,0.9,1.6]:\n    c=f*s;C=(c,0.0);k=((c-T[0])**2+T[1]**2)/(2*T[1]);G=(c,k)\n    P=inter(O1,r1,G,k,T);Q=inter(O2,r2,G,k,T);lines.append((P,Q))\n    print('f',f,'PA/PC',round(math.dist(P,A)/math.dist(P,C),6),'TA/TC',round(math.dist(T,A)/math.dist(T,C),6),'d(M,PQ)',round(dline(M,P,Q),5),'d(T,PQ)',round(dline(T,P,Q),5),'MA',round(s/2,5))\nprint('consecutive PQ intersections:',[lineint(*lines[i],*lines[i+1]) for i in range(len(lines)-1)])\n",
+        "purpose": "Check whether line PQ passes through a fixed point or stays tangent to a fixed circle as C varies, and verify the inversion-derived ratio PA/PC = TA/TC."
+      }
+    ],
+    "notes": [
+      "I set aside the most obvious third objects, namely a circle through A and B, a circle tangent to both ω1 and ω2, and a circle tangent to ℓ through the tangency points, because each reduces to classical homothety and antihomologous-point facts.",
+      "I avoided the curvilinear-gap circle of the earlier quarantined attempt.",
+      "I chose as third object a circle Γ through T tangent to ℓ at a variable point C. Its centre lies on the parabola with focus T and directrix ℓ, as do the centres O1 and O2.",
+      "Inverting at T sends ω1 and ω2 to parallel lines, ℓ to a circle λ' tangent to both, and Γ to a third tangent of λ'. The centre of λ' is the inverse of T*, the reflection of T in ℓ.",
+      "From the right angle that a tangent segment between parallel tangents subtends at the centre, I derived the tentative claim ∠PTQ − ∠PT*Q = 90°. Its sign and orientation are not yet checked.",
+      "I planned three numeric experiments: an invariant search over random configurations for collinearities and concyclicities, an angle table testing the claim, and a check for a fixed point or envelope of line PQ together with the ratio PA/PC = TA/TC."
+    ],
+    "question": "Let circles ω1 and ω2 touch externally at T and touch a line ℓ, on the same side, at A and B. Take a third circle Γ through T that is tangent to ℓ at a variable point C. Let Γ meet ω1 again at P and ω2 again at Q, and let T* be the reflection of T in ℓ. Which concyclicities, collinearities and angle relations among P, Q, T*, C, A, B and M (the midpoint of AB) hold for every position of C? Is there an invariant angle at T* that a solver can only reach by finding one real idea?",
+    "tempting_claim": "For every position of C, the angles satisfy ∠PTQ − ∠PT*Q = 90° (equivalently, the pull-back of the right angle P'O'Q' from the inverted picture). Possibly also T*C bisects ∠PT*Q, or P, Q, T* are concyclic with a fixed point such as M or S.",
+    "why_worth_answering": "Every circle tangent to ℓ and passing through T has its centre on the parabola with focus T and directrix ℓ, so ω1, ω2 and Γ all belong to one family. Under inversion at T this family becomes the set of tangent lines to a single circle λ' sitting between two parallel lines, and the centre of λ' is the inverse of T*. That suggests the inverted picture contains a hidden right angle: a tangent segment between two parallel tangents subtends 90° at the centre. Pulled back, this should become an angle relation at T* that the original picture does not reveal. The more obvious third objects all reduce to classical homothety facts about antihomologous points, which I want to avoid. Those are: a circle through A and B, a circle tangent to both ω1 and ω2, and the circle in the curvilinear gap (the last is the earlier quarantined attempt). The new configuration does not obviously reduce to a three-line coordinate check, because P and Q are second intersections of circles."
+  },
+  "prompt_version": "setter-plan/2",
+  "provider": "anthropic",
+  "provider_request_id": "",
+  "request_id": "rq-39974fc8698dfeeb0fbe",
+  "role": "setter",
+  "stage": "develop",
+  "status": "completed",
+  "step": "setter-plan",
+  "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 2838,
+    "output_tokens": 20913
+  }
+}

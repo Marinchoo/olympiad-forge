@@ -1,0 +1,48 @@
+{
+  "at": "2026-11-10T19:49:25Z",
+  "candidate_id": "s-c0ab96a3f6ab",
+  "cost_usd": 0.032812,
+  "effort": "medium",
+  "evidence": {},
+  "input_sha256": "2d95ad79298d998a693ec02f2fb3a417e08955c0ede2ee2bf670d6c0b6e4d007",
+  "model": "claude-opus-5-5",
+  "model_served": "claude-opus-5-5",
+  "output": {
+    "cards": [
+      {
+        "enabling_feature": "The target quantity is a coefficient of a product of symmetric Laurent polynomials f(x^{a_i}), f(x)=f(1/x). When p ≤ 1/4 each factor has real roots, so it factors as c(x+α)(x^{-1}+α) with real α.",
+        "example_or_obstruction": "For p=1/4: f=(x+2+x^{-1})/4=(1/4)(x+1)(x^{-1}+1), giving g=(x+1)/2. The constant term is 1/2 ≥ 1/4, the coefficient of x^{±1}. For p=1/3 with weights (1,2), P(0)=1/9 < P(1)=2/9.",
+        "failure_condition": "If the base factor has complex roots (here p > 1/4), F is not of the form g(x)g(1/x) with real g. The inequality then genuinely fails. Lacunary weights a_i=2^{i-1} make the mode sit at b=1 for large n, because P(1)/P(0) ≈ p/(1-3p) · ... exceeds 1 once 4p-1>0.",
+        "idea_family": "symmetric generating function as g(x)g(1/x) makes zero the mode",
+        "move": "Write a symmetric Laurent polynomial with real-rootable factors as F(x)=g(x)g(x^{-1}) for a real polynomial g=Σc_k x^k. The constant term of F is then Σc_k^2. The coefficient of x^b is the autocorrelation Σc_k c_{k+b}. By 2c_kc_{k+b} ≤ c_k^2+c_{k+b}^2 (or Cauchy–Schwarz), the constant term is at least every other coefficient. The real factorization px+px^{-1}+q = (p/α)(x+α)(x^{-1}+α) needs discriminant q^2 ≥ 4p^2. Here that is 1-2p ≥ 2p, i.e. p ≤ 1/4.",
+        "obstacle": "A direct combinatorial comparison of the number (or weight) of signed representations of 0 and of b is hopeless for arbitrary weights a_i. The spectral/autocorrelation view gives the inequality for all a_i at once.",
+        "search_tags": [
+          "generating functions",
+          "autocorrelation",
+          "Fejer-Riesz",
+          "probability",
+          "Laurent polynomial"
+        ],
+        "source_gist": "The X_i are i.i.d. taking ±1 with probability p each and 0 otherwise. Determine for which p the sum Σa_iX_i equals 0 at least as often as it equals any b, for every choice of integer weights a_i (answer: p ≤ 1/4).",
+        "source_step_quote": "@located:null",
+        "subject": "combinatorics"
+      }
+    ],
+    "skip_reason": "",
+    "usable": true
+  },
+  "prompt_version": "miner/2",
+  "provider": "anthropic",
+  "provider_request_id": "",
+  "request_id": "rq-50657620dddef50c3a33",
+  "role": "miner",
+  "stage": "mine",
+  "status": "completed",
+  "step": "miner",
+  "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 3293,
+    "output_tokens": 982
+  }
+}

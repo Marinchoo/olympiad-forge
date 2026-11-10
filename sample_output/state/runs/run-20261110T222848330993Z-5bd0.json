@@ -23,8 +23,13 @@
     }
   },
   "detail": "fixture demo: dev-combo, dev-single",
-  "ended": "2026-11-10T19:44:08Z",
+  "ended": "2026-11-10T22:28:49Z",
   "errors": [],
+  "failed_attempts": {
+    "attempts": 0,
+    "by_category": {},
+    "path": "/Users/marinhristov/olympiad-forge/sample_output/failed_attempts"
+  },
   "fixture_mining": [
     {
       "kept": 1,
@@ -46,7 +51,7 @@
       "solution": "s-6cd3d941d722"
     }
   ],
-  "id": "run-20261110T194407070066Z-8a26",
+  "id": "run-20261110T222848330993Z-5bd0",
   "kind": "demo",
   "limit_usd": 25.0,
   "month_spent_usd": 0.5448,
@@ -55,7 +60,7 @@
   "provider": "replay",
   "rejection_summary": {},
   "spent_usd": 0.5448,
-  "started": "2026-11-10T19:44:07Z",
+  "started": "2026-11-10T22:28:48Z",
   "status": "closed",
   "uncertain_requests_found": 0
 }

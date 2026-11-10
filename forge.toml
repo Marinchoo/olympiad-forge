@@ -4,6 +4,7 @@
 collection = "problems"      # accepted problems: problems/<difficulty>/<stable-id>/
 state = "state"              # durable, committed: candidates, ledger, runs, corpus index, idea cards
 cache = ".cache"             # fetched source text; never committed (see docs/SOURCES.md)
+failed = "failed_attempts"   # readable record of every candidate that was not accepted, rebuilt after each run
 
 [model]
 provider = "anthropic"       # "anthropic" (live) or "replay" (offline transcripts, tests and demos)

@@ -1,0 +1,107 @@
+{
+  "at": "2026-11-10T20:13:27Z",
+  "candidate_id": "c-75f00a93d9",
+  "cost_usd": 0.340624,
+  "effort": "high",
+  "evidence": {},
+  "input_sha256": "d343be8db44f902630991c5860d610d3bb73486edb5a07ffdf12515a726cc521",
+  "model": "claude-opus-5-5",
+  "model_served": "claude-opus-5-5",
+  "output": {
+    "abandon_reason": "",
+    "alternative_solution": "Invert at $T$. The images $\\omega_1',\\omega_2'$ are parallel lines. The image $\\ell'$ is a circle tangent to both lines, and the image $\\Gamma'$ is a line through $P',Q'$ tangent to $\\ell'$ at $C'$. The circle $(APC)$ is tangent at $C$ to $\\Gamma$… The key fact is that the centre $O'$ of $\\ell'$ is the inverse of $T^*$. The tangent segment $P'Q'$ between two parallel tangents subtends a right angle at the centre, so $\\angle P'O'Q'=90^\\circ$. Translating back with $\\angle TP'O'=\\angle TT^*P$ and the analogous equalities gives the result. Identifying $D$ with $T^*$ still requires Step 2 above.",
+    "answer": "",
+    "changed": "The third circle passes through the contact point T rather than sitting in the curvilinear gap. The hidden point is the reflection of T in ℓ, which appears as a common point of two circumcircles. The conclusion is an angle identity rather than a collinearity.",
+    "decision": "propose",
+    "decisive_observation": "The second intersection of the circles $(APC)$ and $(BQC)$ is the reflection $T^*$ of $T$ in $\\ell$. This follows because the radical axis $TP$ bisects $AC$, which gives $\\angle APC=180^\\circ-\\angle ATC$.",
+    "experiments": [],
+    "extremal_example": "With C at the foot of the perpendicular from T, Γ has diameter-like symmetry about the line TC. As C tends to A or B, P or Q tends to T and ∠PTQ tends to 90°.",
+    "failed_conjectures": [
+      {
+        "claim": "For every position of C, ∠PTQ − ∠PT*Q = 90°.",
+        "counterexample": "r1=1, r2=2, c=0.2·AB: ∠PTQ=55.83, ∠PT*Q=34.17, difference 21.661 (the sum is 90.0)",
+        "experiment_index": 1,
+        "refuted_by": "experiment"
+      },
+      {
+        "claim": "T*C bisects angle PT*Q.",
+        "counterexample": "r1=1, r2=2, c=-0.5·AB: ∠PT*C=15.793, ∠CT*Q=64.761",
+        "experiment_index": 1,
+        "refuted_by": "experiment"
+      },
+      {
+        "claim": "Line PQ passes through a fixed point as C varies.",
+        "counterexample": "consecutive PQ intersections (-1.09563,-1.3608), (0.28213,0.14112), (1.60802,0.39366), ... are all different",
+        "experiment_index": 2,
+        "refuted_by": "experiment"
+      }
+    ],
+    "formal": {
+      "check_script": "import math,random,json\nrandom.seed(7)\ndef inter2(O1,r1,O2,r2):\n    dx,dy=O2[0]-O1[0],O2[1]-O1[1];d=math.hypot(dx,dy)\n    a=(r1*r1-r2*r2+d*d)/(2*d);h=math.sqrt(max(0.0,r1*r1-a*a))\n    bx,by=O1[0]+a*dx/d,O1[1]+a*dy/d\n    return (bx-h*dy/d,by+h*dx/d),(bx+h*dy/d,by-h*dx/d)\ndef other(O1,r1,O2,r2,X):\n    p1,p2=inter2(O1,r1,O2,r2)\n    return p1 if math.dist(p1,X)>math.dist(p2,X) else p2\ndef circ(X,Y,Z):\n    ax,ay=X;bx,by=Y;cx,cy=Z\n    d=2*(ax*(by-cy)+bx*(cy-ay)+cx*(ay-by))\n    ux=((ax*ax+ay*ay)*(by-cy)+(bx*bx+by*by)*(cy-ay)+(cx*cx+cy*cy)*(ay-by))/d\n    uy=((ax*ax+ay*ay)*(cx-bx)+(bx*bx+by*by)*(ax-cx)+(cx*cx+cy*cy)*(bx-ax))/d\n    return (ux,uy),math.hypot(ax-ux,ay-uy)\ndef ang(X,Y,Z):\n    u=(X[0]-Y[0],X[1]-Y[1]);v=(Z[0]-Y[0],Z[1]-Y[1])\n    c=(u[0]*v[0]+u[1]*v[1])/(math.hypot(*u)*math.hypot(*v))\n    return math.degrees(math.acos(max(-1,min(1,c))))\nbad=None;n=0\nfor it in range(20000):\n    r1=random.uniform(0.2,5);r2=random.uniform(0.2,5)\n    s=2*math.sqrt(r1*r2);A=(0.0,0.0);B=(s,0.0);O1=(0.0,r1);O2=(s,r2)\n    T=((O1[0]*r2+O2[0]*r1)/(r1+r2),(O1[1]*r2+O2[1]*r1)/(r1+r2))\n    c=random.uniform(0.01,0.99)*s;C=(c,0.0)\n    k=((c-T[0])**2+T[1]**2)/(2*T[1]);G=(c,k)\n    P=other(O1,r1,G,k,T);Q=other(O2,r2,G,k,T)\n    Z1,R1=circ(A,P,C);Z2,R2=circ(B,Q,C)\n    D=other(Z1,R1,Z2,R2,C)\n    val=ang(P,T,Q)+ang(P,D,Q)\n    n+=1\n    if abs(val-90)>1e-5:\n        bad='r1=%g r2=%g c=%g sum=%g'%(r1,r2,c,val);break\nprint(json.dumps({'counterexample':bad,'cases_checked':n,'exhaustive':False}))\n",
+      "claim_type": "none",
+      "domain": "none",
+      "lhs": "",
+      "relation": "none",
+      "rhs": "",
+      "variables": ""
+    },
+    "idea_family": "hidden fixed point via reflection across the tangent line",
+    "ingredients": [
+      {
+        "enabling_line": "Step 1",
+        "name": "radical axis through midpoint of the tangency chord",
+        "role": "puts the midpoint N of AC on line TP and gives NP·NT=NA²",
+        "source_card": ""
+      },
+      {
+        "enabling_line": "Step 2",
+        "name": "similar triangles from equal tangent lengths",
+        "role": "gives ∠PAC=∠ATP and ∠PCA=∠PTC, hence ∠APC=180°−∠ATC",
+        "source_card": ""
+      },
+      {
+        "enabling_line": "Steps 2–3",
+        "name": "reflection of T in ℓ",
+        "role": "identifies D as T*, a fixed point independent of C",
+        "source_card": ""
+      },
+      {
+        "enabling_line": "Step 5",
+        "name": "T on the circle with diameter AB",
+        "role": "supplies the constant 90°",
+        "source_card": ""
+      }
+    ],
+    "inherited": "The seed configuration: two circles tangent to each other and to a common line, plus a third circle built from them (here, a circle through T tangent to ℓ).",
+    "interaction": "Step 2 produces ∠PDC=∠ATP and ∠CDQ=∠QTB, which turns the angle at D into angles at T. Only then does the classical fact ∠ATB=90° (Step 5) close the computation. Without identifying D=T*, the angle at D has no connection to T.",
+    "notes": [
+      "Configuration studied: ω1 and ω2 touch externally at T and touch ℓ at A and B. Γ passes through T and touches ℓ at a variable point C. P and Q are the second intersections of Γ with ω1 and ω2, and T* is the reflection of T in ℓ.",
+      "Experiment 0 found exactly these relations involving P or Q that hold in every random configuration: A,P,C,T* concyclic; B,Q,C,T* concyclic; A,A*,P,T concyclic (A* is the antipode of A in ω1, so this is trivial); B,B*,Q,T concyclic (trivial for the same reason); C,P,Q,T concyclic (by definition). No collinearity holds in every configuration.",
+      "Experiment 1 refuted the tempting claim ∠PTQ − ∠PT*Q = 90° as stated. It holds when C lies outside segment AB. When C lies inside AB the correct relation is ∠PTQ + ∠PT*Q = 90° in every tested row. The claim that T*C bisects ∠PT*Q failed.",
+      "Experiment 2 confirmed PA/PC = TA/TC to six digits. Line PQ has no fixed point: the intersections of consecutive lines wander. It is not tangent to a circle about M or T either, since the distances vary.",
+      "Proof found. The radical axis TP of ω1 and Γ passes through the midpoint N of AC. The similarity NAP ~ NTA then gives ∠APC = 180° − ∠ATC = 180° − ∠AT*C, so A,P,C,T* are concyclic. Combining this with ∠ATB = 90° gives the 90° relation.",
+      "To lift the problem above a pure angle chase with a supplied point, the final statement does not mention T*. It defines D as the second intersection of the circles (APC) and (BQC), and the solver must recognise that D is the reflection of T in ℓ.",
+      "C is restricted to the open segment AB so that the clean undirected form (a sum equal to 90°) holds. The ordering arguments are written out in full in the solution.",
+      "Considered and rejected as too easy: the D-free corollary ∠APC + ∠BQC = 270°, and the single-circle fixed-point version, which does not use ω2 at all."
+    ],
+    "proof_pattern": "radical axis bisects tangent chord, then concyclicity, then angle chase with explicit ordering",
+    "self_assessed_band": "national-easy",
+    "solution": "Let $T^*$ be the reflection of $T$ in $\\ell$. Let $N$ be the midpoint of $AC$, $N'$ the midpoint of $CB$, and $M$ the midpoint of $AB$.\n\n**Step 0: $\\angle ATB=90^\\circ$.** The common tangent of $\\omega_1,\\omega_2$ at $T$ is perpendicular to $O_1O_2$. Since $A\\ne B$, this tangent is not parallel to $\\ell$, so it meets $\\ell$ at a point $X$. Tangent lengths give $XA=XT=XB$, so $X=M$ and $T$ lies on the circle with diameter $AB$. Hence $\\angle ATB=90^\\circ$ and $MT=MA$. The common tangent at $T$ is the radical axis of $\\omega_1,\\omega_2$.\n\n**Step 1: $P$ lies strictly inside segment $NT$.**\n- The point $N$ has power $NA^2$ with respect to $\\omega_1$ and power $NC^2=NA^2$ with respect to $\\Gamma$. So $N$ lies on the radical axis of $\\omega_1$ and $\\Gamma$.\n- $\\Gamma$ is not tangent to $\\omega_1$ at $T$. Otherwise that radical axis would be the tangent at $T$, which meets $\\ell$ at $M$. But $N\\neq M$ because $C\\neq B$.\n- Hence the radical axis is the line $TP$ with $P\\ne T$, and $N$ lies on it.\n- For a point $X$ of $\\ell$, the quantity $XT^2-XA^2$ is a linear function of the position of $X$. It is positive at $X=A$ and zero at $X=M$, so it is positive on $[A,M)$.\n- Since $N\\in(A,M)$, we get $NT>NA>0$. The power $NA^2$ is positive, so $P$ and $T$ lie on the same ray from $N$, and $NP\\cdot NT=NA^2$.\n- Therefore $NP=NA^2/NT<NT$, and $P$ lies strictly between $N$ and $T$.\n- In particular $P$ is an interior point of triangle $ATC$, and the ray $TP$ is the ray $TN$.\n\nSymmetrically, $Q$ lies strictly between $N'$ and $T$, inside triangle $CTB$, with $N'Q\\cdot N'T=N'B^2=N'C^2$.\n\n**Step 2: $A,P,C,T^*$ are concyclic.**\n- From $NA/NP=NT/NA$ and the common angle at $N$, triangles $NAP$ and $NTA$ are similar. Hence $\\angle PAC=\\angle NAP=\\angle NTA=\\angle ATP$.\n- Likewise, using $NC=NA$, triangles $NCP$ and $NTC$ are similar, so $\\angle PCA=\\angle PTC$.\n- The ray $TP$ lies inside $\\angle ATC$. Therefore\n$$\\angle APC=180^\\circ-\\angle ATP-\\angle PTC=180^\\circ-\\angle ATC=180^\\circ-\\angle AT^*C.$$\n- $P$ and $T^*$ lie on opposite sides of $AC$, so $APCT^*$ is a convex cyclic quadrilateral.\n\nIn the same way $BQCT^*$ is a convex cyclic quadrilateral, with $\\angle QBC=\\angle BTQ$.\n\n**Step 3: $D=T^*$.**\n- Both circumcircles pass through $C$ and $T^*$, and $T^*\\ne C$.\n- The circles are distinct: the circle $(BQC)$ meets $\\ell$ only at $B$ and $C$, so it does not contain $A$.\n- Two distinct circles have at most two common points, so their second common point is $D=T^*$.\n\n**Step 4: the angle at $D$.**\n- In the convex cyclic quadrilateral $APCD$, the diagonals $PD$ and $AC$ meet at an interior point $X$ of segment $AC$.\n- Similarly $QD$ meets segment $CB$ at an interior point $Y$. So $X,C,Y$ lie on $\\ell$ in this order.\n- Since $D\\notin\\ell$, we get $\\angle PDQ=\\angle XDY=\\angle XDC+\\angle CDY=\\angle PDC+\\angle CDQ$.\n- In circle $APCD$, the points $A$ and $D$ lie on the same arc cut off by chord $PC$. Hence $\\angle PDC=\\angle PAC=\\angle ATP$.\n- Similarly $\\angle CDQ=\\angle CBQ=\\angle QTB$.\n- So $\\angle PDQ=\\angle ATP+\\angle QTB$.\n\n**Step 5: the angle at $T$.**\n- The rays $TP=TN$ and $TQ=TN'$ meet segment $AB$ at $N$ and $N'$, with $A,N,N',B$ in this order.\n- Therefore $\\angle ATP+\\angle PTQ+\\angle QTB=\\angle ATB=90^\\circ$.\n\nCombining Steps 4 and 5 gives $\\angle PTQ+\\angle PDQ=90^\\circ$. $\\blacksquare$",
+    "statement": "Circles $\\omega_1$ and $\\omega_2$ touch each other externally at $T$; both lie on the same side of a line $\\ell$ and touch $\\ell$ at $A$ and $B$ respectively. Let $C$ be a point strictly between $A$ and $B$ on $\\ell$, and let $\\Gamma$ be the circle through $T$ that touches $\\ell$ at $C$. The circle $\\Gamma$ meets $\\omega_1$ again at $P$ and $\\omega_2$ again at $Q$. The circumcircles of triangles $APC$ and $BQC$ meet again at $D$. Prove that\n$$\\angle PTQ+\\angle PDQ=90^\\circ .$$",
+    "statement_form": "angle sum equals a constant"
+  },
+  "prompt_version": "setter-final/2",
+  "provider": "anthropic",
+  "provider_request_id": "",
+  "request_id": "rq-12fb6f371ed3f4318809",
+  "role": "setter",
+  "stage": "develop",
+  "status": "completed",
+  "step": "setter-final-1",
+  "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 13801,
+    "output_tokens": 14271
+  }
+}

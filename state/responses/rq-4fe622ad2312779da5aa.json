@@ -1,0 +1,49 @@
+{
+  "at": "2026-11-10T19:50:49Z",
+  "candidate_id": "s-8075dab0403d",
+  "cost_usd": 0.038976,
+  "effort": "medium",
+  "evidence": {},
+  "input_sha256": "de9a45525517b8513b6914c9719ffb18dc293e237d3edaebe21f24a5ef82589f",
+  "model": "claude-opus-5-5",
+  "model_served": "claude-opus-5-5",
+  "output": {
+    "cards": [
+      {
+        "enabling_feature": "A regular tetrahedron with lattice vertices is centred at the origin. Its four vertices together with their negatives are exactly the eight vertices of a cube, and every edge vector of that cube is a sum or difference of two lattice points.",
+        "example_or_obstruction": "Take N = 3: the vertices (1,1,1), (1,-1,-1), (-1,1,-1), (-1,-1,1) give edges P1+P2 = (2,0,0), P1+P3 = (0,2,0), P1+P4 = (0,0,2), with determinant 8 = s^3 for s = 2. Here the circumradius is √3 and the side of the doubled cube is 2·√(N/3) = 2. For N = 6, s^3 would be 6√6 (times a scale factor), which is irrational, so no such tetrahedron exists.",
+        "failure_condition": "The argument needs an odd dimension. In the plane, a square with lattice vertices has area s^2, which is already an integer, so nothing new follows; indeed x^2+y^2 = N has inscribed lattice squares for every N that is a sum of two squares. It also fails without the central symmetry that turns the configuration into a cube, for example a tetrahedron not centred at a lattice point.",
+        "idea_family": "lattice determinant forces odd power of length to be integer",
+        "move": "Complete the centred regular tetrahedron P1..P4 to a cube by adding -P1..-P4. The vectors P1+P2, P1+P3, P1+P4 run from the cube vertex -P1 to its three neighbours. They are mutually orthogonal edges of length s, and they have integer coordinates. So their determinant is ±s^3 and must be an integer. With s^2 = R^2/3 = N/3, this forces (N/3)^3 to be a perfect square. Since N^3/27 is an integer, 3 divides N, and then N/3 = k with k^3 a square gives k a square. Generally: if an integer-coordinate frame of mutually orthogonal vectors of equal length s exists in Z^3, then s^3 is an integer while s^2 is an integer, so s itself is an integer.",
+        "obstacle": "Pairwise distances alone only show that the edge length squared and N are integers, related by edge^2 = 8N/3. That never rules out N = 3k with k not a square, for example N = 6. A volume (determinant) argument is needed to bring in an odd power of the side length.",
+        "search_tags": [
+          "lattice points",
+          "determinant",
+          "regular tetrahedron",
+          "cube",
+          "perfect square",
+          "volume integrality"
+        ],
+        "source_gist": "Find all N for which the sphere x^2+y^2+z^2 = N has an inscribed regular tetrahedron with integer-coordinate vertices. The answer is N = 3m^2.",
+        "source_step_quote": "@located:{\"offset_nows\": 531, \"length_nows\": 126, \"sha256\": \"ea719d46f0565bb3187c089388642fec0aae07a07ca6f75b54d92ec3feaccebf\"}",
+        "subject": "number_theory"
+      }
+    ],
+    "skip_reason": "",
+    "usable": true
+  },
+  "prompt_version": "miner/2",
+  "provider": "anthropic",
+  "provider_request_id": "",
+  "request_id": "rq-4fe622ad2312779da5aa",
+  "role": "miner",
+  "stage": "mine",
+  "status": "completed",
+  "step": "miner",
+  "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 1939,
+    "output_tokens": 1561
+  }
+}

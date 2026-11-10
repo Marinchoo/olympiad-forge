@@ -1,0 +1,47 @@
+{
+  "band_committee": "",
+  "band_requested": "national-easy",
+  "band_setter": "national-easy",
+  "batch_id": "b-6e957edd",
+  "category": "copy of a problem in the local corpus",
+  "closed": "2026-11-10T17:53:07Z",
+  "cost_usd": 0.4379,
+  "created": "2026-11-10T17:50:27Z",
+  "fixture": false,
+  "id": "c-943eff16c8",
+  "idea_family": "divisibility Gram matrix with one extra column",
+  "opening": "Let $n$ be a positive integer. Determine the determinant of the $n\\times n$ matrix $M$ whose entry in row $i$ and column $j$ ($1\\le i,j\\le ...",
+  "outcome": "rejected",
+  "parent": "",
+  "reasons": [
+    "originality: a solver who knows p-0a50a89a7093 could translate its proof: B6 has entries s(i,j), the number of representations ai+bj=n. It factors as A·B, where A is the n×(n+1) divisibility matrix on columns 0..n and B is its column-",
+    "originality: originality reviewer: disguised copy. The decisive mechanism of the new problem is the second official solution of Putnam 2023 B6, which is in the searched corpus. B6 writes the arithmetic matrix as a product of n×(n+1) divisibility matri",
+    "originality: independent solver recognised the problem: Resembles classical Smith-determinant / Putnam-style lcm-floor determinant problems; exact source not identified.",
+    "originality: online prior-art search has not been run"
+  ],
+  "reopen_stage": null,
+  "route": "single_idea",
+  "seed": {
+    "cards": [
+      {
+        "card_id": "k-5e69df1853",
+        "idea_family": "counting matrix as product through intermediate split, then Cauchy–Binet",
+        "links": [
+          "https://kskedlaya.org/putnam-archive/2023.tex"
+        ],
+        "source": "Putnam 2023 B6"
+      }
+    ],
+    "object": ""
+  },
+  "stages_run": [
+    "develop",
+    "static",
+    "verify",
+    "solve",
+    "originality"
+  ],
+  "statement_form": "evaluate an arithmetic determinant",
+  "stopped_at": "originality",
+  "subject": "algebra"
+}

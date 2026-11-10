@@ -1,5 +1,5 @@
 {
-  "accepted": "2026-11-10T19:44:08Z",
+  "accepted": "2026-11-10T22:28:49Z",
   "batch_id": "",
   "difficulty": {
     "assessed": "regional",
@@ -198,7 +198,7 @@
     "rq-3a0ab7f4210a276c4297"
   ],
   "route": "single_idea",
-  "run_id": "run-20261110T194407070066Z-8a26",
+  "run_id": "run-20261110T222848330993Z-5bd0",
   "seed_object": "",
   "subject": "number_theory",
   "verification": {

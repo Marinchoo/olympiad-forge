@@ -32,6 +32,7 @@ forge resume                                               # finish pending cand
 forge status                                               # collection, pending work, spend, why runs ended
 
 forge review my-problem.json --difficulty national-easy    # send your own problem through the gates
+forge failures                                             # rebuild failed_attempts/ (also done after every run)
 forge reopen <id> [--stage prior_art]                      # send a quarantined candidate back into review
 forge reopen --inadequate-search                           # ...all those held only for an incomplete web search
 forge audit --sample 5                                     # pattern statistics, siblings, random reading list
@@ -102,6 +103,16 @@ originality comparison and its search scope, verification status). `problems/IND
 browsable index. Originality is only ever claimed as "no close match found in the searched
 corpus or in N web searches on DATE" (the queries are recorded in `metadata.json`), and every
 problem is marked as awaiting human review.
+
+### What was not accepted, and why
+
+Every candidate that does not enter the collection is written to `failed_attempts/`: the problem
+as proposed, the proof as proposed, and a `review.md` that gives the deciding reasons, the status
+of each gate, what each reviewer found, and links to anything the problem matched.
+`failed_attempts/INDEX.md` groups the attempts by reason (copy of a corpus problem, already public
+online, close variant, false claim, too easy, proof not established, search incomplete, and so on)
+and by type (subject and route), with the cost of each. The folder is rebuilt from the state after
+every run, so a candidate that is reopened or later accepted disappears from it.
 
 ### Originals only
 
@@ -181,6 +192,7 @@ src/forge/            package (cli, pipeline, review/, sources/, llm/, prompts/)
 forge.toml            configuration          config/   anchors and exploration objects
 state/                durable state (committed): candidates, responses, ledger, runs, corpus index, idea cards
 problems/             the collection         sample_output/  fixture demo output (not the collection)
+failed_attempts/      every candidate that was not accepted, with the reviews that explain why
 fixtures/             synthetic corpus, transcripts and control candidates for tests
 tests/                pytest suite           docs/     sources and operations notes
 ```

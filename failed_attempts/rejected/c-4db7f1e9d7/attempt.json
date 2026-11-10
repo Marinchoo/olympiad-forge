@@ -1,0 +1,48 @@
+{
+  "band_committee": "",
+  "band_requested": "national-easy",
+  "band_setter": "national-easy",
+  "batch_id": "b-6e957edd",
+  "category": "copy of a problem in the local corpus",
+  "closed": "2026-11-10T17:56:28Z",
+  "cost_usd": 0.3337,
+  "created": "2026-11-10T17:54:37Z",
+  "fixture": false,
+  "id": "c-4db7f1e9d7",
+  "idea_family": "divisibility matrix factorization with one extra column",
+  "opening": "Let $n$ be a positive integer. Determine the determinant of the $n\\times n$ matrix whose entry in row $i$ and column $j$ ($1\\le i,j\\le n$) ...",
+  "outcome": "rejected",
+  "parent": "",
+  "reasons": [
+    "originality: a solver who knows p-0a50a89a7093 could translate its proof: Putnam 2023 B6's second solution writes S=AB. Here A is the n×(n+1) divisibility matrix (A_ik=[i|k]) and B^T is A with its columns reversed. It then applies Cau",
+    "originality: originality reviewer: disguised copy. The new problem's decisive observation and solution reproduce the second official solution of Putnam 2023 B6, which is in the searched corpus. That solution factors the matrix through the n×(n+1) divi",
+    "originality: reviewer recalls a known problem whose proof translates: Putnam 2023 B6 (determinant of s(i,j) matrix; second official solution via Cauchy–Binet and Möbius inversion)",
+    "originality: independent solver recognised the problem: Resembles a known olympiad/Putnam-style problem (floor of $n/\\operatorname{lcm}$ determinant); close relative of Smith's determinant.",
+    "originality: online prior-art search has not been run"
+  ],
+  "reopen_stage": null,
+  "route": "single_idea",
+  "seed": {
+    "cards": [
+      {
+        "card_id": "k-5e69df1853",
+        "idea_family": "counting matrix as product through intermediate split, then Cauchy–Binet",
+        "links": [
+          "https://kskedlaya.org/putnam-archive/2023.tex"
+        ],
+        "source": "Putnam 2023 B6"
+      }
+    ],
+    "object": ""
+  },
+  "stages_run": [
+    "develop",
+    "static",
+    "verify",
+    "solve",
+    "originality"
+  ],
+  "statement_form": "evaluate a determinant with floor/lcm entries",
+  "stopped_at": "originality",
+  "subject": "algebra"
+}

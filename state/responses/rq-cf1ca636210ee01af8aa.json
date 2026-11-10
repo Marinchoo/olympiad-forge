@@ -1,0 +1,113 @@
+{
+  "at": "2026-11-10T19:55:42Z",
+  "candidate_id": "c-0149ec5331",
+  "cost_usd": 0.09904,
+  "effort": "high",
+  "evidence": {},
+  "input_sha256": "90120033642ec9e63c2094866543b107bc6a6c231aafa90aec27ee219fc07f78",
+  "model": "claude-opus-5-5",
+  "model_served": "claude-opus-5-5",
+  "output": {
+    "matches": [
+      {
+        "confidence": 0.9,
+        "quoted_statement": "",
+        "relation": "unrelated",
+        "title": "A collection of binary grid counting problems",
+        "translatable": false,
+        "url": "https://ckrao.wordpress.com/2018/04/01/a-collection-of-binary-grid-counting-problems/",
+        "what_differs": "The only page fetched and read. Per the report it collects m×n black/white grid counts under parity constraints (even number of 1s per row/column, 2×2 parity) and at-least-one-black-per-line constraints. Nothing on rows and columns changing colour at most once."
+      },
+      {
+        "confidence": 0.7,
+        "quoted_statement": "",
+        "relation": "shares_technique",
+        "title": "Count Zeros in a Row Wise and Column Wise Sorted Matrix - GeeksforGeeks",
+        "translatable": false,
+        "url": "https://www.geeksforgeeks.org/dsa/count-zeros-in-a-row-wise-and-column-wise-sorted-matrix/",
+        "what_differs": "Seen only as a snippet. It concerns 0-1 matrices sorted in one direction in every row and column, which is the Young-diagram / staircase idea behind case (b) only. It is not a counting problem, and it does not cover the two-corner-staircase cases (c) and (d) or the total count."
+      },
+      {
+        "confidence": 0.9,
+        "quoted_statement": "",
+        "relation": "unrelated",
+        "title": "A197458 - OEIS",
+        "translatable": false,
+        "url": "https://oeis.org/A197458",
+        "what_differs": "Seen as a snippet. It counts binary matrices with at most k 1's per row and column, which is a different constraint. The report groups A002720 and A247158 with it."
+      },
+      {
+        "confidence": 0.85,
+        "quoted_statement": "",
+        "relation": "unrelated",
+        "title": "A005341 - OEIS",
+        "translatable": false,
+        "url": "https://oeis.org/A005341",
+        "what_differs": "The sequence contains 102 and 528 but not the full run 2, 16, 102, 528, 2470. The report judges this a numerical coincidence."
+      },
+      {
+        "confidence": 0.8,
+        "quoted_statement": "",
+        "relation": "unrelated",
+        "title": "43rd INTERNATIONAL MATHEMATICAL TOURNAMENT OF TOWNS",
+        "translatable": false,
+        "url": "https://www.turgor.ru/en/problems/43/spring-43-A-eng-auth.pdf",
+        "what_differs": "Seen as a snippet. The report describes it as a 'middle black cell' problem, a different grid problem."
+      },
+      {
+        "confidence": 0.8,
+        "quoted_statement": "",
+        "relation": "unrelated",
+        "title": "ToT",
+        "translatable": false,
+        "url": "http://ashap.info/Zadachi/eng/ToT.html",
+        "what_differs": "Seen as a snippet. Tournament of Towns Autumn 2000 problem about cells of the same versus the other colour in a cell's row and column; a different condition."
+      },
+      {
+        "confidence": 0.85,
+        "quoted_statement": "",
+        "relation": "unrelated",
+        "title": "2024 AIME II Problems/Problem 9 - AoPS Wiki",
+        "translatable": false,
+        "url": "https://artofproblemsolving.com/wiki/index.php/2024_AIME_II_Problems/Problem_9",
+        "what_differs": "Chip placement where each row and column is monochromatic, with maximality. A different condition and count."
+      },
+      {
+        "confidence": 0.85,
+        "quoted_statement": "",
+        "relation": "unrelated",
+        "title": "2024 USAJMO Problems/Problem 4 - AoPS Wiki",
+        "translatable": false,
+        "url": "https://artofproblemsolving.com/wiki/index.php/2024_USAJMO_Problems/Problem_4",
+        "what_differs": "A different grid problem; the report gives no overlap."
+      },
+      {
+        "confidence": 0.85,
+        "quoted_statement": "",
+        "relation": "unrelated",
+        "title": "Powers of 2 in Balanced Grid Colourings",
+        "translatable": false,
+        "url": "https://arxiv.org/pdf/2504.21451",
+        "what_differs": "Beluhov's balanced grid colourings, a different notion from the at-most-one-colour-change condition."
+      }
+    ],
+    "search_gaps": "Only one page (ckrao) was fetched; every other result was judged from its snippet. Several Russian/Kazakh olympiad pages were retrieved but are not discussed in the report: problems.ru ids 79255 and 110099, the problems.ru subject catalogue, matol.kz, olymp.sdamgia.ru id=9322, and the 'Раскрашивание досок' site. The ResearchGate 'On a Class of Binary Matrices' page was also retrieved and not discussed. A human should check these. OEIS was not queried directly for 2, 16, 102, 528, 2470, for 4m^2, or for 2n(C(2n,n)-n). AoPS forum threads, problems.ru topic browsing, and Chinese and other non-English sources were not searched. Alternative forms of the formula and the 'two corner staircases' lemma were not searched on their own.",
+    "searched_adequately": true,
+    "summary": "The search used all 12 searches (minimum 5). Its queries covered the core condition in English and Russian, the answer values for square boards and the closed form, and both reviewer leads (monotone matrices / Young diagrams; a Tournament of Towns or Russian source). The one page fetched (ckrao) is unrelated. The other results named are unrelated, except pages on row- and column-sorted 0-1 matrices, which share the staircase / Young-diagram technique for the single-path case only. No page states the problem or a disguised copy. The verdict is related work only. A reviewer should still check the undiscussed Russian olympiad pages and do a direct OEIS lookup.",
+    "verdict": "related_work_only"
+  },
+  "prompt_version": "prior-art-judge/2",
+  "provider": "anthropic",
+  "provider_request_id": "",
+  "request_id": "rq-cf1ca636210ee01af8aa",
+  "role": "online_judge",
+  "stage": "prior_art",
+  "status": "completed",
+  "step": "prior-art-judge",
+  "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 10995,
+    "output_tokens": 2753
+  }
+}

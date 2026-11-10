@@ -1,0 +1,38 @@
+{
+  "band_committee": "regional",
+  "band_requested": "national-easy",
+  "band_setter": "national-easy",
+  "batch_id": "b-6e957edd",
+  "category": "online search incomplete",
+  "closed": "2026-11-10T17:50:27Z",
+  "cost_usd": 1.7089,
+  "created": "2026-11-10T17:43:51Z",
+  "fixture": false,
+  "id": "c-b66881638f",
+  "idea_family": "power of a point / radical axis in tangent-circle chains",
+  "opening": "Circles $\\omega_1$ and $\\omega_2$ touch each other externally at $T$. Both lie on the same side of a line $\\ell$ and touch $\\ell$ at $A$ ...",
+  "outcome": "quarantined",
+  "parent": "",
+  "reasons": [
+    "originality: online search judged inadequate: The search hit the tool cap after about six effective queries. The AoPS 'Geometry #6: Tangencies' post failed to load, and the Sharygin 2019 and 2025 PDFs were seen only as snippets. No Russian-langua"
+  ],
+  "reopen_stage": "prior_art",
+  "route": "exploration",
+  "seed": {
+    "cards": [],
+    "object": "two circles tangent to a common line and to each other, and a third object built from them"
+  },
+  "stages_run": [
+    "develop",
+    "static",
+    "verify",
+    "solve",
+    "originality",
+    "prior_art",
+    "ablation",
+    "difficulty"
+  ],
+  "statement_form": "prove a point lies on a given line, plus an equal-length corollary",
+  "stopped_at": "difficulty",
+  "subject": "geometry"
+}

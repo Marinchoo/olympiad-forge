@@ -32,7 +32,7 @@ Requirements live in `PROJECT_BRIEF.md` (verbatim owner prompt). Usage is in `RE
 | 5 | Persistent generation and publishing | `pytest tests/test_budget.py tests/test_resume.py tests/test_publish.py` | done |
 | 6 | Continuous operation | `pytest tests/test_workflow.py tests/test_scheduled.py`; `forge controls` | workflows pushed; **`forge.yml` has not completed a run and the live pilot has not run** (no API key secret yet) |
 
-Last full run on the build machine: `pytest` 129 passed; `forge controls` 6/6.
+Last full run on the build machine: `pytest` 132 passed; `forge controls` 6/6.
 
 ## Controls (`forge controls`)
 
@@ -85,6 +85,35 @@ Defects found and fixed the same day (regression tests in `tests/test_live_run_f
 `forge reopen --inadequate-search` would send two of them back for a new search, but both were
 rated regional and "do not select" by the calibrators, so that is the owner's call.
 
+## Second live run (2026-11-10, after the fixes)
+
+`forge ingest` (Putnam 2021-22, IMO Shortlist 2021: corpus now 101 problems), `forge mine --limit 15`
+(15 cards kept, 6 refused, $0.68; 24 cards in all), `forge resume --max-cost-usd 8`: $7.15,
+**0 accepted**, stopped on its budget with `c-75f00a93d9` pending at `prior_art`. No request failed.
+Every attempt is now readable in `failed_attempts/` (see `failed_attempts/INDEX.md`).
+
+What the fixes did live:
+- The web search ran 12 distinct searches with the basic tool and was judged adequate.
+- It caught a real rediscovery: `c-aae7a1da33` is IMO Shortlist 1997/10 reparametrised, found on
+  two pages that were read. The local corpus and the reviewer's memory had both missed it.
+- The repair pass ran twice and both repaired proofs were verified.
+- `c-deaf3f2357` was rejected at the (now early) originality stage as a close variant of its own
+  source, IMO Shortlist 2022 A7, for $0.63. No card was reused and no statement was repeated.
+
+Open issues from this run, **not yet fixed**:
+1. `c-0149ec5331` (grid colourings with at most one colour change per line) passed correctness,
+   local and online originality (12 searches, adequate) and difficulty (national-easy and
+   national-hard, so it meets the requested band), and was quarantined only by the editorial rule
+   "ablation calls the statement clean but lists unneeded elements". The element is a clarifying
+   "in other words" restatement that the editor itself called useful. The rule treats every
+   unneeded item alike; it should apply to hypotheses and constants, not to clarifications.
+   This would have been the first accepted problem.
+2. Search cost. The 12-search call cost $2.92 (679k input tokens), about twice its reservation:
+   with the basic tool every search result stays in context and is re-read on each later pass.
+   Options: fewer searches, a cheaper model for the `searcher` role, or prompt caching if the
+   provider applies it inside a tool loop (unverified).
+3. The pending and quarantined candidates from run 1 are unchanged.
+
 ## Verified only on fixtures, or not at all
 
 - **The fixes above**, in particular the basic search tool (`web_search_20250305`) together with
@@ -119,11 +148,11 @@ search and every reviewer.
 
 ## Next action
 
-Owner: run the block above. Then a coding agent reads the new run record and the searcher's saved
-response (`state/responses/`, role `searcher`): check that `evidence` lists distinct queries and
-fetched pages with the basic search tool, that the judge's `searched_adequately` follows the new
-standard, and compare the search call's cost with its reservation. If candidates are still rated a
-band below the request, the next lever is the setter prompt and the anchors, not the gates.
+Decide with the owner whether to narrow the editorial rule in `src/forge/review/gates.py`
+(`editorial_gate`, the "clean but lists unneeded elements" check) to hypotheses and constants and
+then `forge reopen c-0149ec5331 --stage difficulty` (free: its reviews are saved) so it can be
+published. Then bring the search cost down (issue 2 above) before running larger batches, and
+continue with `forge resume --max-cost-usd 8`.
 
 ## Log
 
@@ -152,3 +181,6 @@ band below the request, the next lever is the setter prompt and the anchors, not
   state and fixed: search limits and tool, shared setter plans, source-blind setter, terminal cosmetic
   defects, no way out of quarantine, non-reproducible prompts after reload. Stage order changed
   (originality before verify). `forge reopen` added. Fixes are tested offline only.
+- 2026-11-10: second live run (0 accepted of 3 more candidates; search and repair fixes confirmed live; a
+  rediscovered ISL 1997 problem was caught online). `failed_attempts/` added: a rebuilt, readable record
+  of every candidate not accepted, with reasons, reviews, types and costs (`forge failures`).

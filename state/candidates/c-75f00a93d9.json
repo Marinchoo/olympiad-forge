@@ -1,0 +1,3011 @@
+{
+  "artifacts": {
+    "develop": {
+      "brief": {
+        "calibration": [
+          {
+            "committee_rated": "regional",
+            "easiest_route": "direct_computation",
+            "objection": "The problem is too easy for a national final. Once the conclusion is restated as a power-of-a-point statement, which the wording invites, a three-line coordinate computation finishes it with no case analysis. It works in every configuration. There is no real ...",
+            "problem": "Circles $\\omega_1$ and $\\omega_2$ touch each other externally at $T$. Both lie on the same side of a line $\\ell$ and touch $\\ell$ at $A$ and $B$ respectively. A circle $\\omega_3$ lies on the same ...",
+            "setter_rated": "national-easy"
+          },
+          {
+            "committee_rated": "regional",
+            "easiest_route": "direct_computation",
+            "objection": "Essentially the whole problem is a mechanical Newton-identity computation plus a discriminant bound. The only 'difficulty' is that q_3 through q_5 give just 3t ∈ Z and one must compute q_6. That is a hidden trap rather than an idea. Sufficiency is immediate ...",
+            "problem": "Real numbers $a,b,c$ satisfy $$a+b+c=0\\qquad\\text{and}\\qquad a^2+b^2+c^2=6 .$$ Suppose that $a^{2n}+b^{2n}+c^{2n}$ is an integer for every positive integer $n$. Determine all possible values of $abc$.",
+            "setter_rated": "national-easy"
+          },
+          {
+            "committee_rated": "national-easy",
+            "easiest_route": "genuine_insight",
+            "objection": "After the single natural idea, most of the work is bookkeeping. One must handle degree-4 vertices, not double count straight lines (H/V vs corner paths), exclude touching pairs in exactly one of the two opposite-corner orientations, and grind double ...",
+            "problem": "Let $m,n$ be positive integers. Each cell of a board with $n$ rows and $m$ columns is coloured black or white so that, reading along any row or any column, the colour changes at most once. In other ...",
+            "setter_rated": "national-hard"
+          }
+        ],
+        "cards": [],
+        "earlier_attempts": [
+          {
+            "outcome": "quarantined: originality: online search judged inadequate: The search hit the tool cap after about six effective queries. The AoPS 'Geometry #6: Tangencies' post failed to load, and the Sharygin 2019 and 2025 PDFs were seen only as ...",
+            "statement": "Circles $\\omega_1$ and $\\omega_2$ touch each other externally at $T$. Both lie on the same side of a line $\\ell$ and touch $\\ell$ at $A$ and $B$ respectively. A circle $\\omega_3$ lies on the same side of $\\ell$, touches $\\ell$ at $C$, and touches both $\\omega_1$ and $\\omega_2$ externally. Let $D$ be the point of $\\omega_3$ diametrically opposite to $C$. Prove that $D$ lies on the common tangent of $\\omega_1$ and ..."
+          }
+        ]
+      },
+      "experiments": [
+        {
+          "code": "import math,random,itertools\nrandom.seed(1)\ndef inter(Oa,ra,Ob,rb,T):\n    dx,dy=Ob[0]-Oa[0],Ob[1]-Oa[1];d=math.hypot(dx,dy)\n    a=(ra*ra-rb*rb+d*d)/(2*d);h=math.sqrt(max(0.0,ra*ra-a*a))\n    bx,by=Oa[0]+a*dx/d,Oa[1]+a*dy/d\n    p1=(bx-h*dy/d,by+h*dx/d);p2=(bx+h*dy/d,by-h*dx/d)\n    return p1 if math.dist(p1,T)>math.dist(p2,T) else p2\ndef setup(r1,r2,c):\n    s=2*math.sqrt(r1*r2);A=(0.0,0.0);B=(s,0.0);O1=(0.0,r1);O2=(s,r2)\n    T=((O1[0]*r2+O2[0]*r1)/(r1+r2),(O1[1]*r2+O2[1]*r1)/(r1+r2))\n    Ts=(T[0],-T[1]);M=(s/2,0.0);S=((O1[0]*r2-O2[0]*r1)/(r2-r1),0.0)\n    C=(c,0.0);k=((c-T[0])**2+T[1]**2)/(2*T[1]);G=(c,k)\n    P=inter(O1,r1,G,k,T);Q=inter(O2,r2,G,k,T)\n    return dict(A=A,B=B,O1=O1,O2=O2,T=T,Ts=Ts,M=M,S=S,C=C,G=G,P=P,Q=Q,As=(0.0,2*r1),Bs=(s,2*r2))\ndef col(X,Y,Z):\n    u=(Y[0]-X[0],Y[1]-X[1]);v=(Z[0]-X[0],Z[1]-X[1])\n    n=math.hypot(*u)*math.hypot(*v)\n    return n<1e-12 or abs(u[0]*v[1]-u[1]*v[0])/n<1e-9\ndef cc(X,Y,Z,W):\n    ax,ay=X;bx,by=Y;cx,cy=Z\n    d=2*(ax*(by-cy)+bx*(cy-ay)+cx*(ay-by))\n    ux=((ax*ax+ay*ay)*(by-cy)+(bx*bx+by*by)*(cy-ay)+(cx*cx+cy*cy)*(ay-by))/d\n    uy=((ax*ax+ay*ay)*(cx-bx)+(bx*bx+by*by)*(ax-cx)+(cx*cx+cy*cy)*(bx-ax))/d\n    R=math.hypot(ax-ux,ay-uy)\n    return abs(math.hypot(W[0]-ux,W[1]-uy)-R)<1e-7*max(1,R)\ncolset=None;ccset=None\nfor it in range(40):\n    r1=random.uniform(0.5,3);r2=random.uniform(0.5,3)\n    if abs(r1-r2)<0.2: continue\n    s=2*math.sqrt(r1*r2);c=random.uniform(-s,2*s)\n    D=setup(r1,r2,c);names=sorted(D)\n    cs=set(t for t in itertools.combinations(names,3) if col(*[D[x] for x in t]))\n    qs=set()\n    for t in itertools.combinations(names,4):\n        if any(col(*[D[x] for x in u]) for u in itertools.combinations(t,3)): continue\n        if cc(*[D[x] for x in t]): qs.add(t)\n    colset=cs if colset is None else colset&cs\n    ccset=qs if ccset is None else ccset&qs\nprint('always collinear:',[t for t in sorted(colset) if 'P' in t or 'Q' in t])\nprint('always concyclic:',[t for t in sorted(ccset) if 'P' in t or 'Q' in t])\n",
+          "purpose": "Over many random configurations, find every concyclic quadruple and collinear triple involving P or Q that holds in all of them. This shows which relations are genuine invariants of the configuration.",
+          "ran_at": "2026-11-10T20:11:16Z",
+          "result": {
+            "ok": true,
+            "rejected": "",
+            "seconds": 0.108,
+            "stderr": "",
+            "stdout": "always collinear: []\nalways concyclic: [('A', 'As', 'P', 'T'), ('A', 'C', 'P', 'Ts'), ('B', 'Bs', 'Q', 'T'), ('B', 'C', 'Q', 'Ts'), ('C', 'P', 'Q', 'T')]\n",
+            "timed_out": false
+          },
+          "round": 0
+        },
+        {
+          "code": "import math\ndef inter(Oa,ra,Ob,rb,T):\n    dx,dy=Ob[0]-Oa[0],Ob[1]-Oa[1];d=math.hypot(dx,dy)\n    a=(ra*ra-rb*rb+d*d)/(2*d);h=math.sqrt(max(0.0,ra*ra-a*a))\n    bx,by=Oa[0]+a*dx/d,Oa[1]+a*dy/d\n    p1=(bx-h*dy/d,by+h*dx/d);p2=(bx+h*dy/d,by-h*dx/d)\n    return p1 if math.dist(p1,T)>math.dist(p2,T) else p2\ndef ang(X,Y,Z):\n    u=(X[0]-Y[0],X[1]-Y[1]);v=(Z[0]-Y[0],Z[1]-Y[1])\n    return math.degrees(math.acos(max(-1,min(1,(u[0]*v[0]+u[1]*v[1])/(math.hypot(*u)*math.hypot(*v))))))\nprint('r1 r2 c | PTQ PT*Q PCQ PMQ | PTQ-PT*Q PTQ+PT*Q | PT*C CT*Q')\nfor r1,r2 in [(1,2),(1,3.5),(2.5,0.7)]:\n    s=2*math.sqrt(r1*r2);O1=(0.0,r1);O2=(s,r2)\n    T=((O1[0]*r2+O2[0]*r1)/(r1+r2),(O1[1]*r2+O2[1]*r1)/(r1+r2));Ts=(T[0],-T[1]);M=(s/2,0.0)\n    for f in [-0.5,0.2,0.5,0.8,1.3,2.5]:\n        c=f*s;C=(c,0.0);k=((c-T[0])**2+T[1]**2)/(2*T[1]);G=(c,k)\n        P=inter(O1,r1,G,k,T);Q=inter(O2,r2,G,k,T)\n        a1=ang(P,T,Q);a2=ang(P,Ts,Q)\n        print(r1,r2,round(f,2),'|',round(a1,3),round(a2,3),round(ang(P,C,Q),3),round(ang(P,M,Q),3),'|',round(a1-a2,3),round(a1+a2,3),'|',round(ang(P,Ts,C),3),round(ang(C,Ts,Q),3))\n",
+          "purpose": "Tabulate the angles at T, T*, C, M and S subtending PQ, plus candidate combinations, to test the tempting claim ∠PTQ − ∠PT*Q = 90° and the claim that T*C bisects ∠PT*Q.",
+          "ran_at": "2026-11-10T20:11:16Z",
+          "result": {
+            "ok": true,
+            "rejected": "",
+            "seconds": 0.011,
+            "stderr": "",
+            "stdout": "r1 r2 c | PTQ PT*Q PCQ PMQ | PTQ-PT*Q PTQ+PT*Q | PT*C CT*Q\n1 2 -0.5 | 138.967 48.967 41.033 83.379 | 90.0 187.935 | 15.793 64.761\n1 2 0.2 | 55.83 34.17 124.17 77.483 | 21.661 90.0 | 8.93 25.239\n1 2 0.5 | 51.498 38.502 128.502 128.502 | 12.996 90.0 | 25.239 13.263\n1 2 0.8 | 42.194 47.806 137.806 112.567 | -5.612 90.0 | 43.314 4.492\n1 2 1.3 | 153.886 63.886 26.114 112.127 | 90.0 217.772 | 69.156 5.27\n1 2 2.5 | 171.19 81.19 8.81 123.192 | 90.0 252.381 | 98.049 16.859\n1 3.5 -0.5 | 127.538 37.538 52.462 70.283 | 90.0 165.076 | 20.514 58.052\n1 3.5 0.2 | 58.644 31.356 121.356 63.304 | 27.287 90.0 | 11.743 19.613\n1 3.5 0.5 | 47.949 42.051 132.051 132.051 | 5.899 90.0 | 31.948 10.103\n1 3.5 0.8 | 35.323 54.677 144.677 125.347 | -19.354 90.0 | 51.278 3.399\n1 3.5 1.3 | 159.955 69.955 20.045 125.122 | 90.0 229.91 | 73.943 3.988\n1 3.5 2.5 | 173.199 83.199 6.801 130.608 | 90.0 256.399 | 96.102 12.903\n2.5 0.7 -0.5 | 163.956 73.956 16.044 126.869 | 90.0 237.911 | 6.041 79.997\n2.5 0.7 0.2 | 35.075 54.925 144.925 125.782 | -19.85 90.0 | 3.365 51.56\n2.5 0.7 0.5 | 47.788 42.212 132.212 132.212 | 5.577 90.0 | 10.003 32.208\n2.5 0.7 0.8 | 58.71 31.29 121.29 62.804 | 27.42 90.0 | 19.431 11.859\n2.5 0.7 1.3 | 120.653 30.653 59.347 61.618 | 90.0 151.306 | 44.5 13.847\n2.5 0.7 2.5 | 161.7 71.7 18.3 108.787 | 90.0 233.4 | 110.705 39.005\n",
+            "timed_out": false
+          },
+          "round": 0
+        },
+        {
+          "code": "import math\ndef inter(Oa,ra,Ob,rb,T):\n    dx,dy=Ob[0]-Oa[0],Ob[1]-Oa[1];d=math.hypot(dx,dy)\n    a=(ra*ra-rb*rb+d*d)/(2*d);h=math.sqrt(max(0.0,ra*ra-a*a))\n    bx,by=Oa[0]+a*dx/d,Oa[1]+a*dy/d\n    p1=(bx-h*dy/d,by+h*dx/d);p2=(bx+h*dy/d,by-h*dx/d)\n    return p1 if math.dist(p1,T)>math.dist(p2,T) else p2\ndef lineint(P1,P2,P3,P4):\n    x1,y1=P1;x2,y2=P2;x3,y3=P3;x4,y4=P4\n    d=(x1-x2)*(y3-y4)-(y1-y2)*(x3-x4)\n    if abs(d)<1e-14: return None\n    a=x1*y2-y1*x2;b=x3*y4-y3*x4\n    return (round((a*(x3-x4)-(x1-x2)*b)/d,5),round((a*(y3-y4)-(y1-y2)*b)/d,5))\ndef dline(X,P,Q):\n    return abs((Q[0]-P[0])*(P[1]-X[1])-(P[0]-X[0])*(Q[1]-P[1]))/math.dist(P,Q)\nr1,r2=1.0,2.5;s=2*math.sqrt(r1*r2);A=(0.0,0.0);O1=(0.0,r1);O2=(s,r2)\nT=((O1[0]*r2+O2[0]*r1)/(r1+r2),(O1[1]*r2+O2[1]*r1)/(r1+r2));M=(s/2,0.0)\nlines=[]\nfor f in [-0.4,0.1,0.35,0.6,0.9,1.6]:\n    c=f*s;C=(c,0.0);k=((c-T[0])**2+T[1]**2)/(2*T[1]);G=(c,k)\n    P=inter(O1,r1,G,k,T);Q=inter(O2,r2,G,k,T);lines.append((P,Q))\n    print('f',f,'PA/PC',round(math.dist(P,A)/math.dist(P,C),6),'TA/TC',round(math.dist(T,A)/math.dist(T,C),6),'d(M,PQ)',round(dline(M,P,Q),5),'d(T,PQ)',round(dline(T,P,Q),5),'MA',round(s/2,5))\nprint('consecutive PQ intersections:',[lineint(*lines[i],*lines[i+1]) for i in range(len(lines)-1)])\n",
+          "purpose": "Check whether line PQ passes through a fixed point or stays tangent to a fixed circle as C varies, and verify the inversion-derived ratio PA/PC = TA/TC.",
+          "ran_at": "2026-11-10T20:11:16Z",
+          "result": {
+            "ok": true,
+            "rejected": "",
+            "seconds": 0.011,
+            "stderr": "",
+            "stdout": "f -0.4 PA/PC 0.650945 TA/TC 0.650945 d(M,PQ) 1.97139 d(T,PQ) 0.80762 MA 1.58114\nf 0.1 PA/PC 1.094351 TA/TC 1.094351 d(M,PQ) 1.05265 d(T,PQ) 0.4124 MA 1.58114\nf 0.35 PA/PC 1.171415 TA/TC 1.171415 d(M,PQ) 0.38168 d(T,PQ) 1.14845 MA 1.58114\nf 0.6 PA/PC 0.971286 TA/TC 0.971286 d(M,PQ) 0.38072 d(T,PQ) 0.74675 MA 1.58114\nf 0.9 PA/PC 0.701 TA/TC 0.701 d(M,PQ) 0.74549 d(T,PQ) 0.11686 MA 1.58114\nf 1.6 PA/PC 0.384615 TA/TC 0.384615 d(M,PQ) 1.14787 d(T,PQ) 0.19066 MA 1.58114\nconsecutive PQ intersections: [(-1.09563, -1.3608), (0.28213, 0.14112), (1.60802, 0.39366), (3.34574, -0.20937), (-2.72698, 3.52238)]\n",
+            "timed_out": false
+          },
+          "round": 0
+        }
+      ],
+      "final_request": "rq-12fb6f371ed3f4318809",
+      "notes": [
+        "I set aside the most obvious third objects, namely a circle through A and B, a circle tangent to both ω1 and ω2, and a circle tangent to ℓ through the tangency points, because each reduces to classical homothety and antihomologous-point facts.",
+        "I avoided the curvilinear-gap circle of the earlier quarantined attempt.",
+        "I chose as third object a circle Γ through T tangent to ℓ at a variable point C. Its centre lies on the parabola with focus T and directrix ℓ, as do the centres O1 and O2.",
+        "Inverting at T sends ω1 and ω2 to parallel lines, ℓ to a circle λ' tangent to both, and Γ to a third tangent of λ'. The centre of λ' is the inverse of T*, the reflection of T in ℓ.",
+        "From the right angle that a tangent segment between parallel tangents subtends at the centre, I derived the tentative claim ∠PTQ − ∠PT*Q = 90°. Its sign and orientation are not yet checked.",
+        "I planned three numeric experiments: an invariant search over random configurations for collinearities and concyclicities, an angle table testing the claim, and a check for a fixed point or envelope of line PQ together with the ratio PA/PC = TA/TC.",
+        "Configuration studied: ω1 and ω2 touch externally at T and touch ℓ at A and B. Γ passes through T and touches ℓ at a variable point C. P and Q are the second intersections of Γ with ω1 and ω2, and T* is the reflection of T in ℓ.",
+        "Experiment 0 found exactly these relations involving P or Q that hold in every random configuration: A,P,C,T* concyclic; B,Q,C,T* concyclic; A,A*,P,T concyclic (A* is the antipode of A in ω1, so this is trivial); B,B*,Q,T concyclic (trivial for the same reason); C,P,Q,T concyclic (by definition). No collinearity holds in every configuration.",
+        "Experiment 1 refuted the tempting claim ∠PTQ − ∠PT*Q = 90° as stated. It holds when C lies outside segment AB. When C lies inside AB the correct relation is ∠PTQ + ∠PT*Q = 90° in every tested row. The claim that T*C bisects ∠PT*Q failed.",
+        "Experiment 2 confirmed PA/PC = TA/TC to six digits. Line PQ has no fixed point: the intersections of consecutive lines wander. It is not tangent to a circle about M or T either, since the distances vary.",
+        "Proof found. The radical axis TP of ω1 and Γ passes through the midpoint N of AC. The similarity NAP ~ NTA then gives ∠APC = 180° − ∠ATC = 180° − ∠AT*C, so A,P,C,T* are concyclic. Combining this with ∠ATB = 90° gives the 90° relation.",
+        "To lift the problem above a pure angle chase with a supplied point, the final statement does not mention T*. It defines D as the second intersection of the circles (APC) and (BQC), and the solver must recognise that D is the reflection of T in ℓ.",
+        "C is restricted to the open segment AB so that the clean undirected form (a sum equal to 90°) holds. The ordering arguments are written out in full in the solution.",
+        "Considered and rejected as too easy: the D-free corollary ∠APC + ∠BQC = 270°, and the single-circle fixed-point version, which does not use ω2 at all.",
+        "Proof corrected after refereeing: - Removed the incomplete second solution (an inversion sketch with an ellipsis and unjustified angle transfers). It was not needed, and the alternative solution is now empty.\n- Main proof unchanged in substance. Added brief justifications for three points:\n  - $A\\ne B$, and why the common tangent at $T$ is not parallel to $\\ell$.\n  - $\\omega_1\\ne\\Gamma$.\n  - $N\\in(A,M)$, and $T^*\\notin\\ell$.\n- Made explicit that $A,N,C,N',B$ lie in this order, and that the cyclic order $A,P,C,D$ gives the same-arc claim."
+      ],
+      "plan": {
+        "experiments": [
+          {
+            "code": "import math,random,itertools\nrandom.seed(1)\ndef inter(Oa,ra,Ob,rb,T):\n    dx,dy=Ob[0]-Oa[0],Ob[1]-Oa[1];d=math.hypot(dx,dy)\n    a=(ra*ra-rb*rb+d*d)/(2*d);h=math.sqrt(max(0.0,ra*ra-a*a))\n    bx,by=Oa[0]+a*dx/d,Oa[1]+a*dy/d\n    p1=(bx-h*dy/d,by+h*dx/d);p2=(bx+h*dy/d,by-h*dx/d)\n    return p1 if math.dist(p1,T)>math.dist(p2,T) else p2\ndef setup(r1,r2,c):\n    s=2*math.sqrt(r1*r2);A=(0.0,0.0);B=(s,0.0);O1=(0.0,r1);O2=(s,r2)\n    T=((O1[0]*r2+O2[0]*r1)/(r1+r2),(O1[1]*r2+O2[1]*r1)/(r1+r2))\n    Ts=(T[0],-T[1]);M=(s/2,0.0);S=((O1[0]*r2-O2[0]*r1)/(r2-r1),0.0)\n    C=(c,0.0);k=((c-T[0])**2+T[1]**2)/(2*T[1]);G=(c,k)\n    P=inter(O1,r1,G,k,T);Q=inter(O2,r2,G,k,T)\n    return dict(A=A,B=B,O1=O1,O2=O2,T=T,Ts=Ts,M=M,S=S,C=C,G=G,P=P,Q=Q,As=(0.0,2*r1),Bs=(s,2*r2))\ndef col(X,Y,Z):\n    u=(Y[0]-X[0],Y[1]-X[1]);v=(Z[0]-X[0],Z[1]-X[1])\n    n=math.hypot(*u)*math.hypot(*v)\n    return n<1e-12 or abs(u[0]*v[1]-u[1]*v[0])/n<1e-9\ndef cc(X,Y,Z,W):\n    ax,ay=X;bx,by=Y;cx,cy=Z\n    d=2*(ax*(by-cy)+bx*(cy-ay)+cx*(ay-by))\n    ux=((ax*ax+ay*ay)*(by-cy)+(bx*bx+by*by)*(cy-ay)+(cx*cx+cy*cy)*(ay-by))/d\n    uy=((ax*ax+ay*ay)*(cx-bx)+(bx*bx+by*by)*(ax-cx)+(cx*cx+cy*cy)*(bx-ax))/d\n    R=math.hypot(ax-ux,ay-uy)\n    return abs(math.hypot(W[0]-ux,W[1]-uy)-R)<1e-7*max(1,R)\ncolset=None;ccset=None\nfor it in range(40):\n    r1=random.uniform(0.5,3);r2=random.uniform(0.5,3)\n    if abs(r1-r2)<0.2: continue\n    s=2*math.sqrt(r1*r2);c=random.uniform(-s,2*s)\n    D=setup(r1,r2,c);names=sorted(D)\n    cs=set(t for t in itertools.combinations(names,3) if col(*[D[x] for x in t]))\n    qs=set()\n    for t in itertools.combinations(names,4):\n        if any(col(*[D[x] for x in u]) for u in itertools.combinations(t,3)): continue\n        if cc(*[D[x] for x in t]): qs.add(t)\n    colset=cs if colset is None else colset&cs\n    ccset=qs if ccset is None else ccset&qs\nprint('always collinear:',[t for t in sorted(colset) if 'P' in t or 'Q' in t])\nprint('always concyclic:',[t for t in sorted(ccset) if 'P' in t or 'Q' in t])\n",
+            "purpose": "Over many random configurations, find every concyclic quadruple and collinear triple involving P or Q that holds in all of them. This shows which relations are genuine invariants of the configuration."
+          },
+          {
+            "code": "import math\ndef inter(Oa,ra,Ob,rb,T):\n    dx,dy=Ob[0]-Oa[0],Ob[1]-Oa[1];d=math.hypot(dx,dy)\n    a=(ra*ra-rb*rb+d*d)/(2*d);h=math.sqrt(max(0.0,ra*ra-a*a))\n    bx,by=Oa[0]+a*dx/d,Oa[1]+a*dy/d\n    p1=(bx-h*dy/d,by+h*dx/d);p2=(bx+h*dy/d,by-h*dx/d)\n    return p1 if math.dist(p1,T)>math.dist(p2,T) else p2\ndef ang(X,Y,Z):\n    u=(X[0]-Y[0],X[1]-Y[1]);v=(Z[0]-Y[0],Z[1]-Y[1])\n    return math.degrees(math.acos(max(-1,min(1,(u[0]*v[0]+u[1]*v[1])/(math.hypot(*u)*math.hypot(*v))))))\nprint('r1 r2 c | PTQ PT*Q PCQ PMQ | PTQ-PT*Q PTQ+PT*Q | PT*C CT*Q')\nfor r1,r2 in [(1,2),(1,3.5),(2.5,0.7)]:\n    s=2*math.sqrt(r1*r2);O1=(0.0,r1);O2=(s,r2)\n    T=((O1[0]*r2+O2[0]*r1)/(r1+r2),(O1[1]*r2+O2[1]*r1)/(r1+r2));Ts=(T[0],-T[1]);M=(s/2,0.0)\n    for f in [-0.5,0.2,0.5,0.8,1.3,2.5]:\n        c=f*s;C=(c,0.0);k=((c-T[0])**2+T[1]**2)/(2*T[1]);G=(c,k)\n        P=inter(O1,r1,G,k,T);Q=inter(O2,r2,G,k,T)\n        a1=ang(P,T,Q);a2=ang(P,Ts,Q)\n        print(r1,r2,round(f,2),'|',round(a1,3),round(a2,3),round(ang(P,C,Q),3),round(ang(P,M,Q),3),'|',round(a1-a2,3),round(a1+a2,3),'|',round(ang(P,Ts,C),3),round(ang(C,Ts,Q),3))\n",
+            "purpose": "Tabulate the angles at T, T*, C, M and S subtending PQ, plus candidate combinations, to test the tempting claim ∠PTQ − ∠PT*Q = 90° and the claim that T*C bisects ∠PT*Q."
+          },
+          {
+            "code": "import math\ndef inter(Oa,ra,Ob,rb,T):\n    dx,dy=Ob[0]-Oa[0],Ob[1]-Oa[1];d=math.hypot(dx,dy)\n    a=(ra*ra-rb*rb+d*d)/(2*d);h=math.sqrt(max(0.0,ra*ra-a*a))\n    bx,by=Oa[0]+a*dx/d,Oa[1]+a*dy/d\n    p1=(bx-h*dy/d,by+h*dx/d);p2=(bx+h*dy/d,by-h*dx/d)\n    return p1 if math.dist(p1,T)>math.dist(p2,T) else p2\ndef lineint(P1,P2,P3,P4):\n    x1,y1=P1;x2,y2=P2;x3,y3=P3;x4,y4=P4\n    d=(x1-x2)*(y3-y4)-(y1-y2)*(x3-x4)\n    if abs(d)<1e-14: return None\n    a=x1*y2-y1*x2;b=x3*y4-y3*x4\n    return (round((a*(x3-x4)-(x1-x2)*b)/d,5),round((a*(y3-y4)-(y1-y2)*b)/d,5))\ndef dline(X,P,Q):\n    return abs((Q[0]-P[0])*(P[1]-X[1])-(P[0]-X[0])*(Q[1]-P[1]))/math.dist(P,Q)\nr1,r2=1.0,2.5;s=2*math.sqrt(r1*r2);A=(0.0,0.0);O1=(0.0,r1);O2=(s,r2)\nT=((O1[0]*r2+O2[0]*r1)/(r1+r2),(O1[1]*r2+O2[1]*r1)/(r1+r2));M=(s/2,0.0)\nlines=[]\nfor f in [-0.4,0.1,0.35,0.6,0.9,1.6]:\n    c=f*s;C=(c,0.0);k=((c-T[0])**2+T[1]**2)/(2*T[1]);G=(c,k)\n    P=inter(O1,r1,G,k,T);Q=inter(O2,r2,G,k,T);lines.append((P,Q))\n    print('f',f,'PA/PC',round(math.dist(P,A)/math.dist(P,C),6),'TA/TC',round(math.dist(T,A)/math.dist(T,C),6),'d(M,PQ)',round(dline(M,P,Q),5),'d(T,PQ)',round(dline(T,P,Q),5),'MA',round(s/2,5))\nprint('consecutive PQ intersections:',[lineint(*lines[i],*lines[i+1]) for i in range(len(lines)-1)])\n",
+            "purpose": "Check whether line PQ passes through a fixed point or stays tangent to a fixed circle as C varies, and verify the inversion-derived ratio PA/PC = TA/TC."
+          }
+        ],
+        "notes": [
+          "I set aside the most obvious third objects, namely a circle through A and B, a circle tangent to both ω1 and ω2, and a circle tangent to ℓ through the tangency points, because each reduces to classical homothety and antihomologous-point facts.",
+          "I avoided the curvilinear-gap circle of the earlier quarantined attempt.",
+          "I chose as third object a circle Γ through T tangent to ℓ at a variable point C. Its centre lies on the parabola with focus T and directrix ℓ, as do the centres O1 and O2.",
+          "Inverting at T sends ω1 and ω2 to parallel lines, ℓ to a circle λ' tangent to both, and Γ to a third tangent of λ'. The centre of λ' is the inverse of T*, the reflection of T in ℓ.",
+          "From the right angle that a tangent segment between parallel tangents subtends at the centre, I derived the tentative claim ∠PTQ − ∠PT*Q = 90°. Its sign and orientation are not yet checked.",
+          "I planned three numeric experiments: an invariant search over random configurations for collinearities and concyclicities, an angle table testing the claim, and a check for a fixed point or envelope of line PQ together with the ratio PA/PC = TA/TC."
+        ],
+        "question": "Let circles ω1 and ω2 touch externally at T and touch a line ℓ, on the same side, at A and B. Take a third circle Γ through T that is tangent to ℓ at a variable point C. Let Γ meet ω1 again at P and ω2 again at Q, and let T* be the reflection of T in ℓ. Which concyclicities, collinearities and angle relations among P, Q, T*, C, A, B and M (the midpoint of AB) hold for every position of C? Is there an invariant angle at T* that a solver can only reach by finding one real idea?",
+        "tempting_claim": "For every position of C, the angles satisfy ∠PTQ − ∠PT*Q = 90° (equivalently, the pull-back of the right angle P'O'Q' from the inverted picture). Possibly also T*C bisects ∠PT*Q, or P, Q, T* are concyclic with a fixed point such as M or S.",
+        "why_worth_answering": "Every circle tangent to ℓ and passing through T has its centre on the parabola with focus T and directrix ℓ, so ω1, ω2 and Γ all belong to one family. Under inversion at T this family becomes the set of tangent lines to a single circle λ' sitting between two parallel lines, and the centre of λ' is the inverse of T*. That suggests the inverted picture contains a hidden right angle: a tangent segment between two parallel tangents subtends 90° at the centre. Pulled back, this should become an angle relation at T* that the original picture does not reveal. The more obvious third objects all reduce to classical homothety facts about antihomologous points, which I want to avoid. Those are: a circle through A and B, a circle tangent to both ω1 and ω2, and the circle in the curvilinear gap (the last is the earlier quarantined attempt). The new configuration does not obviously reduce to a three-line coordinate check, because P and Q are second intersections of circles."
+      },
+      "plan_request": "rq-39974fc8698dfeeb0fbe",
+      "proposal": {
+        "abandon_reason": "",
+        "alternative_solution": "",
+        "answer": "",
+        "changed": "The third circle passes through the contact point T rather than sitting in the curvilinear gap. The hidden point is the reflection of T in ℓ, which appears as a common point of two circumcircles. The conclusion is an angle identity rather than a collinearity.",
+        "decision": "propose",
+        "decisive_observation": "The second intersection of the circles $(APC)$ and $(BQC)$ is the reflection $T^*$ of $T$ in $\\ell$. This follows because the radical axis $TP$ bisects $AC$, which gives $\\angle APC=180^\\circ-\\angle ATC$.",
+        "experiments": [],
+        "extremal_example": "With C at the foot of the perpendicular from T, Γ has diameter-like symmetry about the line TC. As C tends to A or B, P or Q tends to T and ∠PTQ tends to 90°.",
+        "failed_conjectures": [
+          {
+            "claim": "For every position of C, ∠PTQ − ∠PT*Q = 90°.",
+            "counterexample": "r1=1, r2=2, c=0.2·AB: ∠PTQ=55.83, ∠PT*Q=34.17, difference 21.661 (the sum is 90.0)",
+            "evidence_verified": true,
+            "experiment_index": 1,
+            "refuted_by": "experiment"
+          },
+          {
+            "claim": "T*C bisects angle PT*Q.",
+            "counterexample": "r1=1, r2=2, c=-0.5·AB: ∠PT*C=15.793, ∠CT*Q=64.761",
+            "evidence_verified": true,
+            "experiment_index": 1,
+            "refuted_by": "experiment"
+          },
+          {
+            "claim": "Line PQ passes through a fixed point as C varies.",
+            "counterexample": "consecutive PQ intersections (-1.09563,-1.3608), (0.28213,0.14112), (1.60802,0.39366), ... are all different",
+            "evidence_verified": true,
+            "experiment_index": 2,
+            "refuted_by": "experiment"
+          }
+        ],
+        "formal": {
+          "check_script": "import math,random,json\nrandom.seed(7)\ndef inter2(O1,r1,O2,r2):\n    dx,dy=O2[0]-O1[0],O2[1]-O1[1];d=math.hypot(dx,dy)\n    a=(r1*r1-r2*r2+d*d)/(2*d);h=math.sqrt(max(0.0,r1*r1-a*a))\n    bx,by=O1[0]+a*dx/d,O1[1]+a*dy/d\n    return (bx-h*dy/d,by+h*dx/d),(bx+h*dy/d,by-h*dx/d)\ndef other(O1,r1,O2,r2,X):\n    p1,p2=inter2(O1,r1,O2,r2)\n    return p1 if math.dist(p1,X)>math.dist(p2,X) else p2\ndef circ(X,Y,Z):\n    ax,ay=X;bx,by=Y;cx,cy=Z\n    d=2*(ax*(by-cy)+bx*(cy-ay)+cx*(ay-by))\n    ux=((ax*ax+ay*ay)*(by-cy)+(bx*bx+by*by)*(cy-ay)+(cx*cx+cy*cy)*(ay-by))/d\n    uy=((ax*ax+ay*ay)*(cx-bx)+(bx*bx+by*by)*(ax-cx)+(cx*cx+cy*cy)*(bx-ax))/d\n    return (ux,uy),math.hypot(ax-ux,ay-uy)\ndef ang(X,Y,Z):\n    u=(X[0]-Y[0],X[1]-Y[1]);v=(Z[0]-Y[0],Z[1]-Y[1])\n    c=(u[0]*v[0]+u[1]*v[1])/(math.hypot(*u)*math.hypot(*v))\n    return math.degrees(math.acos(max(-1,min(1,c))))\nbad=None;n=0\nfor it in range(20000):\n    r1=random.uniform(0.2,5);r2=random.uniform(0.2,5)\n    s=2*math.sqrt(r1*r2);A=(0.0,0.0);B=(s,0.0);O1=(0.0,r1);O2=(s,r2)\n    T=((O1[0]*r2+O2[0]*r1)/(r1+r2),(O1[1]*r2+O2[1]*r1)/(r1+r2))\n    c=random.uniform(0.01,0.99)*s;C=(c,0.0)\n    k=((c-T[0])**2+T[1]**2)/(2*T[1]);G=(c,k)\n    P=other(O1,r1,G,k,T);Q=other(O2,r2,G,k,T)\n    Z1,R1=circ(A,P,C);Z2,R2=circ(B,Q,C)\n    D=other(Z1,R1,Z2,R2,C)\n    val=ang(P,T,Q)+ang(P,D,Q)\n    n+=1\n    if abs(val-90)>1e-5:\n        bad='r1=%g r2=%g c=%g sum=%g'%(r1,r2,c,val);break\nprint(json.dumps({'counterexample':bad,'cases_checked':n,'exhaustive':False}))\n",
+          "claim_type": "none",
+          "domain": "none",
+          "lhs": "",
+          "relation": "none",
+          "rhs": "",
+          "variables": ""
+        },
+        "idea_family": "hidden fixed point via reflection across the tangent line",
+        "ingredients": [
+          {
+            "enabling_line": "Step 1",
+            "name": "radical axis through midpoint of the tangency chord",
+            "role": "puts the midpoint N of AC on line TP and gives NP·NT=NA²",
+            "source_card": ""
+          },
+          {
+            "enabling_line": "Step 2",
+            "name": "similar triangles from equal tangent lengths",
+            "role": "gives ∠PAC=∠ATP and ∠PCA=∠PTC, hence ∠APC=180°−∠ATC",
+            "source_card": ""
+          },
+          {
+            "enabling_line": "Steps 2–3",
+            "name": "reflection of T in ℓ",
+            "role": "identifies D as T*, a fixed point independent of C",
+            "source_card": ""
+          },
+          {
+            "enabling_line": "Step 5",
+            "name": "T on the circle with diameter AB",
+            "role": "supplies the constant 90°",
+            "source_card": ""
+          }
+        ],
+        "inherited": "The seed configuration: two circles tangent to each other and to a common line, plus a third circle built from them (here, a circle through T tangent to ℓ).",
+        "interaction": "Step 2 produces ∠PDC=∠ATP and ∠CDQ=∠QTB, which turns the angle at D into angles at T. Only then does the classical fact ∠ATB=90° (Step 5) close the computation. Without identifying D=T*, the angle at D has no connection to T.",
+        "notes": [
+          "Configuration studied: ω1 and ω2 touch externally at T and touch ℓ at A and B. Γ passes through T and touches ℓ at a variable point C. P and Q are the second intersections of Γ with ω1 and ω2, and T* is the reflection of T in ℓ.",
+          "Experiment 0 found exactly these relations involving P or Q that hold in every random configuration: A,P,C,T* concyclic; B,Q,C,T* concyclic; A,A*,P,T concyclic (A* is the antipode of A in ω1, so this is trivial); B,B*,Q,T concyclic (trivial for the same reason); C,P,Q,T concyclic (by definition). No collinearity holds in every configuration.",
+          "Experiment 1 refuted the tempting claim ∠PTQ − ∠PT*Q = 90° as stated. It holds when C lies outside segment AB. When C lies inside AB the correct relation is ∠PTQ + ∠PT*Q = 90° in every tested row. The claim that T*C bisects ∠PT*Q failed.",
+          "Experiment 2 confirmed PA/PC = TA/TC to six digits. Line PQ has no fixed point: the intersections of consecutive lines wander. It is not tangent to a circle about M or T either, since the distances vary.",
+          "Proof found. The radical axis TP of ω1 and Γ passes through the midpoint N of AC. The similarity NAP ~ NTA then gives ∠APC = 180° − ∠ATC = 180° − ∠AT*C, so A,P,C,T* are concyclic. Combining this with ∠ATB = 90° gives the 90° relation.",
+          "To lift the problem above a pure angle chase with a supplied point, the final statement does not mention T*. It defines D as the second intersection of the circles (APC) and (BQC), and the solver must recognise that D is the reflection of T in ℓ.",
+          "C is restricted to the open segment AB so that the clean undirected form (a sum equal to 90°) holds. The ordering arguments are written out in full in the solution.",
+          "Considered and rejected as too easy: the D-free corollary ∠APC + ∠BQC = 270°, and the single-circle fixed-point version, which does not use ω2 at all."
+        ],
+        "proof_pattern": "radical axis bisects tangent chord, then concyclicity, then angle chase with explicit ordering",
+        "self_assessed_band": "national-easy",
+        "solution": "Let $T^*$ be the reflection of $T$ in $\\ell$. Let $N$ be the midpoint of $AC$, $N'$ the midpoint of $CB$, and $M$ the midpoint of $AB$. Note $T\\notin\\ell$, so $T^*\\notin\\ell$.\n\n**Step 0: $\\angle ATB=90^\\circ$.** Here $A\\ne B$, since $C$ lies strictly between them. The common tangent of $\\omega_1,\\omega_2$ at $T$ is perpendicular to $O_1O_2$. Since $O_1,O_2$ lie on the perpendiculars to $\\ell$ at the distinct points $A,B$, the line $O_1O_2$ is not perpendicular to $\\ell$. So this tangent is not parallel to $\\ell$ and meets $\\ell$ at a point $X$. Tangent lengths give $XA=XT=XB$, so $X=M$ and $T$ lies on the circle with diameter $AB$. Hence $\\angle ATB=90^\\circ$ and $MT=MA$. The common tangent at $T$ is the radical axis of $\\omega_1,\\omega_2$.\n\n**Step 1: $P$ lies strictly inside segment $NT$.**\n- The point $N$ has power $NA^2$ with respect to $\\omega_1$ and power $NC^2=NA^2$ with respect to $\\Gamma$. So $N$ lies on the radical axis of $\\omega_1$ and $\\Gamma$. These circles are distinct, since they touch $\\ell$ at the distinct points $A$ and $C$.\n- $\\Gamma$ is not tangent to $\\omega_1$ at $T$. Otherwise that radical axis would be the tangent at $T$, which meets $\\ell$ at $M$. But $N\\neq M$ because $C\\neq B$.\n- Hence the radical axis is the line $TP$ with $P\\ne T$, and $N$ lies on it.\n- For a point $X$ of $\\ell$, the quantity $XT^2-XA^2$ is a linear function of the coordinate of $X$ on $\\ell$. It is positive at $X=A$ and zero at $X=M$, so it is positive on $[A,M)$.\n- Since $AN=AC/2<AB/2$, we have $N\\in(A,M)$, so $NT>NA>0$. The power $NA^2$ is positive, so $P$ and $T$ lie on the same ray from $N$, and $NP\\cdot NT=NA^2$.\n- Therefore $NP=NA^2/NT<NT$, and $P$ lies strictly between $N$ and $T$.\n- Since $N$ is an interior point of side $AC$, $P$ is an interior point of triangle $ATC$, and the ray $TP$ is the ray $TN$.\n\nSymmetrically, $Q$ lies strictly between $N'$ and $T$, inside triangle $CTB$, with $N'Q\\cdot N'T=N'B^2=N'C^2$.\n\n**Step 2: $A,P,C,T^*$ are concyclic.**\n- From $NA/NP=NT/NA$ and the common angle at $N$ (as $P$ lies on ray $NT$), triangles $NAP$ and $NTA$ are similar. Hence $\\angle PAC=\\angle NAP=\\angle NTA=\\angle ATP$.\n- Likewise, using $NC=NA$, triangles $NCP$ and $NTC$ are similar, so $\\angle PCA=\\angle PTC$.\n- The ray $TP$ lies inside $\\angle ATC$, so\n$$\\angle APC=180^\\circ-\\angle ATP-\\angle PTC=180^\\circ-\\angle ATC=180^\\circ-\\angle AT^*C.$$\n- $P$ and $T^*$ lie on opposite sides of $AC$, so $APCT^*$ is a convex cyclic quadrilateral.\n\nIn the same way $BQCT^*$ is a convex cyclic quadrilateral, with $\\angle QBC=\\angle BTQ$.\n\n**Step 3: $D=T^*$.**\n- Both circumcircles pass through $C$ and $T^*$, and $T^*\\ne C$.\n- The circles are distinct. The circle $(BQC)$ meets $\\ell$ only at $B$ and $C$, so it does not contain $A$.\n- Two distinct circles have at most two common points, so their second common point is $D=T^*$.\n\n**Step 4: the angle at $D$.**\n- In the convex cyclic quadrilateral $APCD$, the diagonals $PD$ and $AC$ meet at an interior point $X$ of segment $AC$.\n- Similarly $QD$ meets segment $CB$ at an interior point $Y$. So $X,C,Y$ lie on $\\ell$ in this order.\n- Since $D\\notin\\ell$, we get $\\angle PDQ=\\angle XDY=\\angle XDC+\\angle CDY=\\angle PDC+\\angle CDQ$.\n- The cyclic order on circle $APCD$ is $A,P,C,D$. So $A$ and $D$ lie on the same arc cut off by chord $PC$. Hence $\\angle PDC=\\angle PAC=\\angle ATP$.\n- Similarly $\\angle CDQ=\\angle CBQ=\\angle QTB$.\n- So $\\angle PDQ=\\angle ATP+\\angle QTB$.\n\n**Step 5: the angle at $T$.**\n- The rays $TP=TN$ and $TQ=TN'$ meet segment $AB$ at $N$ and $N'$.\n- The points $A,N,C,N',B$ lie in this order, so $A,N,N',B$ are in this order.\n- Therefore $\\angle ATP+\\angle PTQ+\\angle QTB=\\angle ATB=90^\\circ$.\n\nCombining Steps 4 and 5 gives $\\angle PTQ+\\angle PDQ=90^\\circ$. $\\blacksquare$",
+        "statement": "Circles $\\omega_1$ and $\\omega_2$ touch each other externally at $T$; both lie on the same side of a line $\\ell$ and touch $\\ell$ at $A$ and $B$ respectively. Let $C$ be a point strictly between $A$ and $B$ on $\\ell$, and let $\\Gamma$ be the circle through $T$ that touches $\\ell$ at $C$. The circle $\\Gamma$ meets $\\omega_1$ again at $P$ and $\\omega_2$ again at $Q$. The circumcircles of triangles $APC$ and $BQC$ meet again at $D$. Prove that\n$$\\angle PTQ+\\angle PDQ=90^\\circ .$$",
+        "statement_form": "angle sum equals a constant"
+      },
+      "round": 1
+    },
+    "originality": {
+      "neighbors_with_text": [
+        "p-3eae929b071f",
+        "p-4c1d5cf9d373",
+        "p-7bb0469e2fda",
+        "p-927dae3cea6a",
+        "p-d18802159c9e"
+      ],
+      "report": {
+        "comparisons": [
+          {
+            "independent_step": "The whole geometric argument: the radical axis TP bisects AC, which identifies D as the reflection T* of T in ℓ.",
+            "neighbor_id": "p-3eae929b071f",
+            "relation": "unrelated",
+            "translatable": false,
+            "what_differs": "Putnam 2021 B6 is a probability and analysis problem: it bounds the expected deviation of iterated medians of uniform variables. It shares no geometric content with the new problem."
+          },
+          {
+            "independent_step": "Identifying D = T* through the radical-axis bisection and the resulting angle relations.",
+            "neighbor_id": "p-4c1d5cf9d373",
+            "relation": "unrelated",
+            "translatable": false,
+            "what_differs": "Putnam 2022 A4 computes an expected value of a random series. It is not geometry."
+          },
+          {
+            "independent_step": "The radical-axis and reflection observation.",
+            "neighbor_id": "p-7bb0469e2fda",
+            "relation": "unrelated",
+            "translatable": false,
+            "what_differs": "Putnam 2023 A4 is about density of integer combinations of the icosahedron's vertex vectors. Its subject is lattice and density arguments, not circle geometry."
+          },
+          {
+            "independent_step": "All of the geometric steps.",
+            "neighbor_id": "p-927dae3cea6a",
+            "relation": "unrelated",
+            "translatable": false,
+            "what_differs": "Putnam 2021 B4 is number theory: a Fibonacci product taken mod F_m, using Wilson's theorem and Cassini's identity."
+          },
+          {
+            "independent_step": "All of the geometric steps.",
+            "neighbor_id": "p-d18802159c9e",
+            "relation": "unrelated",
+            "translatable": false,
+            "what_differs": "Putnam 2021 B2 is a series maximisation solved by weighted AM-GM."
+          }
+        ],
+        "confidence": 0.72,
+        "recalled_relatives": [
+          {
+            "confidence": 0.9,
+            "name": "Standard lemma: for two externally tangent circles touching a line at A and B, with tangency point T, angle ATB = 90° (the common inner tangent bisects AB)",
+            "relation": "Used only as Step 0 of the solution. It is a familiar ingredient, not the decisive idea.",
+            "translatable": false
+          }
+        ],
+        "same_discovery": false,
+        "sibling_of_output": "",
+        "summary": "All five neighbours shown are unrelated Putnam problems in probability, analysis, number theory and lattices, so none bears on this configuration. The only familiar ingredient is the standard fact that angle ATB = 90° for tangent circles on a common tangent line. The decisive step still has to be found independently: the radical axis of ω1 and Γ passes through the midpoint of AC, which forces the circles (APC) and (BQC) to meet at the reflection of T in ℓ. I recall no specific contest problem with this configuration and conclusion, though I cannot rule out a geometry-olympiad relative.",
+        "verdict": "no_close_match"
+      },
+      "request": "rq-bb1dee9cc285f296cec6"
+    },
+    "solve": {
+      "report": {
+        "answer": "",
+        "band_estimate": "national-easy",
+        "confidence": 0.88,
+        "effort_note": "I tried a directed angle chase first; it closed immediately and turned out not to use Γ at all. The only real work was converting the mod-180 identity into the undirected statement. The radical-axis observation (TP passes through the midpoint of AC) gave P's position, ∠APC > 90° and hence D below ℓ, from which both angles are shown to be acute. I checked the result numerically on a symmetric example: 53.13° + 36.87° = 90°.",
+        "key_step": "∡(DP,DQ) = ∡(AP,ℓ) + ∡(ℓ,BQ) = ∡(TP,TA) + ∡(TB,TQ) = ∡(TP,TQ) + ∡(TB,TA), with ∠ATB = 90°. Then line TP passes through the midpoint of AC (radical axis of ω1 and Γ), which shows ∠PTQ < 90° and ∠PDQ < 90°.",
+        "recognized_source": "",
+        "route": "known_trick",
+        "route_description": "A directed-angle chase with the tangent–chord theorem gives ∡(DP,DQ) = ∡(TP,TQ) + 90° mod 180; the radical-axis fact that TP passes through the midpoint of AC then pins down the configuration so both angles are acute.",
+        "solution": "Notation: ∡(a,b) is the directed angle between lines, taken mod 180°. Undirected angles are written ∠.\n\n**Step 0 (standard facts).** The common tangent t at T meets ℓ at a point M with MA = MT = MB, since tangent lengths from M are equal. Hence M is the midpoint of AB and ∠ATB = 90°. The circle ω1 lies in the closed half-plane of t that contains A, and ω2 lies in the one that contains B.\n\n**Step 1 (directed chase; Γ is not needed here).**\n- By the tangent–chord theorem in ω1, ∡(ℓ,AP) = ∡(TA,TP). In ω2, ∡(ℓ,BQ) = ∡(TB,TQ).\n- A,P,C,D are concyclic, so ∡(DP,DC) = ∡(AP,ℓ). B,Q,C,D are concyclic, so ∡(DC,DQ) = ∡(ℓ,BQ).\n- Therefore\n ∡(DP,DQ) = ∡(AP,ℓ) + ∡(ℓ,BQ) = ∡(TP,TA) + ∡(TB,TQ) = ∡(TP,TQ) + ∡(TB,TA) = ∡(TP,TQ) + 90°. (★)\n\n**Step 2 (locating P and Q).** Let N1 and N2 be the midpoints of AC and CB. Since A < C < B on ℓ, we have A < N1 < M < N2 < B, so N1 ≠ M.\n- N1 has power N1A² with respect to ω1 and N1C² = N1A² with respect to Γ, since ℓ is tangent to both. So N1 lies on the radical axis of ω1 and Γ.\n- That axis passes through the common point T and is not t, because t ∩ ℓ = {M} and N1 ≠ M. So the circles are not tangent, and line TP = line TN1 with P ≠ T.\n- On ℓ, A and N1 lie on the same side of M, so they lie on the same side of t. Since ω1 touches t only at T, P lies on the open ray from T through N1.\n- N1 lies outside ω1, so P is on the ray from N1 through T. Hence P lies strictly inside segment N1T.\n- Then N1P < N1T and N1P·N1T = N1A², so N1P < N1A. Thus P is inside the circle with diameter AC, and ∠APC > 90°.\n- Likewise Q lies strictly inside segment N2T and ∠BQC > 90°.\n\n**Step 3 (bound on ∠PTQ).** Since P lies on ray TN1 and Q on ray TN2, ∠PTQ = ∠N1TN2. Because N1 and N2 are distinct interior points of segment AB, 0 < ∠N1TN2 < ∠ATB = 90°. Put θ = ∠PTQ, so 0 < θ < 90°.\n\n**Step 4 (D lies below ℓ).** Call the side of ℓ containing ω1 and ω2 \"above\".\n- Since ∠APC > 90° with P above ℓ, the centre of circle APC is strictly below ℓ.\n- For such a circle, its horizontal half-width at height y > 0 is less than at height 0. So every point of the circle above ℓ projects strictly inside segment AC.\n- Similarly, the part of circle BQC above ℓ projects strictly inside segment CB.\n- These two upper parts are therefore disjoint. On ℓ the circles meet only at C.\n- Hence the second intersection D lies strictly below ℓ. (Tangency at C is impossible: the centres are both below ℓ but on opposite sides of the perpendicular to ℓ at C, so they cannot be collinear with C.)\n\n**Step 5 (bound on ∠PDQ).**\n- On circle APCD, chord AC separates P (above) from D (below), so the cyclic order is A,P,C,D. Thus A and D lie on the same arc cut off by chord PC, giving ∠PDC = ∠PAC.\n- Similarly ∠QDC = ∠QBC.\n- P is an interior point of segment N1T, which lies inside triangle ATB. So 0 < ∠PAC = ∠PAB < ∠TAB, and likewise ∠QBC < ∠TBA.\n- Hence φ := ∠PDQ ≤ ∠PDC + ∠CDQ < ∠TAB + ∠TBA = 90°.\n- Also φ ≠ 0. Otherwise (★) gives θ + 90° ≡ 0 (mod 180°), i.e. θ = 90°, a contradiction. So 0 < φ < 90°.\n\n**Step 6 (conclusion).** Write ∡(DP,DQ) ≡ εφ and ∡(TP,TQ) ≡ δθ with ε, δ ∈ {±1}. By (★), εφ − δθ ≡ 90° (mod 180°).\n- If ε = δ, then φ − θ ≡ 90° (mod 180°). This is impossible, since φ − θ ∈ (−90°, 90°).\n- So ε = −δ, which gives φ + θ ≡ 90° (mod 180°). Since φ + θ ∈ (0°, 180°), we get φ + θ = 90°.\n\nThat is, ∠PTQ + ∠PDQ = 90°. ∎",
+        "solved": true,
+        "suspected_error_in_statement": ""
+      },
+      "request": "rq-d2772e541999f436fb8d"
+    },
+    "static": {
+      "assessment": {
+        "counterexamples": [],
+        "difficulty_caps": [],
+        "notes": []
+      },
+      "earlier_duplicates": [],
+      "neighbors": [
+        {
+          "fixture": false,
+          "kind": "corpus",
+          "name": "Putnam 2021 B6",
+          "neighbor_id": "p-3eae929b071f",
+          "proof_score": 0.0818,
+          "score": 0.2881,
+          "statement": {
+            "enough_math": true,
+            "math_loose": 0.322,
+            "math_strict": 0.2881,
+            "prose": 0.0157,
+            "score": 0.2881
+          },
+          "text_available": true,
+          "urls": [
+            "https://kskedlaya.org/putnam-archive/2021.tex"
+          ]
+        },
+        {
+          "fixture": false,
+          "kind": "corpus",
+          "name": "Putnam 2022 A4",
+          "neighbor_id": "p-4c1d5cf9d373",
+          "proof_score": 0.0491,
+          "score": 0.2881,
+          "statement": {
+            "enough_math": true,
+            "math_loose": 0.2881,
+            "math_strict": 0.2881,
+            "prose": 0.0139,
+            "score": 0.2881
+          },
+          "text_available": true,
+          "urls": [
+            "https://kskedlaya.org/putnam-archive/2022.tex"
+          ]
+        },
+        {
+          "fixture": false,
+          "kind": "corpus",
+          "name": "Putnam 2023 A4",
+          "neighbor_id": "p-7bb0469e2fda",
+          "proof_score": 0.0736,
+          "score": 0.2748,
+          "statement": {
+            "enough_math": true,
+            "math_loose": 0.1832,
+            "math_strict": 0.2748,
+            "prose": 0.0159,
+            "score": 0.2748
+          },
+          "text_available": true,
+          "urls": [
+            "https://kskedlaya.org/putnam-archive/2023.tex"
+          ]
+        },
+        {
+          "fixture": false,
+          "kind": "corpus",
+          "name": "Putnam 2021 B4",
+          "neighbor_id": "p-927dae3cea6a",
+          "proof_score": 0.0894,
+          "score": 0.2737,
+          "statement": {
+            "enough_math": true,
+            "math_loose": 0.2947,
+            "math_strict": 0.2737,
+            "prose": 0.0167,
+            "score": 0.2737
+          },
+          "text_available": true,
+          "urls": [
+            "https://kskedlaya.org/putnam-archive/2021.tex"
+          ]
+        },
+        {
+          "fixture": false,
+          "kind": "corpus",
+          "name": "Putnam 2021 B2",
+          "neighbor_id": "p-d18802159c9e",
+          "proof_score": 0.046,
+          "score": 0.2687,
+          "statement": {
+            "enough_math": true,
+            "math_loose": 0.1194,
+            "math_strict": 0.2687,
+            "prose": 0.0,
+            "score": 0.2687
+          },
+          "text_available": true,
+          "urls": [
+            "https://kskedlaya.org/putnam-archive/2021.tex"
+          ]
+        }
+      ],
+      "proof_fp": {
+        "math": [
+          [
+            "v1",
+            "^",
+            "*"
+          ],
+          [
+            "v1"
+          ],
+          [
+            "\\ell"
+          ],
+          [
+            "v2"
+          ],
+          [
+            "v3",
+            "v4"
+          ],
+          [
+            "v2",
+            "'"
+          ],
+          [
+            "v4",
+            "v5"
+          ],
+          [
+            "v6"
+          ],
+          [
+            "v3",
+            "v5"
+          ],
+          [
+            "v1",
+            "\\notin",
+            "\\ell"
+          ],
+          [
+            "v1",
+            "^",
+            "*",
+            "\\notin",
+            "\\ell"
+          ],
+          [
+            "\\angle",
+            "v3",
+            "v1",
+            "v5",
+            "=",
+            "#",
+            "^",
+            "\\circ"
+          ],
+          [
+            "v3",
+            "\\ne",
+            "v5"
+          ],
+          [
+            "v4"
+          ],
+          [
+            "v7",
+            "_",
+            "1",
+            ",",
+            "v7",
+            "_",
+            "2"
+          ],
+          [
+            "v1"
+          ],
+          [
+            "v8",
+            "_",
+            "1",
+            "v8",
+            "_",
+            "2"
+          ],
+          [
+            "v8",
+            "_",
+            "1",
+            ",",
+            "v8",
+            "_",
+            "2"
+          ],
+          [
+            "\\ell"
+          ],
+          [
+            "v3",
+            ",",
+            "v5"
+          ],
+          [
+            "v8",
+            "_",
+            "1",
+            "v8",
+            "_",
+            "2"
+          ],
+          [
+            "\\ell"
+          ],
+          [
+            "\\ell"
+          ],
+          [
+            "\\ell"
+          ],
+          [
+            "v9"
+          ],
+          [
+            "v9",
+            "v3",
+            "=",
+            "v9",
+            "v1",
+            "=",
+            "v9",
+            "v5"
+          ],
+          [
+            "v9",
+            "=",
+            "v6"
+          ],
+          [
+            "v1"
+          ],
+          [
+            "v3",
+            "v5"
+          ],
+          [
+            "\\angle",
+            "v3",
+            "v1",
+            "v5",
+            "=",
+            "#",
+            "^",
+            "\\circ"
+          ],
+          [
+            "v6",
+            "v1",
+            "=",
+            "v6",
+            "v3"
+          ],
+          [
+            "v1"
+          ],
+          [
+            "v7",
+            "_",
+            "1",
+            ",",
+            "v7",
+            "_",
+            "2"
+          ],
+          [
+            "v10"
+          ],
+          [
+            "v2",
+            "v1"
+          ],
+          [
+            "v2"
+          ],
+          [
+            "v2",
+            "v3",
+            "^",
+            "2"
+          ],
+          [
+            "v7",
+            "_",
+            "1"
+          ],
+          [
+            "v2",
+            "v4",
+            "^",
+            "2",
+            "=",
+            "v2",
+            "v3",
+            "^",
+            "2"
+          ],
+          [
+            "\\Gamma"
+          ],
+          [
+            "v2"
+          ],
+          [
+            "v7",
+            "_",
+            "1"
+          ],
+          [
+            "\\Gamma"
+          ],
+          [
+            "\\ell"
+          ],
+          [
+            "v3"
+          ],
+          [
+            "v4"
+          ],
+          [
+            "\\Gamma"
+          ],
+          [
+            "v7",
+            "_",
+            "1"
+          ],
+          [
+            "v1"
+          ],
+          [
+            "v1"
+          ],
+          [
+            "\\ell"
+          ],
+          [
+            "v6"
+          ],
+          [
+            "v2",
+            "\\ne",
+            "v6"
+          ],
+          [
+            "v4",
+            "\\ne",
+            "v5"
+          ],
+          [
+            "v1",
+            "v10"
+          ],
+          [
+            "v10",
+            "\\ne",
+            "v1"
+          ],
+          [
+            "v2"
+          ],
+          [
+            "v9"
+          ],
+          [
+            "\\ell"
+          ],
+          [
+            "v9",
+            "v1",
+            "^",
+            "2",
+            "-",
+            "v9",
+            "v3",
+            "^",
+            "2"
+          ],
+          [
+            "v9"
+          ],
+          [
+            "\\ell"
+          ],
+          [
+            "v9",
+            "=",
+            "v3"
+          ],
+          [
+            "v9",
+            "=",
+            "v6"
+          ],
+          [
+            "[",
+            "v3",
+            ",",
+            "v6",
+            ")"
+          ],
+          [
+            "v3",
+            "v2",
+            "=",
+            "v3",
+            "v4",
+            "/",
+            "2",
+            "<",
+            "v3",
+            "v5",
+            "/",
+            "2"
+          ],
+          [
+            "v2",
+            "\\in",
+            "(",
+            "v3",
+            ",",
+            "v6",
+            ")"
+          ],
+          [
+            "v2",
+            "v1",
+            ">",
+            "v2",
+            "v3",
+            ">",
+            "0"
+          ],
+          [
+            "v2",
+            "v3",
+            "^",
+            "2"
+          ],
+          [
+            "v10"
+          ],
+          [
+            "v1"
+          ],
+          [
+            "v2"
+          ],
+          [
+            "v2",
+            "v10",
+            "*",
+            "v2",
+            "v1",
+            "=",
+            "v2",
+            "v3",
+            "^",
+            "2"
+          ],
+          [
+            "v2",
+            "v10",
+            "=",
+            "v2",
+            "v3",
+            "^",
+            "2",
+            "/",
+            "v2",
+            "v1",
+            "<",
+            "v2",
+            "v1"
+          ],
+          [
+            "v10"
+          ],
+          [
+            "v2"
+          ],
+          [
+            "v1"
+          ],
+          [
+            "v2"
+          ],
+          [
+            "v3",
+            "v4"
+          ],
+          [
+            "v10"
+          ],
+          [
+            "v3",
+            "v1",
+            "v4"
+          ],
+          [
+            "v1",
+            "v10"
+          ],
+          [
+            "v1",
+            "v2"
+          ],
+          [
+            "v11"
+          ],
+          [
+            "v2",
+            "'"
+          ],
+          [
+            "v1"
+          ],
+          [
+            "v4",
+            "v1",
+            "v5"
+          ],
+          [
+            "v2",
+            "'",
+            "v11",
+            "*",
+            "v2",
+            "'",
+            "v1",
+            "=",
+            "v2",
+            "'",
+            "v5",
+            "^",
+            "2",
+            "=",
+            "v2",
+            "'",
+            "v4",
+            "^",
+            "2"
+          ],
+          [
+            "v3",
+            ",",
+            "v10",
+            ",",
+            "v4",
+            ",",
+            "v1",
+            "^",
+            "*"
+          ],
+          [
+            "v2",
+            "v3",
+            "/",
+            "v2",
+            "v10",
+            "=",
+            "v2",
+            "v1",
+            "/",
+            "v2",
+            "v3"
+          ],
+          [
+            "v2"
+          ],
+          [
+            "v10"
+          ],
+          [
+            "v2",
+            "v1"
+          ],
+          [
+            "v2",
+            "v3",
+            "v10"
+          ],
+          [
+            "v2",
+            "v1",
+            "v3"
+          ],
+          [
+            "\\angle",
+            "v10",
+            "v3",
+            "v4",
+            "=",
+            "\\angle",
+            "v2",
+            "v3",
+            "v10",
+            "=",
+            "\\angle",
+            "v2",
+            "v1",
+            "v3",
+            "=",
+            "\\angle",
+            "v3",
+            "v1",
+            "v10"
+          ],
+          [
+            "v2",
+            "v4",
+            "=",
+            "v2",
+            "v3"
+          ],
+          [
+            "v2",
+            "v4",
+            "v10"
+          ],
+          [
+            "v2",
+            "v1",
+            "v4"
+          ],
+          [
+            "\\angle",
+            "v10",
+            "v4",
+            "v3",
+            "=",
+            "\\angle",
+            "v10",
+            "v1",
+            "v4"
+          ],
+          [
+            "v1",
+            "v10"
+          ],
+          [
+            "\\angle",
+            "v3",
+            "v1",
+            "v4"
+          ],
+          [
+            "\\angle",
+            "v3",
+            "v10",
+            "v4",
+            "=",
+            "#",
+            "^",
+            "\\circ",
+            "-",
+            "\\angle",
+            "v3",
+            "v1",
+            "v10",
+            "-",
+            "\\angle",
+            "v10",
+            "v1",
+            "v4",
+            "=",
+            "#",
+            "^",
+            "\\circ",
+            "-",
+            "\\angle",
+            "v3",
+            "v1",
+            "v4",
+            "=",
+            "#",
+            "^",
+            "\\circ",
+            "-",
+            "\\angle",
+            "v3",
+            "v1",
+            "^",
+            "*",
+            "v4",
+            "."
+          ],
+          [
+            "v10"
+          ],
+          [
+            "v1",
+            "^",
+            "*"
+          ],
+          [
+            "v3",
+            "v4"
+          ],
+          [
+            "v3",
+            "v10",
+            "v4",
+            "v1",
+            "^",
+            "*"
+          ],
+          [
+            "v5",
+            "v11",
+            "v4",
+            "v1",
+            "^",
+            "*"
+          ],
+          [
+            "\\angle",
+            "v11",
+            "v5",
+            "v4",
+            "=",
+            "\\angle",
+            "v5",
+            "v1",
+            "v11"
+          ],
+          [
+            "v12",
+            "=",
+            "v1",
+            "^",
+            "*"
+          ],
+          [
+            "v4"
+          ],
+          [
+            "v1",
+            "^",
+            "*"
+          ],
+          [
+            "v1",
+            "^",
+            "*",
+            "\\ne",
+            "v4"
+          ],
+          [
+            "(",
+            "v5",
+            "v11",
+            "v4",
+            ")"
+          ],
+          [
+            "\\ell"
+          ],
+          [
+            "v5"
+          ],
+          [
+            "v4"
+          ],
+          [
+            "v3"
+          ],
+          [
+            "v12",
+            "=",
+            "v1",
+            "^",
+            "*"
+          ],
+          [
+            "v12"
+          ],
+          [
+            "v3",
+            "v10",
+            "v4",
+            "v12"
+          ],
+          [
+            "v10",
+            "v12"
+          ],
+          [
+            "v3",
+            "v4"
+          ],
+          [
+            "v9"
+          ],
+          [
+            "v3",
+            "v4"
+          ],
+          [
+            "v11",
+            "v12"
+          ],
+          [
+            "v4",
+            "v5"
+          ],
+          [
+            "v13"
+          ],
+          [
+            "v9",
+            ",",
+            "v4",
+            ",",
+            "v13"
+          ],
+          [
+            "\\ell"
+          ],
+          [
+            "v12",
+            "\\notin",
+            "\\ell"
+          ],
+          [
+            "\\angle",
+            "v10",
+            "v12",
+            "v11",
+            "=",
+            "\\angle",
+            "v9",
+            "v12",
+            "v13",
+            "=",
+            "\\angle",
+            "v9",
+            "v12",
+            "v4",
+            "+",
+            "\\angle",
+            "v4",
+            "v12",
+            "v13",
+            "=",
+            "\\angle",
+            "v10",
+            "v12",
+            "v4",
+            "+",
+            "\\angle",
+            "v4",
+            "v12",
+            "v11"
+          ],
+          [
+            "v3",
+            "v10",
+            "v4",
+            "v12"
+          ],
+          [
+            "v3",
+            ",",
+            "v10",
+            ",",
+            "v4",
+            ",",
+            "v12"
+          ],
+          [
+            "v3"
+          ],
+          [
+            "v12"
+          ],
+          [
+            "v10",
+            "v4"
+          ],
+          [
+            "\\angle",
+            "v10",
+            "v12",
+            "v4",
+            "=",
+            "\\angle",
+            "v10",
+            "v3",
+            "v4",
+            "=",
+            "\\angle",
+            "v3",
+            "v1",
+            "v10"
+          ],
+          [
+            "\\angle",
+            "v4",
+            "v12",
+            "v11",
+            "=",
+            "\\angle",
+            "v4",
+            "v5",
+            "v11",
+            "=",
+            "\\angle",
+            "v11",
+            "v1",
+            "v5"
+          ],
+          [
+            "\\angle",
+            "v10",
+            "v12",
+            "v11",
+            "=",
+            "\\angle",
+            "v3",
+            "v1",
+            "v10",
+            "+",
+            "\\angle",
+            "v11",
+            "v1",
+            "v5"
+          ],
+          [
+            "v1"
+          ],
+          [
+            "v1",
+            "v10",
+            "=",
+            "v1",
+            "v2"
+          ],
+          [
+            "v1",
+            "v11",
+            "=",
+            "v1",
+            "v2",
+            "'"
+          ],
+          [
+            "v3",
+            "v5"
+          ],
+          [
+            "v2"
+          ],
+          [
+            "v2",
+            "'"
+          ],
+          [
+            "v3",
+            ",",
+            "v2",
+            ",",
+            "v4",
+            ",",
+            "v2",
+            "'",
+            ",",
+            "v5"
+          ],
+          [
+            "v3",
+            ",",
+            "v2",
+            ",",
+            "v2",
+            "'",
+            ",",
+            "v5"
+          ],
+          [
+            "\\angle",
+            "v3",
+            "v1",
+            "v10",
+            "+",
+            "\\angle",
+            "v10",
+            "v1",
+            "v11",
+            "+",
+            "\\angle",
+            "v11",
+            "v1",
+            "v5",
+            "=",
+            "\\angle",
+            "v3",
+            "v1",
+            "v5",
+            "=",
+            "#",
+            "^",
+            "\\circ"
+          ],
+          [
+            "\\angle",
+            "v10",
+            "v1",
+            "v11",
+            "+",
+            "\\angle",
+            "v10",
+            "v12",
+            "v11",
+            "=",
+            "#",
+            "^",
+            "\\circ"
+          ],
+          [
+            "\\blacksquare"
+          ]
+        ],
+        "math_loose": [
+          [
+            "v1",
+            "^",
+            "*"
+          ],
+          [
+            "v1"
+          ],
+          [
+            "\\ell"
+          ],
+          [
+            "v2"
+          ],
+          [
+            "v3",
+            "v4"
+          ],
+          [
+            "v2",
+            "'"
+          ],
+          [
+            "v4",
+            "v5"
+          ],
+          [
+            "v6"
+          ],
+          [
+            "v3",
+            "v5"
+          ],
+          [
+            "v1",
+            "\\notin",
+            "\\ell"
+          ],
+          [
+            "v1",
+            "^",
+            "*",
+            "\\notin",
+            "\\ell"
+          ],
+          [
+            "\\angle",
+            "v3",
+            "v1",
+            "v5",
+            "=",
+            "#",
+            "^",
+            "\\circ"
+          ],
+          [
+            "v3",
+            "\\ne",
+            "v5"
+          ],
+          [
+            "v4"
+          ],
+          [
+            "v7",
+            "_",
+            "#",
+            ",",
+            "v7",
+            "_",
+            "#"
+          ],
+          [
+            "v1"
+          ],
+          [
+            "v8",
+            "_",
+            "#",
+            "v8",
+            "_",
+            "#"
+          ],
+          [
+            "v8",
+            "_",
+            "#",
+            ",",
+            "v8",
+            "_",
+            "#"
+          ],
+          [
+            "\\ell"
+          ],
+          [
+            "v3",
+            ",",
+            "v5"
+          ],
+          [
+            "v8",
+            "_",
+            "#",
+            "v8",
+            "_",
+            "#"
+          ],
+          [
+            "\\ell"
+          ],
+          [
+            "\\ell"
+          ],
+          [
+            "\\ell"
+          ],
+          [
+            "v9"
+          ],
+          [
+            "v9",
+            "v3",
+            "=",
+            "v9",
+            "v1",
+            "=",
+            "v9",
+            "v5"
+          ],
+          [
+            "v9",
+            "=",
+            "v6"
+          ],
+          [
+            "v1"
+          ],
+          [
+            "v3",
+            "v5"
+          ],
+          [
+            "\\angle",
+            "v3",
+            "v1",
+            "v5",
+            "=",
+            "#",
+            "^",
+            "\\circ"
+          ],
+          [
+            "v6",
+            "v1",
+            "=",
+            "v6",
+            "v3"
+          ],
+          [
+            "v1"
+          ],
+          [
+            "v7",
+            "_",
+            "#",
+            ",",
+            "v7",
+            "_",
+            "#"
+          ],
+          [
+            "v10"
+          ],
+          [
+            "v2",
+            "v1"
+          ],
+          [
+            "v2"
+          ],
+          [
+            "v2",
+            "v3",
+            "^",
+            "#"
+          ],
+          [
+            "v7",
+            "_",
+            "#"
+          ],
+          [
+            "v2",
+            "v4",
+            "^",
+            "#",
+            "=",
+            "v2",
+            "v3",
+            "^",
+            "#"
+          ],
+          [
+            "\\Gamma"
+          ],
+          [
+            "v2"
+          ],
+          [
+            "v7",
+            "_",
+            "#"
+          ],
+          [
+            "\\Gamma"
+          ],
+          [
+            "\\ell"
+          ],
+          [
+            "v3"
+          ],
+          [
+            "v4"
+          ],
+          [
+            "\\Gamma"
+          ],
+          [
+            "v7",
+            "_",
+            "#"
+          ],
+          [
+            "v1"
+          ],
+          [
+            "v1"
+          ],
+          [
+            "\\ell"
+          ],
+          [
+            "v6"
+          ],
+          [
+            "v2",
+            "\\ne",
+            "v6"
+          ],
+          [
+            "v4",
+            "\\ne",
+            "v5"
+          ],
+          [
+            "v1",
+            "v10"
+          ],
+          [
+            "v10",
+            "\\ne",
+            "v1"
+          ],
+          [
+            "v2"
+          ],
+          [
+            "v9"
+          ],
+          [
+            "\\ell"
+          ],
+          [
+            "v9",
+            "v1",
+            "^",
+            "#",
+            "-",
+            "v9",
+            "v3",
+            "^",
+            "#"
+          ],
+          [
+            "v9"
+          ],
+          [
+            "\\ell"
+          ],
+          [
+            "v9",
+            "=",
+            "v3"
+          ],
+          [
+            "v9",
+            "=",
+            "v6"
+          ],
+          [
+            "[",
+            "v3",
+            ",",
+            "v6",
+            ")"
+          ],
+          [
+            "v3",
+            "v2",
+            "=",
+            "v3",
+            "v4",
+            "/",
+            "#",
+            "<",
+            "v3",
+            "v5",
+            "/",
+            "#"
+          ],
+          [
+            "v2",
+            "\\in",
+            "(",
+            "v3",
+            ",",
+            "v6",
+            ")"
+          ],
+          [
+            "v2",
+            "v1",
+            ">",
+            "v2",
+            "v3",
+            ">",
+            "#"
+          ],
+          [
+            "v2",
+            "v3",
+            "^",
+            "#"
+          ],
+          [
+            "v10"
+          ],
+          [
+            "v1"
+          ],
+          [
+            "v2"
+          ],
+          [
+            "v2",
+            "v10",
+            "*",
+            "v2",
+            "v1",
+            "=",
+            "v2",
+            "v3",
+            "^",
+            "#"
+          ],
+          [
+            "v2",
+            "v10",
+            "=",
+            "v2",
+            "v3",
+            "^",
+            "#",
+            "/",
+            "v2",
+            "v1",
+            "<",
+            "v2",
+            "v1"
+          ],
+          [
+            "v10"
+          ],
+          [
+            "v2"
+          ],
+          [
+            "v1"
+          ],
+          [
+            "v2"
+          ],
+          [
+            "v3",
+            "v4"
+          ],
+          [
+            "v10"
+          ],
+          [
+            "v3",
+            "v1",
+            "v4"
+          ],
+          [
+            "v1",
+            "v10"
+          ],
+          [
+            "v1",
+            "v2"
+          ],
+          [
+            "v11"
+          ],
+          [
+            "v2",
+            "'"
+          ],
+          [
+            "v1"
+          ],
+          [
+            "v4",
+            "v1",
+            "v5"
+          ],
+          [
+            "v2",
+            "'",
+            "v11",
+            "*",
+            "v2",
+            "'",
+            "v1",
+            "=",
+            "v2",
+            "'",
+            "v5",
+            "^",
+            "#",
+            "=",
+            "v2",
+            "'",
+            "v4",
+            "^",
+            "#"
+          ],
+          [
+            "v3",
+            ",",
+            "v10",
+            ",",
+            "v4",
+            ",",
+            "v1",
+            "^",
+            "*"
+          ],
+          [
+            "v2",
+            "v3",
+            "/",
+            "v2",
+            "v10",
+            "=",
+            "v2",
+            "v1",
+            "/",
+            "v2",
+            "v3"
+          ],
+          [
+            "v2"
+          ],
+          [
+            "v10"
+          ],
+          [
+            "v2",
+            "v1"
+          ],
+          [
+            "v2",
+            "v3",
+            "v10"
+          ],
+          [
+            "v2",
+            "v1",
+            "v3"
+          ],
+          [
+            "\\angle",
+            "v10",
+            "v3",
+            "v4",
+            "=",
+            "\\angle",
+            "v2",
+            "v3",
+            "v10",
+            "=",
+            "\\angle",
+            "v2",
+            "v1",
+            "v3",
+            "=",
+            "\\angle",
+            "v3",
+            "v1",
+            "v10"
+          ],
+          [
+            "v2",
+            "v4",
+            "=",
+            "v2",
+            "v3"
+          ],
+          [
+            "v2",
+            "v4",
+            "v10"
+          ],
+          [
+            "v2",
+            "v1",
+            "v4"
+          ],
+          [
+            "\\angle",
+            "v10",
+            "v4",
+            "v3",
+            "=",
+            "\\angle",
+            "v10",
+            "v1",
+            "v4"
+          ],
+          [
+            "v1",
+            "v10"
+          ],
+          [
+            "\\angle",
+            "v3",
+            "v1",
+            "v4"
+          ],
+          [
+            "\\angle",
+            "v3",
+            "v10",
+            "v4",
+            "=",
+            "#",
+            "^",
+            "\\circ",
+            "-",
+            "\\angle",
+            "v3",
+            "v1",
+            "v10",
+            "-",
+            "\\angle",
+            "v10",
+            "v1",
+            "v4",
+            "=",
+            "#",
+            "^",
+            "\\circ",
+            "-",
+            "\\angle",
+            "v3",
+            "v1",
+            "v4",
+            "=",
+            "#",
+            "^",
+            "\\circ",
+            "-",
+            "\\angle",
+            "v3",
+            "v1",
+            "^",
+            "*",
+            "v4",
+            "."
+          ],
+          [
+            "v10"
+          ],
+          [
+            "v1",
+            "^",
+            "*"
+          ],
+          [
+            "v3",
+            "v4"
+          ],
+          [
+            "v3",
+            "v10",
+            "v4",
+            "v1",
+            "^",
+            "*"
+          ],
+          [
+            "v5",
+            "v11",
+            "v4",
+            "v1",
+            "^",
+            "*"
+          ],
+          [
+            "\\angle",
+            "v11",
+            "v5",
+            "v4",
+            "=",
+            "\\angle",
+            "v5",
+            "v1",
+            "v11"
+          ],
+          [
+            "v12",
+            "=",
+            "v1",
+            "^",
+            "*"
+          ],
+          [
+            "v4"
+          ],
+          [
+            "v1",
+            "^",
+            "*"
+          ],
+          [
+            "v1",
+            "^",
+            "*",
+            "\\ne",
+            "v4"
+          ],
+          [
+            "(",
+            "v5",
+            "v11",
+            "v4",
+            ")"
+          ],
+          [
+            "\\ell"
+          ],
+          [
+            "v5"
+          ],
+          [
+            "v4"
+          ],
+          [
+            "v3"
+          ],
+          [
+            "v12",
+            "=",
+            "v1",
+            "^",
+            "*"
+          ],
+          [
+            "v12"
+          ],
+          [
+            "v3",
+            "v10",
+            "v4",
+            "v12"
+          ],
+          [
+            "v10",
+            "v12"
+          ],
+          [
+            "v3",
+            "v4"
+          ],
+          [
+            "v9"
+          ],
+          [
+            "v3",
+            "v4"
+          ],
+          [
+            "v11",
+            "v12"
+          ],
+          [
+            "v4",
+            "v5"
+          ],
+          [
+            "v13"
+          ],
+          [
+            "v9",
+            ",",
+            "v4",
+            ",",
+            "v13"
+          ],
+          [
+            "\\ell"
+          ],
+          [
+            "v12",
+            "\\notin",
+            "\\ell"
+          ],
+          [
+            "\\angle",
+            "v10",
+            "v12",
+            "v11",
+            "=",
+            "\\angle",
+            "v9",
+            "v12",
+            "v13",
+            "=",
+            "\\angle",
+            "v9",
+            "v12",
+            "v4",
+            "+",
+            "\\angle",
+            "v4",
+            "v12",
+            "v13",
+            "=",
+            "\\angle",
+            "v10",
+            "v12",
+            "v4",
+            "+",
+            "\\angle",
+            "v4",
+            "v12",
+            "v11"
+          ],
+          [
+            "v3",
+            "v10",
+            "v4",
+            "v12"
+          ],
+          [
+            "v3",
+            ",",
+            "v10",
+            ",",
+            "v4",
+            ",",
+            "v12"
+          ],
+          [
+            "v3"
+          ],
+          [
+            "v12"
+          ],
+          [
+            "v10",
+            "v4"
+          ],
+          [
+            "\\angle",
+            "v10",
+            "v12",
+            "v4",
+            "=",
+            "\\angle",
+            "v10",
+            "v3",
+            "v4",
+            "=",
+            "\\angle",
+            "v3",
+            "v1",
+            "v10"
+          ],
+          [
+            "\\angle",
+            "v4",
+            "v12",
+            "v11",
+            "=",
+            "\\angle",
+            "v4",
+            "v5",
+            "v11",
+            "=",
+            "\\angle",
+            "v11",
+            "v1",
+            "v5"
+          ],
+          [
+            "\\angle",
+            "v10",
+            "v12",
+            "v11",
+            "=",
+            "\\angle",
+            "v3",
+            "v1",
+            "v10",
+            "+",
+            "\\angle",
+            "v11",
+            "v1",
+            "v5"
+          ],
+          [
+            "v1"
+          ],
+          [
+            "v1",
+            "v10",
+            "=",
+            "v1",
+            "v2"
+          ],
+          [
+            "v1",
+            "v11",
+            "=",
+            "v1",
+            "v2",
+            "'"
+          ],
+          [
+            "v3",
+            "v5"
+          ],
+          [
+            "v2"
+          ],
+          [
+            "v2",
+            "'"
+          ],
+          [
+            "v3",
+            ",",
+            "v2",
+            ",",
+            "v4",
+            ",",
+            "v2",
+            "'",
+            ",",
+            "v5"
+          ],
+          [
+            "v3",
+            ",",
+            "v2",
+            ",",
+            "v2",
+            "'",
+            ",",
+            "v5"
+          ],
+          [
+            "\\angle",
+            "v3",
+            "v1",
+            "v10",
+            "+",
+            "\\angle",
+            "v10",
+            "v1",
+            "v11",
+            "+",
+            "\\angle",
+            "v11",
+            "v1",
+            "v5",
+            "=",
+            "\\angle",
+            "v3",
+            "v1",
+            "v5",
+            "=",
+            "#",
+            "^",
+            "\\circ"
+          ],
+          [
+            "\\angle",
+            "v10",
+            "v1",
+            "v11",
+            "+",
+            "\\angle",
+            "v10",
+            "v12",
+            "v11",
+            "=",
+            "#",
+            "^",
+            "\\circ"
+          ],
+          [
+            "\\blacksquare"
+          ]
+        ],
+        "n_math_tokens": 627,
+        "n_words": 333,
+        "prose": [
+          1279426066272,
+          4050461672352,
+          4695886708511,
+          4864356030730,
+          6526906986574,
+          6947171439999,
+          7129484643852,
+          9036071327811,
+          9181537424978,
+          9724522977219,
+          10069761893025,
+          11216260456291,
+          15175723657470,
+          17806237719257,
+          18399606254751,
+          18466446524399,
+          18561061633616,
+          20935888007342,
+          21136725392533,
+          23897407198739,
+          24489634633462,
+          25800565834686,
+          28191604379088,
+          28273123368423,
+          28539580373732,
+          28798602371379,
+          28837969856538,
+          29433781413423,
+          32188800769693,
+          34759858098387,
+          35292490538702,
+          35498044926758,
+          35846251874976,
+          37070744416424,
+          39343399998690,
+          40784719867648,
+          40857266843409,
+          43438364407404,
+          43913664654871,
+          44557980940426,
+          47790229635864,
+          48539961248383,
+          49192559226796,
+          49578381111901,
+          51627370094875,
+          54093626053895,
+          56108291209359,
+          57280792977963,
+          57921608193364,
+          60593024754801,
+          61760257523942,
+          62102810796648,
+          63731943979837,
+          64004898383470,
+          66382788476908,
+          66496380418529,
+          66766184873296,
+          66776015972378,
+          68708766142995,
+          69183119601981,
+          70758141463952,
+          70991659423848,
+          71309462638574,
+          72937489601845,
+          74523708919694,
+          75070204379918,
+          75150669682424,
+          75250627469681,
+          77654898486752,
+          79706056317598,
+          80034045349641,
+          82051126786947,
+          82349119927386,
+          82399724814908,
+          84057211987341,
+          86528727890207,
+          87619996023872,
+          89237171377004,
+          89291842298675,
+          89714921412479,
+          90109746864281,
+          90192541158286,
+          90824243425928,
+          90905126498409,
+          92348069972543,
+          93334932759983,
+          95768859189980,
+          96608746824222,
+          100205504489472,
+          100422428104971,
+          100539612678907,
+          103610195394036,
+          103790757619056,
+          105271158016422,
+          105807361652918,
+          108749191679592,
+          109409840262904,
+          112235354263666,
+          112310685000136,
+          112873726710055,
+          116383509752640,
+          116922073973201,
+          118219681932512,
+          119791222418770,
+          121672549577599,
+          122422965706936,
+          125098964116186,
+          125669952570438,
+          127758306991310,
+          128542909057971,
+          128809842118377,
+          129839148598501,
+          130835563774859,
+          130988256116408,
+          131608533970350,
+          132634572313091,
+          133078850843060,
+          134833731869882,
+          134840554868844,
+          138065798404724,
+          140107723751164,
+          142063963929485,
+          142918799873915,
+          143979695200040,
+          148949558406342,
+          149558761860007,
+          151394239011863,
+          152025848810478,
+          152033143661166,
+          153938466503402,
+          157460142722794,
+          158337694739016,
+          160796859274871,
+          161355000523013,
+          161500496129754,
+          162506964683530,
+          163744650766805,
+          165151441252915,
+          166080705489389,
+          166507875399879,
+          166559285671875,
+          167243985348954,
+          168148142201043,
+          168484752121052,
+          168496264295103,
+          168597236199320,
+          169830084617289,
+          170750187002684,
+          171539152409937,
+          172073777167309,
+          172407894116796,
+          172726124500396,
+          174646542917794,
+          178231917896888,
+          179020982999392,
+          179119180499309,
+          179300751463015,
+          180699547246855,
+          181407898383105,
+          181486566563488,
+          182473909429871,
+          183812549425236,
+          184899435771434,
+          185827567207932,
+          185998095957292,
+          186392111898181,
+          186795225894181,
+          188998958405452,
+          190229145138534,
+          190403570476215,
+          195091396019236,
+          196649841412067,
+          197393180040176,
+          198209215008476,
+          198444324173732,
+          206516880721367,
+          207653209750224,
+          208825019708106,
+          209371550197392,
+          210603401102408,
+          211998151495823,
+          212247948138858,
+          213162103222778,
+          213568081206410,
+          213729176258254,
+          217945082852416,
+          218307370888629,
+          218727888778171,
+          219580532469262,
+          221588677723890,
+          222348241724100,
+          226971549260352,
+          227802334039568,
+          236182143013777,
+          237202127311228,
+          237867783162454,
+          239442085252963,
+          240696819394430,
+          241552827453333,
+          242426245667078,
+          243633575945758,
+          243654913026045,
+          244142259719980,
+          245526655482418,
+          248232125698163,
+          248681483201971,
+          250277132590708,
+          251503660989418,
+          251954573372037,
+          252686482710537,
+          253222445555545,
+          254264325257176,
+          257635496865462,
+          261048442293789,
+          261897925564853,
+          262727255816985,
+          263204303186689,
+          263220432104229,
+          265066717760562,
+          265659317484917,
+          265705408154497,
+          267371036524805,
+          268448189441713,
+          270732134998912,
+          272648046459838,
+          274158249353642,
+          274596415733888,
+          275633063191903,
+          276379454603994,
+          277084946028426,
+          277428770744983,
+          278812896725358,
+          281241170579130
+        ]
+      },
+      "scripts": [
+        {
+          "cases_checked": 20000,
+          "counterexample": null,
+          "exhaustive": false,
+          "origin": "setter",
+          "ran": true,
+          "seconds": 0.1,
+          "stdout_tail": "{\"counterexample\": null, \"cases_checked\": 20000, \"exhaustive\": false}\n"
+        }
+      ],
+      "search_scope": {
+        "collection_problems": 0,
+        "corpus": {
+          "by_source": {
+            "imo-shortlist": 63,
+            "putnam-archive": 36,
+            "web-search": 2
+          },
+          "problems": 101
+        },
+        "earlier_candidates": 9
+      },
+      "sibling_suspects": [],
+      "statement_fp": {
+        "math": [
+          [
+            "v1",
+            "_",
+            "1"
+          ],
+          [
+            "v1",
+            "_",
+            "2"
+          ],
+          [
+            "v2"
+          ],
+          [
+            "\\ell"
+          ],
+          [
+            "\\ell"
+          ],
+          [
+            "v3"
+          ],
+          [
+            "v4"
+          ],
+          [
+            "v5"
+          ],
+          [
+            "v3"
+          ],
+          [
+            "v4"
+          ],
+          [
+            "\\ell"
+          ],
+          [
+            "\\Gamma"
+          ],
+          [
+            "v2"
+          ],
+          [
+            "\\ell"
+          ],
+          [
+            "v5"
+          ],
+          [
+            "\\Gamma"
+          ],
+          [
+            "v1",
+            "_",
+            "1"
+          ],
+          [
+            "v6"
+          ],
+          [
+            "v1",
+            "_",
+            "2"
+          ],
+          [
+            "v7"
+          ],
+          [
+            "v3",
+            "v6",
+            "v5"
+          ],
+          [
+            "v4",
+            "v7",
+            "v5"
+          ],
+          [
+            "v8"
+          ],
+          [
+            "\\angle",
+            "v6",
+            "v2",
+            "v7",
+            "+",
+            "\\angle",
+            "v6",
+            "v8",
+            "v7",
+            "=",
+            "#",
+            "^",
+            "\\circ",
+            "."
+          ]
+        ],
+        "math_loose": [
+          [
+            "v1",
+            "_",
+            "#"
+          ],
+          [
+            "v1",
+            "_",
+            "#"
+          ],
+          [
+            "v2"
+          ],
+          [
+            "\\ell"
+          ],
+          [
+            "\\ell"
+          ],
+          [
+            "v3"
+          ],
+          [
+            "v4"
+          ],
+          [
+            "v5"
+          ],
+          [
+            "v3"
+          ],
+          [
+            "v4"
+          ],
+          [
+            "\\ell"
+          ],
+          [
+            "\\Gamma"
+          ],
+          [
+            "v2"
+          ],
+          [
+            "\\ell"
+          ],
+          [
+            "v5"
+          ],
+          [
+            "\\Gamma"
+          ],
+          [
+            "v1",
+            "_",
+            "#"
+          ],
+          [
+            "v6"
+          ],
+          [
+            "v1",
+            "_",
+            "#"
+          ],
+          [
+            "v7"
+          ],
+          [
+            "v3",
+            "v6",
+            "v5"
+          ],
+          [
+            "v4",
+            "v7",
+            "v5"
+          ],
+          [
+            "v8"
+          ],
+          [
+            "\\angle",
+            "v6",
+            "v2",
+            "v7",
+            "+",
+            "\\angle",
+            "v6",
+            "v8",
+            "v7",
+            "=",
+            "#",
+            "^",
+            "\\circ",
+            "."
+          ]
+        ],
+        "n_math_tokens": 49,
+        "n_words": 47,
+        "prose": [
+          1279426066272,
+          4695886708511,
+          11216260456291,
+          18466446524399,
+          18804861216322,
+          21136725392533,
+          27130998750916,
+          28539580373732,
+          35846251874976,
+          39343399998690,
+          44413172006325,
+          47790229635864,
+          55545531282707,
+          56108291209359,
+          60593024754801,
+          70198647896171,
+          75484861599630,
+          80918456867497,
+          82051126786947,
+          87966446329777,
+          89291842298675,
+          95768859189980,
+          119791222418770,
+          121020007427114,
+          121983851643284,
+          122422965706936,
+          128542909057971,
+          134833731869882,
+          138065798404724,
+          138589307639378,
+          158337694739016,
+          164376658521808,
+          172726124500396,
+          174646542917794,
+          179712253352304,
+          181146615766371,
+          183006135167094,
+          189383228046603,
+          207559434544647,
+          225843245178409,
+          245526655482418,
+          263204303186689,
+          267417219869005,
+          274158249353642,
+          278812896725358,
+          279793652778773
+        ]
+      },
+      "statement_leaks": [],
+      "symbolic": {
+        "ran": false,
+        "skipped": "no symbolic claim"
+      }
+    },
+    "verify": {
+      "repair": {
+        "first_report": {
+          "adversarial": {
+            "boundary_and_degenerate": "As C → A, P → A and angle ATP → 0; the decomposition degenerates gracefully. Equal radii (C at the midpoint M gives N, N' symmetric) pose no issue. Γ cannot coincide with ω1 or ω2.",
+            "converse_or_completeness": "Not applicable: this is a single identity, not a 'find all' or 'if and only if' problem.",
+            "counterexample_search": "Random numeric tests were run over radii and positions of C in (A,B), including very unequal radii and C near A or B. The identity held in all of them, consistent with the synthetic argument.",
+            "equality_cases": "There is no inequality involved; the identity is exact. The degenerate endpoints C = A or C = B are excluded by hypothesis, and the proof uses that exclusion (N ≠ M, N ≠ A).",
+            "extrema_attained": "Not applicable."
+          },
+          "check_script": "import math, random, json\ndef refl(Pt, U, V):\n    ux,uy=V[0]-U[0],V[1]-U[1]; px,py=Pt[0]-U[0],Pt[1]-U[1]\n    t=(px*ux+py*uy)/(ux*ux+uy*uy); fx,fy=U[0]+t*ux,U[1]+t*uy\n    return (2*fx-Pt[0],2*fy-Pt[1])\ndef circ(A,B,C):\n    ax,ay=A;bx,by=B;cx,cy=C\n    d=2*(ax*(by-cy)+bx*(cy-ay)+cx*(ay-by))\n    ux=((ax*ax+ay*ay)*(by-cy)+(bx*bx+by*by)*(cy-ay)+(cx*cx+cy*cy)*(ay-by))/d\n    uy=((ax*ax+ay*ay)*(cx-bx)+(bx*bx+by*by)*(ax-cx)+(cx*cx+cy*cy)*(bx-ax))/d\n    return (ux,uy)\ndef ang(V,X,Y):\n    a=(X[0]-V[0],X[1]-V[1]); b=(Y[0]-V[0],Y[1]-V[1])\n    c=(a[0]*b[0]+a[1]*b[1])/math.hypot(*a)/math.hypot(*b)\n    return math.degrees(math.acos(max(-1,min(1,c))))\nrandom.seed(1); bad=None; n=0\nfor _ in range(20000):\n    r1=random.uniform(0.05,5); r2=random.uniform(0.05,5)\n    A=(0.0,0.0); b=2*math.sqrt(r1*r2); B=(b,0.0)\n    O1=(0.0,r1); O2=(b,r2)\n    T=(O1[0]+r1*(O2[0]-O1[0])/(r1+r2), O1[1]+r1*(O2[1]-O1[1])/(r1+r2))\n    c=random.uniform(0.001,0.999)*b; C=(c,0.0)\n    s=((T[0]-c)**2+T[1]**2)/(2*T[1]); OG=(c,s)\n    P=refl(T,O1,OG); Q=refl(T,O2,OG)\n    K1=circ(A,P,C); K2=circ(B,Q,C)\n    D=refl(C,K1,K2)\n    val=ang(T,P,Q)+ang(D,P,Q); n+=1\n    if abs(val-90)>1e-5: bad=(r1,r2,c,val); break\nprint(json.dumps({\"counterexample\": None if bad is None else str(bad), \"cases_checked\": n, \"exhaustive\": False}))",
+          "confidence": 0.92,
+          "formalization_faithful": "not_applicable",
+          "issues": [
+            {
+              "description": "The 'second proposed solution' is an incomplete sketch, with an unexplained ellipsis and unjustified angle transfers. It does not stand alone as a proof. The first solution is complete and independent of it.",
+              "severity": "minor"
+            }
+          ],
+          "line_checks": [
+            {
+              "comment": "The common tangent at T meets ℓ at X with XA = XT = XB, so X = M and T lies on the circle with diameter AB. The tangent is not parallel to ℓ because A ≠ B.",
+              "status": "ok",
+              "step": "Step 0: angle ATB = 90°, MT = MA"
+            },
+            {
+              "comment": "Both powers equal NA^2 = NC^2.",
+              "status": "ok",
+              "step": "Step 1: N on the radical axis of ω1 and Γ"
+            },
+            {
+              "comment": "Tangency would force the radical axis to be the common tangent at T, which meets ℓ only at M ≠ N. Also Γ ≠ ω1 since C ≠ A.",
+              "status": "ok",
+              "step": "Step 1: Γ not tangent to ω1 at T"
+            },
+            {
+              "comment": "XT^2 − XA^2 is affine in the abscissa, positive at A and zero at M. N lies strictly between A and M because A < C < B.",
+              "status": "ok",
+              "step": "Step 1: linear-function argument giving NT > NA"
+            },
+            {
+              "comment": "Positive power gives P, T on the same ray from N with NP = NA^2/NT < NT. The same argument works for Q, using XT^2 − XB^2 on (M, B].",
+              "status": "ok",
+              "step": "Step 1: P strictly between N and T, interior to triangle ATC"
+            },
+            {
+              "comment": "SAS similarity from NP·NT = NA^2 = NC^2 and the common angle at N (P lies on ray NT). The angle identifications are valid since ray TP = ray TN.",
+              "status": "ok",
+              "step": "Step 2: similar triangles NAP ~ NTA and NCP ~ NTC"
+            },
+            {
+              "comment": "Ray TP lies inside angle ATC because P is interior to the triangle. The reflection preserves the angle, and P and T* lie on opposite sides of AC.",
+              "status": "ok",
+              "step": "Step 2: angle APC = 180° − angle AT*C, concyclicity"
+            },
+            {
+              "comment": "Both circles pass through C and T* ≠ C. They are distinct because (BQC) meets ℓ only at B and C, so it misses A.",
+              "status": "ok",
+              "step": "Step 3: D = T*"
+            },
+            {
+              "comment": "The diagonals of the convex quadrilaterals APCD and BQCD meet AC and CB at interior points X and Y, so X, C, Y lie in that order on ℓ.",
+              "status": "ok",
+              "step": "Step 4: angle PDQ = angle PDC + angle CDQ"
+            },
+            {
+              "comment": "In a convex cyclic quadrilateral APCD, A and D lie on the same arc cut off by PC, so angle PDC = angle PAC = angle ATP. The same reasoning gives angle CDQ = angle CBQ = angle QTB.",
+              "status": "ok",
+              "step": "Step 4: inscribed angles"
+            },
+            {
+              "comment": "N < C < N' on segment AB, so rays TA, TN, TN', TB occur in order. Hence the three angles sum to angle ATB = 90°.",
+              "status": "ok",
+              "step": "Step 5: angle decomposition at T"
+            },
+            {
+              "comment": "Only a sketch with an ellipsis. The claimed angle translations are not justified, and it explicitly defers to Step 2. It is not needed, since the first solution is complete.",
+              "status": "gap",
+              "step": "Second proposed solution"
+            }
+          ],
+          "summary": "The first proof is correct and complete. It uses radical axes to place P on segment NT, with NP·NT = NA^2, and Q on segment N'T likewise. Similar triangles then show A, P, C and B, Q, C are concyclic with T*, the reflection of T in ℓ, which identifies D = T*. Careful ordering arguments justify the angle additions at D and at T, and Step 0 gives angle ATB = 90°, which yields the result. Every configuration claim (betweenness, convexity, same-arc positions) is justified. The second solution is only a sketch, but it is not needed.",
+          "verdict": "verified"
+        },
+        "first_script_result": {
+          "cases_checked": 20000,
+          "counterexample": null,
+          "exhaustive": false,
+          "origin": "verifier",
+          "ran": true,
+          "seconds": 0.072,
+          "stdout_tail": "{\"counterexample\": null, \"cases_checked\": 20000, \"exhaustive\": false}\n"
+        },
+        "reason": "The referee found the first proof complete and correct; the only defect is the incomplete second sketch, which is not needed and has been withdrawn.",
+        "repaired": true,
+        "request": "rq-2049a0ee659548f0c2b8",
+        "what_changed": "- Removed the incomplete second solution (an inversion sketch with an ellipsis and unjustified angle transfers). It was not needed, and the alternative solution is now empty.\n- Main proof unchanged in substance. Added brief justifications for three points:\n  - $A\\ne B$, and why the common tangent at $T$ is not parallel to $\\ell$.\n  - $\\omega_1\\ne\\Gamma$.\n  - $N\\in(A,M)$, and $T^*\\notin\\ell$.\n- Made explicit that $A,N,C,N',B$ lie in this order, and that the cyclic order $A,P,C,D$ gives the same-arc claim."
+      },
+      "report": {
+        "adversarial": {
+          "boundary_and_degenerate": "When C tends to A or B, P or Q degenerates toward A or B, but C is strictly between them. The case r1 = r2 is included in the random search. For general C, Γ is not tangent to either ωi, as Step 1 shows.",
+          "converse_or_completeness": "Not applicable; this is a single identity. All configuration facts used (orders of points, sides of lines) are justified rather than assumed from a picture.",
+          "counterexample_search": "I parametrised the configuration (A at the origin, AB = 2√(r1 r2), C anywhere strictly inside AB) and computed P, Q, D as reflections across lines of centres. The script checks the identity numerically over random radii and positions of C.",
+          "equality_cases": "Not applicable; the claim is an identity.",
+          "extrema_attained": "Not applicable."
+        },
+        "check_script": "import random, math\ndef refl(p,a,b):\n    dx,dy=b[0]-a[0],b[1]-a[1]\n    t=((p[0]-a[0])*dx+(p[1]-a[1])*dy)/(dx*dx+dy*dy)\n    fx,fy=a[0]+t*dx,a[1]+t*dy\n    return (2*fx-p[0],2*fy-p[1])\ndef cc(a,b,c):\n    ax,ay=a;bx,by=b;cx,cy=c\n    d=2*(ax*(by-cy)+bx*(cy-ay)+cx*(ay-by))\n    ux=((ax*ax+ay*ay)*(by-cy)+(bx*bx+by*by)*(cy-ay)+(cx*cx+cy*cy)*(ay-by))/d\n    uy=((ax*ax+ay*ay)*(cx-bx)+(bx*bx+by*by)*(ax-cx)+(cx*cx+cy*cy)*(bx-ax))/d\n    return (ux,uy)\ndef ang(u,v,w):\n    a=(u[0]-v[0],u[1]-v[1]);b=(w[0]-v[0],w[1]-v[1])\n    c=(a[0]*b[0]+a[1]*b[1])/math.hypot(*a)/math.hypot(*b)\n    return math.degrees(math.acos(max(-1,min(1,c))))\nrandom.seed(1)\nbad=None;n=0;mx=0\nfor _ in range(20000):\n    r1=random.uniform(0.1,5);r2=random.uniform(0.1,5)\n    A=(0.0,0.0);bx=2*math.sqrt(r1*r2);B=(bx,0.0)\n    O1=(0.0,r1);O2=(bx,r2)\n    L=math.hypot(O2[0]-O1[0],O2[1]-O1[1])\n    T=(O1[0]+r1*(O2[0]-O1[0])/L,O1[1]+r1*(O2[1]-O1[1])/L)\n    c=random.uniform(0.01,0.99)*bx;C=(c,0.0)\n    k=((c-T[0])**2+T[1]**2)/(2*T[1]);G=(c,k)\n    P=refl(T,O1,G);Q=refl(T,O2,G)\n    K1=cc(A,P,C);K2=cc(B,Q,C)\n    D=refl(C,K1,K2)\n    s=ang(P,T,Q)+ang(P,D,Q)\n    n+=1;mx=max(mx,abs(s-90))\n    if abs(s-90)>1e-6 and bad is None:\n        bad=(r1,r2,c,s)\nimport json\nprint(json.dumps({\"counterexample\":None if bad is None else str(bad),\"cases_checked\":n,\"exhaustive\":False}))",
+        "confidence": 0.92,
+        "formalization_faithful": "not_applicable",
+        "issues": [],
+        "line_checks": [
+          {
+            "comment": "The common tangent at T is not parallel to ℓ, so it meets ℓ at some X. Equal tangent lengths give XA = XT = XB, so X = M and T lies on the circle with diameter AB. A ≠ B is justified by the hypothesis on C.",
+            "status": "ok",
+            "step": "Step 0: angle ATB = 90°"
+          },
+          {
+            "comment": "Both powers of N equal NA². Tangency of Γ and ω1 at T is correctly excluded: the radical axis would then meet ℓ only at M, but N ≠ M.",
+            "status": "ok",
+            "step": "Step 1: N lies on the radical axis TP"
+          },
+          {
+            "comment": "XT² − XA² is linear (not constant) along ℓ, positive at A and zero at M, so NT > NA. The power of N is positive, so P and T lie on the same ray from N with NP·NT = NA² < NT².",
+            "status": "ok",
+            "step": "Step 1: P strictly between N and T"
+          },
+          {
+            "comment": "SAS similarity holds because NA/NT = NP/NA with the shared angle at N. The derived equalities ∠PAC = ∠ATP and ∠PCA = ∠PTC are correct because N lies on segment AC and ray TP = ray TN.",
+            "status": "ok",
+            "step": "Step 2: similar triangles and angle chase"
+          },
+          {
+            "comment": "∠APC + ∠AT*C = 180° and P, T* lie on opposite sides of AC, so the converse of the cyclic-quadrilateral criterion applies. The cyclic order is A, P, C, T*.",
+            "status": "ok",
+            "step": "Step 2: A, P, C, T* concyclic"
+          },
+          {
+            "comment": "The two circles are distinct, since A is not on (BQC). Both contain C and T*, with T* ≠ C, so the second intersection is T*.",
+            "status": "ok",
+            "step": "Step 3: D = T*"
+          },
+          {
+            "comment": "In a convex cyclic quadrilateral the diagonals cross at interior points, which gives X ∈ (A,C) and Y ∈ (C,B). Angle addition at D is valid, and the inscribed-angle step correctly identifies that A and D are on the same arc cut off by chord PC.",
+            "status": "ok",
+            "step": "Step 4: angle PDQ"
+          },
+          {
+            "comment": "The rays TN and TN' are ordered inside ∠ATB because A, N, N', B are in this order, so the three angles sum to 90°.",
+            "status": "ok",
+            "step": "Step 5: angle sum at T"
+          }
+        ],
+        "summary": "Every step of the proof checks. The radical-axis argument correctly places P on segment NT, and the similar triangles give the tangent-chord-type angle equalities. The concyclicity of A, P, C, T* (and of B, Q, C, T*) identifies D as the reflection T*. The final angle chase uses correctly justified orderings of points. I found no gaps.",
+        "verdict": "verified"
+      },
+      "request": "rq-63698f17f1dbfb2d92d8",
+      "script_result": {
+        "cases_checked": 20000,
+        "counterexample": null,
+        "exhaustive": false,
+        "origin": "verifier",
+        "ran": true,
+        "seconds": 0.1,
+        "stdout_tail": "{\"counterexample\": null, \"cases_checked\": 20000, \"exhaustive\": false}\n"
+      }
+    }
+  },
+  "band_target": "national-easy",
+  "batch_id": "b-6e957edd",
+  "created": "2026-11-10T20:07:55Z",
+  "decision": null,
+  "fixture": false,
+  "history": [
+    {
+      "at": "2026-11-10T20:13:27Z",
+      "outcome": "proposed",
+      "requests": [
+        "rq-39974fc8698dfeeb0fbe",
+        "rq-12fb6f371ed3f4318809"
+      ],
+      "stage": "develop"
+    },
+    {
+      "at": "2026-11-10T20:13:28Z",
+      "outcome": "clear",
+      "requests": [],
+      "stage": "static"
+    },
+    {
+      "at": "2026-11-10T20:13:43Z",
+      "outcome": "no_close_match",
+      "requests": [
+        "rq-bb1dee9cc285f296cec6"
+      ],
+      "stage": "originality"
+    },
+    {
+      "at": "2026-11-10T20:15:44Z",
+      "outcome": "verified (after repair)",
+      "requests": [
+        "rq-0c45faa59b5fec5e7da7",
+        "rq-2049a0ee659548f0c2b8",
+        "rq-63698f17f1dbfb2d92d8"
+      ],
+      "stage": "verify"
+    },
+    {
+      "at": "2026-11-10T20:18:00Z",
+      "outcome": "known_trick",
+      "requests": [
+        "rq-d2772e541999f436fb8d"
+      ],
+      "stage": "solve"
+    }
+  ],
+  "id": "c-75f00a93d9",
+  "parent": "",
+  "repairs": 1,
+  "route": "exploration",
+  "run_id": "run-20261110T195348868841Z-4ffc",
+  "seed": {
+    "avoid": {
+      "idea_families": [],
+      "proof_patterns": [],
+      "statement_forms": []
+    },
+    "card_ids": [],
+    "object": "two circles tangent to a common line and to each other, and a third object built from them"
+  },
+  "stage": "prior_art",
+  "status": "pending",
+  "subject": "geometry",
+  "transcript": "",
+  "updated": "2026-11-10T20:18:00Z"
+}

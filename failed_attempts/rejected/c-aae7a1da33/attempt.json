@@ -1,0 +1,41 @@
+{
+  "band_committee": "",
+  "band_requested": "national-easy",
+  "band_setter": "national-easy",
+  "batch_id": "b-6e957edd",
+  "category": "already public online",
+  "closed": "2026-11-10T20:07:55Z",
+  "cost_usd": 1.8174,
+  "created": "2026-11-10T20:00:58Z",
+  "fixture": false,
+  "id": "c-aae7a1da33",
+  "idea_family": "integer polynomial values at consecutive integers, forced root structure",
+  "opening": "Determine all integers $n\\ge 2$ with the following property. Whenever $P$ is a polynomial with integer coefficients such that the numbers ...",
+  "outcome": "rejected",
+  "parent": "",
+  "reasons": [
+    "originality: the problem is already public at https://prase.cz/kalva/short/soln/sh9710.html (IMO shortlist 1997/10 solution): Set N = k+2, shift x→x−1 and subtract the minimum value. 'Values in [0,k] at k+2 points' becomes 'spread ≤ N−2 at N points forces all values equal', which is th",
+    "originality: the problem is already public at https://yufeizhao.com/olympiad/intpoly.pdf: The same ISL 1997 problem, reproduced as a training exercise in Zhao's MOP handout. It differs from the new problem only by the reparametrisation n = k+2, a shi",
+    "originality: the problem is already public at https://artofproblemsolving.com/downloads/printable_post_collections/3948 (AoPS Community 1997 IMO Shortlist IMO Shortlist 1997): The report says the search snippet shows the same ISL 1997/10 statement, but the page was not fetched or read. The relation rests on the snippet and on the conf",
+    "originality: the problem is already public at https://prase.cz/kalva/short/sh97.html (38th IMO 1997 shortlist): This is the Kalva index page listing the ISL 1997 problems. The report saw only a snippet with the same statement and did not fetch the page.",
+    "originality: online search incomplete: 3 search(es) ran, at least 5 are required",
+    "originality: online search judged inadequate: Only 3 distinct searches were executed, below the required minimum of 5. The AoPS collection and the Kalva index were not fetched. No AoPS discussion thread was checked, and later contests that may ha"
+  ],
+  "reopen_stage": null,
+  "route": "exploration",
+  "seed": {
+    "cards": [],
+    "object": "polynomials with integer coefficients evaluated at consecutive integers"
+  },
+  "stages_run": [
+    "develop",
+    "static",
+    "originality",
+    "verify",
+    "solve",
+    "prior_art"
+  ],
+  "statement_form": "find all n with exceptional small cases",
+  "stopped_at": "prior_art",
+  "subject": "algebra"
+}

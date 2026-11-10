@@ -1,0 +1,64 @@
+{
+  "at": "2026-11-10T19:52:04Z",
+  "candidate_id": "s-f252ca1d1283",
+  "cost_usd": 0.064736,
+  "effort": "medium",
+  "evidence": {},
+  "input_sha256": "4d78dc836d71dc64b89e379a7126096d06b6c0eb712fb90ef03c17e69dc5fccd",
+  "model": "claude-opus-5-5",
+  "model_served": "claude-opus-5-5",
+  "output": {
+    "cards": [
+      {
+        "enabling_feature": "Two circles pass through a common point D. Each one also passes through one pair of points of a four-point concyclic set: B,C on the first circle and E,F on the second. An angle chase shows the two circles are tangent at D.",
+        "example_or_obstruction": "",
+        "failure_condition": "The argument needs B,C,E,F concyclic, so that T has equal power to both circles. It also needs the two circles to be genuinely tangent at D rather than merely intersecting there. If they cross at D, the radical axis is the line through D and their second common point. T then lies on that line, but TD² no longer equals the power.",
+        "idea_family": "tangent circles plus concyclic chords put intersection on common tangent",
+        "move": "Let T = BC ∩ EF. Because B,C,E,F are concyclic, T has equal power with respect to circle (BDC) and circle (EDF), since TB·TC = TE·TF. So T lies on their radical axis. For circles tangent at D, the radical axis is the common tangent at D. Hence TD² = TB·TC = TE·TF, and T is the centre of a circle through D that is orthogonal to the circle (BCEF). To prove the tangency, show that the angle between chord DF and DB equals the inscribed-angle combination ∠FED + ∠DCB (tangent–chord criterion).",
+        "obstacle": "The intersection point T of BC and EF has no obvious metric relation to the interior point D. Without the tangency and radical-axis step, nothing ties T to D, and the concurrency target (T lying on a perpendicular bisector through D) cannot be reached.",
+        "search_tags": [
+          "radical axis",
+          "tangent circles",
+          "power of a point",
+          "concyclic"
+        ],
+        "source_gist": "In acute triangle ABC, D lies on the A-bisector. E on AC and F on AB are defined by ∠ADE = ∠DCB and ∠ADF = ∠DBC, and X on AC satisfies XB = XC. Prove that BC, EF, and the line joining the circumcentres of ADC and DXE are concurrent.",
+        "source_step_quote": "@located:null",
+        "subject": "geometry"
+      },
+      {
+        "enabling_feature": "Points E and F are defined from a point D on an angle bisector through angle conditions of the form ∠ADE = ∠DCB and ∠ADF = ∠DBC. The isogonal conjugate Q of D satisfies the same conditions with D replaced by Q, i.e. ∠AQE = ∠QCB and ∠AQF = ∠QBC.",
+        "example_or_obstruction": "Supporting fact: ∠QBA = ∠DBC = ∠FDA gives Q,D,F,B concyclic, and similarly Q,D,E,C are concyclic. Hence AF·AB = AD·AQ = AE·AC, so B,F,E,C are concyclic.",
+        "failure_condition": "The defining angle conditions must be invariant under isogonal conjugation. That happens here because Q lies on AD and ∠QBA = ∠DBC. If D is not on the bisector, Q is not on line AD, and the conditions for Q produce different E and F. The symmetry breaks.",
+        "idea_family": "isogonal-conjugate swap leaves construction invariant, doubling a lemma",
+        "move": "Notice that the construction is symmetric under swapping D with its isogonal conjugate Q, which also lies on the bisector. Then E, F, and everything derived from them (here T = BC ∩ EF) are unchanged. Any metric identity proved for D therefore also holds for Q. In this case TD² = TB·TC = TQ², so TD = TQ. This gives a circle centred at T through both D and Q, and puts T on the perpendicular bisector of DQ. A further point K on this circle can then be produced, and the target perpendicular bisector becomes that of DK.",
+        "obstacle": "A lemma proved for D alone gives only one distance from T. Recognising the hidden D↔Q symmetry turns that lemma into an equidistance statement, and therefore into a circle centred at T, at no extra cost.",
+        "search_tags": [
+          "isogonal conjugate",
+          "symmetry",
+          "perpendicular bisector",
+          "power of a point"
+        ],
+        "source_gist": "In acute triangle ABC, D lies on the A-bisector. E on AC and F on AB are defined by ∠ADE = ∠DCB and ∠ADF = ∠DBC, and X on AC satisfies XB = XC. Prove that BC, EF, and the line joining the circumcentres of ADC and DXE are concurrent.",
+        "source_step_quote": "@located:null",
+        "subject": "geometry"
+      }
+    ],
+    "skip_reason": "",
+    "usable": true
+  },
+  "prompt_version": "miner/2",
+  "provider": "anthropic",
+  "provider_request_id": "",
+  "request_id": "rq-31c8d7f2cf900a3c5181",
+  "role": "miner",
+  "stage": "mine",
+  "status": "completed",
+  "step": "miner",
+  "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 5359,
+    "output_tokens": 2165
+  }
+}

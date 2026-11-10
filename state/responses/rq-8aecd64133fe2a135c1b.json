@@ -1,0 +1,445 @@
+{
+  "at": "2026-11-10T19:55:18Z",
+  "candidate_id": "c-0149ec5331",
+  "cost_usd": 2.9164,
+  "effort": "medium",
+  "evidence": {
+    "cited": [],
+    "errors": [],
+    "fetched": [
+      {
+        "similarity": {
+          "math_strict": 0.0,
+          "prose": 0.1096,
+          "score": 0.1096
+        },
+        "text_chars": 11373,
+        "title": "A collection of binary grid counting problems",
+        "url": "https://ckrao.wordpress.com/2018/04/01/a-collection-of-binary-grid-counting-problems/"
+      }
+    ],
+    "queries": [
+      "colouring board each row and each column changes colour at most once number of colourings",
+      "2, 16, 102, 528, 2470 sequence",
+      "\"16, 102, 528\" oeis",
+      "n×n table black white each row and each column at most one change of colour olympiad how many ways",
+      "binary matrices every row and every column is monotone (nonincreasing or nondecreasing) number",
+      "\"at most one\" colour change in every row and column grid colouring count 2n(binomial(2n,n)-n)",
+      "клетчатая доска раскраска в каждой строке и каждом столбце цвет меняется не более одного раза сколько раскрасок",
+      "aops grid colored black white each row and column consists of one black block and one white block number of colorings",
+      "number of binary n X n matrices with each row and column having at most one change 0 to 1 or 1 to 0 oeis",
+      "Tournament of Towns table cells black white every row and every column changes colour at most once",
+      "count 0-1 matrices where each row and each column is sorted either ascending or descending",
+      "\"each row and each column\" \"at most one pair of adjacent\" cells different colors grid count colorings"
+    ],
+    "results": [
+      {
+        "title": "Optically switched communication network",
+        "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/8401385"
+      },
+      {
+        "title": "Divergent-Convergent Reasoning: Scaling Test-Time Compute through Structured Solution Synthesis",
+        "url": "https://arxiv.org/pdf/2608.15303"
+      },
+      {
+        "title": "Color game",
+        "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6702288"
+      },
+      {
+        "title": "Suirodoku",
+        "url": "https://en.wikipedia.org/wiki/Suirodoku"
+      },
+      {
+        "title": "1931. Painting a Grid With Three Different Colors - In-Depth Explanation",
+        "url": "https://algo.monster/liteproblems/1931"
+      },
+      {
+        "title": "Painting a Grid With Three Different Colors Interview Question",
+        "url": "https://www.jointaro.com/interviews/questions/painting-a-grid-with-three-different-colors/"
+      },
+      {
+        "title": "Odd colouring on the torus",
+        "url": "https://arxiv.org/pdf/2205.04398"
+      },
+      {
+        "title": "export.arxiv.org",
+        "url": "https://export.arxiv.org/pdf/2504.21451"
+      },
+      {
+        "title": "huggingface.co",
+        "url": "https://huggingface.co/datasets/Manikanta21/MathX-MultiTopic-60K/viewer/default/train?p=60"
+      },
+      {
+        "title": "Powers of 2 in Balanced Grid Colourings",
+        "url": "https://arxiv.org/html/2504.21451v1"
+      },
+      {
+        "title": "208 (number)",
+        "url": "https://en.wikipedia.org/wiki/208_(number)"
+      },
+      {
+        "title": "List of integer sequences",
+        "url": "https://en.wikipedia.org/wiki/List_of_integer_sequences"
+      },
+      {
+        "title": "204 (number)",
+        "url": "https://en.wikipedia.org/wiki/204_(number)"
+      },
+      {
+        "title": "Covering set",
+        "url": "https://en.wikipedia.org/wiki/Covering_set"
+      },
+      {
+        "title": "Padovan sequence",
+        "url": "https://en.wikipedia.org/wiki/Padovan_sequence"
+      },
+      {
+        "title": "247 (number)",
+        "url": "https://en.wikipedia.org/wiki/247_(number)"
+      },
+      {
+        "title": "228 (number)",
+        "url": "https://en.wikipedia.org/wiki/228_(number)"
+      },
+      {
+        "title": "1023 (number)",
+        "url": "https://en.wikipedia.org/wiki/1023_(number)"
+      },
+      {
+        "title": "16,807",
+        "url": "https://en.wikipedia.org/wiki/16,807"
+      },
+      {
+        "title": "Number Sequence Calculator",
+        "url": "https://www.calculator.net/number-sequence-calculator.html"
+      },
+      {
+        "title": "65,536",
+        "url": "https://en.wikipedia.org/wiki/65,536"
+      },
+      {
+        "title": "A066561 - OEIS",
+        "url": "https://oeis.org/A066561"
+      },
+      {
+        "title": "1728 (number)",
+        "url": "https://en.wikipedia.org/wiki/1728_(number)"
+      },
+      {
+        "title": "A005341 - OEIS",
+        "url": "https://oeis.org/A005341"
+      },
+      {
+        "title": "A368224 - OEIS",
+        "url": "https://oeis.org/A368224"
+      },
+      {
+        "title": "146 (number)",
+        "url": "https://en.wikipedia.org/wiki/146_(number)"
+      },
+      {
+        "title": "216 (number)",
+        "url": "https://en.wikipedia.org/wiki/216_(number)"
+      },
+      {
+        "title": "8128",
+        "url": "https://en.wikipedia.org/wiki/8128"
+      },
+      {
+        "title": "British Mathematical Olympiad Round 2 © 2025 UK Mathematics Trust supported by",
+        "url": "https://ukmt.org.uk/wp-content/uploads/2025/01/BMO2-Solutions.pdf"
+      },
+      {
+        "title": "(PDF) Problemsolvingmethods in combinatorics an approach to olympiad",
+        "url": "https://www.academia.edu/37147398/Problemsolvingmethods_in_combinatorics_an_approach_to_olympiad"
+      },
+      {
+        "title": "GAUSS: Benchmarking Structured Mathematical Skills for Large Language Models",
+        "url": "https://arxiv.org/pdf/2509.18122"
+      },
+      {
+        "title": "Group Adaptive Clipping Policy Optimization",
+        "url": "https://arxiv.org/pdf/2609.00444"
+      },
+      {
+        "title": "A collection of binary grid counting problems",
+        "url": "https://ckrao.wordpress.com/2018/04/01/a-collection-of-binary-grid-counting-problems/"
+      },
+      {
+        "title": "Can any one help with this problem. - Codeforces",
+        "url": "https://codeforces.com/blog/entry/88057"
+      },
+      {
+        "title": "2024 USAJMO Problems/Problem 4 - AoPS Wiki",
+        "url": "https://artofproblemsolving.com/wiki/index.php/2024_USAJMO_Problems/Problem_4"
+      },
+      {
+        "title": "Uniform and Monotone Line Sum Optimization",
+        "url": "https://arxiv.org/pdf/2011.09932"
+      },
+      {
+        "title": "Chapter 1 Comparison-Sorting and Selecting in Totally Monotone Matrices",
+        "url": "https://web.math.princeton.edu/~nalon/PDFS/mono.pdf"
+      },
+      {
+        "title": "Monotone convergence theorem",
+        "url": "https://en.wikipedia.org/wiki/Monotone_convergence_theorem"
+      },
+      {
+        "title": "(min,+) Matrix and Vector Products for Inputs Decomposable into Few Monotone Subsequences",
+        "url": "https://arxiv.org/html/2309.01136v1"
+      },
+      {
+        "title": "Robust, positive and exact model reduction via monotone matrices",
+        "url": "https://arxiv.org/pdf/2406.11696"
+      },
+      {
+        "title": "Nonnegative matrix",
+        "url": "https://en.wikipedia.org/wiki/Nonnegative_matrix"
+      },
+      {
+        "title": "(PDF) On a Class of Binary Matrices",
+        "url": "https://www.researchgate.net/publication/51978879_On_a_Class_of_Binary_Matrices"
+      },
+      {
+        "title": "Non-overlapping Dyck matrices",
+        "url": "https://arxiv.org/pdf/1811.10918"
+      },
+      {
+        "title": "Geometric applications of a matrix-searching algorithm",
+        "url": "https://hcsoso.github.io/teaching/topology-f21/papers/SMAWK.pdf"
+      },
+      {
+        "title": "Powers of 2 in High-Dimensional Lattice Walks",
+        "url": "https://arxiv.org/pdf/2506.12789"
+      },
+      {
+        "title": "Powers of 2 in Balanced Grid Colourings",
+        "url": "https://arxiv.org/pdf/2504.21451"
+      },
+      {
+        "title": "Translation Orders on Grids",
+        "url": "https://arxiv.org/pdf/2608.05847"
+      },
+      {
+        "title": "Rectangle Free Coloring of Grids Stephen Fenner ∗ Univ of South Carolina",
+        "url": "https://www.cs.umd.edu/~gasarch/COURSES/858/S13/grid.pdf"
+      },
+      {
+        "title": "(PDF) A square-grid coloring problem",
+        "url": "https://www.researchgate.net/publication/340826403_A_square-grid_coloring_problem"
+      },
+      {
+        "title": "web3.arxiv.org",
+        "url": "https://web3.arxiv.org/pdf/math/0509410"
+      },
+      {
+        "title": "дзяржаўнай установы адукацыі \"Поразаўская сярэдняя школа\" - Раскрашивание досок",
+        "url": "https://sites.google.com/site/matematika511klass/%D1%80%D0%B0%D1%81%D0%BA%D1%80%D0%B0%D1%88%D0%B8%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5-%D0%B4%D0%BE%D1%81%D0%BE%D0%BA"
+      },
+      {
+        "title": "Министерство образования и науки РФ ФГБОУ ВПО",
+        "url": "https://core.ac.uk/download/pdf/235146554.pdf"
+      },
+      {
+        "title": "Решения: Республиканская олимпиада, Заключительный этап",
+        "url": "https://matol.kz/comments/5183/show"
+      },
+      {
+        "title": "РЕШУ ОЛИМП: задания, ответы, решения",
+        "url": "https://olymp.sdamgia.ru/problem?id=9322"
+      },
+      {
+        "title": "Информация о задаче",
+        "url": "https://problems.ru/view_problem_details_new.php?id=79255"
+      },
+      {
+        "title": "Сам Ф.",
+        "url": "https://matol.kz/authors/336"
+      },
+      {
+        "title": "Информация о задаче",
+        "url": "https://www.problems.ru/view_problem_details_new.php?id=110099"
+      },
+      {
+        "title": "Каталог по темам",
+        "url": "https://problems.ru/view_by_subject_new.php?parent=202&start=111"
+      },
+      {
+        "title": "Задача - 1710a - Codeforces",
+        "url": "https://codeforces.com/problemset/problem/1710/a?locale=ru"
+      },
+      {
+        "title": "2024 AIME II Problems/Problem 9 - AoPS Wiki",
+        "url": "https://artofproblemsolving.com/wiki/index.php/2024_AIME_II_Problems/Problem_9"
+      },
+      {
+        "title": "Chapter 1 Color Transformations November 1999 Deﬁnitions and Notation",
+        "url": "https://www.ams.org/bookstore/pspdf/mcl-15-prev.pdf"
+      },
+      {
+        "title": "2018 AMC 10A Problems/Problem 20 - AoPS Wiki",
+        "url": "https://artofproblemsolving.com/wiki/index.php/2018_AMC_10A_Problems/Problem_20"
+      },
+      {
+        "title": "Nonogram",
+        "url": "https://en.wikipedia.org/wiki/Nonogram"
+      },
+      {
+        "title": "2023 AMC 10A Problems/Problem 20 - AoPS Wiki",
+        "url": "https://artofproblemsolving.com/wiki/index.php/2023_AMC_10A_Problems/Problem_20"
+      },
+      {
+        "title": "A197458 - OEIS",
+        "url": "https://oeis.org/A197458"
+      },
+      {
+        "title": "A197458 - OEIS",
+        "url": "https://oeis.org/A197458/internal"
+      },
+      {
+        "title": "A002720 - OEIS",
+        "url": "https://oeis.org/A002720"
+      },
+      {
+        "title": "THE NUMBER OF BINARY n × m MATRICES WITH AT MOST k 1’S IN EACH ROW OR COLUMN",
+        "url": "https://oeis.org/A247158/a247158.pdf"
+      },
+      {
+        "title": "A297077 - OEIS",
+        "url": "https://oeis.org/A297077/internal"
+      },
+      {
+        "title": "Number of binary matrices up to row and column permutations Let n m",
+        "url": "https://oeis.org/A005748/a005748.pdf"
+      },
+      {
+        "title": "Index to OEIS: Section Mat - OeisWiki",
+        "url": "https://oeis.org/wiki/Index_to_OEIS:_Section_Mat"
+      },
+      {
+        "title": "Some Combinatorial Problems on Binary Matrices in Programming Courses",
+        "url": "https://arxiv.org/pdf/1312.0194"
+      },
+      {
+        "title": "Address generator with controllable modulo power of two addressing capability",
+        "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/5606520"
+      },
+      {
+        "title": "43rd INTERNATIONAL MATHEMATICAL TOURNAMENT OF TOWNS",
+        "url": "https://www.turgor.ru/en/problems/43/spring-43-A-eng-auth.pdf"
+      },
+      {
+        "title": "ToT",
+        "url": "http://ashap.info/Zadachi/eng/ToT.html"
+      },
+      {
+        "title": "AoPS Community 2008 Tournament Of Towns Tournament Of Towns 2008",
+        "url": "https://artofproblemsolving.com/downloads/printable_post_collections/3727"
+      },
+      {
+        "title": "40th INTERNATIONAL MATHEMATICS TOURNAMENT OF TOWNS",
+        "url": "https://www.turgor.ru/en/problems/40/fall-40-A-eng-auth.pdf"
+      },
+      {
+        "title": "Tournament of Towns - Problems and solutions of the 47-th Tournament, 2025",
+        "url": "https://www.turgor.ru/en/problems/47/index.php"
+      },
+      {
+        "title": "46th INTERNATIONAL MATHEMATICAL TOURNAMENT OF TOWNS",
+        "url": "https://www.t-o-t.org/en/problems/46/fall-46-O-eng-auth.pdf"
+      },
+      {
+        "title": "Kuromasu",
+        "url": "https://en.wikipedia.org/wiki/Kuromasu"
+      },
+      {
+        "title": "AoPS Community 1998 Tournament Of Towns Tournament Of Towns 1998",
+        "url": "https://artofproblemsolving.com/downloads/printable_post_collections/3721"
+      },
+      {
+        "title": "Count Zeros in a Row Wise and Column Wise Sorted Matrix - GeeksforGeeks",
+        "url": "https://www.geeksforgeeks.org/dsa/count-zeros-in-a-row-wise-and-column-wise-sorted-matrix/"
+      },
+      {
+        "title": "Count all the columns in a matrix which are sorted in descending - GeeksforGeeks",
+        "url": "https://www.geeksforgeeks.org/dsa/count-all-the-columns-in-a-matrix-which-are-sorted-in-descending/"
+      },
+      {
+        "title": "Sorting rows of matrix in ascending order followed by columns in descending order - GeeksforGeeks",
+        "url": "https://www.geeksforgeeks.org/dsa/sorting-rows-matrix-ascending-order-followed-sorting-columns-descending-order/"
+      },
+      {
+        "title": "Count zeros in a row wise and column wise sorted matrix",
+        "url": "https://javabypatel.blogspot.com/2016/10/count-zeros-in-sorted-matrix.html"
+      },
+      {
+        "title": "Improved estimates for the number of non-negative integer matrices with given row and column sums",
+        "url": "https://arxiv.org/pdf/2209.14869"
+      },
+      {
+        "title": "Efficient sorting of large dimensional data",
+        "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/9152379"
+      },
+      {
+        "title": "Count all sorted rows in a matrix - GeeksforGeeks",
+        "url": "https://www.geeksforgeeks.org/dsa/count-sorted-rows-matrix/"
+      },
+      {
+        "title": "Efficient sorting of large dimensional data",
+        "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/9020958"
+      },
+      {
+        "title": "Matrix: Given a matrix, count zero in row wise and column wise matrix - ProDeveloperTutorial.com",
+        "url": "https://prodevelopertutorial.com/matrix-given-a-matrix-count-zero-in-row-wise-and-column-wise-matrix/"
+      },
+      {
+        "title": "Count zeros in a sorted matrix",
+        "url": "http://cseinterviewquestions2016.blogspot.com/2016/09/count-zeros-in-sorted-matrix.html"
+      },
+      {
+        "title": "1931. Painting a Grid With Three Different Colors Solution",
+        "url": "https://www.talentd.in/fleetcode/solutions/painting-a-grid-with-three-different-colors"
+      },
+      {
+        "title": "1411. Number of Ways to Paint N × 3 Grid - In-Depth Explanation",
+        "url": "https://algo.monster/liteproblems/1411"
+      },
+      {
+        "title": "Get Answers to all your Questions",
+        "url": "https://learn.careers360.com/engineering/question-in-a-4x4-grid-each-cell-is-colored-either-red-blue-or-green-how-many-different-ways-can-you-color-the-grid-such-that-each-row-and-column-contains-all-three-colors-no-two-adjacent-cells-have-th"
+      },
+      {
+        "title": "huggingface.co",
+        "url": "https://huggingface.co/datasets/xinrihui/checkpoint-800_eval_a47d/viewer/default/train?p=1"
+      },
+      {
+        "title": "On rπ‘Ÿr-dynamic Coloring of Grids",
+        "url": "https://ar5iv.arxiv.org/html/1407.3504"
+      }
+    ],
+    "searches_billed": 12
+  },
+  "input_sha256": "d58b5380b4395804f7673c3486f82b424ad1ba72fde8d4a886cffca23d0901b1",
+  "model": "claude-opus-5-5",
+  "model_served": "claude-opus-5-5",
+  "output": {
+    "text": "Not relevant. Next angles.I found no prior source for this problem. In 12 searches and 1 page fetch, nothing turned up that matches it, disguised or not. Neither lead could be tied to an actual source.\n\nI also brute-forced small boards to check the stated answer. The formula 4m·C(n+m−1, m) − 2nm matches exhaustive enumeration for 1×3, 2×2, 2×3, 3×3, 3×4, 2×5 and 4×4 (6, 16, 36, 102, 216, 100, 528). This only confirms the answer; it isn't evidence about originality.\n\n**1. Searches (in order)**\n1. colouring board each row and each column changes colour at most once number of colourings\n2. 2, 16, 102, 528, 2470 sequence (the square-board values for n = 1 to 5)\n3. \"16, 102, 528\" oeis\n4. n×n table black white each row and each column at most one change of colour olympiad how many ways\n5. binary matrices every row and every column is monotone (nonincreasing or nondecreasing) number\n6. \"at most one\" colour change in every row and column grid colouring count 2n(binomial(2n,n)-n)\n7. клетчатая доска раскраска в каждой строке и каждом столбце цвет меняется не более одного раза сколько раскрасок (Russian: \"chequered board colouring, colour changes at most once in each row and column, how many colourings\", for the possible Russian source)\n8. aops grid colored black white each row and column consists of one black block and one white block number of colorings\n9. number of binary n X n matrices with each row and column having at most one change 0 to 1 or 1 to 0 oeis\n10. Tournament of Towns table cells black white every row and every column changes colour at most once\n11. count 0-1 matrices where each row and each column is sorted either ascending or descending\n12. \"each row and each column\" \"at most one pair of adjacent\" cells different colors grid count colorings\n\nPage fetched: https://ckrao.wordpress.com/2018/04/01/a-collection-of-binary-grid-counting-problems/ (the only page fetched).\n\n**2. Findings**\n- https://ckrao.wordpress.com/2018/04/01/a-collection-of-binary-grid-counting-problems/, \"A collection of binary grid counting problems\". I fetched and read it. It collects m×n black/white grid counts under constraints such as an even number of 1s in each row and column, 2×2 parity conditions, and at least one black cell per row and column. It has nothing on rows and columns changing colour at most once. **Unrelated.**\n- No other result came close. The rest were seen only as search snippets, not fetched:\n  - OEIS A197458 / A002720 / A247158 count binary matrices with at most k 1's per row and column. **Unrelated.**\n  - Tournament of Towns pages (43rd \"middle black cell\"; ashap.info's Autumn 2000 problem on same versus other colour in the cell's row and column; 46th and 47th papers). **Unrelated.**\n  - AIME 2024 II #9 (chips with each row and column one colour); USAJMO 2024 #4; Beluhov's balanced grid colourings on arXiv. All **unrelated.**\n  - Pages on sorted binary matrices (GeeksforGeeks and similar) deal only with matrices sorted ascending in every row and column, i.e. the single-direction case. At most they **share a technique** with case (b), the single staircase.\n  - Searches 2 and 3 found no OEIS entry for 16, 102, 528, 2470. OEIS A005341 contains 102 and 528 but not 16 or 2470 in that order, so it is a coincidence.\n\n**Leads**\n- *Lead 1 (monotone 0-1 matrices ↔ Young diagrams in a box, C(n+m, n)):* this is standard. Only programming-exercise pages about sorted binary matrices appeared, not a write-up of the count. In any case it covers only the single-staircase case (b). The corner-pair cases (c) and (d) and the overall count are not part of it, so it **shares a technique** and is not a copy.\n- *Lead 2 (a Russian or Tournament of Towns problem on n×n boards):* not confirmed. A Russian-language search, a Tournament of Towns search and an olympiad-phrased search (searches 4, 7, 10) found nothing like it.\n\n**3. Gaps**\n- I couldn't fetch the OEIS search page directly; only pages returned by searches can be fetched. So I never queried OEIS for 16, 102, 528, 2470 or for the 2×m values 4m² as a sequence. A direct OEIS lookup is the most useful remaining check.\n- I did not search AoPS forum threads directly (only AoPS wiki pages came up), problems.ru by topic, or Chinese and other non-English sources.\n- I did not try the general formula in other forms, such as 4(m+n−1)!/((m−1)!(n−1)!) − 2mn, or the \"two corner staircases\" lemma as a standalone fact.\n- Pages for the near-miss results other than ckrao were seen only as snippets. Their titles and topics made them clearly unrelated, so I didn't read them in full."
+  },
+  "prompt_version": "prior-art-search/2",
+  "provider": "anthropic",
+  "provider_request_id": "",
+  "request_id": "rq-8aecd64133fe2a135c1b",
+  "role": "searcher",
+  "stage": "prior_art",
+  "status": "completed",
+  "step": "prior-art-search",
+  "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 678730,
+    "output_tokens": 4074,
+    "web_fetch_requests": 1,
+    "web_search_requests": 12
+  }
+}

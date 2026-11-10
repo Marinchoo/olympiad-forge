@@ -1,0 +1,48 @@
+{
+  "at": "2026-11-10T19:52:15Z",
+  "candidate_id": "s-ac515eeb76be",
+  "cost_usd": 0.028336,
+  "effort": "medium",
+  "evidence": {},
+  "input_sha256": "055008dc71f8104fd4ed27deef99429c0efe812cf0c8892f6cda0e3ddfeda2c5",
+  "model": "claude-opus-5-5",
+  "model_served": "claude-opus-5-5",
+  "output": {
+    "cards": [
+      {
+        "enabling_feature": "The hypothesis is about every principal submatrix over F_2. A condition on all principal minors is invariant under simultaneous permutation of rows and columns, and it is inherited by every principal submatrix.",
+        "example_or_obstruction": "Over F_2, take [[1,1],[1,1]], the graph 1↔2. Its row sums are 0, so its determinant is 0 and it is not very odd. Over F_3, [[1,1],[-1,1]] has determinant 2≠0 even though its graph has a 2-cycle. Such matrices are not triangularisable by permutation, and the structural argument breaks.",
+        "failure_condition": "The argument relies on the field being F_2, where a row with two 1s sums to 0. Over other fields, or for conditions like 'all principal minors nonzero mod p' with p odd, the cycle submatrix I+C need not be singular. For example, det(I+C) for an m-cycle is 1-(-1)^m, which is nonzero for odd m. The characterisation and the power-closure conclusion then fail.",
+        "idea_family": "all principal minors nonzero mod 2 iff the adjacency digraph is acyclic",
+        "move": "Characterise the hypothesis structurally. A 0/1 matrix over F_2 has all principal minors equal to 1 if and only if some simultaneous permutation of rows and columns makes it upper unitriangular. Equivalently, its diagonal is all 1s and the directed graph with an edge i→j whenever a_ij=1 (i≠j) is acyclic. The forward direction goes as follows. Take a shortest directed cycle i_1,…,i_m. By minimality, the principal submatrix on its vertices is exactly I + (cyclic shift). Every row of this submatrix has exactly two 1s, so the row sums vanish mod 2 and the submatrix is singular. Once the graph is known to be acyclic, a topological order gives the triangular form. That form is closed under products and powers, so the property passes to A^k.",
+        "obstacle": "Principal minors of A^k are not simple functions of the principal minors of A; Cauchy–Binet mixes in non-principal minors. A direct computational attack therefore stalls. Replacing the minor condition by an equivalent structural normal form that is visibly closed under multiplication removes the difficulty.",
+        "search_tags": [
+          "linear algebra mod 2",
+          "principal minors",
+          "directed graph",
+          "acyclic",
+          "permutation similarity"
+        ],
+        "source_gist": "An integer n×n matrix is called very odd if every principal submatrix has odd determinant. Prove that every positive power of a very odd matrix is very odd.",
+        "source_step_quote": "@located:{\"offset_nows\": 955, \"length_nows\": 92, \"sha256\": \"e1eabf70eca644ef719ea25dac8cf75629b90adf6680d4d7126466d6304f87c3\"}",
+        "subject": "algebra"
+      }
+    ],
+    "skip_reason": "",
+    "usable": true
+  },
+  "prompt_version": "miner/2",
+  "provider": "anthropic",
+  "provider_request_id": "",
+  "request_id": "rq-b4155d5d1116736fd220",
+  "role": "miner",
+  "stage": "mine",
+  "status": "completed",
+  "step": "miner",
+  "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 2289,
+    "output_tokens": 959
+  }
+}

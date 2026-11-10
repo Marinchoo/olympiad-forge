@@ -1,0 +1,37 @@
+{
+  "at": "2026-11-10T20:18:00Z",
+  "candidate_id": "c-75f00a93d9",
+  "cost_usd": 0.297884,
+  "effort": "high",
+  "evidence": {},
+  "input_sha256": "19b0d0b785c9472dc9f8ec1ef0904c448c5c929cbeefcfbc5a8086181c114606",
+  "model": "claude-opus-5-5",
+  "model_served": "claude-opus-5-5",
+  "output": {
+    "answer": "",
+    "band_estimate": "national-easy",
+    "confidence": 0.88,
+    "effort_note": "I tried a directed angle chase first; it closed immediately and turned out not to use Γ at all. The only real work was converting the mod-180 identity into the undirected statement. The radical-axis observation (TP passes through the midpoint of AC) gave P's position, ∠APC > 90° and hence D below ℓ, from which both angles are shown to be acute. I checked the result numerically on a symmetric example: 53.13° + 36.87° = 90°.",
+    "key_step": "∡(DP,DQ) = ∡(AP,ℓ) + ∡(ℓ,BQ) = ∡(TP,TA) + ∡(TB,TQ) = ∡(TP,TQ) + ∡(TB,TA), with ∠ATB = 90°. Then line TP passes through the midpoint of AC (radical axis of ω1 and Γ), which shows ∠PTQ < 90° and ∠PDQ < 90°.",
+    "recognized_source": "",
+    "route": "known_trick",
+    "route_description": "A directed-angle chase with the tangent–chord theorem gives ∡(DP,DQ) = ∡(TP,TQ) + 90° mod 180; the radical-axis fact that TP passes through the midpoint of AC then pins down the configuration so both angles are acute.",
+    "solution": "Notation: ∡(a,b) is the directed angle between lines, taken mod 180°. Undirected angles are written ∠.\n\n**Step 0 (standard facts).** The common tangent t at T meets ℓ at a point M with MA = MT = MB, since tangent lengths from M are equal. Hence M is the midpoint of AB and ∠ATB = 90°. The circle ω1 lies in the closed half-plane of t that contains A, and ω2 lies in the one that contains B.\n\n**Step 1 (directed chase; Γ is not needed here).**\n- By the tangent–chord theorem in ω1, ∡(ℓ,AP) = ∡(TA,TP). In ω2, ∡(ℓ,BQ) = ∡(TB,TQ).\n- A,P,C,D are concyclic, so ∡(DP,DC) = ∡(AP,ℓ). B,Q,C,D are concyclic, so ∡(DC,DQ) = ∡(ℓ,BQ).\n- Therefore\n ∡(DP,DQ) = ∡(AP,ℓ) + ∡(ℓ,BQ) = ∡(TP,TA) + ∡(TB,TQ) = ∡(TP,TQ) + ∡(TB,TA) = ∡(TP,TQ) + 90°. (★)\n\n**Step 2 (locating P and Q).** Let N1 and N2 be the midpoints of AC and CB. Since A < C < B on ℓ, we have A < N1 < M < N2 < B, so N1 ≠ M.\n- N1 has power N1A² with respect to ω1 and N1C² = N1A² with respect to Γ, since ℓ is tangent to both. So N1 lies on the radical axis of ω1 and Γ.\n- That axis passes through the common point T and is not t, because t ∩ ℓ = {M} and N1 ≠ M. So the circles are not tangent, and line TP = line TN1 with P ≠ T.\n- On ℓ, A and N1 lie on the same side of M, so they lie on the same side of t. Since ω1 touches t only at T, P lies on the open ray from T through N1.\n- N1 lies outside ω1, so P is on the ray from N1 through T. Hence P lies strictly inside segment N1T.\n- Then N1P < N1T and N1P·N1T = N1A², so N1P < N1A. Thus P is inside the circle with diameter AC, and ∠APC > 90°.\n- Likewise Q lies strictly inside segment N2T and ∠BQC > 90°.\n\n**Step 3 (bound on ∠PTQ).** Since P lies on ray TN1 and Q on ray TN2, ∠PTQ = ∠N1TN2. Because N1 and N2 are distinct interior points of segment AB, 0 < ∠N1TN2 < ∠ATB = 90°. Put θ = ∠PTQ, so 0 < θ < 90°.\n\n**Step 4 (D lies below ℓ).** Call the side of ℓ containing ω1 and ω2 \"above\".\n- Since ∠APC > 90° with P above ℓ, the centre of circle APC is strictly below ℓ.\n- For such a circle, its horizontal half-width at height y > 0 is less than at height 0. So every point of the circle above ℓ projects strictly inside segment AC.\n- Similarly, the part of circle BQC above ℓ projects strictly inside segment CB.\n- These two upper parts are therefore disjoint. On ℓ the circles meet only at C.\n- Hence the second intersection D lies strictly below ℓ. (Tangency at C is impossible: the centres are both below ℓ but on opposite sides of the perpendicular to ℓ at C, so they cannot be collinear with C.)\n\n**Step 5 (bound on ∠PDQ).**\n- On circle APCD, chord AC separates P (above) from D (below), so the cyclic order is A,P,C,D. Thus A and D lie on the same arc cut off by chord PC, giving ∠PDC = ∠PAC.\n- Similarly ∠QDC = ∠QBC.\n- P is an interior point of segment N1T, which lies inside triangle ATB. So 0 < ∠PAC = ∠PAB < ∠TAB, and likewise ∠QBC < ∠TBA.\n- Hence φ := ∠PDQ ≤ ∠PDC + ∠CDQ < ∠TAB + ∠TBA = 90°.\n- Also φ ≠ 0. Otherwise (★) gives θ + 90° ≡ 0 (mod 180°), i.e. θ = 90°, a contradiction. So 0 < φ < 90°.\n\n**Step 6 (conclusion).** Write ∡(DP,DQ) ≡ εφ and ∡(TP,TQ) ≡ δθ with ε, δ ∈ {±1}. By (★), εφ − δθ ≡ 90° (mod 180°).\n- If ε = δ, then φ − θ ≡ 90° (mod 180°). This is impossible, since φ − θ ∈ (−90°, 90°).\n- So ε = −δ, which gives φ + θ ≡ 90° (mod 180°). Since φ + θ ∈ (0°, 180°), we get φ + θ = 90°.\n\nThat is, ∠PTQ + ∠PDQ = 90°. ∎",
+    "solved": true,
+    "suspected_error_in_statement": ""
+  },
+  "prompt_version": "solver/1",
+  "provider": "anthropic",
+  "provider_request_id": "",
+  "request_id": "rq-d2772e541999f436fb8d",
+  "role": "solver",
+  "stage": "solve",
+  "status": "completed",
+  "step": "solver",
+  "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 1426,
+    "output_tokens": 14609
+  }
+}

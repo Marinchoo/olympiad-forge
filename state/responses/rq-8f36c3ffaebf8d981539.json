@@ -1,0 +1,76 @@
+{
+  "at": "2026-11-10T20:04:07Z",
+  "candidate_id": "c-aae7a1da33",
+  "cost_usd": 0.081028,
+  "effort": "high",
+  "evidence": {},
+  "input_sha256": "f4156feceee746d484e685e7045889c3f426c18db17281c609bd2e321ea74802",
+  "model": "claude-opus-5-5",
+  "model_served": "claude-opus-5-5",
+  "output": {
+    "comparisons": [
+      {
+        "independent_step": "Not applicable: no shared technique. The new problem needs the factorisation P(x)-c=(x-1)(x-n)Q(x) and the (n-4)! divisibility argument.",
+        "neighbor_id": "p-8e08fe145202",
+        "relation": "unrelated",
+        "translatable": false,
+        "what_differs": "Putnam 2023 B5 is about square roots of the multiplication-by-m permutation mod n, using cycle structure and CRT. It has no integer-polynomial divisibility and no bound on the spread of values."
+      },
+      {
+        "independent_step": "Not applicable.",
+        "neighbor_id": "p-d18802159c9e",
+        "relation": "unrelated",
+        "translatable": false,
+        "what_differs": "Putnam 2021 B2 is a weighted AM-GM optimisation over real sequences, with nothing number-theoretic."
+      },
+      {
+        "independent_step": "Not applicable.",
+        "neighbor_id": "p-02bec94ef2f6",
+        "relation": "unrelated",
+        "translatable": false,
+        "what_differs": "Putnam 2023 B1 is a combinatorial bijection between coin configurations and lattice paths."
+      },
+      {
+        "independent_step": "Not applicable.",
+        "neighbor_id": "p-3eae929b071f",
+        "relation": "unrelated",
+        "translatable": false,
+        "what_differs": "Putnam 2021 B6 is a probability estimate for iterated medians, handled through CDF iteration."
+      },
+      {
+        "independent_step": "Not applicable.",
+        "neighbor_id": "p-03f19e0e9a28",
+        "relation": "unrelated",
+        "translatable": false,
+        "what_differs": "Putnam 2022 A6 is about real roots and odd power sums, using rational functions or Newton identities. Its polynomials have real coefficients, and there is no integer divisibility."
+      }
+    ],
+    "confidence": 0.75,
+    "recalled_relatives": [
+      {
+        "confidence": 0.3,
+        "name": "Generic olympiad exercises of the form: an integer-coefficient polynomial whose values at consecutive integers lie in a short range must be constant there (proved via a-b | P(a)-P(b) and factoring out integer roots); no specific source can be named with confidence",
+        "relation": "Same toolkit: the divisibility fact and repeated factorisation by monic linear factors. The specific threshold n-1 and the exceptional cases n=3,4,5 are not recalled from any particular source.",
+        "translatable": false
+      }
+    ],
+    "same_discovery": false,
+    "sibling_of_output": "",
+    "summary": "None of the shown neighbours, all Putnam problems with low similarity scores, shares content or technique with the new problem. The new problem uses standard integer-polynomial tools: a-b | P(a)-P(b) and factorisation over Z. These are combined with a specific crushing argument, (i-1)(n-i)|Q(i) ≤ n-2, and a second factorisation that forces Q(2)=Q(n-1)=0 through (n-4)!. The answer also has a classification feature, with n=3,4,5 failing. Folklore problems with this flavour exist, but I cannot recall a specific problem whose proof translates directly. The collection was empty, so there is no sibling.",
+    "verdict": "no_close_match"
+  },
+  "prompt_version": "originality/1",
+  "provider": "anthropic",
+  "provider_request_id": "",
+  "request_id": "rq-8f36c3ffaebf8d981539",
+  "role": "originality",
+  "stage": "originality",
+  "status": "completed",
+  "step": "originality",
+  "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 11627,
+    "output_tokens": 1726
+  }
+}

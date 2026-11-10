@@ -1,0 +1,48 @@
+{
+  "at": "2026-11-10T19:49:37Z",
+  "candidate_id": "s-89decd034d96",
+  "cost_usd": 0.0299,
+  "effort": "medium",
+  "evidence": {},
+  "input_sha256": "24a027a658cffca7b942df24221e13ea7dcd51d2e1f1e48aca58b5bc94aea14d",
+  "model": "claude-opus-5-5",
+  "model_served": "claude-opus-5-5",
+  "output": {
+    "cards": [
+      {
+        "enabling_feature": "The random variable is a sum of independent integer-valued pieces, each symmetric about 0, and each a scaled copy a_k X_k of a variable whose characteristic function is nonnegative for every angle. The claim is that 0 is the most likely value.",
+        "example_or_obstruction": "For p > 1/4, take n=1 and a_1=1. Then P(0)=1-2p < p+p would need comparing with P(1)=p: indeed 1-2p<p exactly when p>1/3. More generally, sums of many copies make the mass at 0 lose to its neighbours once p>1/4, because φ(π)<0 makes the alternating sum Σ(-1)^ℓ P(S=ℓ) negative.",
+        "failure_condition": "The argument fails if some factor's characteristic function takes a negative value somewhere. For example, with p > 1/4 we get φ(π)=1-4p<0, and then a counterexample exists. It also fails if the summands are not independent, since the product formula is lost, or if they are not symmetric, since φ is then not real.",
+        "idea_family": "nonnegative Fourier transform makes the origin the mode",
+        "move": "Lemma: if Z is integer-valued with characteristic function φ_Z(θ)=E[e^{iZθ}] ≥ 0 for all real θ, then P(Z=b) ≤ P(Z=0) for every integer b. Proof: P(Z=b) = (1/2π)∫_0^{2π} e^{-ibθ} φ_Z(θ) dθ, so |P(Z=b)| ≤ (1/2π)∫ φ_Z = P(Z=0). Nonnegativity is preserved under independent sums, since φ_{X+Y}=φ_Xφ_Y. It is also preserved under integer scaling, since φ_{aX}(θ)=φ_X(aθ). So it is enough to check each factor once. Here that check is (1-2p)+2p cosθ ≥ 0, which holds iff p ≤ 1/4.",
+        "obstacle": "Comparing P(S=0) with P(S=b) directly needs control over every way the arbitrary integer coefficients a_k can combine. Induction or coupling arguments get tangled by coincidences among the a_k. The Fourier view turns the problem into a pointwise sign check on a product.",
+        "search_tags": [
+          "characteristic function",
+          "Fourier analysis",
+          "probability",
+          "unimodality",
+          "positive definite"
+        ],
+        "source_gist": "The X_i are i.i.d. and take the values ±1 each with probability p and 0 otherwise. Find all p such that, for all integer coefficients a_i, the sum Σa_iX_i equals 0 at least as likely as it equals any other integer b. The answer is p ≤ 1/4.",
+        "source_step_quote": "@located:{\"offset_nows\": 629, \"length_nows\": 77, \"sha256\": \"448a8f4feff0aeae591c93b0e531f53cee8722ff4af1d2e2bddb649e8a270ada\"}",
+        "subject": "combinatorics"
+      }
+    ],
+    "skip_reason": "",
+    "usable": true
+  },
+  "prompt_version": "miner/2",
+  "provider": "anthropic",
+  "provider_request_id": "",
+  "request_id": "rq-dd48e783e9678881d099",
+  "role": "miner",
+  "stage": "mine",
+  "status": "completed",
+  "step": "miner",
+  "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 2410,
+    "output_tokens": 1013
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "at": "2026-11-10T20:00:58Z",
+  "candidate_id": "c-deaf3f2357",
+  "cost_usd": 0.109456,
+  "effort": "high",
+  "evidence": {},
+  "input_sha256": "dd651b16594f36632daf17aaec1ff6bef3064ffa8715c3dd0ae9d029b4b51b14",
+  "model": "claude-opus-5-5",
+  "model_served": "claude-opus-5-5",
+  "output": {
+    "comparisons": [
+      {
+        "independent_step": "Everything: the digit-sum carry construction has no counterpart.",
+        "neighbor_id": "p-625dd2a90be4",
+        "relation": "unrelated",
+        "translatable": false,
+        "what_differs": "A combinatorial game about fixed points of a permutation built move by move. It has no digit sums, carries or divisibility."
+      },
+      {
+        "independent_step": "Everything.",
+        "neighbor_id": "p-f290064a3b55",
+        "relation": "unrelated",
+        "translatable": false,
+        "what_differs": "Real analysis of how a line meets the curve ln(1+x^2). The only link is the 'determine all' phrasing."
+      },
+      {
+        "independent_step": "Everything.",
+        "neighbor_id": "p-47a3430858fc",
+        "relation": "unrelated",
+        "translatable": false,
+        "what_differs": "Finite sets of vectors closed under the cross product. This is geometry and linear algebra, not number theory."
+      },
+      {
+        "independent_step": "Everything.",
+        "neighbor_id": "p-b4b74ecfecd0",
+        "relation": "unrelated",
+        "translatable": false,
+        "what_differs": "Second derivative of a product of cosines at 0. A calculus computation."
+      },
+      {
+        "independent_step": "Everything.",
+        "neighbor_id": "p-8a252a32aaaa",
+        "relation": "unrelated",
+        "translatable": false,
+        "what_differs": "A differential-inequality extremal problem."
+      },
+      {
+        "independent_step": "Everything.",
+        "neighbor_id": "p-0a50a89a7093",
+        "relation": "unrelated",
+        "translatable": false,
+        "what_differs": "Determinant of a matrix counting representations ai+bj=n, done by row reduction or Cauchy–Binet with Möbius inversion. The new problem is not this problem again, nor a special case, generalisation or re-parametrisation of it. They share neither a statement nor a technique."
+      },
+      {
+        "independent_step": "Three steps must be found independently. First, the Lemma: pick y so that my starts with a prescribed t<m and fits under 10^N, then set k=10^N x+y, giving g_m(k)=g_m(x)+g_m(y)+(overlap defect). Second, choose mx mod 100 in three cases according to gcd(m,10) so the defect is exactly -9. Third, the 'one of x, y, k must fail' argument. The q∈{3,9} classification via s(z)≡z mod 9 and the reduction to 10∤m are routine.",
+        "neighbor_id": "p-0f678bdbf272",
+        "relation": "shares_technique",
+        "translatable": false,
+        "what_differs": "ISL 2022 A7 asks about parity (q=2) of s(k) versus s(P(k)) for a monic polynomial of degree at least 2 with positive coefficients. The new problem replaces the polynomial with a fixed multiplier n, replaces parity with an arbitrary modulus q, and asks for a full classification. The decisive idea is the same: concatenated blocks make digit sums additive, and an engineered single carry costs exactly 9. In A7 the carry comes from a leading digit 9 meeting a block ending in 01. Here it must come from the overlap of mx with the top part t of my. So the new problem is neither A7 again nor a special case; it is a variant built on A7's mechanism. A7's proof does not translate directly: it relies on the polynomial's two top terms and on comparing P(10^α X) with P(10^{α-1} X), and it cannot be specialised to degree 1."
+      }
+    ],
+    "confidence": 0.75,
+    "recalled_relatives": [
+      {
+        "confidence": 0.9,
+        "name": "IMO Shortlist 2022 A7 (parity of s(k) and s(P(k)))",
+        "relation": "Same core mechanism: block concatenation plus a single engineered carry giving a defect of 9. This is the source of the idea card.",
+        "translatable": false
+      },
+      {
+        "confidence": 0.4,
+        "name": "Folklore exercise: find all n with s(nk)=s(k) for all k (answer: powers of 10)",
+        "relation": "The equality version. It is weaker because it only needs a single counterexample k, not control modulo q.",
+        "translatable": false
+      }
+    ],
+    "same_discovery": false,
+    "sibling_of_output": "",
+    "summary": "Five of the six neighbours are unrelated, including Putnam 2023 B6, which the card also lists as a source but which shares nothing with the new problem. The only real relative is ISL 2022 A7, the idea-card source. The new problem keeps A7's decisive observation: concatenated blocks are additive in digit sum, and exactly one forced carry produces a defect of 9, so only q|9 can absorb it. It moves this from a polynomial with parity to a linear multiplier with a general modulus and a full classification. A7's proof does not translate literally. The overlap construction (choosing y so that my has top part t, then fixing mx mod 100 in three cases) and the three-term argument that one of x, y, k fails must be found anew. The key insight is nonetheless the same, so this is a close match rather than an original problem.",
+    "verdict": "close_match"
+  },
+  "prompt_version": "originality/1",
+  "provider": "anthropic",
+  "provider_request_id": "",
+  "request_id": "rq-a992244b65473646ee96",
+  "role": "originality",
+  "stage": "originality",
+  "status": "completed",
+  "step": "originality",
+  "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 14394,
+    "output_tokens": 2594
+  }
+}

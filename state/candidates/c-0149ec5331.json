@@ -1,5 +1,78 @@
 {
   "artifacts": {
+    "ablation": {
+      "report": {
+        "artificial_difficulty": [],
+        "decorative_elements": [],
+        "hypothesis_tests": [
+          {
+            "item": "colour changes at most once along each row",
+            "kind": "hypothesis",
+            "needed": true,
+            "what_happens_if_removed": "Rows become unrestricted. The problem changes to counting colourings whose columns are threshold patterns, which is trivially (2n)^m."
+          },
+          {
+            "item": "colour changes at most once along each column",
+            "kind": "hypothesis",
+            "needed": true,
+            "what_happens_if_removed": "Symmetrically trivial: the count becomes (2m)^n. All the interplay comes from imposing both conditions."
+          },
+          {
+            "item": "two colours (black/white)",
+            "kind": "definition",
+            "needed": true,
+            "what_happens_if_removed": "With more colours the 'one change' condition becomes a different and harder problem. Two colours is the natural setting."
+          },
+          {
+            "item": "m, n arbitrary positive integers",
+            "kind": "hypothesis",
+            "needed": true,
+            "what_happens_if_removed": "Fixing a specific size would turn the problem into a finite computation. The general m,n with a clean closed form is the content."
+          },
+          {
+            "item": "restatement 'a block of one colour followed by a block of the other colour'",
+            "kind": "definition",
+            "needed": false,
+            "what_happens_if_removed": "Nothing changes mathematically. It only clarifies that empty blocks (constant lines) are allowed, which is useful for contestants."
+          }
+        ],
+        "independent_exercises_joined": false,
+        "ingredient_tests": [
+          {
+            "explanation": "The whole structural argument works on the set of walls. Without it there are no paths to decompose. The reduction F = 2W and the even-degree fact at interior points are what make the later steps possible.",
+            "ingredient": "wall set / dual boundary graph",
+            "proof_survives_without_it": false
+          },
+          {
+            "explanation": "This is the only place the 'at most one change' condition turns into geometry. It makes every wall path a monotone staircase and rules out cycles. Without it the decomposition into boundary-to-boundary staircases fails, and so does the classification by end sides.",
+            "ingredient": "no reversal in a line with one change",
+            "proof_survives_without_it": false
+          },
+          {
+            "explanation": "This is what reduces the possible families to empty, one path, {TL,BR} or {TR,BL}. Without it arbitrarily many staircases could coexist and the count would not reduce to S.",
+            "ingredient": "disjoint row/column usage",
+            "proof_survives_without_it": false
+          },
+          {
+            "explanation": "Without a fixed rule, a wall set with a degree-4 point has more than one decomposition. Then the bijection between wall sets and path families breaks: crosses would be counted as TB+LR, as TL+BR and as TR+BL. The (n-1)(m-1) correction comes exactly from this rule.",
+            "ingredient": "canonical splitting of degree-4 points",
+            "proof_survives_without_it": false
+          },
+          {
+            "explanation": "The double sum S must be evaluated to reach the closed form. Another summation technique could replace it, but some evaluation of this convolution sum is needed for the final answer.",
+            "ingredient": "marked-path Vandermonde plus hockey stick",
+            "proof_survives_without_it": false
+          }
+        ],
+        "interaction_line": "",
+        "natural_statement": "Count the black/white colourings of an n x m board in which every row and every column changes colour at most once.",
+        "simplification_available": false,
+        "simplified_statement": "",
+        "summary": "The statement is a natural, minimal counting question: both line conditions are necessary, and there is no special constant or story. The answer 4m*C(n+m-1,m) - 2nm checks against the trivial cases n=1 (2m) and n=2 (4m^2), and against the 2x3 and 3x2 cases (36). The solution is a single structural idea: the wall set decomposes into monotone staircases using disjoint rows and columns, with a canonical splitting rule. This is followed by a genuine but standard binomial evaluation. Every advertised ingredient is used and none is padding. The summation in S is somewhat long, but it is forced by the closed-form answer rather than being artificial.",
+        "verdict": "clean"
+      },
+      "request": "rq-c6a669178a20ef900d9d"
+    },
     "develop": {
       "experiments": [
         {
@@ -155,6 +228,95 @@
       },
       "round": 1
     },
+    "difficulty": {
+      "reports": [
+        {
+          "anchor_comparisons": [
+            {
+              "anchor": "Erdos divisibility folklore",
+              "reason": "Both rest on one structural observation. Here the observation (monotone interfaces, few path types) is followed by substantial classification and summation, whereas Erdos finishes immediately with pigeonhole.",
+              "relation": "harder"
+            },
+            {
+              "anchor": "IMO 1975 Problem 1",
+              "reason": "That problem reduces to a standard inequality in one line once expanded. Here the structural reduction is comparable in naturalness, but the execution is far longer.",
+              "relation": "harder"
+            },
+            {
+              "anchor": "IMO 2017 Problem 1",
+              "reason": "Both have a natural key idea (mod 3 classes there; monotone wall staircases here) followed by careful case handling. The present problem adds heavier but routine binomial summation.",
+              "relation": "comparable"
+            },
+            {
+              "anchor": "IMO 2014 Problem 1",
+              "reason": "One clean reformulation is required. The remaining work here is longer but mechanical.",
+              "relation": "comparable"
+            }
+          ],
+          "answers_agree": "yes",
+          "assessed_band": "national-easy",
+          "confidence": 0.6,
+          "decisive_observation": "The wall set (segments between differently coloured neighbours) has at most one vertical wall per row strip and at most one horizontal wall per column strip. So every wall trail is a monotone staircase. Distinct staircases must use disjoint rows and columns. This leaves only five configurations: no wall; one boundary-to-boundary staircase; or two staircases cutting off opposite corners (TL+BR or TR+BL).",
+          "easiest_route_kind": "genuine_insight",
+          "easiest_sound_route": "Encode the colouring by its interface up to complement. Show the interface consists of strip-disjoint monotone lattice paths between boundary points, classified as empty, one path, or an opposite-corner pair. Count staircases via binomials, sum the pairs with the hockey-stick identity, and subtract the (m-1)(n-1) touching configurations.",
+          "elegance": 3,
+          "how_a_contestant_finds_it": "Small boards suggest drawing the black/white boundary. A row with one colour change contributes one vertical boundary segment. Any boundary curve that turns back vertically would put two segments in one row, so boundary curves are staircases. Since corner staircases at adjacent corners share an end row or column, at most two opposite-corner pieces survive. Young-diagram counting of staircases is then standard.",
+          "no_credit_factors": [
+            "Long double hockey-stick summations to reach the closed form",
+            "Hidden edge cases: degree-4 vertex splitting, double counting of straight lines between H/V and corner types, and touching TL+BR corner pairs to exclude",
+            "Heavy notation for path types and strip bookkeeping"
+          ],
+          "select_recommendation": "borderline",
+          "solver_solution_sound": "yes",
+          "strongest_objection": "After the single natural idea, most of the work is bookkeeping. One must handle degree-4 vertices, not double count straight lines (H/V vs corner paths), exclude touching pairs in exactly one of the two opposite-corner orientations, and grind double hockey-stick sums. The difficulty lies mainly in error-prone summation and edge cases rather than insight. Marking partial answers would also be hard."
+        },
+        {
+          "anchor_comparisons": [
+            {
+              "anchor": "Erdos divisibility folklore (n+1 numbers from 1..2n)",
+              "reason": "That problem needs one decomposition and pigeonhole, finished in a line. Here, after the interface idea, there is a structural classification with subtle degenerate cases, then nontrivial double binomial summation.",
+              "relation": "harder"
+            },
+            {
+              "anchor": "IMO 1972 Problem 1",
+              "reason": "There the single counting observation finishes the problem. Here the key observation only reduces the problem to a lengthy exact enumeration.",
+              "relation": "harder"
+            },
+            {
+              "anchor": "IMO 2017 Problem 1",
+              "reason": "Both need a natural organizing idea (residues mod 3 / interface paths) followed by careful case handling. The present problem has more computation but a comparably accessible key idea.",
+              "relation": "comparable"
+            },
+            {
+              "anchor": "IMO 2014 Problem 1",
+              "reason": "IMO 2014/1 is short once d_n is defined. This one requires substantially more careful execution and exact summation.",
+              "relation": "harder"
+            }
+          ],
+          "answers_agree": "yes",
+          "assessed_band": "national-hard",
+          "confidence": 0.6,
+          "decisive_observation": "Encode a colouring by its wall set E: the walls between differently coloured cells. The condition says every row strip holds at most one vertical wall and every column strip at most one horizontal wall. So every wall trail is monotone in both coordinates, and different trails use disjoint row and column strips. That leaves very few configurations: empty, one boundary-to-boundary staircase, or two staircases cutting off opposite corners. Each case is then counted with Young-diagram and lattice-path binomials.",
+          "easiest_route_kind": "genuine_insight",
+          "easiest_sound_route": "Interface decomposition as in both solutions: walls form monotone staircases using disjoint strips. Classify the families as empty, single path, or a TL+BR / TR+BL pair. Count single paths via Young diagrams (2C(m+n,m)-m-n-2). Count corner pairs via sum over i,j of (i+j+1)C(i+j,i), evaluated with the hockey-stick identity. Subtract the (m-1)(n-1) touching configurations and double for the colour swap. The two solutions agree term by term: H+V+4K equals the setter's single-path count, and the setter's S equals the solver's Pairs. The final answer checks against f(1,m), f(2,m)=4m^2 and f(3,3)=102.",
+          "elegance": 3,
+          "how_a_contestant_finds_it": "Small cases are easy to compute: f(1,m)=2m, f(2,m)=4m^2, f(3,3)=102. Looking at what the black/white boundary looks like on such boards suggests drawing the interface. The 'at most one change per row' condition translates immediately into 'one vertical wall per row strip', so a boundary curve cannot turn back vertically or horizontally. Monotone staircases between sides are then the natural objects. The disjoint-strips constraint visibly forbids two paths at adjacent corners. What remains is careful bookkeeping of degree-4 vertices and the binomial sums.",
+          "no_credit_factors": [
+            "Long double binomial summations (hockey stick applied twice, a marked-vertex lattice-path identity)",
+            "Hidden edge cases: degree-4 vertices, crossing straight lines, touching L-shaped corner pairs",
+            "Double counting of straight lines between horizontal and vertical path classes",
+            "Constant bookkeeping (-mn, -(m-1)(n-1), +1 terms) that must cancel exactly"
+          ],
+          "select_recommendation": "borderline",
+          "solver_solution_sound": "yes",
+          "strongest_objection": "Once the interface picture is found (and it is fairly natural), the rest is a long chain of bookkeeping. One must handle the degree-4 crossing of a straight horizontal and vertical line, the touching L-shaped corner pairs, and straight lines counted twice. Then come double hockey-stick summations. The difficulty is largely error-prone computation rather than an idea. Marking is fragile, because a single off-by-(n-1)(m-1) slip ruins the closed form. The answer can also be guessed from small cases plus fitting, though not proved that way."
+        }
+      ],
+      "requests": [
+        "rq-994723d990e5128959fd",
+        "rq-32f11750331a93541d48"
+      ]
+    },
     "originality": {
       "neighbors_with_text": [
         "p-0a50a89a7093",
@@ -222,6 +384,234 @@
         "verdict": "no_close_match"
       },
       "request": "rq-b53d0b252386f7b650ee"
+    },
+    "prior_art": {
+      "assessment": {
+        "checked_on": "2026-11-10",
+        "matches": [
+          {
+            "confidence": 0.9,
+            "quote_similarity": 0.0,
+            "quoted_statement": "",
+            "relation": "unrelated",
+            "title": "A collection of binary grid counting problems",
+            "translatable": false,
+            "url": "https://ckrao.wordpress.com/2018/04/01/a-collection-of-binary-grid-counting-problems/",
+            "url_retrieved": true,
+            "what_differs": "The only page fetched and read. Per the report it collects m×n black/white grid counts under parity constraints (even number of 1s per row/column, 2×2 parity) and at-least-one-black-per-line constraints. Nothing on rows and columns changing colour at most once."
+          },
+          {
+            "confidence": 0.7,
+            "quote_similarity": 0.0,
+            "quoted_statement": "",
+            "relation": "shares_technique",
+            "title": "Count Zeros in a Row Wise and Column Wise Sorted Matrix - GeeksforGeeks",
+            "translatable": false,
+            "url": "https://www.geeksforgeeks.org/dsa/count-zeros-in-a-row-wise-and-column-wise-sorted-matrix/",
+            "url_retrieved": true,
+            "what_differs": "Seen only as a snippet. It concerns 0-1 matrices sorted in one direction in every row and column, which is the Young-diagram / staircase idea behind case (b) only. It is not a counting problem, and it does not cover the two-corner-staircase cases (c) and (d) or the total count."
+          },
+          {
+            "confidence": 0.9,
+            "quote_similarity": 0.0,
+            "quoted_statement": "",
+            "relation": "unrelated",
+            "title": "A197458 - OEIS",
+            "translatable": false,
+            "url": "https://oeis.org/A197458",
+            "url_retrieved": true,
+            "what_differs": "Seen as a snippet. It counts binary matrices with at most k 1's per row and column, which is a different constraint. The report groups A002720 and A247158 with it."
+          },
+          {
+            "confidence": 0.85,
+            "quote_similarity": 0.0,
+            "quoted_statement": "",
+            "relation": "unrelated",
+            "title": "A005341 - OEIS",
+            "translatable": false,
+            "url": "https://oeis.org/A005341",
+            "url_retrieved": true,
+            "what_differs": "The sequence contains 102 and 528 but not the full run 2, 16, 102, 528, 2470. The report judges this a numerical coincidence."
+          },
+          {
+            "confidence": 0.8,
+            "quote_similarity": 0.0,
+            "quoted_statement": "",
+            "relation": "unrelated",
+            "title": "43rd INTERNATIONAL MATHEMATICAL TOURNAMENT OF TOWNS",
+            "translatable": false,
+            "url": "https://www.turgor.ru/en/problems/43/spring-43-A-eng-auth.pdf",
+            "url_retrieved": true,
+            "what_differs": "Seen as a snippet. The report describes it as a 'middle black cell' problem, a different grid problem."
+          },
+          {
+            "confidence": 0.8,
+            "quote_similarity": 0.0,
+            "quoted_statement": "",
+            "relation": "unrelated",
+            "title": "ToT",
+            "translatable": false,
+            "url": "http://ashap.info/Zadachi/eng/ToT.html",
+            "url_retrieved": true,
+            "what_differs": "Seen as a snippet. Tournament of Towns Autumn 2000 problem about cells of the same versus the other colour in a cell's row and column; a different condition."
+          },
+          {
+            "confidence": 0.85,
+            "quote_similarity": 0.0,
+            "quoted_statement": "",
+            "relation": "unrelated",
+            "title": "2024 AIME II Problems/Problem 9 - AoPS Wiki",
+            "translatable": false,
+            "url": "https://artofproblemsolving.com/wiki/index.php/2024_AIME_II_Problems/Problem_9",
+            "url_retrieved": true,
+            "what_differs": "Chip placement where each row and column is monochromatic, with maximality. A different condition and count."
+          },
+          {
+            "confidence": 0.85,
+            "quote_similarity": 0.0,
+            "quoted_statement": "",
+            "relation": "unrelated",
+            "title": "2024 USAJMO Problems/Problem 4 - AoPS Wiki",
+            "translatable": false,
+            "url": "https://artofproblemsolving.com/wiki/index.php/2024_USAJMO_Problems/Problem_4",
+            "url_retrieved": true,
+            "what_differs": "A different grid problem; the report gives no overlap."
+          },
+          {
+            "confidence": 0.85,
+            "quote_similarity": 0.0,
+            "quoted_statement": "",
+            "relation": "unrelated",
+            "title": "Powers of 2 in Balanced Grid Colourings",
+            "translatable": false,
+            "url": "https://arxiv.org/pdf/2504.21451",
+            "url_retrieved": true,
+            "what_differs": "Beluhov's balanced grid colourings, a different notion from the at-most-one-colour-change condition."
+          }
+        ],
+        "page_similarity": [
+          {
+            "similarity": 0.1096,
+            "title": "A collection of binary grid counting problems",
+            "url": "https://ckrao.wordpress.com/2018/04/01/a-collection-of-binary-grid-counting-problems/"
+          }
+        ],
+        "pages_read": 1,
+        "queries": [
+          "colouring board each row and each column changes colour at most once number of colourings",
+          "2, 16, 102, 528, 2470 sequence",
+          "\"16, 102, 528\" oeis",
+          "n×n table black white each row and each column at most one change of colour olympiad how many ways",
+          "binary matrices every row and every column is monotone (nonincreasing or nondecreasing) number",
+          "\"at most one\" colour change in every row and column grid colouring count 2n(binomial(2n,n)-n)",
+          "клетчатая доска раскраска в каждой строке и каждом столбце цвет меняется не более одного раза сколько раскрасок",
+          "aops grid colored black white each row and column consists of one black block and one white block number of colorings",
+          "number of binary n X n matrices with each row and column having at most one change 0 to 1 or 1 to 0 oeis",
+          "Tournament of Towns table cells black white every row and every column changes colour at most once",
+          "count 0-1 matrices where each row and each column is sorted either ascending or descending",
+          "\"each row and each column\" \"at most one pair of adjacent\" cells different colors grid count colorings"
+        ],
+        "results_seen": 96,
+        "searches_billed": 12,
+        "searches_executed": 12,
+        "tool_errors": []
+      },
+      "enabled": true,
+      "judgment": {
+        "matches": [
+          {
+            "confidence": 0.9,
+            "quoted_statement": "",
+            "relation": "unrelated",
+            "title": "A collection of binary grid counting problems",
+            "translatable": false,
+            "url": "https://ckrao.wordpress.com/2018/04/01/a-collection-of-binary-grid-counting-problems/",
+            "what_differs": "The only page fetched and read. Per the report it collects m×n black/white grid counts under parity constraints (even number of 1s per row/column, 2×2 parity) and at-least-one-black-per-line constraints. Nothing on rows and columns changing colour at most once."
+          },
+          {
+            "confidence": 0.7,
+            "quoted_statement": "",
+            "relation": "shares_technique",
+            "title": "Count Zeros in a Row Wise and Column Wise Sorted Matrix - GeeksforGeeks",
+            "translatable": false,
+            "url": "https://www.geeksforgeeks.org/dsa/count-zeros-in-a-row-wise-and-column-wise-sorted-matrix/",
+            "what_differs": "Seen only as a snippet. It concerns 0-1 matrices sorted in one direction in every row and column, which is the Young-diagram / staircase idea behind case (b) only. It is not a counting problem, and it does not cover the two-corner-staircase cases (c) and (d) or the total count."
+          },
+          {
+            "confidence": 0.9,
+            "quoted_statement": "",
+            "relation": "unrelated",
+            "title": "A197458 - OEIS",
+            "translatable": false,
+            "url": "https://oeis.org/A197458",
+            "what_differs": "Seen as a snippet. It counts binary matrices with at most k 1's per row and column, which is a different constraint. The report groups A002720 and A247158 with it."
+          },
+          {
+            "confidence": 0.85,
+            "quoted_statement": "",
+            "relation": "unrelated",
+            "title": "A005341 - OEIS",
+            "translatable": false,
+            "url": "https://oeis.org/A005341",
+            "what_differs": "The sequence contains 102 and 528 but not the full run 2, 16, 102, 528, 2470. The report judges this a numerical coincidence."
+          },
+          {
+            "confidence": 0.8,
+            "quoted_statement": "",
+            "relation": "unrelated",
+            "title": "43rd INTERNATIONAL MATHEMATICAL TOURNAMENT OF TOWNS",
+            "translatable": false,
+            "url": "https://www.turgor.ru/en/problems/43/spring-43-A-eng-auth.pdf",
+            "what_differs": "Seen as a snippet. The report describes it as a 'middle black cell' problem, a different grid problem."
+          },
+          {
+            "confidence": 0.8,
+            "quoted_statement": "",
+            "relation": "unrelated",
+            "title": "ToT",
+            "translatable": false,
+            "url": "http://ashap.info/Zadachi/eng/ToT.html",
+            "what_differs": "Seen as a snippet. Tournament of Towns Autumn 2000 problem about cells of the same versus the other colour in a cell's row and column; a different condition."
+          },
+          {
+            "confidence": 0.85,
+            "quoted_statement": "",
+            "relation": "unrelated",
+            "title": "2024 AIME II Problems/Problem 9 - AoPS Wiki",
+            "translatable": false,
+            "url": "https://artofproblemsolving.com/wiki/index.php/2024_AIME_II_Problems/Problem_9",
+            "what_differs": "Chip placement where each row and column is monochromatic, with maximality. A different condition and count."
+          },
+          {
+            "confidence": 0.85,
+            "quoted_statement": "",
+            "relation": "unrelated",
+            "title": "2024 USAJMO Problems/Problem 4 - AoPS Wiki",
+            "translatable": false,
+            "url": "https://artofproblemsolving.com/wiki/index.php/2024_USAJMO_Problems/Problem_4",
+            "what_differs": "A different grid problem; the report gives no overlap."
+          },
+          {
+            "confidence": 0.85,
+            "quoted_statement": "",
+            "relation": "unrelated",
+            "title": "Powers of 2 in Balanced Grid Colourings",
+            "translatable": false,
+            "url": "https://arxiv.org/pdf/2504.21451",
+            "what_differs": "Beluhov's balanced grid colourings, a different notion from the at-most-one-colour-change condition."
+          }
+        ],
+        "search_gaps": "Only one page (ckrao) was fetched; every other result was judged from its snippet. Several Russian/Kazakh olympiad pages were retrieved but are not discussed in the report: problems.ru ids 79255 and 110099, the problems.ru subject catalogue, matol.kz, olymp.sdamgia.ru id=9322, and the 'Раскрашивание досок' site. The ResearchGate 'On a Class of Binary Matrices' page was also retrieved and not discussed. A human should check these. OEIS was not queried directly for 2, 16, 102, 528, 2470, for 4m^2, or for 2n(C(2n,n)-n). AoPS forum threads, problems.ru topic browsing, and Chinese and other non-English sources were not searched. Alternative forms of the formula and the 'two corner staircases' lemma were not searched on their own.",
+        "searched_adequately": true,
+        "summary": "The search used all 12 searches (minimum 5). Its queries covered the core condition in English and Russian, the answer values for square boards and the closed form, and both reviewer leads (monotone matrices / Young diagrams; a Tournament of Towns or Russian source). The one page fetched (ckrao) is unrelated. The other results named are unrelated, except pages on row- and column-sorted 0-1 matrices, which share the staircase / Young-diagram technique for the single-path case only. No page states the problem or a disguised copy. The verdict is related work only. A reviewer should still check the undiscussed Russian olympiad pages and do a direct OEIS lookup.",
+        "verdict": "related_work_only"
+      },
+      "registered_relatives": [],
+      "report": "Not relevant. Next angles.I found no prior source for this problem. In 12 searches and 1 page fetch, nothing turned up that matches it, disguised or not. Neither lead could be tied to an actual source.\n\nI also brute-forced small boards to check the stated answer. The formula 4m·C(n+m−1, m) − 2nm matches exhaustive enumeration for 1×3, 2×2, 2×3, 3×3, 3×4, 2×5 and 4×4 (6, 16, 36, 102, 216, 100, 528). This only confirms the answer; it isn't evidence about originality.\n\n**1. Searches (in order)**\n1. colouring board each row and each column changes colour at most once number of colourings\n2. 2, 16, 102, 528, 2470 sequence (the square-board values for n = 1 to 5)\n3. \"16, 102, 528\" oeis\n4. n×n table black white each row and each column at most one change of colour olympiad how many ways\n5. binary matrices every row and every column is monotone (nonincreasing or nondecreasing) number\n6. \"at most one\" colour change in every row and column grid colouring count 2n(binomial(2n,n)-n)\n7. клетчатая доска раскраска в каждой строке и каждом столбце цвет меняется не более одного раза сколько раскрасок (Russian: \"chequered board colouring, colour changes at most once in each row and column, how many colourings\", for the possible Russian source)\n8. aops grid colored black white each row and column consists of one black block and one white block number of colorings\n9. number of binary n X n matrices with each row and column having at most one change 0 to 1 or 1 to 0 oeis\n10. Tournament of Towns table cells black white every row and every column changes colour at most once\n11. count 0-1 matrices where each row and each column is sorted either ascending or descending\n12. \"each row and each column\" \"at most one pair of adjacent\" cells different colors grid count colorings\n\nPage fetched: https://ckrao.wordpress.com/2018/04/01/a-collection-of-binary-grid-counting-problems/ (the only page fetched).\n\n**2. Findings**\n- https://ckrao.wordpress.com/2018/04/01/a-collection-of-binary-grid-counting-problems/, \"A collection of binary grid counting problems\". I fetched and read it. It collects m×n black/white grid counts under constraints such as an even number of 1s in each row and column, 2×2 parity conditions, and at least one black cell per row and column. It has nothing on rows and columns changing colour at most once. **Unrelated.**\n- No other result came close. The rest were seen only as search snippets, not fetched:\n  - OEIS A197458 / A002720 / A247158 count binary matrices with at most k 1's per row and column. **Unrelated.**\n  - Tournament of Towns pages (43rd \"middle black cell\"; ashap.info's Autumn 2000 problem on same versus other colour in the cell's row and column; 46th and 47th papers). **Unrelated.**\n  - AIME 2024 II #9 (chips with each row and column one colour); USAJMO 2024 #4; Beluhov's balanced grid colourings on arXiv. All **unrelated.**\n  - Pages on sorted binary matrices (GeeksforGeeks and similar) deal only with matrices sorted ascending in every row and column, i.e. the single-direction case. At most they **share a technique** with case (b), the single staircase.\n  - Searches 2 and 3 found no OEIS entry for 16, 102, 528, 2470. OEIS A005341 contains 102 and 528 but not 16 or 2470 in that order, so it is a coincidence.\n\n**Leads**\n- *Lead 1 (monotone 0-1 matrices ↔ Young diagrams in a box, C(n+m, n)):* this is standard. Only programming-exercise pages about sorted binary matrices appeared, not a write-up of the count. In any case it covers only the single-staircase case (b). The corner-pair cases (c) and (d) and the overall count are not part of it, so it **shares a technique** and is not a copy.\n- *Lead 2 (a Russian or Tournament of Towns problem on n×n boards):* not confirmed. A Russian-language search, a Tournament of Towns search and an olympiad-phrased search (searches 4, 7, 10) found nothing like it.\n\n**3. Gaps**\n- I couldn't fetch the OEIS search page directly; only pages returned by searches can be fetched. So I never queried OEIS for 16, 102, 528, 2470 or for the 2×m values 4m² as a sequence. A direct OEIS lookup is the most useful remaining check.\n- I did not search AoPS forum threads directly (only AoPS wiki pages came up), problems.ru by topic, or Chinese and other non-English sources.\n- I did not try the general formula in other forms, such as 4(m+n−1)!/((m−1)!(n−1)!) − 2mn, or the \"two corner staircases\" lemma as a standalone fact.\n- Pages for the near-miss results other than ckrao were seen only as snippets. Their titles and topics made them clearly unrelated, so I didn't read them in full.",
+      "requests": [
+        "rq-8aecd64133fe2a135c1b",
+        "rq-cf1ca636210ee01af8aa"
+      ]
     },
     "solve": {
       "report": {
@@ -3067,8 +3457,79 @@
   },
   "band_target": "national-easy",
   "batch_id": "b-6e957edd",
+  "closed": "2026-11-10T19:56:40Z",
   "created": "2026-11-10T18:01:51Z",
-  "decision": null,
+  "decision": {
+    "band_published": null,
+    "elegance_recorded_not_used": [
+      3,
+      3
+    ],
+    "fills_requested_slot": false,
+    "gates": {
+      "correctness": {
+        "notes": [
+          "proof verified line by line by a separate verifier; searches found no counterexample (a search is not a proof)"
+        ],
+        "reasons": [],
+        "status": "pass"
+      },
+      "difficulty": {
+        "assessed_band": "national-easy",
+        "confidence": 0.6,
+        "disagreement_bands": 1,
+        "evidence": [
+          {
+            "band": "national-easy",
+            "confidence": 0.6,
+            "detail": "Encode the colouring by its interface up to complement. Show the interface consists of strip-disjoint monotone lattice paths between boundary points, classified as empty, one path, or an opposite-corn",
+            "source": "calibrator 1"
+          },
+          {
+            "band": "national-hard",
+            "confidence": 0.6,
+            "detail": "Interface decomposition as in both solutions: walls form monotone staircases using disjoint strips. Classify the families as empty, single path, or a TL+BR / TR+BL pair. Count single paths via Young d",
+            "source": "calibrator 2"
+          }
+        ],
+        "meets_target": true,
+        "no_credit_factors": [
+          "Constant bookkeeping (-mn, -(m-1)(n-1), +1 terms) that must cancel exactly",
+          "Double counting of straight lines between horizontal and vertical path classes",
+          "Heavy notation for path types and strip bookkeeping",
+          "Hidden edge cases: degree-4 vertex splitting, double counting of straight lines between H/V and corner types, and touching TL+BR corner pairs to exclude",
+          "Hidden edge cases: degree-4 vertices, crossing straight lines, touching L-shaped corner pairs",
+          "Long double binomial summations (hockey stick applied twice, a marked-vertex lattice-path identity)",
+          "Long double hockey-stick summations to reach the closed form"
+        ],
+        "notes": [],
+        "reasons": [],
+        "status": "pass"
+      },
+      "editorial": {
+        "dropped_ingredient_claims": [],
+        "notes": [],
+        "reasons": [
+          "ablation calls the statement clean but lists unneeded elements: restatement 'a block of one colour followed by a block of the other colour'"
+        ],
+        "status": "quarantine"
+      },
+      "originality": {
+        "notes": [
+          "possible relative recalled by the reviewer (unverified): Standard exercise: n×m 0-1 matrices whose rows and columns are all weakly increasing (monotone in a fixed direction) correspond to lattice paths / Young diagrams in a box, counted by C(n+m,n) - Shared technique. It covers only the single-staircase case (b) of the new problem. The new problem allows either direction per row and column, which needs the multi-path classification and the TL/BR and TR/BL corner-pair counting.",
+          "possible relative recalled by the reviewer (unverified): Possible olympiad problem (source uncertain, perhaps a Russian or Tournament of Towns problem) on colourings of an n×n board where each row and column changes colour at most once - Possibly the same question for square boards. I cannot pin down a source and am not confident it exists.",
+          "no close match found in 12 web searches on 2026-11-10 (1 pages read)",
+          "no close match found in the searched corpus"
+        ],
+        "reasons": [],
+        "status": "pass"
+      }
+    },
+    "outcome": "quarantined",
+    "reasons": [
+      "editorial: ablation calls the statement clean but lists unneeded elements: restatement 'a block of one colour followed by a block of the other colour'"
+    ]
+  },
   "fixture": false,
   "history": [
     {
@@ -3109,6 +3570,38 @@
         "rq-b53d0b252386f7b650ee"
       ],
       "stage": "originality"
+    },
+    {
+      "at": "2026-11-10T19:55:42Z",
+      "outcome": "related_work_only",
+      "requests": [
+        "rq-8aecd64133fe2a135c1b",
+        "rq-cf1ca636210ee01af8aa"
+      ],
+      "stage": "prior_art"
+    },
+    {
+      "at": "2026-11-10T19:56:10Z",
+      "outcome": "clean",
+      "requests": [
+        "rq-c6a669178a20ef900d9d"
+      ],
+      "stage": "ablation"
+    },
+    {
+      "at": "2026-11-10T19:56:40Z",
+      "outcome": "national-easy, national-hard",
+      "requests": [
+        "rq-994723d990e5128959fd",
+        "rq-32f11750331a93541d48"
+      ],
+      "stage": "difficulty"
+    },
+    {
+      "at": "2026-11-10T19:56:40Z",
+      "outcome": "quarantined",
+      "requests": [],
+      "stage": "decide"
     }
   ],
   "id": "c-0149ec5331",
@@ -3124,9 +3617,9 @@
     "card_ids": [],
     "object": "colourings of a grid where each row and column sees a constraint"
   },
-  "stage": "prior_art",
-  "status": "pending",
+  "stage": "done",
+  "status": "quarantined",
   "subject": "combinatorics",
   "transcript": "",
-  "updated": "2026-11-10T18:14:03Z"
+  "updated": "2026-11-10T19:56:40Z"
 }

@@ -257,6 +257,11 @@ class Run:
                 first = (info["reasons"] or ["unspecified"])[0]
                 reasons[first.split(":")[0]] += 1
         rec["rejection_summary"] = dict(reasons)
+        try:
+            from .failures import sync
+            rec["failed_attempts"] = sync(self.cfg, self.store, self.ctx.cards)
+        except Exception as e:      # a reporting problem must never lose the run record
+            rec["errors"].append({"error": f"failed_attempts not rebuilt: {type(e).__name__}: {e}"})
         self.store.save_run(rec)
         try:
             self.checkpoint("run closed")

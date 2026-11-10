@@ -1,0 +1,48 @@
+{
+  "at": "2026-11-10T19:50:32Z",
+  "candidate_id": "s-935c198c3a7c",
+  "cost_usd": 0.03604,
+  "effort": "medium",
+  "evidence": {},
+  "input_sha256": "01e3b21b648d493adb8c36bc359f8e3f168316003251025f65489da045410e2f",
+  "model": "claude-opus-5-5",
+  "model_served": "claude-opus-5-5",
+  "output": {
+    "cards": [
+      {
+        "enabling_feature": "Each interval's length in odd-power form is x_{2i}^{2k-1} - x_{2i-1}^{2k-1}, and a fixed total of 1 equals 1^{2k-1} - (-1)^{2k-1} halved... more precisely the condition sum(x_{2i}^{odd} - x_{2i-1}^{odd}) = 1 can be absorbed by adding a root at -1, since (-1)^{odd} = -1. Odd powers satisfy (-y)^{2k-1} = -y^{2k-1}, so signs can be moved onto the points themselves.",
+        "example_or_obstruction": "n=1: the roots are {x_1, -x_2, 1}. The condition e_1=0 gives p(x)=x^3+bx+c with -1 as a root. A solution with m=2 would need e_3=0 too, so c=0 and p is odd. Then 1 would also be a root, giving four roots for a cubic, which is impossible. So m=1.",
+        "failure_condition": "The move depends on odd exponents, so that the sign of a point can be flipped into the root. With even exponents the alternating signs cannot be absorbed into roots. It also relies on consecutive odd indices 1,3,...,2m-1 all vanishing; the Newton induction needs every lower odd sum. If the target sum is not of the form c^{odd} - (-c)^{odd}, the extra root trick breaks.",
+        "idea_family": "vanishing odd power sums iff vanishing odd elementary symmetric functions",
+        "move": "Turn the signed alternating sums into ordinary power sums of one multiset. Use the multiset {x_1, -x_2, x_3, -x_4, ..., x_{2n-1}, -x_{2n}, 1}, i.e. p(x)=∏(x-x_{2i-1})(x+x_{2i})·(x+1). The interval-length conditions for k=1..m are then exactly s_{2k-1}=0, where s_j are the power sums of the roots of p. Newton's identities give (2k-1)e_{2k-1} as a combination of products s_j·e_{2k-1-j}. In each product one of j and 2k-1-j is odd. So by induction the odd power sums s_1,...,s_{2m-1} vanish if and only if the odd elementary symmetric functions e_1,...,e_{2m-1} vanish. If the polynomial has degree 2n+1, then e_1=e_3=...=e_{2n-1}=0 says p(x) = x q(x^2) + const. Having all odd e's vanish up to e_{2n+1} makes p an odd polynomial, so its roots are symmetric about 0.",
+        "obstacle": "Taken directly, the conditions form a system of polynomial equations in 2n unknowns with no visible structure. Encoding them as vanishing odd power sums and then as vanishing odd coefficients turns the question into one about the shape of a polynomial. That makes both the upper bound (an odd p would force 1 to be a root as well, an extra root) and the construction (perturb x·r(x^2) by a constant, then rescale) transparent.",
+        "search_tags": [
+          "Newton identities",
+          "power sums",
+          "symmetric functions",
+          "polynomial roots",
+          "odd polynomial"
+        ],
+        "source_gist": "Find the largest m such that some points -1<x_1<...<x_{2n}<1 exist for which the n intervals [x_{2i-1}^{2k-1}, x_{2i}^{2k-1}] have total length 1 for every k=1..m (Putnam; the answer is m=n).",
+        "source_step_quote": "@located:{\"offset_nows\": 143, \"length_nows\": 113, \"sha256\": \"1541ab3f0e6db7404b247f953590c10de1e94f75e46d6711ea3436811db0bc1c\"}",
+        "subject": "algebra"
+      }
+    ],
+    "skip_reason": "",
+    "usable": true
+  },
+  "prompt_version": "miner/2",
+  "provider": "anthropic",
+  "provider_request_id": "",
+  "request_id": "rq-b6796aa16fdb17c6c29f",
+  "role": "miner",
+  "stage": "mine",
+  "status": "completed",
+  "step": "miner",
+  "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 2570,
+    "output_tokens": 1288
+  }
+}

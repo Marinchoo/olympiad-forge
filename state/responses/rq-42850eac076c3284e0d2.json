@@ -1,0 +1,67 @@
+{
+  "at": "2026-11-10T19:50:18Z",
+  "candidate_id": "s-4a3f2c914188",
+  "cost_usd": 0.098672,
+  "effort": "medium",
+  "evidence": {},
+  "input_sha256": "97c6ccd9f0a3d71da650c79308ede974d84d1fc750d8518f9841a549f55d4f88",
+  "model": "claude-opus-5-5",
+  "model_served": "claude-opus-5-5",
+  "output": {
+    "cards": [
+      {
+        "enabling_feature": "The conditions are equalities of odd power sums, $\\sum a_i^{2k-1}=\\sum b_j^{2k-1}$ for $k=1,\\dots,K$, between two finite multisets. Odd powers are blind exactly to pairs $\\{s,-s\\}$, which contribute zero to every odd power sum.",
+        "example_or_obstruction": "Take $m=1$, $n=3$ with $p_1,p_3,p_5$ equal. Newton's identities force the $y$'s to be the roots of $(t-s)(t^2+e_2)$, i.e. $\\{s,\\pm\\sqrt{-e_2}\\}$. The extra two elements form an inverse pair, so the inverse-free hypothesis forces $\\{y\\}=\\{x\\}$.",
+        "failure_condition": "With even powers the signs are lost, since only $a^2$ is seen, so the multiset is determined only up to sign. With fewer than $\\max(m,n)$ equations, distinct multisets can share the given moments. If inverse pairs are allowed, uniqueness holds only after cancelling them. The contradiction step also needs an element (like $1$, outside $(-1,1)$) that is provably unmatched after cancellation.",
+        "idea_family": "odd power sums determine a multiset modulo inverse pairs",
+        "move": "Lemma: let $A$ (size $m$) and $B$ (size $n$) be inverse-free multisets of complex numbers, meaning no $a+a'=0$ within one multiset (in particular $0\\notin A,B$). If their odd power sums agree for $k=1,\\dots,\\max(m,n)$, then $A=B$. Proof idea: encode each multiset by the generating function $f_A(z)=\\sum_{a\\in A} \\frac{az}{1-a^2z^2}=\\sum_k p_{2k-1}(A)z^{2k-1}$. This is a rational function whose poles sit at $1/a^2$. Agreement of the low coefficients, together with the bounded pole count, forces $f_A=f_B$. The residue at $z^2=1/a^2$ then recovers both the sign of $a$ and its multiplicity. Usage pattern: to bound how many odd power-sum equations can hold, put all the data into two multisets, cancel $\\pm$ pairs, and show that one leftover element (here an extra boundary value $1$) cannot be matched.",
+        "obstacle": "A solver might try to prove directly that a system of $n+1$ odd-moment equations in $2n$ ordered unknowns has no solution. Inequalities or Newton identities quickly become unmanageable. The lemma reduces impossibility to a one-line check: a leftover element on one side has no partner on the other.",
+        "search_tags": [
+          "power sums",
+          "generating function",
+          "rational function",
+          "residues",
+          "moment problem",
+          "odd functions"
+        ],
+        "source_gist": "Find the largest $m$ such that there exist $-1<x_1<\\dots<x_{2n}<1$ for which the total length of the intervals $[x_{2i-1}^{2k-1},x_{2i}^{2k-1}]$ equals 1 for all $k=1,\\dots,m$ (answer $m=n$).",
+        "source_step_quote": "@located:{\"offset_nows\": 2132, \"length_nows\": 161, \"sha256\": \"564a10804f8bd6b2af2976133a17654e6029a072c57023e2038e0896c1b25810\"}",
+        "subject": "algebra"
+      },
+      {
+        "enabling_feature": "Odd power sums with alternating signs, $\\sum_j (-1)^j x_j^{2k-1}$, must take a fixed value for many $k$ at once. Points of the form $\\cos(\\text{rational multiple of }\\pi)$ let the signs be absorbed into the angle.",
+        "example_or_obstruction": "For $n=1$ the nodes are $x_1=-1/2$ and $x_2=1/2$. The length is $1$ for $k=1$, but for $k=2$ it is $1/8+1/8=1/4\\neq1$. Here the exponent $3$ is divisible by $3$.",
+        "failure_condition": "Once $2k-1\\ge 2n+1$, some exponent $2k-1-2l$ can be divisible by $2n+1$. That term no longer averages to $-1$, so the identity breaks at $k=n+1$, matching the upper bound. It also fails if the denominator is even, since the sign absorption then needs $\\pi+\\theta$ to be a primitive root-angle of odd order.",
+        "idea_family": "cosine nodes turn alternating moment sums into root-of-unity filters",
+        "move": "Take Chebyshev-type nodes $x_j=\\cos\\frac{(2n+1-j)\\pi}{2n+1}$. Since $(-1)^r\\cos\\theta=\\cos r(\\pi+\\theta)$, the signed values become $\\cos\\frac{2\\pi (n+1) j}{2n+1}=\\mathrm{Re}\\,\\zeta^j$ for a primitive $(2n+1)$-th root of unity $\\zeta$. Expand $\\left(\\frac{\\zeta^j+\\zeta^{-j}}{2}\\right)^{2k-1}$ binomially. Each exponent $2k-1-2l$ is odd with absolute value at most $2n-1$ when $k\\le n$, so it is nonzero mod $2n+1$. Hence each sum over $j=1,\\dots,2n$ equals $-1$, and the whole signed moment equals $1$ for every $k\\le n$.",
+        "obstacle": "Finding $2n$ explicit points that satisfy $n$ nonlinear moment equations simultaneously looks hopeless by solving. The root-of-unity filter makes all of them hold at once, because no binomial term hits a multiple of $2n+1$.",
+        "search_tags": [
+          "roots of unity",
+          "Chebyshev nodes",
+          "construction",
+          "binomial expansion",
+          "trigonometric sums"
+        ],
+        "source_gist": "Find the largest $m$ such that there exist $-1<x_1<\\dots<x_{2n}<1$ for which the total length of the intervals $[x_{2i-1}^{2k-1},x_{2i}^{2k-1}]$ equals 1 for all $k=1,\\dots,m$ (answer $m=n$).",
+        "source_step_quote": "@located:{\"offset_nows\": 791, \"length_nows\": 86, \"sha256\": \"1c963f853f9dda5445d12ccdd9faf5e02840069f84e5028578640974c4b97a15\"}",
+        "subject": "algebra"
+      }
+    ],
+    "skip_reason": "",
+    "usable": true
+  },
+  "prompt_version": "miner/2",
+  "provider": "anthropic",
+  "provider_request_id": "",
+  "request_id": "rq-42850eac076c3284e0d2",
+  "role": "miner",
+  "stage": "mine",
+  "status": "completed",
+  "step": "miner",
+  "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 3283,
+    "output_tokens": 4277
+  }
+}
