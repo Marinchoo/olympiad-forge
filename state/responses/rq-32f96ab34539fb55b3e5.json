@@ -1,0 +1,62 @@
+{
+  "at": "2026-11-10T17:42:32Z",
+  "candidate_id": "s-cf3d703418ea",
+  "cost_usd": 0.029444,
+  "effort": "medium",
+  "evidence": {},
+  "input_sha256": "aeefec0fc2a858242a55c6acc827eb0cffd821dc41a75e60b587969147307ec9",
+  "model": "claude-opus-5-5",
+  "model_served": "claude-opus-5-5",
+  "output": {
+    "cards": [
+      {
+        "enabling_feature": "Subsequence constraint only forbids skipping two consecutive terms (gaps ≤2), and the sequence has a majority sign.",
+        "example_or_obstruction": "Sequence +,−,−,+,−,−,+ : take +, skip −, take − (forced), take +, skip −, take −, take +: sum 3−2=1, and each taken − follows a skipped −.",
+        "failure_condition": "If the allowed gap were larger (ti+1−ti ≤ d), the bound becomes floor(m·?/d)-type and the pairing changes; if the starting index constraint or wrap-around forced inclusion of endpoints, the pairing at the boundary could fail.",
+        "idea_family": "greedy with forced picks charged to skipped picks",
+        "move": "Greedy selection: always take every term of the majority sign; take a minority term only when the previous term was skipped (forced). Then every included minority term is immediately preceded by a skipped minority term, so included minority terms can be injected into skipped ones, giving #included minority ≤ floor(m/2) where m is the number of minority terms. Sum ≥ M − floor(m/2).",
+        "obstacle": "Without a charging argument it is unclear how many unwanted terms the gap constraint forces; the greedy rule pairs each forced bad term with a skipped bad term, halving the loss.",
+        "search_tags": [
+          "greedy",
+          "charging argument",
+          "subsequence",
+          "extremal"
+        ],
+        "source_step_quote": "@located:{\"offset_nows\": 384, \"length_nows\": 79, \"sha256\": \"3bbac5145434e811780dee30e0ee0a39cc24c45dc038c65b5e8c95cb2140bd25\"}",
+        "subject": "combinatorics"
+      },
+      {
+        "enabling_feature": "Need a sequence where every gap-≤2 subsequence has small absolute sum.",
+        "example_or_obstruction": "Length 6: +,−,−,+,+,− : best sum is 2 (e.g. +,−,+,+ gives 2), matching k+1 bound with end correction.",
+        "failure_condition": "If gaps up to 3 were allowed, double blocks could be jumped entirely; blocks would need length equal to the maximum gap.",
+        "idea_family": "block length equals max skip forces one hit per block",
+        "move": "Construct the sequence in blocks of two equal signs alternating (+ ; −− ; ++ ; −− ; ... ; ++ ; −− ; +) with singleton blocks at both ends. Any admissible subsequence touching k positive blocks must cross the k−1 negative pairs between them and hence take at least one term from each, so sum ≤ 2k−(k−1)=k+1, with the end singleton blocks shaving one more when all positive blocks are used. Symmetric for negative.",
+        "obstacle": "Alternating single signs lets you cancel nothing usefully but a naive construction allows large sums; doubled blocks exactly match the 'cannot skip two in a row' rule, forcing one bad term per crossed block.",
+        "search_tags": [
+          "construction",
+          "upper bound",
+          "blocks",
+          "gap constraint"
+        ],
+        "source_step_quote": "@located:{\"offset_nows\": 894, \"length_nows\": 76, \"sha256\": \"1d514ada0177ed876954e7259e400773094a12017cbedb65d08473717bd93c7d\"}",
+        "subject": "combinatorics"
+      }
+    ],
+    "skip_reason": "",
+    "usable": true
+  },
+  "prompt_version": "miner/1",
+  "provider": "anthropic",
+  "provider_request_id": "",
+  "request_id": "rq-32f96ab34539fb55b3e5",
+  "role": "miner",
+  "stage": "mine",
+  "status": "completed",
+  "step": "miner",
+  "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 2156,
+    "output_tokens": 1041
+  }
+}

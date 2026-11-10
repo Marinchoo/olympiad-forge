@@ -1,0 +1,2260 @@
+{
+  "artifacts": {
+    "ablation": {
+      "report": {
+        "artificial_difficulty": [],
+        "decorative_elements": [],
+        "hypothesis_tests": [
+          {
+            "item": "ω1 and ω2 touch externally at T",
+            "kind": "hypothesis",
+            "needed": true,
+            "what_happens_if_removed": "There is no point T and no tangent at T. The argument still shows D lies on the radical axis of ω1 and ω2, which is a reformulation rather than this statement. The tangency is what makes the radical axis a concrete, visible line."
+          },
+          {
+            "item": "All circles on the same side of ℓ",
+            "kind": "hypothesis",
+            "needed": true,
+            "what_happens_if_removed": "The configuration changes. Step 1 needs O3D and O1A to point in opposite directions relative to ℓ, and the side condition is what fixes D as the point of ω3 away from ℓ. Without it the claim can fail."
+          },
+          {
+            "item": "ω3 touches ω1 and ω2 externally",
+            "kind": "hypothesis",
+            "needed": true,
+            "what_happens_if_removed": "With internal tangency the homothety ratio is positive. Then h(D) is the point of ω1 diametrically opposite A, not A itself, and D, X, A are not collinear in general. The statement fails."
+          },
+          {
+            "item": "ω3 touches ℓ",
+            "kind": "hypothesis",
+            "needed": true,
+            "what_happens_if_removed": "There is no point C, so neither D nor the right angle at C is defined. The problem disappears."
+          },
+          {
+            "item": "D diametrically opposite C",
+            "kind": "definition",
+            "needed": true,
+            "what_happens_if_removed": "This defines the point in question. Any other point of ω3 fails both claims."
+          },
+          {
+            "item": "Conclusion DT = DC",
+            "kind": "hypothesis",
+            "needed": true,
+            "what_happens_if_removed": "The problem still stands with only the collinearity claim. The second claim is a one-line consequence of the power computation, but it is a natural companion statement and costs nothing."
+          }
+        ],
+        "independent_exercises_joined": false,
+        "ingredient_tests": [
+          {
+            "explanation": "The homothety gives the collinearity of A, X, D, with X between D and A. Without it, X is just some point of ω3 with ∠CXD = 90°. Nothing identifies X as the foot of the altitude in triangle ACD, and DX·DA is not yet a power with respect to ω1. The collinearity could be proved another way, for example by angle chasing with the common tangent at X, but some proof of this fact is indispensable.",
+            "ingredient": "Homothety at a point of external tangency",
+            "proof_survives_without_it": false
+          },
+          {
+            "explanation": "This is what converts the secant D-X-A of ω1 into the value DC² for the power of D. It is also why the same value appears for ω2, which gives the equality of powers. Without it the powers are known only as products, not shown to be equal.",
+            "ingredient": "Right-triangle altitude relation (Thales plus similar triangles)",
+            "proof_survives_without_it": false
+          },
+          {
+            "explanation": "Equal powers alone do not locate D. The fact that the radical axis of two externally tangent circles is their common tangent at T gives the first claim. Reading off DT² as the power gives the second.",
+            "ingredient": "Radical axis of two tangent circles",
+            "proof_survives_without_it": false
+          }
+        ],
+        "interaction_line": "The line DA meets ω1 at X and A, and both lie on the same side of D by Step 1. So the power of D with respect to ω1 is DX·DA=DC².",
+        "natural_statement": "Circles ω1 and ω2 touch each other externally at T and both touch a line ℓ from the same side. A circle ω3 on that side touches ℓ at C and touches ω1 and ω2 externally. Let D be the point of ω3 diametrically opposite C. Then D lies on the common tangent at T, and DT = DC.",
+        "simplification_available": false,
+        "simplified_statement": "",
+        "summary": "This is a classical three-step argument and each step feeds the next. The homothety gives the collinearity D-X-A, which makes X the foot of the altitude from the right angle C in triangle ACD. That yields the power DC² with respect to ω1, and likewise for ω2, so the radical axis, which is the tangent at T, finishes the proof. Every hypothesis is used, nothing is decorative, and there are no inflated constants or bookkeeping.",
+        "verdict": "clean"
+      },
+      "request": "rq-8f3c44922f1f08caf2a8"
+    },
+    "develop": {
+      "experiments": [
+        {
+          "code": "import math, itertools\ndef config(r1,r2):\n    d=2*math.sqrt(r1*r2)\n    r3=1/(1/math.sqrt(r1)+1/math.sqrt(r2))**2\n    c=2*math.sqrt(r1*r3)\n    def mix(P,Q,t): return (P[0]+t*(Q[0]-P[0]),P[1]+t*(Q[1]-P[1]))\n    O1=(0.0,r1);O2=(d,r2);O3=(c,r3)\n    return {'A':(0.0,0.0),'B':(d,0.0),'C':(c,0.0),'O1':O1,'O2':O2,'O3':O3,'T':mix(O1,O2,r1/(r1+r2)),'X':mix(O1,O3,r1/(r1+r3)),'Y':mix(O2,O3,r2/(r2+r3)),'A2':(0.0,2*r1),'B2':(d,2*r2),'C2':(c,2*r3),'M':(d/2,0.0),'N':(c/2,0.0),'P':((c+d)/2,0.0)}\ndef col(P,Q,R):\n    cr=(Q[0]-P[0])*(R[1]-P[1])-(Q[1]-P[1])*(R[0]-P[0])\n    return abs(cr)<1e-9*(math.dist(P,Q)*math.dist(P,R)+1e-12)\ndef cc(P,Q,R):\n    ax,ay=P;bx,by=Q;cx,cy=R\n    dd=2*(ax*(by-cy)+bx*(cy-ay)+cx*(ay-by))\n    ux=((ax*ax+ay*ay)*(by-cy)+(bx*bx+by*by)*(cy-ay)+(cx*cx+cy*cy)*(ay-by))/dd\n    uy=((ax*ax+ay*ay)*(cx-bx)+(bx*bx+by*by)*(ax-cx)+(cx*cx+cy*cy)*(bx-ax))/dd\n    return (ux,uy),math.dist((ux,uy),P)\ncfs=[config(1,3),config(2,7.3),config(1,10.5)]\nnames=list(cfs[0])\nknown=[set('A B C M N P'.split()),{'O1','T','O2'},{'O1','X','O3'},{'O2','Y','O3'},{'O1','A','A2'},{'O2','B','B2'},{'O3','C','C2'},{'A','T','B2'},{'B','T','A2'},{'C','X','A2'},{'A','X','C2'},{'C','Y','B2'},{'B','Y','C2'},{'M','T'},{'N','X'},{'P','Y'}]\ndef isk(s): return any(s<=k for k in known)\nprint('NONTRIVIAL COLLINEAR:')\nfor t in itertools.combinations(names,3):\n    if not isk(set(t)) and all(col(*[cf[n] for n in t]) for cf in cfs): print(' ',t)\nprint('CONCYCLIC:')\nfor q in itertools.combinations(names,4):\n    c0=cfs[0]\n    if any(col(*[c0[n] for n in tr]) for tr in itertools.combinations(q,3)): continue\n    ok=True\n    for cf in cfs:\n        O,r=cc(cf[q[0]],cf[q[1]],cf[q[2]])\n        if abs(math.dist(O,cf[q[3]])-r)>1e-9*r: ok=False;break\n    if ok: print(' ',q)\nlines=set()\nfor a,b in itertools.combinations(names,2):\n    lines.add(frozenset(n for n in names if all(col(cf[a],cf[b],cf[n]) for cf in cfs)))\nlines=[sorted(L) for L in lines]\ndef inter(P,Q,R,S):\n    d1=(P[0]-Q[0],P[1]-Q[1]);d2=(R[0]-S[0],R[1]-S[1])\n    den=d1[0]*d2[1]-d1[1]*d2[0]\n    if abs(den)<1e-12: return None\n    t=((R[0]-P[0])*d2[1]-(R[1]-P[1])*d2[0])/den\n    return (P[0]-t*d1[0],P[1]-t*d1[1])\nprint('lines:',len(lines))\nprint('CONCURRENT (no shared named point):')\ncnt=0\nfor L1,L2,L3 in itertools.combinations(lines,3):\n    if set(L1)&set(L2)&set(L3): continue\n    ok=True\n    for cf in cfs:\n        I=inter(cf[L1[0]],cf[L1[1]],cf[L2[0]],cf[L2[1]])\n        if I is None or not col(cf[L3[0]],cf[L3[1]],I): ok=False;break\n    if ok:\n        cnt+=1\n        if cnt<=80: print(' ',L1,L2,L3)\nprint('total concurrences',cnt)\nc=cfs[0];I=inter(c['A'],c['Y'],c['B'],c['X'])\nprint('tempting AY,BX,CT: CT through AY∩BX?',[col(cf['C'],cf['T'],inter(cf['A'],cf['Y'],cf['B'],cf['X'])) for cf in cfs])",
+          "purpose": "Search mechanically, over three non-symmetric radius pairs, for every collinear triple, concyclic quadruple and concurrent line triple among 15 named points, filtering out the trivial homothety and tangent-line facts. This also tests the tempting AY, BX, CT claim.",
+          "ran_at": "2026-11-10T17:45:25Z",
+          "result": {
+            "ok": true,
+            "rejected": "",
+            "seconds": 0.076,
+            "stderr": "",
+            "stdout": "NONTRIVIAL COLLINEAR:\n  ('T', 'C2', 'M')\n  ('X', 'B2', 'N')\n  ('Y', 'A2', 'P')\nCONCYCLIC:\n  ('A', 'B', 'X', 'Y')\n  ('A', 'C', 'T', 'Y')\n  ('A', 'O1', 'T', 'M')\n  ('A', 'O1', 'X', 'N')\n  ('A', 'T', 'X', 'A2')\n  ('B', 'C', 'T', 'X')\n  ('B', 'O2', 'T', 'M')\n  ('B', 'O2', 'Y', 'P')\n  ('B', 'T', 'Y', 'B2')\n  ('C', 'O3', 'X', 'N')\n  ('C', 'O3', 'Y', 'P')\n  ('C', 'X', 'Y', 'C2')\nlines: 61\nCONCURRENT (no shared named point):\n  ['N', 'Y'] ['A', 'A2', 'O1'] ['C', 'C2', 'O3']\n  ['M', 'O3'] ['A', 'A2', 'O1'] ['B', 'B2', 'O2']\n  ['N', 'O1'] ['O1', 'Y'] ['C', 'C2', 'O3']\n  ['N', 'O1'] ['C', 'C2', 'O3'] ['O1', 'O2', 'T']\n  ['N', 'O1'] ['C', 'C2', 'O3'] ['B', 'O1']\n  ['N', 'O1'] ['C', 'C2', 'O3'] ['M', 'O1']\ntotal concurrences 6\ntempting AY,BX,CT: CT through AY∩BX? [False, False, False]\n",
+            "timed_out": false
+          },
+          "round": 0
+        },
+        {
+          "code": "import math\nfor r1,r2 in [(1,3),(2,7.3),(1,10.5),(0.4,0.9)]:\n    nx=-(r2-r1)/(r1+r2); ny=math.sqrt(1-nx*nx)\n    O1=(0.0,0.0);O2=(r1+r2,0.0)\n    A=(r1*nx,r1*ny);C=(r1*nx,-r1*ny);B=(O2[0]+r2*nx,r2*ny);D=(O2[0]+r2*nx,-r2*ny)\n    AC=math.dist(A,C);BD=math.dist(B,D);AB=math.dist(A,B);CD=math.dist(C,D)\n    xL=A[0];xR=B[0];cx=(xL+xR)/2;rad=(xR-xL)/2\n    a=B[1]-A[1];b=A[0]-B[0];cc=a*A[0]+b*A[1]\n    dAB=abs(a*cx-cc)/math.hypot(a,b)\n    print('r1,r2=',r1,r2,'AC+BD-AB-CD=%.2e'%(AC+BD-AB-CD),'center-T=%.2e'%(cx-r1),'rad=%.6f dist to AB=%.6f sqrt=%.6f harm=%.6f'%(rad,dAB,math.sqrt(r1*r2),2*r1*r2/(r1+r2)))",
+          "purpose": "Second third-object: the trapezoid formed by the tangency points of both common external tangents. Check whether it is tangential, and locate its incircle center and radius relative to T, √(r1r2) and the harmonic mean.",
+          "ran_at": "2026-11-10T17:45:25Z",
+          "result": {
+            "ok": true,
+            "rejected": "",
+            "seconds": 0.011,
+            "stderr": "",
+            "stdout": "r1,r2= 1 3 AC+BD-AB-CD=-8.88e-16 center-T=0.00e+00 rad=1.500000 dist to AB=1.500000 sqrt=1.732051 harm=1.500000\nr1,r2= 2 7.3 AC+BD-AB-CD=-1.78e-15 center-T=8.88e-16 rad=3.139785 dist to AB=3.139785 sqrt=3.820995 harm=3.139785\nr1,r2= 1 10.5 AC+BD-AB-CD=1.78e-15 center-T=-4.44e-16 rad=1.826087 dist to AB=1.826087 sqrt=3.240370 harm=1.826087\nr1,r2= 0.4 0.9 AC+BD-AB-CD=0.00e+00 center-T=0.00e+00 rad=0.553846 dist to AB=0.553846 sqrt=0.600000 harm=0.553846\n",
+            "timed_out": false
+          },
+          "round": 0
+        }
+      ],
+      "final_request": "rq-970829d5f4fc8901c18a",
+      "notes": [
+        "I chose the gap circle ω3 (tangent to ℓ, ω1 and ω2) as the main third object and the double-tangent trapezoid as a second one.",
+        "The coordinate setup puts ℓ on the x-axis with A at the origin, AB = 2√(r1r2), and the gap circle at r3 = 1/(1/√r1+1/√r2)², AC = 2√(r1r3).",
+        "Experiment 1 discards known homothety collinearities (A,T,B' type and C,X,A' type) and the midpoint/tangent-line facts so that only surprising relations are printed.",
+        "Experiment 1 uses three non-symmetric radius pairs to avoid coincidences that hold only when r1 = r2.",
+        "A hand computation for the trapezoid suggests its incircle is centered at T with radius 2r1r2/(r1+r2). Experiment 2 is meant to confirm or refute this, and also to judge whether the fact is too well known to use.",
+        "Experiment 0 refuted the tempting Gergonne-type claim: CT does not pass through AY∩BX for any of the three radius pairs (output [False, False, False]).",
+        "Experiment 0 found three non-trivial collinearities: (T, C2, M), (X, B2, N), (Y, A2, P). It also found the concyclicities A,B,X,Y; A,C,T,Y; B,C,T,X; C,X,Y,C2 and others.",
+        "Analysis by hand: the concyclicity of A,B,X,Y holds for any circle externally tangent to ω1 and ω2 (antihomologous points of the exsimilicenter, which lies on ℓ). That is a classical lemma, so I did not use it as the problem.",
+        "The collinearity (T, C2, M) says that the top point D = C2 of the gap circle lies on the common internal tangent at T, because M, the midpoint of AB, lies on that tangent. This depends on ω3 touching ℓ and on ω1, ω2 touching each other, so it is specific to the configuration.",
+        "Found a short synthetic proof of the collinearity. Homothety at X gives that A, X, D are collinear. In the right triangle ACD, X is the foot of the altitude from C, so DX·DA = DC². The same holds for ω2, so D has equal power with respect to ω1 and ω2 and lies on the radical axis, which is the tangent at T. A byproduct is DT = DC.",
+        "Checked algebraically with s=√r1, t=√r2 that the claim also holds for the second circle tangent to ℓ and externally tangent to ω1, ω2, which lies outside segment AB when r1≠r2. The synthetic proof covers both cases, so the statement does not single out the gap circle.",
+        "Experiment 1 confirmed that the external-tangent trapezoid is tangential, with incircle centered at T and radius equal to the harmonic mean 2r1r2/(r1+r2). This is too well known to use, so I set it aside."
+      ],
+      "plan": {
+        "experiments": [
+          {
+            "code": "import math, itertools\ndef config(r1,r2):\n    d=2*math.sqrt(r1*r2)\n    r3=1/(1/math.sqrt(r1)+1/math.sqrt(r2))**2\n    c=2*math.sqrt(r1*r3)\n    def mix(P,Q,t): return (P[0]+t*(Q[0]-P[0]),P[1]+t*(Q[1]-P[1]))\n    O1=(0.0,r1);O2=(d,r2);O3=(c,r3)\n    return {'A':(0.0,0.0),'B':(d,0.0),'C':(c,0.0),'O1':O1,'O2':O2,'O3':O3,'T':mix(O1,O2,r1/(r1+r2)),'X':mix(O1,O3,r1/(r1+r3)),'Y':mix(O2,O3,r2/(r2+r3)),'A2':(0.0,2*r1),'B2':(d,2*r2),'C2':(c,2*r3),'M':(d/2,0.0),'N':(c/2,0.0),'P':((c+d)/2,0.0)}\ndef col(P,Q,R):\n    cr=(Q[0]-P[0])*(R[1]-P[1])-(Q[1]-P[1])*(R[0]-P[0])\n    return abs(cr)<1e-9*(math.dist(P,Q)*math.dist(P,R)+1e-12)\ndef cc(P,Q,R):\n    ax,ay=P;bx,by=Q;cx,cy=R\n    dd=2*(ax*(by-cy)+bx*(cy-ay)+cx*(ay-by))\n    ux=((ax*ax+ay*ay)*(by-cy)+(bx*bx+by*by)*(cy-ay)+(cx*cx+cy*cy)*(ay-by))/dd\n    uy=((ax*ax+ay*ay)*(cx-bx)+(bx*bx+by*by)*(ax-cx)+(cx*cx+cy*cy)*(bx-ax))/dd\n    return (ux,uy),math.dist((ux,uy),P)\ncfs=[config(1,3),config(2,7.3),config(1,10.5)]\nnames=list(cfs[0])\nknown=[set('A B C M N P'.split()),{'O1','T','O2'},{'O1','X','O3'},{'O2','Y','O3'},{'O1','A','A2'},{'O2','B','B2'},{'O3','C','C2'},{'A','T','B2'},{'B','T','A2'},{'C','X','A2'},{'A','X','C2'},{'C','Y','B2'},{'B','Y','C2'},{'M','T'},{'N','X'},{'P','Y'}]\ndef isk(s): return any(s<=k for k in known)\nprint('NONTRIVIAL COLLINEAR:')\nfor t in itertools.combinations(names,3):\n    if not isk(set(t)) and all(col(*[cf[n] for n in t]) for cf in cfs): print(' ',t)\nprint('CONCYCLIC:')\nfor q in itertools.combinations(names,4):\n    c0=cfs[0]\n    if any(col(*[c0[n] for n in tr]) for tr in itertools.combinations(q,3)): continue\n    ok=True\n    for cf in cfs:\n        O,r=cc(cf[q[0]],cf[q[1]],cf[q[2]])\n        if abs(math.dist(O,cf[q[3]])-r)>1e-9*r: ok=False;break\n    if ok: print(' ',q)\nlines=set()\nfor a,b in itertools.combinations(names,2):\n    lines.add(frozenset(n for n in names if all(col(cf[a],cf[b],cf[n]) for cf in cfs)))\nlines=[sorted(L) for L in lines]\ndef inter(P,Q,R,S):\n    d1=(P[0]-Q[0],P[1]-Q[1]);d2=(R[0]-S[0],R[1]-S[1])\n    den=d1[0]*d2[1]-d1[1]*d2[0]\n    if abs(den)<1e-12: return None\n    t=((R[0]-P[0])*d2[1]-(R[1]-P[1])*d2[0])/den\n    return (P[0]-t*d1[0],P[1]-t*d1[1])\nprint('lines:',len(lines))\nprint('CONCURRENT (no shared named point):')\ncnt=0\nfor L1,L2,L3 in itertools.combinations(lines,3):\n    if set(L1)&set(L2)&set(L3): continue\n    ok=True\n    for cf in cfs:\n        I=inter(cf[L1[0]],cf[L1[1]],cf[L2[0]],cf[L2[1]])\n        if I is None or not col(cf[L3[0]],cf[L3[1]],I): ok=False;break\n    if ok:\n        cnt+=1\n        if cnt<=80: print(' ',L1,L2,L3)\nprint('total concurrences',cnt)\nc=cfs[0];I=inter(c['A'],c['Y'],c['B'],c['X'])\nprint('tempting AY,BX,CT: CT through AY∩BX?',[col(cf['C'],cf['T'],inter(cf['A'],cf['Y'],cf['B'],cf['X'])) for cf in cfs])",
+            "purpose": "Search mechanically, over three non-symmetric radius pairs, for every collinear triple, concyclic quadruple and concurrent line triple among 15 named points, filtering out the trivial homothety and tangent-line facts. This also tests the tempting AY, BX, CT claim."
+          },
+          {
+            "code": "import math\nfor r1,r2 in [(1,3),(2,7.3),(1,10.5),(0.4,0.9)]:\n    nx=-(r2-r1)/(r1+r2); ny=math.sqrt(1-nx*nx)\n    O1=(0.0,0.0);O2=(r1+r2,0.0)\n    A=(r1*nx,r1*ny);C=(r1*nx,-r1*ny);B=(O2[0]+r2*nx,r2*ny);D=(O2[0]+r2*nx,-r2*ny)\n    AC=math.dist(A,C);BD=math.dist(B,D);AB=math.dist(A,B);CD=math.dist(C,D)\n    xL=A[0];xR=B[0];cx=(xL+xR)/2;rad=(xR-xL)/2\n    a=B[1]-A[1];b=A[0]-B[0];cc=a*A[0]+b*A[1]\n    dAB=abs(a*cx-cc)/math.hypot(a,b)\n    print('r1,r2=',r1,r2,'AC+BD-AB-CD=%.2e'%(AC+BD-AB-CD),'center-T=%.2e'%(cx-r1),'rad=%.6f dist to AB=%.6f sqrt=%.6f harm=%.6f'%(rad,dAB,math.sqrt(r1*r2),2*r1*r2/(r1+r2)))",
+            "purpose": "Second third-object: the trapezoid formed by the tangency points of both common external tangents. Check whether it is tangential, and locate its incircle center and radius relative to T, √(r1r2) and the harmonic mean."
+          }
+        ],
+        "notes": [
+          "I chose the gap circle ω3 (tangent to ℓ, ω1 and ω2) as the main third object and the double-tangent trapezoid as a second one.",
+          "The coordinate setup puts ℓ on the x-axis with A at the origin, AB = 2√(r1r2), and the gap circle at r3 = 1/(1/√r1+1/√r2)², AC = 2√(r1r3).",
+          "Experiment 1 discards known homothety collinearities (A,T,B' type and C,X,A' type) and the midpoint/tangent-line facts so that only surprising relations are printed.",
+          "Experiment 1 uses three non-symmetric radius pairs to avoid coincidences that hold only when r1 = r2.",
+          "A hand computation for the trapezoid suggests its incircle is centered at T with radius 2r1r2/(r1+r2). Experiment 2 is meant to confirm or refute this, and also to judge whether the fact is too well known to use."
+        ],
+        "question": "Two circles ω1, ω2 touch a line ℓ at A and B and touch each other externally at T. The third object is the circle ω3 that touches ℓ at C and touches ω1 at X and ω2 at Y, sitting in the gap. Which collinearities, concyclicities and concurrences among the natural points (A, B, C, T, X, Y, the centers, the antipodes of A, B, C, and the points where the tangents at T, X, Y meet ℓ) hold for all radii and are not immediate from homothety? A second object to test is the trapezoid cut out by the two common external tangents. Is it always tangential, and where is its incircle?",
+        "tempting_claim": "By analogy with the Gergonne point of three mutually tangent circles, the lines AY, BX and CT are concurrent.",
+        "why_worth_answering": "The standard facts here (AB = 2√(r1r2), ∠ATB = 90°, the 1/√r relation for the gap circle) are well worn. A further identity that holds for every pair of radii, and needs a single idea such as inversion at a tangency point, a radical-axis argument or a homothety chain, would make an honest national-easy problem. Searching mechanically keeps us from settling on a fact we merely expect."
+      },
+      "plan_request": "rq-96e067039f07063be189",
+      "proposal": {
+        "abandon_reason": "",
+        "alternative_solution": "Coordinates. Put $\\ell$ on the $x$-axis, $A=(0,0)$, $s=\\sqrt{r_1}$, $t=\\sqrt{r_2}$.\n\nTangency of $\\omega_1,\\omega_2$ gives $AB=2st$, so $B=(2st,0)$. Tangency of $\\omega_3$ with $\\omega_1$ and $\\omega_2$ gives $AC=2s\\sqrt{r_3}$ and $BC=2t\\sqrt{r_3}$. Write $u=\\sqrt{r_3}$.\n\nIf $C$ is between $A$ and $B$, then $(s+t)u=st$, so $u=st/(s+t)$ and $C=(2s^2t/(s+t),0)$. If $C$ is outside segment $AB$ (say $t>s$, with $C$ beyond $A$), then $u=st/(t-s)$ and $C=(-2s^2t/(t-s),0)$.\n\nThe common tangent at $T$ passes through $M=(st,0)$, since $MA=MT=MB$ by equal tangents. It is perpendicular to $\\overrightarrow{O_1O_2}=(2st,\\,t^2-s^2)$. Also $D=(c,2u^2)$.\n\nIn the first case, $(c-st)\\cdot 2st+2u^2(t^2-s^2)=\\frac{2s^2t^2(s-t)}{s+t}+\\frac{2s^2t^2(t-s)}{s+t}=0$. In the second case the analogous sum is $-\\frac{2s^2t^2(s+t)}{t-s}+\\frac{2s^2t^2(t+s)}{t-s}=0$. So in both cases $D$ lies on the tangent.\n\nThen $DT^2$, the power of $D$ with respect to $\\omega_1$, equals $|DO_1|^2-r_1^2=c^2+(2u^2-s^2)^2-s^4=c^2+4u^4-4u^2s^2$. Using $c^2=4s^2u^2$, this is $4u^4=DC^2$.",
+        "answer": "",
+        "changed": "The new fact is that the far point D of the third circle lies on the common internal tangent at T and satisfies DT = DC. It holds for both circles tangent to ℓ, ω1 and ω2, and it uses neither the 1/√r radius relation nor the trapezoid incircle fact.",
+        "decision": "propose",
+        "decisive_observation": "In the right triangle $ACD$ (right angle at $C$), the tangency point $X$ is the foot of the altitude from $C$. Hence $DX\\cdot DA=DC^2$, so $D$ has the same power $DC^2$ with respect to both $\\omega_1$ and $\\omega_2$.",
+        "experiments": [],
+        "extremal_example": "r1 = r2: then D lies on the perpendicular bisector of AB, which is the tangent at T, and DT = DC = r1/2.",
+        "failed_conjectures": [
+          {
+            "claim": "The lines AY, BX and CT are concurrent (Gergonne-point analogy).",
+            "counterexample": "tempting AY,BX,CT: CT through AY∩BX? [False, False, False] (radii (1,3), (2,7.3), (1,10.5))",
+            "evidence_verified": true,
+            "experiment_index": 0,
+            "refuted_by": "experiment"
+          }
+        ],
+        "formal": {
+          "check_script": "import math, random, json\nrandom.seed(1)\ncases=0; bad=None\ndef check(r1,r2,r3,c):\n    d=2*math.sqrt(r1*r2)\n    O1=(0.0,r1);O2=(d,r2);O3=(c,r3)\n    # verify omega3 really is externally tangent to both and touches the x-axis on the same side\n    if abs(math.dist(O1,O3)-(r1+r3))>1e-8*(r1+r3) or abs(math.dist(O2,O3)-(r2+r3))>1e-8*(r2+r3): return 'not tangent'\n    T=(O1[0]+r1/(r1+r2)*(O2[0]-O1[0]),O1[1]+r1/(r1+r2)*(O2[1]-O1[1]))\n    D=(c,2*r3)\n    v=(O2[0]-O1[0],O2[1]-O1[1])\n    dot=((D[0]-T[0])*v[0]+(D[1]-T[1])*v[1])/(math.hypot(*v)*max(1e-12,math.dist(D,T)))\n    if abs(dot)>1e-8: return 'D not on tangent at T, cos=%g'%dot\n    if abs(math.dist(D,T)-2*r3)>1e-8*max(1,2*r3): return 'DT != DC'\n    return None\nfor _ in range(20000):\n    r1=math.exp(random.uniform(-3,3)); r2=math.exp(random.uniform(-3,3))\n    s,t=math.sqrt(r1),math.sqrt(r2)\n    # gap circle between A and B\n    u=s*t/(s+t); res=check(r1,r2,u*u,2*s*u); cases+=1\n    if res and bad is None: bad='gap r1=%g r2=%g: %s'%(r1,r2,res)\n    # outer circle (exists when r1!=r2)\n    if abs(s-t)>1e-3:\n        u=s*t/abs(t-s)\n        c=-2*s*u if t>s else 2*s*u\n        res=check(r1,r2,u*u,c); cases+=1\n        if res and bad is None: bad='outer r1=%g r2=%g: %s'%(r1,r2,res)\nprint(json.dumps({'counterexample':bad,'cases_checked':cases,'exhaustive':False}))",
+          "claim_type": "none",
+          "domain": "none",
+          "lhs": "",
+          "relation": "none",
+          "rhs": "",
+          "variables": ""
+        },
+        "idea_family": "power of a point / radical axis in tangent-circle chains",
+        "ingredients": [
+          {
+            "enabling_line": "Step 1: h(D)=A",
+            "name": "Homothety at a point of external tangency",
+            "role": "Shows that A, X, D are collinear with X between D and A (likewise B, Y, D), turning the tangency into a secant of ω1 through D.",
+            "source_card": ""
+          },
+          {
+            "enabling_line": "Step 2",
+            "name": "Right-triangle altitude relation (Thales plus similar triangles)",
+            "role": "Computes DX·DA = DC² from ∠CXD = ∠ACD = 90°.",
+            "source_card": ""
+          },
+          {
+            "enabling_line": "Step 3",
+            "name": "Radical axis of two tangent circles",
+            "role": "Equal powers place D on the common tangent at T, and give DT = DC.",
+            "source_card": ""
+          }
+        ],
+        "inherited": "The classical configuration of two tangent circles on a line with a third circle touching all three (the Pappus/arbelos-type gap circle), together with the standard homothety collinearities through tangency points.",
+        "interaction": "Step 1 produces the collinearity of D, X, A. Only then is X recognised as the foot of the altitude from C in triangle ACD, which gives DX·DA = DC² in Step 2, and only then is that product the power of D with respect to ω1. Without the homothety, the right angle CXD gives no information about ω1. Equal powers then feed into the radical-axis step.",
+        "notes": [
+          "Experiment 0 refuted the tempting Gergonne-type claim: CT does not pass through AY∩BX for any of the three radius pairs (output [False, False, False]).",
+          "Experiment 0 found three non-trivial collinearities: (T, C2, M), (X, B2, N), (Y, A2, P). It also found the concyclicities A,B,X,Y; A,C,T,Y; B,C,T,X; C,X,Y,C2 and others.",
+          "Analysis by hand: the concyclicity of A,B,X,Y holds for any circle externally tangent to ω1 and ω2 (antihomologous points of the exsimilicenter, which lies on ℓ). That is a classical lemma, so I did not use it as the problem.",
+          "The collinearity (T, C2, M) says that the top point D = C2 of the gap circle lies on the common internal tangent at T, because M, the midpoint of AB, lies on that tangent. This depends on ω3 touching ℓ and on ω1, ω2 touching each other, so it is specific to the configuration.",
+          "Found a short synthetic proof of the collinearity. Homothety at X gives that A, X, D are collinear. In the right triangle ACD, X is the foot of the altitude from C, so DX·DA = DC². The same holds for ω2, so D has equal power with respect to ω1 and ω2 and lies on the radical axis, which is the tangent at T. A byproduct is DT = DC.",
+          "Checked algebraically with s=√r1, t=√r2 that the claim also holds for the second circle tangent to ℓ and externally tangent to ω1, ω2, which lies outside segment AB when r1≠r2. The synthetic proof covers both cases, so the statement does not single out the gap circle.",
+          "Experiment 1 confirmed that the external-tangent trapezoid is tangential, with incircle centered at T and radius equal to the harmonic mean 2r1r2/(r1+r2). This is too well known to use, so I set it aside."
+        ],
+        "proof_pattern": "homothety collinearity, then right-triangle altitude, then equal powers on the radical axis",
+        "self_assessed_band": "national-easy",
+        "solution": "Let $O_1,O_2,O_3$ be the centres and $r_1,r_2,r_3$ the radii. Let $X$ and $Y$ be the points where $\\omega_3$ touches $\\omega_1$ and $\\omega_2$.\n\n**Step 1: $A, X, D$ are collinear, with $X$ between $D$ and $A$.** Since $\\omega_1$ and $\\omega_3$ touch externally at $X$, the homothety $h$ with centre $X$ and ratio $-r_1/r_3$ maps $\\omega_3$ onto $\\omega_1$ and $O_3$ to $O_1$. The vector $\\overrightarrow{O_3D}$ is perpendicular to $\\ell$, has length $r_3$, and points away from $\\ell$, because $CD$ is a diameter perpendicular to $\\ell$. Hence $\\overrightarrow{O_1h(D)}=-\\tfrac{r_1}{r_3}\\overrightarrow{O_3D}$ is perpendicular to $\\ell$, has length $r_1$, and points towards $\\ell$. So $h(D)=A$. Because the ratio is negative, $X$ lies on segment $DA$.\n\n**Step 2: $DX\\cdot DA=DC^2$.** First, $C\\ne A$: otherwise $\\omega_1$ and $\\omega_3$ would touch $\\ell$ at the same point from the same side, so they would be internally tangent, a contradiction. Since $CD$ is a diameter of $\\omega_3$ and $X\\in\\omega_3$ with $X\\ne C,D$, we have $\\angle CXD=90^\\circ$, so $CX\\perp AD$. Also $CD\\perp\\ell$, so $\\angle ACD=90^\\circ$. Thus $X$ is the foot of the altitude from the right angle $C$ in triangle $ACD$. Triangles $DXC$ and $DCA$ share the angle at $D$ and have right angles at $X$ and $C$, so they are similar. Hence $DX/DC=DC/DA$, that is, $DX\\cdot DA=DC^2$.\n\n**Step 3: equal powers.** The line $DA$ meets $\\omega_1$ at $X$ and $A$, and both lie on the same side of $D$ by Step 1. So the power of $D$ with respect to $\\omega_1$ is $DX\\cdot DA=DC^2$. The same argument with $\\omega_2$, $Y$, $B$ shows that $D,Y,B$ are collinear and that the power of $D$ with respect to $\\omega_2$ is $DY\\cdot DB=DC^2$.\n\nSo $D$ has equal power with respect to $\\omega_1$ and $\\omega_2$, and lies on their radical axis. For two externally tangent circles the radical axis is their common tangent at $T$. Hence $D$ lies on this tangent.\n\nFinally, $DT$ is a tangent segment from $D$ to $\\omega_1$, so $DT^2$ equals the power of $D$ with respect to $\\omega_1$, which is $DC^2$. Therefore $DT=DC$. $\\blacksquare$\n\n(The argument does not use the position of $C$ relative to $A$ and $B$. It applies both to the circle in the gap between $\\omega_1$, $\\omega_2$, $\\ell$ and, when $r_1\\ne r_2$, to the circle outside segment $AB$.)",
+        "statement": "Circles $\\omega_1$ and $\\omega_2$ touch each other externally at $T$. Both lie on the same side of a line $\\ell$ and touch $\\ell$ at $A$ and $B$ respectively. A circle $\\omega_3$ lies on the same side of $\\ell$, touches $\\ell$ at $C$, and touches both $\\omega_1$ and $\\omega_2$ externally. Let $D$ be the point of $\\omega_3$ diametrically opposite to $C$. Prove that $D$ lies on the common tangent of $\\omega_1$ and $\\omega_2$ at $T$, and that $DT=DC$.",
+        "statement_form": "prove a point lies on a given line, plus an equal-length corollary"
+      },
+      "round": 1
+    },
+    "difficulty": {
+      "reports": [
+        {
+          "anchor_comparisons": [
+            {
+              "anchor": "IMO 1959 Problem 1",
+              "reason": "One standard tool (power of a point and the radical axis) followed by a one-line computation, just as one Euclidean-algorithm step closes that problem.",
+              "relation": "comparable"
+            },
+            {
+              "anchor": "IMO 1964 Problem 1",
+              "reason": "Short and mechanical once the right framework is chosen; no real insight is needed.",
+              "relation": "comparable"
+            },
+            {
+              "anchor": "IMO 1972 Problem 1",
+              "reason": "That problem needs a non-obvious pigeonhole count plus the trick of removing the common part. Here the reformulation is dictated by the statement and the verification is immediate.",
+              "relation": "easier"
+            },
+            {
+              "anchor": "IMO 1975 Problem 1",
+              "reason": "Comparable length, but there one must recognise that expanding reduces the claim to rearrangement. Here the radical axis is signposted by the conclusion itself.",
+              "relation": "easier"
+            }
+          ],
+          "answers_agree": "not_applicable",
+          "assessed_band": "regional",
+          "confidence": 0.88,
+          "decisive_observation": "The power of D with respect to each ω_i equals DC². Hence D lies on the radical axis of ω1 and ω2, which is their common tangent at T, and DT² = pow(D, ω1) = DC². The statement nearly gives this away: 'D on the tangent at T with DT = DC' is the same as 'pow(D, ω1) = pow(D, ω2) = DC²'.",
+          "easiest_route_kind": "direct_computation",
+          "easiest_sound_route": "Coordinates with ℓ as the x-axis. The external tangency conditions give (c−x_i)² = 4 r r_i, so pow(D, ω_i) = (c−x_i)² + 4r² − 4 r r_i = 4r² = DC². So D lies on the radical axis of ω1 and ω2, which is the common tangent at T, and DT² = DC².",
+          "elegance": 3,
+          "how_a_contestant_finds_it": "Asking for D on the common tangent at T, together with DT = DC, points straight to the radical axis and to the power of D. Put ℓ on the x-axis. The tangency condition for two circles touching the same line is (Δx)² = 4pq. Then pow(D, ω_i) = (c−x_i)² + (2r−r_i)² − r_i² = 4r² in one line. The setter's synthetic route needs a homothety at X to get A, X, D collinear, then the right-triangle altitude relation DX·DA = DC². Both are standard and easy to spot.",
+          "no_credit_factors": [
+            "configuration edge cases: the position of C relative to A and B, and C ≠ A",
+            "the setter's homothety and similar-triangle bookkeeping, which coordinates bypass entirely"
+          ],
+          "select_recommendation": "do_not_select",
+          "solver_solution_sound": "yes",
+          "strongest_objection": "The problem is too easy for a national final. Once the conclusion is restated as a power-of-a-point statement, which the wording invites, a three-line coordinate computation finishes it with no case analysis. It works in every configuration. There is no real idea beyond recognising the radical axis. The configuration is also a well-known lemma about circles tangent to a common line."
+        },
+        {
+          "anchor_comparisons": [
+            {
+              "anchor": "IMO 1959 Problem 1",
+              "reason": "Both need a single short observation followed by a one-line verification. Here that is the power computation using (Δx)^2 = 4pq; there it is one Euclidean step.",
+              "relation": "comparable"
+            },
+            {
+              "anchor": "IMO 1964 Problem 1",
+              "reason": "Both are routine once the standard tool is identified (radical axis here, periodicity mod 7 there), with trivial execution.",
+              "relation": "comparable"
+            },
+            {
+              "anchor": "IMO 1972 Problem 1",
+              "reason": "The pigeonhole anchor needs a counting insight plus removing the common part. The proposed problem needs only a standard tool and a direct computation.",
+              "relation": "easier"
+            },
+            {
+              "anchor": "Erdos divisibility folklore",
+              "reason": "The Erdos problem needs the nontrivial choice of odd-part pigeonholes. Here the reformulation via power of a point is suggested by the statement itself.",
+              "relation": "easier"
+            }
+          ],
+          "answers_agree": "not_applicable",
+          "assessed_band": "regional",
+          "confidence": 0.88,
+          "decisive_observation": "Restate the claim as 'D has power DC^2 = 4r_3^2 with respect to both ω1 and ω2'. D then lies on the radical axis, which for externally tangent circles is the common tangent at T, and DT^2 equals that same power. With ℓ as the x-axis, the tangency condition (c−x_i)^2 = 4 r_3 r_i makes pow(D, ω_i) = (c−x_i)^2 + 4r_3^2 − 4 r_3 r_i collapse to 4r_3^2.",
+          "easiest_route_kind": "direct_computation",
+          "easiest_sound_route": "Put ℓ as the x-axis with O_i = (x_i, r_i) and O3 = (c, r), so D = (c, 2r). External tangency gives (c−x_i)^2 = 4 r r_i. Then pow(D, ω_i) = (c−x_i)^2 + (2r−r_i)^2 − r_i^2 = 4r^2 = DC^2 for both circles. So D lies on the radical axis, which is the common tangent at T, and DT^2 = pow(D, ω1) = DC^2.",
+          "elegance": 3,
+          "how_a_contestant_finds_it": "The conclusion 'D on the common tangent at T, with DT = DC' is the standard description of a point on the radical axis whose tangent length is DC. Any contestant who knows radical axes will aim to compute the power of D. Setting ℓ as the x-axis is the obvious coordinate choice for circles tangent to a line. The relation (Δx)^2 = 4pq for two such circles touching externally is well known, from the same setup as Descartes/Ford circles. Synthetically, the shooting lemma (A, X, D collinear and DX·DA = DC^2) is itself a well-known configuration.",
+          "no_credit_factors": [
+            "Synthetic homothety/shooting-lemma presentation is longer than needed; coordinates finish in one line",
+            "Configuration remarks (C ≠ A, position of ω3 inside or outside the gap) add length without difficulty"
+          ],
+          "select_recommendation": "do_not_select",
+          "solver_solution_sound": "yes",
+          "strongest_objection": "The problem falls to a three-line coordinate computation that needs no case analysis or configuration care. Even the synthetic route is just the standard shooting lemma plus radical axis. There is no real idea beyond 'compute the power of D', so it sits below national-final level and is likely already known to well-prepared contestants."
+        }
+      ],
+      "requests": [
+        "rq-a379bfdcf8f11dac50c5",
+        "rq-081dbec5ca775f4dc210"
+      ]
+    },
+    "originality": {
+      "neighbors_with_text": [
+        "p-7bb0469e2fda",
+        "p-fccb259a0b44",
+        "p-8a252a32aaaa",
+        "p-625dd2a90be4",
+        "p-0a50a89a7093"
+      ],
+      "report": {
+        "comparisons": [
+          {
+            "independent_step": "Showing that the tangency point X is the foot of the altitude from C in right triangle ACD, so D has power DC^2 with respect to both circles.",
+            "neighbor_id": "p-7bb0469e2fda",
+            "relation": "unrelated",
+            "translatable": false,
+            "what_differs": "This neighbour is about density of an integer lattice generated by icosahedron vertex vectors in R^3. It has no geometry of tangent circles, powers or radical axes."
+          },
+          {
+            "independent_step": "The homothety at X that sends D to A, followed by the right-triangle altitude relation DX·DA=DC^2.",
+            "neighbor_id": "p-fccb259a0b44",
+            "relation": "unrelated",
+            "translatable": false,
+            "what_differs": "This neighbour computes the expected length of a zigzag subsequence of random reals. It is probability and combinatorics, with nothing in common."
+          },
+          {
+            "independent_step": "The equal-power argument placing D on the radical axis of ω1 and ω2.",
+            "neighbor_id": "p-8a252a32aaaa",
+            "relation": "unrelated",
+            "translatable": false,
+            "what_differs": "This neighbour is an analysis problem bounding the zero of f under differential inequalities. It has no geometric content."
+          },
+          {
+            "independent_step": "The altitude-foot observation and the radical-axis argument.",
+            "neighbor_id": "p-625dd2a90be4",
+            "relation": "unrelated",
+            "translatable": false,
+            "what_differs": "This neighbour is a combinatorial game about the parity of fixed points of a permutation. It is unrelated."
+          },
+          {
+            "independent_step": "The altitude-foot observation and the radical-axis argument.",
+            "neighbor_id": "p-0a50a89a7093",
+            "relation": "unrelated",
+            "translatable": false,
+            "what_differs": "This neighbour evaluates a determinant built from divisor counts. It is unrelated."
+          }
+        ],
+        "confidence": 0.7,
+        "recalled_relatives": [
+          {
+            "confidence": 0.6,
+            "name": "Standard 'shooting lemma' (a circle tangent to a line at C and to another circle at X: the line through X and the far endpoint of the diameter through C passes through the tangency point of the other circle with the line), appearing in many olympiad solutions, e.g. the incircle/mixtilinear lemma family",
+            "relation": "shares technique: Step 1 is exactly this homothety lemma",
+            "translatable": false
+          },
+          {
+            "confidence": 0.3,
+            "name": "Folklore/olympiad configuration of two touching circles and a third circle, all tangent to a common line, with the third circle's top point on the radical axis of the first two (possibly from a Russian olympiad or Sharygin; exact source not recalled)",
+            "relation": "possibly the same statement",
+            "translatable": true
+          }
+        ],
+        "same_discovery": false,
+        "sibling_of_output": "",
+        "summary": "All five corpus neighbours are Putnam 2023 problems on lattices, probability, analysis, games and determinants. None of them is related to this tangent-circle geometry. The solution uses the standard homothety (shooting) lemma and then a right-triangle altitude relation giving equal powers, which places D on the radical axis. I vaguely suspect the configuration appears in some olympiad, but I cannot name a precise source. Against the searched corpus there is no close match.",
+        "verdict": "no_close_match"
+      },
+      "request": "rq-5e300ad114f36fee5d9e"
+    },
+    "prior_art": {
+      "assessment": {
+        "checked_on": "2026-11-10",
+        "matches": [
+          {
+            "confidence": 0.85,
+            "quote_similarity": 0.1754,
+            "quoted_statement": "two circles touch each other externally at point P. AB is the direct common tangent of these circles. Prove that : (i) tangent at point P bisects AB. (ii) angle APB = 90°.",
+            "relation": "shares_technique",
+            "title": "In the given figure, two circles touch each other externally | KnowledgeBoat",
+            "translatable": false,
+            "url": "https://www.knowledgeboat.com/question/in-the-given-figure-two-circles-touch-each-other-externally--775974478967141200",
+            "url_retrieved": true,
+            "what_differs": "Uses the same fact that the tangent at the touching point is the radical axis of the two circles, but has no third circle. It contains neither the claim that D lies on the tangent nor DT = DC. Those need the homothety (shooting) lemma and the right-triangle power computation DX·DA = DC². Page is in the retrieved list."
+          },
+          {
+            "confidence": 0.85,
+            "quote_similarity": 0.0,
+            "quoted_statement": "",
+            "relation": "unrelated",
+            "title": "Sharygin Olympiads, the best",
+            "translatable": false,
+            "url": "https://artofproblemsolving.com/wiki/index.php/Sharygin_Olympiads,_the_best",
+            "url_retrieved": true,
+            "what_differs": "The only keyword hit is a different problem: three circles centred at the vertices of a triangle inscribed in a circle Ω. There is no two-circles-and-a-line configuration. Page is in the retrieved list; the report quotes nothing from it."
+          }
+        ],
+        "page_similarity": [
+          {
+            "similarity": 0.4724,
+            "title": "",
+            "url": "https://artofproblemsolving.com/wiki/index.php/Sharygin_Olympiads,_the_best"
+          },
+          {
+            "similarity": 0.1333,
+            "title": "In the given figure, two circles touch each other externally | KnowledgeBoat",
+            "url": "https://www.knowledgeboat.com/question/in-the-given-figure-two-circles-touch-each-other-externally--775974478967141200"
+          }
+        ],
+        "pages_read": 5,
+        "queries": [
+          "two circles touch externally line tangent third circle touches both and line diametrically opposite point lies on common tangent",
+          "two circles touch externally line tangent third circle touches both and line diametrically opposite point lies on common tangent",
+          "two circles touch externally line tangent third circle touches both and line diametrically opposite point lies on common tangent",
+          "circle tangent to line and two tangent circles diametrically opposite point common internal tangent olympiad",
+          "\"diametrically opposite\" circle touches line two circles touch externally common tangent at T prove lies on",
+          "three circles tangent to a line pairwise tangent top point of smallest circle lies on radical axis",
+          "Sharygin circles touch line ω3 touches ω1 ω2 point diametrically opposite to C lies on common tangent",
+          "aops circles omega1 omega2 tangent externally at T tangent to line at A B omega3 tangent to line at C point D diametrically opposite"
+        ],
+        "results_seen": 48,
+        "searches_executed": 8,
+        "tool_errors": [
+          "url_not_in_prior_context",
+          "url_not_in_prior_context",
+          "url_not_accessible",
+          "url_not_accessible"
+        ]
+      },
+      "enabled": true,
+      "judgment": {
+        "matches": [
+          {
+            "confidence": 0.85,
+            "quoted_statement": "two circles touch each other externally at point P. AB is the direct common tangent of these circles. Prove that : (i) tangent at point P bisects AB. (ii) angle APB = 90°.",
+            "relation": "shares_technique",
+            "title": "In the given figure, two circles touch each other externally | KnowledgeBoat",
+            "translatable": false,
+            "url": "https://www.knowledgeboat.com/question/in-the-given-figure-two-circles-touch-each-other-externally--775974478967141200",
+            "what_differs": "Uses the same fact that the tangent at the touching point is the radical axis of the two circles, but has no third circle. It contains neither the claim that D lies on the tangent nor DT = DC. Those need the homothety (shooting) lemma and the right-triangle power computation DX·DA = DC². Page is in the retrieved list."
+          },
+          {
+            "confidence": 0.85,
+            "quoted_statement": "",
+            "relation": "unrelated",
+            "title": "Sharygin Olympiads, the best",
+            "translatable": false,
+            "url": "https://artofproblemsolving.com/wiki/index.php/Sharygin_Olympiads,_the_best",
+            "what_differs": "The only keyword hit is a different problem: three circles centred at the vertices of a triangle inscribed in a circle Ω. There is no two-circles-and-a-line configuration. Page is in the retrieved list; the report quotes nothing from it."
+          }
+        ],
+        "search_gaps": "The search hit the tool cap after about six effective queries. The AoPS 'Geometry #6: Tangencies' post failed to load, and the Sharygin 2019 and 2025 PDFs were seen only as snippets. No Russian-language search was run, so problems.ru, Prasolov, and the Sharygin, All-Russian, Moscow and St. Petersburg archives were not searched. The AoPS forum, Math StackExchange and sangaku collections were not searched either. No search targeted the conclusion 'DT = DC' or 'tangent from the top point equals the diameter'. The key lemma (the shooting lemma A, X, D collinear with DX·DA = DC²) was not searched as a lemma. The equal-circles special case and the version with the circle outside segment AB were also not searched. This is a classic configuration with a short proof, so a prior occurrence is plausible and remains unchecked.",
+        "searched_adequately": false,
+        "summary": "None of the retrieved pages contains the problem or a disguised copy. The closest is a school exercise using the fact that the common tangent at T bisects AB, which is the radical-axis idea without the third circle; that is a shared technique only. The Sharygin wiki page is unrelated. The search was short and cut off by the tool limit. The most likely sources (Russian archives, problems.ru, the AoPS forum, sangaku) were never reached, so originality is not established.",
+        "verdict": "related_work_only"
+      },
+      "registered_relatives": [],
+      "report": "I couldn't confirm that this problem is original. My search budget ran out after six queries, so the check is far from complete. Nothing I retrieved contains this problem or a disguised copy of it. That should be read as \"not found in a short search,\" not as \"original.\"\n\n**1. Searches**\n\nWeb searches, in order:\n1. two circles touch externally line tangent third circle touches both and line diametrically opposite point lies on common tangent\n2. circle tangent to line and two tangent circles diametrically opposite point common internal tangent olympiad\n3. \"diametrically opposite\" circle touches line two circles touch externally common tangent at T prove lies on\n4. three circles tangent to a line pairwise tangent top point of smallest circle lies on radical axis\n5. Sharygin circles touch line ω3 touches ω1 ω2 point diametrically opposite to C lies on common tangent\n6. aops circles omega1 omega2 tangent externally at T tangent to line at A B omega3 tangent to line at C point D diametrically opposite\n\nA seventh search, in Russian, was refused with \"Server tool use limit exceeded\". Every later search was refused too.\n\nPage fetches:\n- The AoPS page \"Sharygin Olympiads, the best\" loaded.\n- The KnowledgeBoat page from search 3 loaded.\n- The AoPS blog post \"Geometry #6: Tangencies\" failed with \"url_not_accessible\".\n- Fetching search-engine result pages directly was blocked (\"url_not_in_prior_context\").\n\n**2. Findings**\n\nNothing I retrieved is the same problem, a disguised copy or a close variant. These were the nearest results:\n\n- **https://www.knowledgeboat.com/question/in-the-given-figure-two-circles-touch-each-other-externally--775974478967141200** (title in search results: \"In the given figure, two circles touch each other externally\"). The page's own description reads: \"two circles touch each other externally at point P. AB is the direct common tangent of these circles. Prove that : (i) tangent at point P bisects AB. (ii) angle APB = 90°.\"\n  - Relation: shares a fact only. It is a standard school exercise showing that the tangent at the touching point meets AB at its midpoint M, with MA = MB = MT. This is the same radical-axis setup as the new problem, but with no third circle. It does not contain the new claim (that D is on the tangent and DT = DC), which needs the third circle and Steps 1–2.\n\n- **https://artofproblemsolving.com/wiki/index.php/Sharygin_Olympiads,_the_best** (title \"Sharygin Olympiads, the best\"). I fetched it and searched the text for \"diametrically\", \"radical axis\" and \"common tangent\".\n  - Relation: unrelated. The only hit is a different problem about three circles centred at the vertices of a triangle inscribed in a circle Ω. Nothing matches the two-circles-and-a-line setup.\n\n- Other search results were unrelated: school-level pages on common tangents (Vedantu, Cuemath, Bhanzu, BYJU'S), Wikipedia's \"Radical axis\" and \"Power of a point\", MathWorld \"Tangent Circles\", a Sharygin 2019 correspondence-round PDF and a 2025 final-round PDF (only the snippets were seen), several arXiv papers, and 2021 AIME I Problem 13. None of the snippets showed this setup.\n\nOn the leads:\n- **Shooting lemma:** not checked against a specific page. The AoPS \"Tangencies\" post failed to load and there was no budget left to search further. On the mathematics alone, Step 1 is exactly this standard homothety lemma, so the problem shares a technique with it.\n- **Folklore/Russian/Sharygin source:** not resolved. I didn't find it, but I also never reached the places it would most likely be.\n\n**3. Gaps**\n\nThe main gap is that, because of the search cap, the most likely sources were never searched:\n- Russian sources: problems.ru, Prasolov's problem books, the full Sharygin and All-Russian archives, and the Moscow and St. Petersburg olympiads.\n- The AoPS forum and contest collections, Mathematics Stack Exchange, and Japanese temple-geometry (sangaku) collections. A circle touching two touching circles and their common tangent line is a classic sangaku setup.\n\nSpecific searches that should still be run:\n- the claim \"DT = DC\" or \"the tangent from the top point of the small circle equals its diameter\";\n- the right-angle step on its own: a circle with diameter CD touched at X, where A, X, D are collinear and DX·DA = DC²;\n- the special case of two equal circles;\n- the version with the third circle outside segment AB.\n\nI'd treat the second lead as open until those searches are done. A simple statement in a classic setup with a short proof is often already known.",
+      "requests": [
+        "rq-84bfa4e77f28f276ad28",
+        "rq-5baf9f6d5f0bcdb88644"
+      ]
+    },
+    "solve": {
+      "report": {
+        "answer": "",
+        "band_estimate": "regional",
+        "confidence": 0.95,
+        "effort_note": "I reformulated the claim as 'D has power DC² with respect to both circles'. Coordinates then finish it in one line, with no difficulty.",
+        "key_step": "pow(D,ω_i) = (c−x_i)² + 4r² − 4r r_i = 4r² = DC², by the tangency condition; so D is on the radical axis (the common tangent at T) and DT² = DC².",
+        "recognized_source": "",
+        "route": "direct_computation",
+        "route_description": "Place ℓ as the x-axis and compute the power of D with respect to ω1 and ω2 using the tangency condition (Δx)²=4r_i r_j.",
+        "solution": "Take ℓ as the x-axis with all circles in the upper half-plane. Let ω1 have centre O1=(x1,r1) and ω2 have centre O2=(x2,r2). Let ω3 have centre O3=(c,r), so C=(c,0) and D=(c,2r).\n\nTangency criterion. Two circles above ℓ, both tangent to ℓ, with centres (u,p) and (v,q), touch externally exactly when (u−v)²+(p−q)²=(p+q)². This is equivalent to (u−v)²=4pq. Since ω3 touches ω1 and ω2 externally:\n(c−x1)² = 4 r r1 and (c−x2)² = 4 r r2.\n\nPowers of D. The power of D with respect to ω1 is\npow(D,ω1) = (c−x1)² + (2r−r1)² − r1² = (c−x1)² + 4r² − 4 r r1 = 4r².\nIn the same way, pow(D,ω2) = (c−x2)² + 4r² − 4 r r2 = 4r².\n\nD lies on the tangent at T. Since ω1 and ω2 touch at T, their radical axis is the line through T perpendicular to O1O2. This is exactly their common tangent at T, since T has power 0 with respect to both circles. D has equal power with respect to ω1 and ω2, so D lies on this common tangent.\n\nDT = DC. Line DT is tangent to ω1 at T, so DT² = pow(D,ω1) = 4r². Also DC = 2r, the diameter of ω3. Hence DT = DC. ∎\n\nThe argument uses only the two tangency equations. It is therefore valid in every configuration, including the one where ω3 lies outside the gap between ω1 and ω2.",
+        "solved": true,
+        "suspected_error_in_statement": ""
+      },
+      "request": "rq-d60a9e22777b2b335574"
+    },
+    "static": {
+      "assessment": {
+        "counterexamples": [],
+        "difficulty_caps": [],
+        "notes": []
+      },
+      "earlier_duplicates": [],
+      "neighbors": [
+        {
+          "fixture": false,
+          "kind": "corpus",
+          "name": "Putnam 2023 A4",
+          "neighbor_id": "p-7bb0469e2fda",
+          "proof_score": 0.1055,
+          "score": 0.3,
+          "statement": {
+            "enough_math": true,
+            "math_loose": 0.2,
+            "math_strict": 0.3,
+            "prose": 0.0167,
+            "score": 0.3
+          },
+          "text_available": true,
+          "urls": [
+            "https://kskedlaya.org/putnam-archive/2023.tex"
+          ]
+        },
+        {
+          "fixture": false,
+          "kind": "corpus",
+          "name": "Putnam 2023 B3",
+          "neighbor_id": "p-fccb259a0b44",
+          "proof_score": 0.1607,
+          "score": 0.2871,
+          "statement": {
+            "enough_math": true,
+            "math_loose": 0.3168,
+            "math_strict": 0.2871,
+            "prose": 0.012,
+            "score": 0.2871
+          },
+          "text_available": true,
+          "urls": [
+            "https://kskedlaya.org/putnam-archive/2023.tex"
+          ]
+        },
+        {
+          "fixture": false,
+          "kind": "corpus",
+          "name": "Putnam 2023 A3",
+          "neighbor_id": "p-8a252a32aaaa",
+          "proof_score": 0.143,
+          "score": 0.2645,
+          "statement": {
+            "enough_math": true,
+            "math_loose": 0.314,
+            "math_strict": 0.2645,
+            "prose": 0.0161,
+            "score": 0.2645
+          },
+          "text_available": true,
+          "urls": [
+            "https://kskedlaya.org/putnam-archive/2023.tex"
+          ]
+        },
+        {
+          "fixture": false,
+          "kind": "corpus",
+          "name": "Putnam 2023 A6",
+          "neighbor_id": "p-625dd2a90be4",
+          "proof_score": 0.1167,
+          "score": 0.2222,
+          "statement": {
+            "enough_math": true,
+            "math_loose": 0.2222,
+            "math_strict": 0.2222,
+            "prose": 0.0085,
+            "score": 0.2222
+          },
+          "text_available": true,
+          "urls": [
+            "https://kskedlaya.org/putnam-archive/2023.tex"
+          ]
+        },
+        {
+          "fixture": false,
+          "kind": "corpus",
+          "name": "Putnam 2023 B6",
+          "neighbor_id": "p-0a50a89a7093",
+          "proof_score": 0.1205,
+          "score": 0.1905,
+          "statement": {
+            "enough_math": true,
+            "math_loose": 0.1548,
+            "math_strict": 0.1905,
+            "prose": 0.0132,
+            "score": 0.1905
+          },
+          "text_available": true,
+          "urls": [
+            "https://kskedlaya.org/putnam-archive/2023.tex"
+          ]
+        }
+      ],
+      "proof_fp": {
+        "math": [
+          [
+            "v1",
+            "_",
+            "1",
+            ",",
+            "v1",
+            "_",
+            "2",
+            ",",
+            "v1",
+            "_",
+            "3"
+          ],
+          [
+            "v2",
+            "_",
+            "1",
+            ",",
+            "v2",
+            "_",
+            "2",
+            ",",
+            "v2",
+            "_",
+            "3"
+          ],
+          [
+            "v3"
+          ],
+          [
+            "v4"
+          ],
+          [
+            "v5",
+            "_",
+            "3"
+          ],
+          [
+            "v5",
+            "_",
+            "1"
+          ],
+          [
+            "v5",
+            "_",
+            "2"
+          ],
+          [
+            "v6",
+            ",",
+            "v3",
+            ",",
+            "v7"
+          ],
+          [
+            "v3"
+          ],
+          [
+            "v7"
+          ],
+          [
+            "v6"
+          ],
+          [
+            "v5",
+            "_",
+            "1"
+          ],
+          [
+            "v5",
+            "_",
+            "3"
+          ],
+          [
+            "v3"
+          ],
+          [
+            "v8"
+          ],
+          [
+            "v3"
+          ],
+          [
+            "-",
+            "v2",
+            "_",
+            "1",
+            "/",
+            "v2",
+            "_",
+            "3"
+          ],
+          [
+            "v5",
+            "_",
+            "3"
+          ],
+          [
+            "v5",
+            "_",
+            "1"
+          ],
+          [
+            "v1",
+            "_",
+            "3"
+          ],
+          [
+            "v1",
+            "_",
+            "1"
+          ],
+          [
+            "\\overrightarrow",
+            "v1",
+            "_",
+            "3",
+            "v7"
+          ],
+          [
+            "\\ell"
+          ],
+          [
+            "v2",
+            "_",
+            "3"
+          ],
+          [
+            "\\ell"
+          ],
+          [
+            "v9",
+            "v7"
+          ],
+          [
+            "\\ell"
+          ],
+          [
+            "\\overrightarrow",
+            "v1",
+            "_",
+            "1",
+            "v8",
+            "v7",
+            "=",
+            "-",
+            "(",
+            "v2",
+            "_",
+            "1",
+            ")",
+            "/",
+            "(",
+            "v2",
+            "_",
+            "3",
+            ")",
+            "\\overrightarrow",
+            "v1",
+            "_",
+            "3",
+            "v7"
+          ],
+          [
+            "\\ell"
+          ],
+          [
+            "v2",
+            "_",
+            "1"
+          ],
+          [
+            "\\ell"
+          ],
+          [
+            "v8",
+            "v7",
+            "=",
+            "v6"
+          ],
+          [
+            "v3"
+          ],
+          [
+            "v7",
+            "v6"
+          ],
+          [
+            "v7",
+            "v3",
+            "*",
+            "v7",
+            "v6",
+            "=",
+            "v7",
+            "v9",
+            "^",
+            "2"
+          ],
+          [
+            "v9",
+            "\\ne",
+            "v6"
+          ],
+          [
+            "v5",
+            "_",
+            "1"
+          ],
+          [
+            "v5",
+            "_",
+            "3"
+          ],
+          [
+            "\\ell"
+          ],
+          [
+            "v9",
+            "v7"
+          ],
+          [
+            "v5",
+            "_",
+            "3"
+          ],
+          [
+            "v3",
+            "\\in",
+            "v5",
+            "_",
+            "3"
+          ],
+          [
+            "v3",
+            "\\ne",
+            "v9",
+            ",",
+            "v7"
+          ],
+          [
+            "\\angle",
+            "v9",
+            "v3",
+            "v7",
+            "=",
+            "#",
+            "^",
+            "\\circ"
+          ],
+          [
+            "v9",
+            "v3",
+            "\\perp",
+            "v6",
+            "v7"
+          ],
+          [
+            "v9",
+            "v7",
+            "\\perp",
+            "\\ell"
+          ],
+          [
+            "\\angle",
+            "v6",
+            "v9",
+            "v7",
+            "=",
+            "#",
+            "^",
+            "\\circ"
+          ],
+          [
+            "v3"
+          ],
+          [
+            "v9"
+          ],
+          [
+            "v6",
+            "v9",
+            "v7"
+          ],
+          [
+            "v7",
+            "v3",
+            "v9"
+          ],
+          [
+            "v7",
+            "v9",
+            "v6"
+          ],
+          [
+            "v7"
+          ],
+          [
+            "v3"
+          ],
+          [
+            "v9"
+          ],
+          [
+            "v7",
+            "v3",
+            "/",
+            "v7",
+            "v9",
+            "=",
+            "v7",
+            "v9",
+            "/",
+            "v7",
+            "v6"
+          ],
+          [
+            "v7",
+            "v3",
+            "*",
+            "v7",
+            "v6",
+            "=",
+            "v7",
+            "v9",
+            "^",
+            "2"
+          ],
+          [
+            "v7",
+            "v6"
+          ],
+          [
+            "v5",
+            "_",
+            "1"
+          ],
+          [
+            "v3"
+          ],
+          [
+            "v6"
+          ],
+          [
+            "v7"
+          ],
+          [
+            "v7"
+          ],
+          [
+            "v5",
+            "_",
+            "1"
+          ],
+          [
+            "v7",
+            "v3",
+            "*",
+            "v7",
+            "v6",
+            "=",
+            "v7",
+            "v9",
+            "^",
+            "2"
+          ],
+          [
+            "v5",
+            "_",
+            "2"
+          ],
+          [
+            "v4"
+          ],
+          [
+            "v10"
+          ],
+          [
+            "v7",
+            ",",
+            "v4",
+            ",",
+            "v10"
+          ],
+          [
+            "v7"
+          ],
+          [
+            "v5",
+            "_",
+            "2"
+          ],
+          [
+            "v7",
+            "v4",
+            "*",
+            "v7",
+            "v10",
+            "=",
+            "v7",
+            "v9",
+            "^",
+            "2"
+          ],
+          [
+            "v7"
+          ],
+          [
+            "v5",
+            "_",
+            "1"
+          ],
+          [
+            "v5",
+            "_",
+            "2"
+          ],
+          [
+            "v11"
+          ],
+          [
+            "v7"
+          ],
+          [
+            "v7",
+            "v11"
+          ],
+          [
+            "v7"
+          ],
+          [
+            "v5",
+            "_",
+            "1"
+          ],
+          [
+            "v7",
+            "v11",
+            "^",
+            "2"
+          ],
+          [
+            "v7"
+          ],
+          [
+            "v5",
+            "_",
+            "1"
+          ],
+          [
+            "v7",
+            "v9",
+            "^",
+            "2"
+          ],
+          [
+            "v7",
+            "v11",
+            "=",
+            "v7",
+            "v9"
+          ],
+          [
+            "\\blacksquare"
+          ],
+          [
+            "v9"
+          ],
+          [
+            "v6"
+          ],
+          [
+            "v10"
+          ],
+          [
+            "v5",
+            "_",
+            "1"
+          ],
+          [
+            "v5",
+            "_",
+            "2"
+          ],
+          [
+            "\\ell"
+          ],
+          [
+            "v2",
+            "_",
+            "1",
+            "\\ne",
+            "v2",
+            "_",
+            "2"
+          ],
+          [
+            "v6",
+            "v10"
+          ]
+        ],
+        "math_loose": [
+          [
+            "v1",
+            "_",
+            "#",
+            ",",
+            "v1",
+            "_",
+            "#",
+            ",",
+            "v1",
+            "_",
+            "#"
+          ],
+          [
+            "v2",
+            "_",
+            "#",
+            ",",
+            "v2",
+            "_",
+            "#",
+            ",",
+            "v2",
+            "_",
+            "#"
+          ],
+          [
+            "v3"
+          ],
+          [
+            "v4"
+          ],
+          [
+            "v5",
+            "_",
+            "#"
+          ],
+          [
+            "v5",
+            "_",
+            "#"
+          ],
+          [
+            "v5",
+            "_",
+            "#"
+          ],
+          [
+            "v6",
+            ",",
+            "v3",
+            ",",
+            "v7"
+          ],
+          [
+            "v3"
+          ],
+          [
+            "v7"
+          ],
+          [
+            "v6"
+          ],
+          [
+            "v5",
+            "_",
+            "#"
+          ],
+          [
+            "v5",
+            "_",
+            "#"
+          ],
+          [
+            "v3"
+          ],
+          [
+            "v8"
+          ],
+          [
+            "v3"
+          ],
+          [
+            "-",
+            "v2",
+            "_",
+            "#",
+            "/",
+            "v2",
+            "_",
+            "#"
+          ],
+          [
+            "v5",
+            "_",
+            "#"
+          ],
+          [
+            "v5",
+            "_",
+            "#"
+          ],
+          [
+            "v1",
+            "_",
+            "#"
+          ],
+          [
+            "v1",
+            "_",
+            "#"
+          ],
+          [
+            "\\overrightarrow",
+            "v1",
+            "_",
+            "#",
+            "v7"
+          ],
+          [
+            "\\ell"
+          ],
+          [
+            "v2",
+            "_",
+            "#"
+          ],
+          [
+            "\\ell"
+          ],
+          [
+            "v9",
+            "v7"
+          ],
+          [
+            "\\ell"
+          ],
+          [
+            "\\overrightarrow",
+            "v1",
+            "_",
+            "#",
+            "v8",
+            "v7",
+            "=",
+            "-",
+            "(",
+            "v2",
+            "_",
+            "#",
+            ")",
+            "/",
+            "(",
+            "v2",
+            "_",
+            "#",
+            ")",
+            "\\overrightarrow",
+            "v1",
+            "_",
+            "#",
+            "v7"
+          ],
+          [
+            "\\ell"
+          ],
+          [
+            "v2",
+            "_",
+            "#"
+          ],
+          [
+            "\\ell"
+          ],
+          [
+            "v8",
+            "v7",
+            "=",
+            "v6"
+          ],
+          [
+            "v3"
+          ],
+          [
+            "v7",
+            "v6"
+          ],
+          [
+            "v7",
+            "v3",
+            "*",
+            "v7",
+            "v6",
+            "=",
+            "v7",
+            "v9",
+            "^",
+            "#"
+          ],
+          [
+            "v9",
+            "\\ne",
+            "v6"
+          ],
+          [
+            "v5",
+            "_",
+            "#"
+          ],
+          [
+            "v5",
+            "_",
+            "#"
+          ],
+          [
+            "\\ell"
+          ],
+          [
+            "v9",
+            "v7"
+          ],
+          [
+            "v5",
+            "_",
+            "#"
+          ],
+          [
+            "v3",
+            "\\in",
+            "v5",
+            "_",
+            "#"
+          ],
+          [
+            "v3",
+            "\\ne",
+            "v9",
+            ",",
+            "v7"
+          ],
+          [
+            "\\angle",
+            "v9",
+            "v3",
+            "v7",
+            "=",
+            "#",
+            "^",
+            "\\circ"
+          ],
+          [
+            "v9",
+            "v3",
+            "\\perp",
+            "v6",
+            "v7"
+          ],
+          [
+            "v9",
+            "v7",
+            "\\perp",
+            "\\ell"
+          ],
+          [
+            "\\angle",
+            "v6",
+            "v9",
+            "v7",
+            "=",
+            "#",
+            "^",
+            "\\circ"
+          ],
+          [
+            "v3"
+          ],
+          [
+            "v9"
+          ],
+          [
+            "v6",
+            "v9",
+            "v7"
+          ],
+          [
+            "v7",
+            "v3",
+            "v9"
+          ],
+          [
+            "v7",
+            "v9",
+            "v6"
+          ],
+          [
+            "v7"
+          ],
+          [
+            "v3"
+          ],
+          [
+            "v9"
+          ],
+          [
+            "v7",
+            "v3",
+            "/",
+            "v7",
+            "v9",
+            "=",
+            "v7",
+            "v9",
+            "/",
+            "v7",
+            "v6"
+          ],
+          [
+            "v7",
+            "v3",
+            "*",
+            "v7",
+            "v6",
+            "=",
+            "v7",
+            "v9",
+            "^",
+            "#"
+          ],
+          [
+            "v7",
+            "v6"
+          ],
+          [
+            "v5",
+            "_",
+            "#"
+          ],
+          [
+            "v3"
+          ],
+          [
+            "v6"
+          ],
+          [
+            "v7"
+          ],
+          [
+            "v7"
+          ],
+          [
+            "v5",
+            "_",
+            "#"
+          ],
+          [
+            "v7",
+            "v3",
+            "*",
+            "v7",
+            "v6",
+            "=",
+            "v7",
+            "v9",
+            "^",
+            "#"
+          ],
+          [
+            "v5",
+            "_",
+            "#"
+          ],
+          [
+            "v4"
+          ],
+          [
+            "v10"
+          ],
+          [
+            "v7",
+            ",",
+            "v4",
+            ",",
+            "v10"
+          ],
+          [
+            "v7"
+          ],
+          [
+            "v5",
+            "_",
+            "#"
+          ],
+          [
+            "v7",
+            "v4",
+            "*",
+            "v7",
+            "v10",
+            "=",
+            "v7",
+            "v9",
+            "^",
+            "#"
+          ],
+          [
+            "v7"
+          ],
+          [
+            "v5",
+            "_",
+            "#"
+          ],
+          [
+            "v5",
+            "_",
+            "#"
+          ],
+          [
+            "v11"
+          ],
+          [
+            "v7"
+          ],
+          [
+            "v7",
+            "v11"
+          ],
+          [
+            "v7"
+          ],
+          [
+            "v5",
+            "_",
+            "#"
+          ],
+          [
+            "v7",
+            "v11",
+            "^",
+            "#"
+          ],
+          [
+            "v7"
+          ],
+          [
+            "v5",
+            "_",
+            "#"
+          ],
+          [
+            "v7",
+            "v9",
+            "^",
+            "#"
+          ],
+          [
+            "v7",
+            "v11",
+            "=",
+            "v7",
+            "v9"
+          ],
+          [
+            "\\blacksquare"
+          ],
+          [
+            "v9"
+          ],
+          [
+            "v6"
+          ],
+          [
+            "v10"
+          ],
+          [
+            "v5",
+            "_",
+            "#"
+          ],
+          [
+            "v5",
+            "_",
+            "#"
+          ],
+          [
+            "\\ell"
+          ],
+          [
+            "v2",
+            "_",
+            "#",
+            "\\ne",
+            "v2",
+            "_",
+            "#"
+          ],
+          [
+            "v6",
+            "v10"
+          ]
+        ],
+        "n_math_tokens": 312,
+        "n_words": 200,
+        "prose": [
+          1279426066272,
+          4050461672352,
+          4695886708511,
+          7362847904866,
+          9181537424978,
+          10069761893025,
+          11216260456291,
+          14692838053005,
+          15175723657470,
+          17072143867449,
+          17297873666654,
+          18466446524399,
+          21136725392533,
+          23171480189009,
+          24842349221255,
+          25297951537484,
+          27130998750916,
+          28191604379088,
+          29433781413423,
+          29644555743378,
+          33428697852347,
+          35498044926758,
+          35846251874976,
+          36711760544130,
+          38638322624323,
+          39343399998690,
+          40784719867648,
+          40857266843409,
+          43438364407404,
+          43913664654871,
+          45496245158710,
+          47790229635864,
+          49192559226796,
+          52043721294739,
+          52794285701951,
+          53701916281302,
+          54093626053895,
+          60040874147559,
+          60465722415957,
+          60593024754801,
+          62102810796648,
+          65189443942278,
+          66382788476908,
+          66766184873296,
+          66776015972378,
+          68013088151098,
+          68348266822147,
+          68374453786244,
+          71137580274877,
+          71309462638574,
+          73617803659966,
+          75470166074969,
+          77654898486752,
+          78547133976217,
+          79489109204159,
+          79900404645357,
+          81195008611993,
+          82174243804203,
+          82850709476508,
+          84057211987341,
+          86140234506250,
+          86528727890207,
+          88940311459140,
+          90109746864281,
+          90192541158286,
+          90905126498409,
+          91646651847357,
+          92689628704599,
+          92709030278964,
+          93081828581773,
+          93208877617830,
+          95769989229622,
+          99311740629015,
+          100171134464396,
+          105271158016422,
+          105328353332059,
+          106089948211444,
+          111794952355735,
+          112112424553483,
+          112558897059397,
+          112718588404546,
+          114431741733331,
+          116131228214292,
+          117221794226609,
+          117383457791456,
+          117565474625251,
+          118219681932512,
+          119791222418770,
+          120132159878464,
+          120548263224148,
+          127052569224123,
+          128542909057971,
+          130291379611417,
+          132175006551005,
+          132461181122528,
+          133078850843060,
+          133188948702825,
+          133203163531079,
+          134833731869882,
+          134840554868844,
+          136375841085971,
+          138065798404724,
+          138672560421957,
+          140545488707554,
+          141097881764413,
+          141461060224212,
+          142063963929485,
+          142897527937797,
+          144515775031122,
+          145694748459765,
+          146066198574550,
+          147290986474030,
+          148949558406342,
+          149558761860007,
+          151394239011863,
+          152138698057847,
+          153356867106957,
+          156861672488437,
+          157460142722794,
+          158337694739016,
+          163871114485150,
+          164068426198598,
+          164146014526927,
+          164376658521808,
+          168484752121052,
+          170000490684840,
+          170762915102144,
+          171290254473763,
+          172726124500396,
+          174646542917794,
+          176671313842223,
+          177115476751130,
+          179020982999392,
+          181146615766371,
+          181486566563488,
+          183127432467320,
+          183812549425236,
+          187308473706785,
+          188998958405452,
+          190403570476215,
+          192942148117596,
+          196924811240348,
+          198444324173732,
+          203133129743399,
+          206396983701173,
+          207050398278942,
+          207559434544647,
+          211631947556331,
+          211998151495823,
+          212452047231228,
+          214026026872244,
+          215862365424866,
+          217568481113076,
+          218727888778171,
+          221588677723890,
+          222348241724100,
+          223672822498045,
+          224469827687629,
+          226906571382268,
+          227647943384408,
+          230405896062606,
+          231440289044953,
+          232837292241679,
+          238131815463658,
+          240696819394430,
+          241552827453333,
+          242933162072938,
+          243326471867627,
+          243654913026045,
+          245526655482418,
+          246416936997212,
+          248232125698163,
+          249668261828695,
+          251196992457580,
+          252686482710537,
+          253222445555545,
+          257404942446015,
+          262929374540442,
+          263204303186689,
+          263220432104229,
+          265094680087482,
+          265705408154497,
+          265901911176048,
+          269603470926706,
+          269987135338962,
+          270959592185499,
+          271360182825432,
+          274830731910319,
+          276029864614593,
+          277084946028426,
+          278812896725358,
+          279793652778773
+        ]
+      },
+      "scripts": [
+        {
+          "cases_checked": 39977,
+          "counterexample": null,
+          "exhaustive": false,
+          "origin": "setter",
+          "ran": true,
+          "seconds": 0.072,
+          "stdout_tail": "{\"counterexample\": null, \"cases_checked\": 39977, \"exhaustive\": false}\n"
+        }
+      ],
+      "search_scope": {
+        "collection_problems": 0,
+        "corpus": {
+          "by_source": {
+            "imo-shortlist": 33,
+            "putnam-archive": 12
+          },
+          "problems": 45
+        },
+        "earlier_candidates": 1
+      },
+      "sibling_suspects": [],
+      "statement_fp": {
+        "math": [
+          [
+            "v1",
+            "_",
+            "1"
+          ],
+          [
+            "v1",
+            "_",
+            "2"
+          ],
+          [
+            "v2"
+          ],
+          [
+            "\\ell"
+          ],
+          [
+            "\\ell"
+          ],
+          [
+            "v3"
+          ],
+          [
+            "v4"
+          ],
+          [
+            "v1",
+            "_",
+            "3"
+          ],
+          [
+            "\\ell"
+          ],
+          [
+            "\\ell"
+          ],
+          [
+            "v5"
+          ],
+          [
+            "v1",
+            "_",
+            "1"
+          ],
+          [
+            "v1",
+            "_",
+            "2"
+          ],
+          [
+            "v6"
+          ],
+          [
+            "v1",
+            "_",
+            "3"
+          ],
+          [
+            "v5"
+          ],
+          [
+            "v6"
+          ],
+          [
+            "v1",
+            "_",
+            "1"
+          ],
+          [
+            "v1",
+            "_",
+            "2"
+          ],
+          [
+            "v2"
+          ],
+          [
+            "v6",
+            "v2",
+            "=",
+            "v6",
+            "v5"
+          ]
+        ],
+        "math_loose": [
+          [
+            "v1",
+            "_",
+            "#"
+          ],
+          [
+            "v1",
+            "_",
+            "#"
+          ],
+          [
+            "v2"
+          ],
+          [
+            "\\ell"
+          ],
+          [
+            "\\ell"
+          ],
+          [
+            "v3"
+          ],
+          [
+            "v4"
+          ],
+          [
+            "v1",
+            "_",
+            "#"
+          ],
+          [
+            "\\ell"
+          ],
+          [
+            "\\ell"
+          ],
+          [
+            "v5"
+          ],
+          [
+            "v1",
+            "_",
+            "#"
+          ],
+          [
+            "v1",
+            "_",
+            "#"
+          ],
+          [
+            "v6"
+          ],
+          [
+            "v1",
+            "_",
+            "#"
+          ],
+          [
+            "v5"
+          ],
+          [
+            "v6"
+          ],
+          [
+            "v1",
+            "_",
+            "#"
+          ],
+          [
+            "v1",
+            "_",
+            "#"
+          ],
+          [
+            "v2"
+          ],
+          [
+            "v6",
+            "v2",
+            "=",
+            "v6",
+            "v5"
+          ]
+        ],
+        "n_math_tokens": 41,
+        "n_words": 44,
+        "prose": [
+          718199944814,
+          1279426066272,
+          11216260456291,
+          18466446524399,
+          27130998750916,
+          28539580373732,
+          35846251874976,
+          39343399998690,
+          42855251472089,
+          43913664654871,
+          44413172006325,
+          54093626053895,
+          55545531282707,
+          71309462638574,
+          75484861599630,
+          103206264080811,
+          105271158016422,
+          112587185628908,
+          119791222418770,
+          121020007427114,
+          121221738523801,
+          128542909057971,
+          134833731869882,
+          134840554868844,
+          138065798404724,
+          158337694739016,
+          174646542917794,
+          180012951120395,
+          181146615766371,
+          189383228046603,
+          198444324173732,
+          207559434544647,
+          225843245178409,
+          227991976480048,
+          237867783162454,
+          245526655482418,
+          248232125698163,
+          253222445555545,
+          263204303186689,
+          267417219869005,
+          275868051079314,
+          278812896725358,
+          279793652778773
+        ]
+      },
+      "statement_leaks": [],
+      "symbolic": {
+        "ran": false,
+        "skipped": "no symbolic claim"
+      }
+    },
+    "verify": {
+      "report": {
+        "adversarial": {
+          "boundary_and_degenerate": "C=A and X=C are explicitly excluded in the proof. X=D is impossible. Collinearity issues do not arise because D is off ℓ.",
+          "converse_or_completeness": "The statement is a pure 'prove that'. The proof covers every admissible position of ω3, since it never uses the position of C relative to A and B.",
+          "counterexample_search": "Random numerical checks over r1,r2 cover both the gap circle and the outer circle. In every case the residual of D lying on the tangent and of DT=DC was at machine precision.",
+          "equality_cases": "For r1=r2 only the gap circle exists. The proof does not depend on this, and the gap case was checked.",
+          "extrema_attained": "Not applicable."
+        },
+        "check_script": "import random, math, json\ncnt=0; bad=None\nfor _ in range(2000):\n    r1=random.uniform(0.1,5); r2=random.uniform(0.1,5)\n    s=math.sqrt(r1); t=math.sqrt(r2)\n    O1=(0.0,r1); O2=(2*s*t,r2)\n    d=r1+r2\n    T=(O1[0]+(O2[0]-O1[0])*r1/d, O1[1]+(O2[1]-O1[1])*r1/d)\n    cases=[]\n    u=s*t/(s+t); cases.append((2*s*u,u*u))\n    if abs(t-s)>1e-3:\n        u=s*t/abs(t-s)\n        for c in (2*s*u,-2*s*u):\n            if abs(math.hypot(c-2*s*t,0)-2*t*u)<1e-6*max(1,abs(c)): cases.append((c,u*u))\n    for c,r3 in cases:\n        O3=(c,r3)\n        assert abs(math.dist(O3,O1)-(r1+r3))<1e-6*(1+r1+r3)\n        assert abs(math.dist(O3,O2)-(r2+r3))<1e-6*(1+r2+r3)\n        D=(c,2*r3)\n        v=(O2[0]-O1[0],O2[1]-O1[1])\n        e1=((D[0]-T[0])*v[0]+(D[1]-T[1])*v[1])/(math.hypot(*v)*(1+math.dist(D,T)))\n        e2=(math.dist(D,T)-2*r3)/(1+2*r3)\n        cnt+=1\n        if abs(e1)>1e-7 or abs(e2)>1e-7: bad=(r1,r2,c,e1,e2)\nprint(json.dumps({\"counterexample\":None if bad is None else str(bad),\"cases_checked\":cnt,\"exhaustive\":False}))",
+        "confidence": 0.95,
+        "formalization_faithful": "not_applicable",
+        "issues": [
+          {
+            "description": "The second solution handles the outside case only as 'C beyond A with t>s'. The mirror case follows by symmetry but is not spelled out.",
+            "severity": "minor"
+          }
+        ],
+        "line_checks": [
+          {
+            "comment": "The homothety maps O3 to O1. It sends the upward unit-normal offset of length r3 to a downward offset of length r1, which gives the lowest point A of ω1. The negative ratio puts X between D and A. X≠D, since otherwise A=D, which is impossible because D is not on ℓ.",
+            "status": "ok",
+            "step": "Step 1: homothety at X with ratio -r1/r3 sends D to A, and X lies on segment DA"
+          },
+          {
+            "comment": "C=A would force internal tangency. X=C would put C on ω1∩ℓ, so C=A. X=D is excluded as in Step 1.",
+            "status": "ok",
+            "step": "Step 2: C≠A and X≠C,D"
+          },
+          {
+            "comment": "∠CXD=90° (Thales) and ∠ACD=90°, so X is the foot of the altitude from C in triangle ACD. The similarity DXC ~ DCA follows.",
+            "status": "ok",
+            "step": "Step 2: right angles and similarity give DX·DA=DC²"
+          },
+          {
+            "comment": "D is outside ω1 (X and A lie on the same side of D), so the power equals DX·DA. The argument for ω2 is symmetric.",
+            "status": "ok",
+            "step": "Step 3: power of D w.r.t. ω1 and ω2 equals DC²"
+          },
+          {
+            "comment": "This is the standard fact for externally tangent circles. D lies on the tangent line at T, so DT is a tangent segment from D.",
+            "status": "ok",
+            "step": "Radical axis is the common tangent at T; DT²=power"
+          },
+          {
+            "comment": "I recomputed both perpendicularity sums: each is 0. The power computation gives 4u⁴=DC². The case of C beyond B is symmetric.",
+            "status": "ok",
+            "step": "Second solution: coordinates and both configurations"
+          }
+        ],
+        "summary": "The synthetic proof is correct and complete. The homothety shows A, X, D are collinear with X between D and A. The altitude in right triangle ACD gives DX·DA=DC², so D has equal power DC² with respect to both circles. Hence D lies on the radical axis, which is the common tangent at T, and DT=DC. All degenerate exclusions are justified. The coordinate solution also checks out, and numerical tests found no counterexample.",
+        "verdict": "verified"
+      },
+      "request": "rq-a8085536cf3cf8dc3155",
+      "script_result": {
+        "cases_checked": 3994,
+        "counterexample": null,
+        "exhaustive": false,
+        "origin": "verifier",
+        "ran": true,
+        "seconds": 0.053,
+        "stdout_tail": "{\"counterexample\": null, \"cases_checked\": 3994, \"exhaustive\": false}\n"
+      }
+    }
+  },
+  "band_target": "national-easy",
+  "batch_id": "b-6e957edd",
+  "closed": "2026-11-10T17:50:27Z",
+  "created": "2026-11-10T17:43:51Z",
+  "decision": {
+    "band_published": null,
+    "elegance_recorded_not_used": [
+      3,
+      3
+    ],
+    "fills_requested_slot": false,
+    "gates": {
+      "correctness": {
+        "notes": [
+          "proof verified line by line by a separate verifier; searches found no counterexample (a search is not a proof)"
+        ],
+        "reasons": [],
+        "status": "pass"
+      },
+      "difficulty": {
+        "assessed_band": "regional",
+        "confidence": 0.88,
+        "disagreement_bands": 0,
+        "evidence": [
+          {
+            "band": "regional",
+            "confidence": 0.88,
+            "detail": "Coordinates with ℓ as the x-axis. The external tangency conditions give (c−x_i)² = 4 r r_i, so pow(D, ω_i) = (c−x_i)² + 4r² − 4 r r_i = 4r² = DC². So D lies on the radical axis of ω1 and ω2, which is ",
+            "source": "calibrator 1"
+          },
+          {
+            "band": "regional",
+            "detail": "direct_computation: Place ℓ as the x-axis and compute the power of D with respect to ω1 and ω2 using the tangency condition (Δx)²=4r_i r_j.",
+            "source": "independent solver (judged sound)"
+          },
+          {
+            "band": "regional",
+            "confidence": 0.88,
+            "detail": "Put ℓ as the x-axis with O_i = (x_i, r_i) and O3 = (c, r), so D = (c, 2r). External tangency gives (c−x_i)^2 = 4 r r_i. Then pow(D, ω_i) = (c−x_i)^2 + (2r−r_i)^2 − r_i^2 = 4r^2 = DC^2 for both circles",
+            "source": "calibrator 2"
+          }
+        ],
+        "meets_target": false,
+        "no_credit_factors": [
+          "Configuration remarks (C ≠ A, position of ω3 inside or outside the gap) add length without difficulty",
+          "Synthetic homothety/shooting-lemma presentation is longer than needed; coordinates finish in one line",
+          "configuration edge cases: the position of C relative to A and B, and C ≠ A",
+          "the setter's homothety and similar-triangle bookkeeping, which coordinates bypass entirely"
+        ],
+        "notes": [],
+        "reasons": [
+          "easiest credible route puts the problem at regional, below the requested national-easy"
+        ],
+        "status": "pass"
+      },
+      "editorial": {
+        "dropped_ingredient_claims": [],
+        "notes": [],
+        "reasons": [],
+        "status": "pass"
+      },
+      "originality": {
+        "notes": [
+          "possible relative recalled by the reviewer (unverified): Standard 'shooting lemma' (a circle tangent to a line at C and to another circle at X: the line through X and the far endpoint of the diameter through C passes through the tangency point of the other circle with the line), appearing in many olympiad solutions, e.g. the incircle/mixtilinear lemma family - shares technique: Step 1 is exactly this homothety lemma",
+          "possible relative recalled by the reviewer (unverified): Folklore/olympiad configuration of two touching circles and a third circle, all tangent to a common line, with the third circle's top point on the radical axis of the first two (possibly from a Russian olympiad or Sharygin; exact source not recalled) - possibly the same statement",
+          "web tool errors during the search: url_not_accessible, url_not_in_prior_context"
+        ],
+        "reasons": [
+          "online search judged inadequate: The search hit the tool cap after about six effective queries. The AoPS 'Geometry #6: Tangencies' post failed to load, and the Sharygin 2019 and 2025 PDFs were seen only as snippets. No Russian-langua"
+        ],
+        "status": "quarantine"
+      }
+    },
+    "outcome": "quarantined",
+    "reasons": [
+      "originality: online search judged inadequate: The search hit the tool cap after about six effective queries. The AoPS 'Geometry #6: Tangencies' post failed to load, and the Sharygin 2019 and 2025 PDFs were seen only as snippets. No Russian-langua"
+    ]
+  },
+  "fixture": false,
+  "history": [
+    {
+      "at": "2026-11-10T17:47:03Z",
+      "outcome": "proposed",
+      "requests": [
+        "rq-96e067039f07063be189",
+        "rq-970829d5f4fc8901c18a"
+      ],
+      "stage": "develop"
+    },
+    {
+      "at": "2026-11-10T17:47:03Z",
+      "outcome": "clear",
+      "requests": [],
+      "stage": "static"
+    },
+    {
+      "at": "2026-11-10T17:47:29Z",
+      "outcome": "verified",
+      "requests": [
+        "rq-a8085536cf3cf8dc3155"
+      ],
+      "stage": "verify"
+    },
+    {
+      "at": "2026-11-10T17:47:50Z",
+      "outcome": "direct_computation",
+      "requests": [
+        "rq-d60a9e22777b2b335574"
+      ],
+      "stage": "solve"
+    },
+    {
+      "at": "2026-11-10T17:48:08Z",
+      "outcome": "no_close_match",
+      "requests": [
+        "rq-5e300ad114f36fee5d9e"
+      ],
+      "stage": "originality"
+    },
+    {
+      "at": "2026-11-10T17:49:41Z",
+      "outcome": "related_work_only",
+      "requests": [
+        "rq-84bfa4e77f28f276ad28",
+        "rq-5baf9f6d5f0bcdb88644"
+      ],
+      "stage": "prior_art"
+    },
+    {
+      "at": "2026-11-10T17:50:10Z",
+      "outcome": "clean",
+      "requests": [
+        "rq-8f3c44922f1f08caf2a8"
+      ],
+      "stage": "ablation"
+    },
+    {
+      "at": "2026-11-10T17:50:27Z",
+      "outcome": "regional, regional",
+      "requests": [
+        "rq-a379bfdcf8f11dac50c5",
+        "rq-081dbec5ca775f4dc210"
+      ],
+      "stage": "difficulty"
+    },
+    {
+      "at": "2026-11-10T17:50:27Z",
+      "outcome": "quarantined",
+      "requests": [],
+      "stage": "decide"
+    }
+  ],
+  "id": "c-b66881638f",
+  "parent": "",
+  "route": "exploration",
+  "run_id": "run-20261110T174350760855Z-ed4e",
+  "seed": {
+    "avoid": {
+      "idea_families": [],
+      "proof_patterns": [],
+      "statement_forms": []
+    },
+    "card_ids": [],
+    "object": "two circles tangent to a common line and to each other, and a third object built from them"
+  },
+  "stage": "done",
+  "status": "quarantined",
+  "subject": "geometry",
+  "transcript": "",
+  "updated": "2026-11-10T17:50:27Z"
+}

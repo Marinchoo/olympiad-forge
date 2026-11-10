@@ -1,0 +1,54 @@
+{
+  "at": "2026-11-10T17:57:57Z",
+  "candidate_id": "c-7a690a81a0",
+  "cost_usd": 0.188708,
+  "effort": "high",
+  "evidence": {},
+  "input_sha256": "1203602b1d2c0a4825d22e44b926611c3a46ba551ddf7d096fd446e4f9ec3915",
+  "model": "claude-opus-5-5",
+  "model_served": "claude-opus-5-5",
+  "output": {
+    "experiments": [
+      {
+        "code": "import sympy as sp\ne,t=sp.symbols('e t')\np=[sp.Integer(3),sp.Integer(0),sp.Integer(6)]\nfor n in range(3,25):\n    p.append(sp.expand(3*p[n-2]+e*p[n-3]))\nfor n in range(2,25,2):\n    poly=sp.expand(p[n].subs(e,sp.sqrt(t)))\n    print(n, poly, 'intcoeffs' if all(c.is_integer for c in sp.Poly(poly,t).coeffs()) else 'NONINT')\nfor n in range(1,16,2):\n    print('odd',n,sp.factor(p[n]))",
+        "purpose": "Compute the even power sums p_{2k} as polynomials in t = e3^2 via Newton's identities (e1=0, e2=-3). Confirm they have integer coefficients, and confirm my hand formulas for p6, p8, p10 and p12."
+      },
+      {
+        "code": "from fractions import Fraction as F\ndef evens(t,N=40):\n    # work with e3^2=t symbolically: track p_n as (A + B*s) where s=e3, s^2=t\n    # represent value as pair (rational part, coefficient of s)\n    p=[(F(3),F(0)),(F(0),F(0)),(F(6),F(0))]\n    for n in range(3,N+1):\n        a,b=p[n-2]; c,d=p[n-3]\n        # 3*p[n-2] + s*p[n-3]; s*(c+d s)= d t + c s\n        p.append((3*a+d*t,3*b+c))\n    return p\ngood=[];good612=[]\nfor d in range(1,31):\n    for m in range(0,4*d+1):\n        t=F(m,d)\n        if t.denominator!=d: continue\n        p=evens(t)\n        ok=all(p[n][0].denominator==1 and p[n][1]==0 for n in range(2,41,2))\n        if ok: good.append(t)\n        if all(p[n][0].denominator==1 for n in (6,12)): good612.append(t)\nprint('all even up to 40:',good)\nprint('only p6,p12 integral:',good612)",
+        "purpose": "Brute-force check which rational t = abc^2 in [0,4] with small denominators make p_{2k} an integer for all k up to 20. This tests whether only t in {0,1,2,3,4} survives, and whether p6 and p12 alone already decide it."
+      },
+      {
+        "code": "import math\nimport sympy as sp\nx=sp.symbols('x')\nfor t in range(5):\n    e3=sp.sqrt(t)\n    r=[complex(z) for z in sp.Poly(x**3-3*x-e3,x).nroots(n=30)]\n    real=all(abs(z.imag)<1e-12 for z in r)\n    rs=[z.real for z in r]\n    ev=[round(sum(z**n for z in rs),6) for n in (2,4,6,8,10,12)]\n    od=[round(sum(z**n for z in rs),6) for n in (3,5,7)]\n    print(t,'real' if real else 'NOTREAL',[round(z,4) for z in rs],ev,od)",
+        "purpose": "Check that each conjectured value abc = ±sqrt(t), t=0..4, gives three real roots of x^3-3x-abc. Compute floating power sums numerically to see the even ones come out as integers and the odd ones (when t is not a square) do not."
+      },
+      {
+        "code": "from fractions import Fraction as F\ndef ok(q,t,N=40):\n    p=[(F(3),F(0)),(F(0),F(0)),(F(2*q),F(0))]\n    for n in range(3,N+1):\n        a,b=p[n-2]; c,d=p[n-3]\n        p.append((q*a+d*t,q*b+c))\n    return all(p[n][0].denominator==1 for n in range(2,N+1,2))\nfor q in range(1,9):\n    bound=F(4*q**3,27)\n    res=set()\n    for d in range(1,19):\n        m=0\n        while F(m,d)<=bound:\n            if ok(q,F(m,d)): res.add(F(m,d))\n            m+=1\n    print(q,float(bound),sorted(res))",
+        "purpose": "Check whether the choice a^2+b^2+c^2=6 is special by trying a^2+b^2+c^2=2q for q=1..8. For each q, find the rational t=abc^2 (small denominators, within the reality bound 4q^3/27) for which all even power sums up to 40 are integers."
+      }
+    ],
+    "notes": [
+      "I fixed a+b+c=0 and a^2+b^2+c^2=6. With these constraints every symmetric expression is a function of e3=abc, and e3 ranges over [-2,2].",
+      "I rejected several candidates as too standard or known: the range of a^2b+b^2c+c^2a, max|(a-b)(b-c)(c-a)|, the variable-interval bounds, the min-gap question, and the p5/p7 identities.",
+      "I noticed that p4=18 is constant. By hand I found p6=54+3t, p8=162+24t, p10=486+135t and p12=1458+648t+3t^2, where t=e3^2.",
+      "I chose to require integrality of the even power sums only, because then the answer set includes irrational abc. My hand argument is: p6 gives 3t ∈ Z, p12 gives 3t^2 ∈ Z, so t ∈ Z, and t ≤ 4.",
+      "The experiments check the polynomial forms, brute-force the rational t values, verify the roots are real, and test whether other sums of squares give similarly clean answers."
+    ],
+    "question": "Real numbers a, b, c satisfy a+b+c=0 and a^2+b^2+c^2=6. Suppose a^{2k}+b^{2k}+c^{2k} is an integer for every positive integer k, with no condition on odd powers. Which values can abc take? My working conjecture: abc^2 must be an integer in {0,1,2,3,4}, so abc ∈ {0, ±1, ±√2, ±√3, ±2}. That is nine values, several of them irrational.",
+    "tempting_claim": "Since p3 = 3abc is no longer constrained, a solver might expect either that abc must still be an integer (using p6 = 54+3(abc)^2 carelessly), or that 3(abc)^2 ∈ Z is enough. The first claim misses abc = ±√2, ±√3. The second would allow abc^2 = 1/3, 2/3 and so on, which should fail at p12.",
+    "why_worth_answering": "Under this constraint every symmetric expression depends only on e3 = abc, and |e3| ≤ 2 because the cubic x^3-3x-e3 must have three real roots. The flip (a,b,c)->(-a,-b,-c) sends e3 to -e3, so each even power sum is a polynomial in t = e3^2 with integer coefficients. The solver needs one idea: since p4 = 18 is constant, p6 = 54+3t and p12 = 1458+648t+3t^2 give 3t ∈ Z and then 3t^2 ∈ Z, which forces t ∈ Z. The reality bound then caps t at 4. Requiring every power sum to be an integer gives the easy answer abc ∈ Z. Dropping the odd powers changes the answer in a way that is surprising but short to prove, which suits the national-easy band."
+  },
+  "prompt_version": "setter-plan/1",
+  "provider": "anthropic",
+  "provider_request_id": "",
+  "request_id": "rq-9164ba0c5470191f711b",
+  "role": "setter",
+  "stage": "develop",
+  "status": "completed",
+  "step": "setter-plan",
+  "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 1367,
+    "output_tokens": 9162
+  }
+}

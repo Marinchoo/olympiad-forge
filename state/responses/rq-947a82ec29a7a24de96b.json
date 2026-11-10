@@ -1,0 +1,41 @@
+{
+  "at": "2026-11-10T18:01:07Z",
+  "candidate_id": "c-7a690a81a0",
+  "cost_usd": 0.04872,
+  "effort": "high",
+  "evidence": {},
+  "input_sha256": "998bee1ba5502f5ac69c5a65f190c9215c298c83b619591e58b6c7d3f8d729d1",
+  "model": "claude-opus-5-5",
+  "model_served": "claude-opus-5-5",
+  "output": {
+    "matches": [
+      {
+        "confidence": 0.95,
+        "quoted_statement": "",
+        "relation": "unrelated",
+        "title": "a^2 + b^2 + c^2 Formula - Examples",
+        "translatable": false,
+        "url": "https://www.cuemath.com/a-square-plus-b-square-plus-c-square-formula/",
+        "what_differs": "An elementary explainer of the identity a²+b²+c² = (a+b+c)² − 2(ab+bc+ca). It poses no problem about integrality of power sums or about the possible values of abc. The only overlap is the trivial first step of the solution. The page is in the retrieved list."
+      }
+    ],
+    "search_gaps": "In effect only one query was run and only its first result was read; the tool limit blocked everything else. The searches never covered the problem's angles: the exact conditions in other letters, the cubic x³−3x−k or a 2cos form, the answer set {0, ±1, ±√2, ±√3, ±2} or (abc)² ∈ {0,…,4}, the key step of using p₆ to clear the factor 3, generalisations to all power sums or other values of a²+b²+c², and AoPS, StackExchange and olympiad archives. Several possibly relevant retrieved pages were never read or assessed. These include the Medium and Quora pages on the classic 'x+y, x²+y², x³+y³, x⁴+y⁴ integers ⇒ xⁿ+yⁿ integer' exercise, which most likely only shares the technique. They also include the Quora page on a+b+c=0, a²+b²+c²=6, a³+b³+c³=6, which is a routine power-sum computation and probably not this problem.",
+    "searched_adequately": false,
+    "summary": "The searcher's tool failed after essentially one query. The only page the report discusses (Cuemath, on the identity for a²+b²+c²) is unrelated. No same problem, disguised copy or close variant was found. Because the search was nowhere near adequate, this verdict says little about originality and a full search is still needed. The most likely related item is the classic two-variable power-sum integrality exercise, which at most shares the recurrence technique. The new problem additionally asks for a specific set of values of abc and needs the discriminant bound.",
+    "verdict": "no_match_found"
+  },
+  "prompt_version": "prior-art-judge/1",
+  "provider": "anthropic",
+  "provider_request_id": "",
+  "request_id": "rq-947a82ec29a7a24de96b",
+  "role": "online_judge",
+  "stage": "prior_art",
+  "status": "completed",
+  "step": "prior-art-judge",
+  "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 7500,
+    "output_tokens": 936
+  }
+}

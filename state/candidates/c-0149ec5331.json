@@ -1,0 +1,3132 @@
+{
+  "artifacts": {
+    "develop": {
+      "experiments": [
+        {
+          "code": "from itertools import product\nimport sympy as sp\ndef chg(r):\n    return sum(1 for a,b in zip(r,r[1:]) if a!=b)\ndef count(n,m,k,c,exact=False):\n    rows=[r for r in product(range(k),repeat=m) if chg(r)<=c and (not exact or chg(r)==c)]\n    dp={}\n    for r in rows:\n        st=tuple((x,0) for x in r); dp[st]=dp.get(st,0)+1\n    for _ in range(n-1):\n        nd={}\n        for st,v in dp.items():\n            for r in rows:\n                new=[];ok=True\n                for (x,ch),y in zip(st,r):\n                    ch2=ch+(x!=y)\n                    if ch2>c: ok=False;break\n                    new.append((y,ch2))\n                if ok:\n                    t=tuple(new); nd[t]=nd.get(t,0)+v\n        dp=nd\n    return sum(v for st,v in dp.items() if (not exact) or all(ch==c for _,ch in st))\nN=sp.symbols('n')\nfor (k,c,ex,M,NN) in [(2,1,False,6,8),(2,1,True,6,8),(2,2,False,4,6),(3,1,False,4,5)]:\n    print('k=%d c=%d exact=%s'%(k,c,ex))\n    for m in range(1,M+1):\n        vals=[count(n,m,k,c,ex) for n in range(1,NN+1)]\n        pts=list(zip(range(1,NN+1),vals))\n        p=sp.expand(sp.interpolate(pts[:-1],N))\n        good=(p.subs(N,NN)==vals[-1])\n        print(' m=%d'%m,vals,'poly' if good else 'nopoly',p if good else '')\n    diag=[count(n,n,k,c,ex) for n in range(1,min(M,NN)+1)]\n    print(' diagonal',diag)\n",
+          "purpose": "Exact counts via a column-state DP for 2 colours with at most 1 change per line, exactly 1 change per line, and at most 2 changes per line, plus 3 colours with at most 1 change. Print tables and try polynomial interpolation in n for each fixed m.",
+          "ran_at": "2026-11-10T18:02:42Z",
+          "result": {
+            "ok": true,
+            "rejected": "",
+            "seconds": 0.447,
+            "stderr": "",
+            "stdout": "k=2 c=1 exact=False\n m=1 [2, 4, 6, 8, 10, 12, 14, 16] poly 2*n\n m=2 [4, 16, 36, 64, 100, 144, 196, 256] poly 4*n**2\n m=3 [6, 36, 102, 216, 390, 636, 966, 1392] poly 2*n**3 + 6*n**2 - 2*n\n m=4 [8, 64, 216, 528, 1080, 1968, 3304, 5216] poly 2*n**4/3 + 4*n**3 + 22*n**2/3 - 4*n\n m=5 [10, 100, 390, 1080, 2470, 4980, 9170, 15760] poly n**5/6 + 5*n**4/3 + 35*n**3/6 + 25*n**2/3 - 6*n\n m=6 [12, 144, 636, 1968, 4980, 11016, 22092, 41088] poly n**6/30 + n**5/2 + 17*n**4/6 + 15*n**3/2 + 137*n**2/15 - 8*n\n diagonal [2, 16, 102, 528, 2470, 11016]\nk=2 c=1 exact=True\n m=1 [0, 0, 0, 0, 0, 0, 0, 0] poly 0\n m=2 [0, 2, 4, 6, 8, 10, 12, 14] poly 2*n - 2\n m=3 [0, 4, 16, 36, 64, 100, 144, 196] poly 4*n**2 - 8*n + 4\n m=4 [0, 6, 36, 102, 216, 390, 636, 966] poly 2*n**3 - 8*n + 6\n m=5 [0, 8, 64, 216, 528, 1080, 1968, 3304] poly 2*n**4/3 + 4*n**3/3 - 2*n**2/3 - 28*n/3 + 8\n m=6 [0, 10, 100, 390, 1080, 2470, 4980, 9170] poly n**5/6 + 5*n**4/6 + 5*n**3/6 - 5*n**2/6 - 11*n + 10\n diagonal [0, 2, 16, 102, 528, 2470]\nk=2 c=2 exact=False\n m=1 [2, 4, 8, 14, 22, 32] poly n**2 - n + 2\n m=2 [4, 16, 64, 196, 484, 1024] poly n**4 - 2*n**3 + 5*n**2 - 4*n + 4\n m=3 [8, 64, 512, 2744, 10648, 32768] nopoly \n m=4 [14, 196, 2744, 22874, 126394, 522176] nopoly \n diagonal [2, 16, 512, 22874]\nk=3 c=1 exact=False\n m=1 [3, 9, 15, 21, 27] poly 6*n - 3\n m=2 [9, 81, 225, 441, 729] poly 36*n**2 - 36*n + 9\n m=3 [15, 225, 747, 1677, 3111] poly 16*n**3 + 60*n**2 - 82*n + 21\n m=4 [21, 441, 1677, 4233, 8733] nopoly \n diagonal [3, 81, 747, 4233]\n",
+            "timed_out": false
+          },
+          "round": 0
+        },
+        {
+          "code": "from itertools import product\ndef chg(r):\n    return sum(1 for a,b in zip(r,r[1:]) if a!=b)\ndef valid(g,n,m,c=1):\n    return all(chg(g[i])<=c for i in range(n)) and all(chg([g[i][j] for i in range(n)])<=c for j in range(m))\ndef corner_stair(g,n,m):\n    for col in (0,1):\n        for fi in (False,True):\n            for fj in (False,True):\n                h=[[g[n-1-i if fi else i][m-1-j if fj else j] for j in range(m)] for i in range(n)]\n                ok=True\n                for i in range(n):\n                    for j in range(m):\n                        if h[i][j]==col:\n                            if (i>0 and h[i-1][j]!=col) or (j>0 and h[i][j-1]!=col): ok=False\n                if ok: return True\n    return False\nfor (n,m) in [(2,2),(2,3),(3,3),(3,4)]:\n    tot=0;odd=[]\n    for bits in product((0,1),repeat=n*m):\n        g=[bits[i*m:(i+1)*m] for i in range(n)]\n        if valid(g,n,m):\n            tot+=1\n            if not corner_stair(g,n,m): odd.append(g)\n    print(n,m,'total',tot,'non-single-staircase',len(odd))\n    for g in odd[:6]:\n        print('   ','/'.join(''.join(map(str,r)) for r in g))\n",
+          "purpose": "Check the DP against brute force on tiny grids, and list the 3x3 and 3x4 colourings with at most 1 change per line whose black set is not a single corner staircase, to see what the extra configurations look like.",
+          "ran_at": "2026-11-10T18:02:42Z",
+          "result": {
+            "ok": true,
+            "rejected": "",
+            "seconds": 0.019,
+            "stderr": "",
+            "stdout": "2 2 total 16 non-single-staircase 2\n    01/10\n    10/01\n2 3 total 36 non-single-staircase 8\n    001/100\n    001/110\n    011/100\n    011/110\n    100/001\n    100/011\n3 3 total 102 non-single-staircase 36\n    001/000/100\n    001/000/110\n    001/001/100\n    001/001/110\n    001/011/110\n    001/100/100\n3 4 total 216 non-single-staircase 92\n    0001/0000/1000\n    0001/0000/1100\n    0001/0000/1110\n    0001/0001/1000\n    0001/0001/1100\n    0001/0001/1110\n",
+            "timed_out": false
+          },
+          "round": 0
+        }
+      ],
+      "final_request": "rq-b27e355e4ebb46555f08",
+      "notes": [
+        "Chose route: grid 2-colourings where every row and column has at most one colour change; variants with exactly one change, at most two changes, and three colours are queued for comparison.",
+        "Avoided the known 'maximum number of colours with at most k colours per line' problem because it is a standard olympiad problem.",
+        "Derived by hand that if all rows have the same orientation then the row thresholds must be monotone, giving single corner staircases; mixed orientations probably allow two-staircase configurations.",
+        "Planned a column-state DP with polynomial fitting in n, and a brute-force cross-check that lists the configurations which are not single staircases.",
+        "Experiment 0 (column-state DP) gave the counts F(n,m) for 2 colours with at most one change per line, n<=8 and m<=6. For fixed m the count is a polynomial in n. Diagonal: 2,16,102,528,2470,11016.",
+        "Experiment 0 also showed that the 'exactly one change' count equals F(n-1,m-1). I found an easy bijection by hand: a line has exactly one change iff it has at most one change and its endpoints differ. Delete the last row and column, which are forced. This is too easy for the band, so I dropped it.",
+        "Experiment 1 refuted the tempting single-staircase picture. 01/10 is valid and is not a corner staircase; in 3x3, 36 of the 102 colourings are not single staircases.",
+        "By hand I derived the structure: the wall set (segments between cells of different colour) has even degree at interior points. Every path of walls is a monotone staircase, because two opposite vertical steps would put two walls in one row. Splitting degree-4 points as (left,up)+(right,down) leaves either one boundary-to-boundary staircase, or two corner staircases at opposite corners using disjoint rows and disjoint columns.",
+        "My first pair count ignored that a TL+BR pair of rectangles touching at a point has the same wall set as a TR+BL pair (a cross). It gave 18 for the 2x2 board against the true 16. Removing the (n-1)(m-1) duplicates fixed it.",
+        "Summation: S=sum_{p<=n-2,q<=m-2}(p+q+1)C(p+q,p)=(m-1)C(n+m,m)-mC(n+m-1,m-1)+1. This matches values from the experiments (S(3,3)=11, S(4,4)=71, S(6,6)=1849).",
+        "Final formula F=4(m+n-1)!/((m-1)!(n-1)!)-2mn. Checked by hand against experiment-0 values: (3,3)->102, (4,4)->528, (6,6)->11016, (3,6)->636, (5,8)->15760, (6,8)->41088, (2,8)->256, (1,m)->2m.",
+        "Square case: 2n(C(2n,n)-n)."
+      ],
+      "plan": {
+        "experiments": [
+          {
+            "code": "from itertools import product\nimport sympy as sp\ndef chg(r):\n    return sum(1 for a,b in zip(r,r[1:]) if a!=b)\ndef count(n,m,k,c,exact=False):\n    rows=[r for r in product(range(k),repeat=m) if chg(r)<=c and (not exact or chg(r)==c)]\n    dp={}\n    for r in rows:\n        st=tuple((x,0) for x in r); dp[st]=dp.get(st,0)+1\n    for _ in range(n-1):\n        nd={}\n        for st,v in dp.items():\n            for r in rows:\n                new=[];ok=True\n                for (x,ch),y in zip(st,r):\n                    ch2=ch+(x!=y)\n                    if ch2>c: ok=False;break\n                    new.append((y,ch2))\n                if ok:\n                    t=tuple(new); nd[t]=nd.get(t,0)+v\n        dp=nd\n    return sum(v for st,v in dp.items() if (not exact) or all(ch==c for _,ch in st))\nN=sp.symbols('n')\nfor (k,c,ex,M,NN) in [(2,1,False,6,8),(2,1,True,6,8),(2,2,False,4,6),(3,1,False,4,5)]:\n    print('k=%d c=%d exact=%s'%(k,c,ex))\n    for m in range(1,M+1):\n        vals=[count(n,m,k,c,ex) for n in range(1,NN+1)]\n        pts=list(zip(range(1,NN+1),vals))\n        p=sp.expand(sp.interpolate(pts[:-1],N))\n        good=(p.subs(N,NN)==vals[-1])\n        print(' m=%d'%m,vals,'poly' if good else 'nopoly',p if good else '')\n    diag=[count(n,n,k,c,ex) for n in range(1,min(M,NN)+1)]\n    print(' diagonal',diag)\n",
+            "purpose": "Exact counts via a column-state DP for 2 colours with at most 1 change per line, exactly 1 change per line, and at most 2 changes per line, plus 3 colours with at most 1 change. Print tables and try polynomial interpolation in n for each fixed m."
+          },
+          {
+            "code": "from itertools import product\ndef chg(r):\n    return sum(1 for a,b in zip(r,r[1:]) if a!=b)\ndef valid(g,n,m,c=1):\n    return all(chg(g[i])<=c for i in range(n)) and all(chg([g[i][j] for i in range(n)])<=c for j in range(m))\ndef corner_stair(g,n,m):\n    for col in (0,1):\n        for fi in (False,True):\n            for fj in (False,True):\n                h=[[g[n-1-i if fi else i][m-1-j if fj else j] for j in range(m)] for i in range(n)]\n                ok=True\n                for i in range(n):\n                    for j in range(m):\n                        if h[i][j]==col:\n                            if (i>0 and h[i-1][j]!=col) or (j>0 and h[i][j-1]!=col): ok=False\n                if ok: return True\n    return False\nfor (n,m) in [(2,2),(2,3),(3,3),(3,4)]:\n    tot=0;odd=[]\n    for bits in product((0,1),repeat=n*m):\n        g=[bits[i*m:(i+1)*m] for i in range(n)]\n        if valid(g,n,m):\n            tot+=1\n            if not corner_stair(g,n,m): odd.append(g)\n    print(n,m,'total',tot,'non-single-staircase',len(odd))\n    for g in odd[:6]:\n        print('   ','/'.join(''.join(map(str,r)) for r in g))\n",
+            "purpose": "Check the DP against brute force on tiny grids, and list the 3x3 and 3x4 colourings with at most 1 change per line whose black set is not a single corner staircase, to see what the extra configurations look like."
+          }
+        ],
+        "notes": [
+          "Chose route: grid 2-colourings where every row and column has at most one colour change; variants with exactly one change, at most two changes, and three colours are queued for comparison.",
+          "Avoided the known 'maximum number of colours with at most k colours per line' problem because it is a standard olympiad problem.",
+          "Derived by hand that if all rows have the same orientation then the row thresholds must be monotone, giving single corner staircases; mixed orientations probably allow two-staircase configurations.",
+          "Planned a column-state DP with polynomial fitting in n, and a brute-force cross-check that lists the configurations which are not single staircases."
+        ],
+        "question": "Colour each cell of an n×m grid black or white so that every row and every column changes colour at most once when read along the line, i.e. each line is a block of one colour followed by a block of the other. How many such colourings are there? Is there a clean closed form, and what is the right structural description of the black region? Related variants to test are: exactly one change in every line, at most two changes, and three colours with at most one change per line.",
+        "tempting_claim": "Every valid colouring has a black region that is a single staircase (Young-diagram shape) anchored at one corner, so the count is about 4·C(n+m,n) minus overlaps. I suspect this fails: two opposite-corner staircases, like rows 0011 and 1100 stacked, seem to be allowed. The real count should then be larger and may still have a nice form.",
+        "why_worth_answering": "In a single line the constraint is trivial. Imposed on rows and columns at once it forces a rigid global shape, something like staircases anchored at corners. A national-easy problem could come from either of two outcomes: a surprisingly clean count, or a classification such as 'the black cells form at most two corner staircases'. The solver would need one structural lemma: the sublevel sets of the row thresholds are nested and each one is a prefix or a suffix. Exact counting will show whether the count has a nice formula or whether the variant with 'exactly one change' is the cleaner target."
+      },
+      "plan_request": "rq-783306348edbed36ce6e",
+      "proposal": {
+        "abandon_reason": "",
+        "alternative_solution": "",
+        "answer": "$\\displaystyle \\frac{4\\,(m+n-1)!}{(m-1)!\\,(n-1)!}-2mn \\;=\\;4(m+n-1)\\binom{m+n-2}{n-1}-2mn$. For a square $n\\times n$ board this is $2n\\left(\\binom{2n}{n}-n\\right)$.",
+        "changed": "The problem is turned into a global classification. Wall paths are monotone staircases, there are at most two of them, and two sit at opposite corners with disjoint rows and columns. An exact enumeration follows, with the clean answer 4(m+n-1)!/((m-1)!(n-1)!) - 2mn.",
+        "decision": "propose",
+        "decisive_observation": "The segments separating differently coloured cells form monotone staircase paths, since a reversal would put two changes in one row or column. Because different paths need disjoint rows and columns, there are at most two of them, and two can occur only as corner cuts at opposite corners.",
+        "experiments": [],
+        "extremal_example": "The 2x2 cross 10/01, which is both a TL+BR and a TR+BL configuration (the source of the -(n-1)(m-1) correction). Also 001/011/110 in 3x3: a TL path with r=c=2 plus a single BR cell.",
+        "failed_conjectures": [
+          {
+            "claim": "In every valid colouring the black cells form a single staircase (Young diagram) anchored at one corner.",
+            "counterexample": "2 2 total 16 non-single-staircase 2: 01/10 and 10/01",
+            "evidence_verified": true,
+            "experiment_index": 1,
+            "refuted_by": "experiment"
+          },
+          {
+            "claim": "Valid colourings are exactly 2 x (empty + single staircase paths + TL/BR pairs + TR/BL pairs), with no overlaps between the pair families.",
+            "counterexample": "This gives 18 for the 2x2 board, but the DP gives F(2,2)=16. The cross 10/01 is counted both as a TL+BR pair and as a TR+BL pair.",
+            "evidence_verified": true,
+            "experiment_index": 0,
+            "refuted_by": "experiment"
+          }
+        ],
+        "formal": {
+          "check_script": "from itertools import product\nfrom math import comb, factorial\nimport json\ndef chg(r):\n    return sum(1 for a,b in zip(r,r[1:]) if a!=b)\ndef count(n,m):\n    rows=[r for r in product((0,1),repeat=m) if chg(r)<=1]\n    dp={}\n    for r in rows:\n        st=tuple((x,0) for x in r); dp[st]=dp.get(st,0)+1\n    for _ in range(n-1):\n        nd={}\n        for st,v in dp.items():\n            for r in rows:\n                new=[];ok=True\n                for (x,ch),y in zip(st,r):\n                    c2=ch+(x!=y)\n                    if c2>1: ok=False;break\n                    new.append((y,c2))\n                if ok:\n                    t=tuple(new); nd[t]=nd.get(t,0)+v\n        dp=nd\n    return sum(dp.values())\ndef brute(n,m):\n    t=0\n    for bits in product((0,1),repeat=n*m):\n        g=[bits[i*m:(i+1)*m] for i in range(n)]\n        if all(chg(g[i])<=1 for i in range(n)) and all(chg([g[i][j] for i in range(n)])<=1 for j in range(m)): t+=1\n    return t\ndef formula(n,m):\n    return 4*factorial(m+n-1)//(factorial(m-1)*factorial(n-1))-2*m*n\nce=None;cases=0\nfor n in range(1,5):\n    for m in range(1,5):\n        if n*m<=16:\n            cases+=1\n            if brute(n,m)!=formula(n,m): ce=('brute',n,m,brute(n,m),formula(n,m))\nfor n in range(1,10):\n    for m in range(1,7):\n        cases+=1\n        v=count(n,m)\n        if v!=formula(n,m) and ce is None: ce=('dp',n,m,v,formula(n,m))\nprint(json.dumps({\"counterexample\":None if ce is None else str(ce),\"cases_checked\":cases,\"exhaustive\":False}))\n",
+          "claim_type": "none",
+          "domain": "none",
+          "lhs": "",
+          "relation": "none",
+          "rhs": "",
+          "variables": ""
+        },
+        "idea_family": "grid colourings with monotone line constraints",
+        "ingredients": [
+          {
+            "enabling_line": "Set-up and Step 1",
+            "name": "wall set / dual boundary graph",
+            "role": "turns the colouring into a set of segments with even degree at interior points; colourings = 2 x wall sets",
+            "source_card": ""
+          },
+          {
+            "enabling_line": "Step 2",
+            "name": "no reversal in a line with one change",
+            "role": "forces every wall path to be monotone in both coordinates and excludes cycles",
+            "source_card": ""
+          },
+          {
+            "enabling_line": "Step 3 case analysis",
+            "name": "disjoint row/column usage",
+            "role": "limits the families to one path or an opposite-corner pair",
+            "source_card": ""
+          },
+          {
+            "enabling_line": "Steps 3-5, the term (n-1)(m-1)",
+            "name": "canonical splitting of degree-4 points",
+            "role": "makes the decomposition unique and isolates the (n-1)(m-1) crosses counted twice",
+            "source_card": ""
+          },
+          {
+            "enabling_line": "Step 5, computation of S",
+            "name": "marked-path Vandermonde plus hockey stick",
+            "role": "evaluates the double sum S in closed form",
+            "source_card": ""
+          }
+        ],
+        "inherited": "The starting object was grid colourings with a per-line constraint, at most one colour change in each row and column.",
+        "interaction": "",
+        "notes": [
+          "Experiment 0 (column-state DP) gave the counts F(n,m) for 2 colours with at most one change per line, n<=8 and m<=6. For fixed m the count is a polynomial in n. Diagonal: 2,16,102,528,2470,11016.",
+          "Experiment 0 also showed that the 'exactly one change' count equals F(n-1,m-1). I found an easy bijection by hand: a line has exactly one change iff it has at most one change and its endpoints differ. Delete the last row and column, which are forced. This is too easy for the band, so I dropped it.",
+          "Experiment 1 refuted the tempting single-staircase picture. 01/10 is valid and is not a corner staircase; in 3x3, 36 of the 102 colourings are not single staircases.",
+          "By hand I derived the structure: the wall set (segments between cells of different colour) has even degree at interior points. Every path of walls is a monotone staircase, because two opposite vertical steps would put two walls in one row. Splitting degree-4 points as (left,up)+(right,down) leaves either one boundary-to-boundary staircase, or two corner staircases at opposite corners using disjoint rows and disjoint columns.",
+          "My first pair count ignored that a TL+BR pair of rectangles touching at a point has the same wall set as a TR+BL pair (a cross). It gave 18 for the 2x2 board against the true 16. Removing the (n-1)(m-1) duplicates fixed it.",
+          "Summation: S=sum_{p<=n-2,q<=m-2}(p+q+1)C(p+q,p)=(m-1)C(n+m,m)-mC(n+m-1,m-1)+1. This matches values from the experiments (S(3,3)=11, S(4,4)=71, S(6,6)=1849).",
+          "Final formula F=4(m+n-1)!/((m-1)!(n-1)!)-2mn. Checked by hand against experiment-0 values: (3,3)->102, (4,4)->528, (6,6)->11016, (3,6)->636, (5,8)->15760, (6,8)->41088, (2,8)->256, (1,m)->2m.",
+          "Square case: 2n(C(2n,n)-n)."
+        ],
+        "proof_pattern": "structure lemma via dual boundary paths, then binomial summation",
+        "self_assessed_band": "national-hard",
+        "solution": "**Set-up.** Place the board as $[0,m]\\times[0,n]$ with $y$ increasing downwards. Row $k$ is the strip $k-1\\le y\\le k$ and column $k$ is the strip $k-1\\le x\\le k$. A *wall* is a unit segment shared by two adjacent cells of different colours, so walls are interior segments. The condition says exactly:\n\n(*) every row contains at most one vertical wall, and every column contains at most one horizontal wall.\n\nLet $E$ be the set of walls. The board is connected, so a colouring is determined by $E$ together with the colour of one cell. A colouring and its complement have the same $E$. Hence the answer is $F=2W$, where $W$ is the number of sets $E$ that arise from valid colourings.\n\n**Step 1 (local facts).** Going once around an interior lattice point through its four cells, the colour changes an even number of times. So an even number of walls (0, 2 or 4) meet there. A non-corner boundary point lies on only one interior segment, and a corner lies on none.\n\n**Step 2 (monotonicity).** Let $v_0v_1\\dots v_k$ be a path or a cycle made of walls, with distinct consecutive segments. Suppose two of its vertical steps, consecutive among the vertical steps, go in opposite directions, say $(x,y)\\to(x,y+1)$ and later $(x',y+1)\\to(x',y)$ with only horizontal steps in between. Then $x'\\ne x$, since otherwise the same segment would be reused. So the same row contains two vertical walls, contradicting (*).\n\nHence along any wall path the $y$-coordinate is monotone, and likewise the $x$-coordinate. In particular there is no cycle of walls: a closed walk with vertical steps needs both directions, and one with only horizontal steps cannot close.\n\n**Step 3 (decomposition).** At every point with four walls, split the point into two: one copy carries the left and upper walls, the other carries the right and lower walls. Afterwards every interior point has degree 0 or 2, boundary points have degree at most 1, and there are no cycles (Step 2). So $E$ becomes a disjoint union of paths, each joining two boundary points, and the splitting rule makes this decomposition determined by $E$.\n\nBy Step 2 each path is a staircase, monotone in $x$ and in $y$. Its two ends are not on the same side of the board: that would force a reversal, or a run along the side, which contains no walls. Classify each path by the sides containing its ends: $TB$, $LR$, $TL$, $TR$, $BL$, $BR$.\n\nBy monotonicity a path's vertical walls lie in a set of consecutive rows, one wall per row, and its horizontal walls lie in consecutive columns:\n- $TB$ uses all rows, and $LR$ uses all columns.\n- $TL$ and $TR$ use rows $1..r$; $BL$ and $BR$ use the last rows.\n- $TL$ and $BL$ use columns $1..c$; $TR$ and $BR$ use the last columns.\n\nBy (*), different paths use disjoint sets of rows and disjoint sets of columns. Every path uses at least one row except $LR$, and at least one column except $TB$. So:\n- A $TB$ path can coexist only with an $LR$ path. Then $TB$ uses no column, so it is a vertical line, and $LR$ is a horizontal line. They cross at a point of degree 4, which the splitting rule would have cut into a $TL$ and a $BR$ piece. So $TB$ and $LR$ cannot coexist, and each occurs only alone.\n- $TL$ shares row 1 with $TR$ and column 1 with $BL$.\n\nTherefore the family of paths is one of:\n- (a) empty;\n- (b) one path;\n- (c) $\\{TL,BR\\}$;\n- (d) $\\{TR,BL\\}$.\n\nIn cases (c) and (d) the rows and the columns used by the two paths are disjoint. In case (d) the two paths cannot touch: a common point would have degree 4 and would have been split into a TL piece and a BR piece instead.\n\n**Step 4 (converse).** Each such family is realised, and it is exactly the decomposition of its own union.\n- (b): a single staircase cuts the board into two parts; colour them differently.\n- (c), (d): colour the two cut-off corner regions black and the rest white. The corner regions lie in disjoint row and column ranges, so they are disjoint.\n\nIn every case the walls are exactly the given paths, and (*) holds because the paths use disjoint rows and columns.\n\nIn (c) the paths can meet only at the inner corners of their bounding boxes. This happens when both are rectangle corners meeting at one point, where the $TL$ path carries the left and upper walls and the $BR$ path the right and lower walls. The splitting rule returns exactly these two paths. In (d) the paths are disjoint. So $W$ equals the number of families of types (a)–(d), with the (d)-families that touch excluded.\n\n**Step 5 (counting).** Write $C=\\binom{n+m}{n}$.\n\n*(b): single paths.* A staircase going down-left separates the top-left cell from the bottom-right cell. The cells on the top-left side form a Young diagram: row lengths $m\\ge\\lambda_1\\ge\\dots\\ge\\lambda_n\\ge0$, neither all $0$ nor all $m$. Conversely, the frontier of such a diagram is one such path. This gives $C-2$ paths, and symmetrically $C-2$ down-right paths. The $(n-1)+(m-1)$ straight lines are counted twice, so there are $2C-n-m-2$ single paths.\n\n*(c): $TL$ path joining $(c,0)$ to $(0,r)$.* Such paths correspond to diagrams with $\\lambda_1=c\\ge\\lambda_2\\ge\\dots\\ge\\lambda_r\\ge1$, so there are $\\binom{r+c-2}{r-1}$ of them. With $a=r_1-1$, $b=c_1-1$ for the $TL$ path and $a'=r_2-1$, $b'=c_2-1$ for the $BR$ path, the number of families is\n$$S=\\sum_{a+a'\\le n-2}\\ \\sum_{b+b'\\le m-2}\\binom{a+b}{a}\\binom{a'+b'}{a'}.$$\nFor fixed $p=a+a'$ and $q=b+b'$, the inner sum counts lattice paths from $(0,0)$ to $(p,q)$ with one marked vertex, which equals $(p+q+1)\\binom{p+q}{p}=(p+1)\\binom{p+q+1}{p+1}$. Put $P=n-2$, $Q=m-2$.\n\nSumming over $q\\le Q$ by the hockey stick gives $(p+1)\\binom{p+Q+2}{Q}$. Using\n$$(p+1)\\binom{p+Q+2}{Q}=(Q+1)\\binom{p+Q+3}{Q+1}-(Q+2)\\binom{p+Q+2}{Q}$$\n(check it via $(Q+1)\\binom{p+Q+3}{Q+1}=(p+Q+3)\\binom{p+Q+2}{Q}$) and the hockey stick again over $p\\le P$:\n$$S=(Q+1)\\Big[\\tbinom{P+Q+4}{Q+2}-(Q+3)\\Big]-(Q+2)\\Big[\\tbinom{P+Q+3}{Q+1}-(Q+2)\\Big]=(m-1)\\tbinom{n+m}{m}-m\\tbinom{n+m-1}{m-1}+1.$$\n\n*(d).* By symmetry there are $S$ such pairs before the exclusion. Touching pairs occur exactly when both paths are rectangle corners with $r_1+r_2=n$ and $c_1+c_2=m$, which gives $(n-1)(m-1)$ pairs. So (d) contributes $S-(n-1)(m-1)$.\n\n**Total.**\n$$W=1+(2C-n-m-2)+S+S-(n-1)(m-1)=2C+2S-nm-2.$$\nSubstituting $S$:\n$$W=2m\\left[\\tbinom{n+m}{m}-\\tbinom{n+m-1}{m-1}\\right]-nm=2m\\tbinom{n+m-1}{m}-nm.$$\nTherefore\n$$F=2W=4m\\binom{n+m-1}{m}-2nm=\\frac{4(m+n-1)!}{(m-1)!(n-1)!}-2mn.$$\n\nChecks: for $n=1$ this gives $2m$, for a $2\\times2$ board $16$, and for $3\\times3$ it gives $102$. For a square $n\\times n$ board it equals $2n\\left(\\binom{2n}{n}-n\\right)$.",
+        "statement": "Let $m,n$ be positive integers. Each cell of a board with $n$ rows and $m$ columns is coloured black or white so that, reading along any row or any column, the colour changes at most once. In other words, every row and every column consists of a (possibly empty) block of one colour followed by a (possibly empty) block of the other colour.\n\nDetermine the number of such colourings.",
+        "statement_form": "exact enumeration with closed form"
+      },
+      "round": 1
+    },
+    "originality": {
+      "neighbors_with_text": [
+        "p-0a50a89a7093",
+        "p-8e08fe145202",
+        "p-2819eed6a9c9",
+        "p-0c53a204092b",
+        "p-b4b74ecfecd0"
+      ],
+      "report": {
+        "comparisons": [
+          {
+            "independent_step": "The whole argument: wall paths are monotone staircases, at most two coexist, and the count follows via Young-diagram and hockey-stick sums.",
+            "neighbor_id": "p-0a50a89a7093",
+            "relation": "unrelated",
+            "translatable": false,
+            "what_differs": "Determinant of a divisor-counting matrix, solved by row and column reduction or Cauchy–Binet with Möbius inversion. It has nothing to do with board colourings or lattice paths."
+          },
+          {
+            "independent_step": "The staircase decomposition of the walls and the classification of path families.",
+            "neighbor_id": "p-8e08fe145202",
+            "relation": "unrelated",
+            "translatable": false,
+            "what_differs": "Number theory and permutation square roots via cycle structure. There is no combinatorial geometry."
+          },
+          {
+            "independent_step": "All of the counting argument.",
+            "neighbor_id": "p-2819eed6a9c9",
+            "relation": "unrelated",
+            "translatable": false,
+            "what_differs": "Binary digit sums of multiples of 2023, solved by CRT and orders mod 7 and 17^2."
+          },
+          {
+            "independent_step": "All of the counting argument.",
+            "neighbor_id": "p-0c53a204092b",
+            "relation": "unrelated",
+            "translatable": false,
+            "what_differs": "Polynomial interpolation and root factorisation."
+          },
+          {
+            "independent_step": "All of the counting argument.",
+            "neighbor_id": "p-b4b74ecfecd0",
+            "relation": "unrelated",
+            "translatable": false,
+            "what_differs": "Second derivative of a cosine product at 0."
+          }
+        ],
+        "confidence": 0.7,
+        "recalled_relatives": [
+          {
+            "confidence": 0.8,
+            "name": "Standard exercise: n×m 0-1 matrices whose rows and columns are all weakly increasing (monotone in a fixed direction) correspond to lattice paths / Young diagrams in a box, counted by C(n+m,n)",
+            "relation": "Shared technique. It covers only the single-staircase case (b) of the new problem. The new problem allows either direction per row and column, which needs the multi-path classification and the TL/BR and TR/BL corner-pair counting.",
+            "translatable": false
+          },
+          {
+            "confidence": 0.2,
+            "name": "Possible olympiad problem (source uncertain, perhaps a Russian or Tournament of Towns problem) on colourings of an n×n board where each row and column changes colour at most once",
+            "relation": "Possibly the same question for square boards. I cannot pin down a source and am not confident it exists.",
+            "translatable": true
+          }
+        ],
+        "same_discovery": false,
+        "sibling_of_output": "",
+        "summary": "All shown neighbours are unrelated Putnam 2023 problems: a determinant, permutation square roots, binary digit sums, polynomial roots and a derivative. None shares the combinatorial content. The only firmly known relative is the standard bijection between monotone 0-1 matrices and lattice paths, which gives just one sub-case. The new problem still needs three independent steps: the monotone staircase decomposition of walls, the at-most-two-paths classification, and the double-sum evaluation. I have a vague, unverifiable recollection that a square-board version may have appeared in some olympiad, but I cannot name it.",
+        "verdict": "no_close_match"
+      },
+      "request": "rq-b53d0b252386f7b650ee"
+    },
+    "solve": {
+      "report": {
+        "answer": "$\\displaystyle \\frac{4\\,(m+n-1)!}{(m-1)!\\,(n-1)!}-2mn=\\frac{4mn}{m+n}\\binom{m+n}{m}-2mn$",
+        "band_estimate": "national-hard",
+        "confidence": 0.9,
+        "effort_note": "Computed f(1,m), f(2,m) and f(3,3)=102 (via a parity/pattern enumeration) first. The work was in setting up the interface-path classification without double counting degree-4 vertices, and in the binomial summations. The final closed form matched all small cases.",
+        "key_step": "Each row strip and each column strip contains at most one interface segment. So every trail of the interface is monotone and the paths use disjoint strips, leaving only: empty, one crossing path, one corner path, or two opposite-corner paths.",
+        "recognized_source": "",
+        "route": "genuine_insight",
+        "route_description": "Encode a colouring by its black/white interface; the condition forces the interface to be a union of strip-disjoint monotone boundary-to-boundary lattice paths, which are classified into a few types and counted with binomial sums.",
+        "solution": "Small cases: f(1,m)=2m, f(2,m)=(2m)^2 (every 2-cell column is automatically fine), and f(3,3)=102 (checked independently by a parity enumeration below). For min(m,n)=1 the formula gives 2m, as required. From now on assume m,n ≥ 2.\n\n**Interface.** Put the board in [0,m]×[0,n]. Let E be the set of interior unit segments separating two cells of different colours.\n- A set E of interior segments is the interface of a colouring iff every interior lattice vertex has even degree in E. The rectangle is simply connected, so going around any vertex the colour must return to itself.\n- E then determines the colouring up to swapping the two colours. Hence the answer is f = 2N, where N is the number of admissible sets E.\n- The problem's condition says: each of the n row strips contains at most one vertical segment of E, and each of the m column strips contains at most one horizontal segment of E.\n\n**Paths.** No trail in E can use the same strip twice, so every trail is monotone in both coordinates. Decompose E into maximal trails, pairing edges at every degree-4 vertex as (left with down) and (up with right). This decomposition is unique.\n- Trails cannot stop at interior vertices (even degree).\n- They cannot close up (monotone).\n- So each trail is a monotone path between two non-corner boundary points. It uses exactly the row strips and column strips spanned by its endpoints, and different paths use disjoint strips.\n- A boundary vertex has only one interior edge, so two paths never share an endpoint. Two paths can share an interior vertex only in the pattern (L,D)+(U,R).\n- Conversely, any such family gives an admissible E. So N counts these families.\n\n**Path types.** A path is one of:\n- H: left side to right side; it uses all column strips.\n- V: top to bottom; it uses all row strips.\n- A corner path at BL, BR, TL or TR; it uses at least one strip of each kind.\n\n**Which combinations are possible.**\n- H excludes every path using a column strip, so it excludes corner paths and other H's. It excludes V unless both are straight lines, but then they cross in the forbidden L–R/U–D pattern. That edge set is instead counted as a touching BL+TR pair.\n- Likewise for V.\n- Two corner paths at the same corner, or at adjacent corners, share an end strip.\n- So the families are: empty; one H; one V; one corner path; a BL+TR pair; a BR+TL pair. A BR+TL pair may not touch, since touching would be in the pattern (D,R)+(L,U).\n\n**Counting.**\n1. Empty: 1.\n2. H from height y1 to height y2 (1 ≤ y1, y2 ≤ n−1), with first and last steps horizontal: C(m−2+|y1−y2|, m−2) paths.\n   - Using Σ_{d=0}^{n−2}(n−1−d)C(m−2+d,d) = C(m+n−2,n−2), the total is H = 2C(m+n−2,n−2) − (n−1).\n   - Similarly V = 2C(m+n−2,m−2) − (m−1).\n3. A BL path from (0,y) to (x,0): P(x,y) = C(x+y−2, x−1) paths.\n   - Summing over 1 ≤ x ≤ m−1, 1 ≤ y ≤ n−1 gives K = C(m+n−2,m−1) − 1.\n   - Four corners give 4K.\n4. BL+TR pairs: a BL rectangle with corner (x,y) and a TR rectangle with corner (x',y'), where x ≤ x' and y ≤ y'.\n   - Writing u = m−x', v = n−y', the count is Σ_{x+u≤m, y+v≤n} P(x,y)P(u,v) = [s^{m−2}t^{n−2}] 1/((1−s−t)^2(1−s)(1−t)) = Σ_{i≤m−2, j≤n−2} (i+j+1)C(i+j,i).\n   - Evaluating with the hockey-stick identity gives Pairs = (n−1)C(m+n−1,m−1) − C(m+n−1,m) + 1 = (mn−m−n)C(m+n,m)/(m+n) + 1.\n5. BR+TL pairs: by symmetry the same count, minus the touching configurations. Touching happens only when both paths are L-shaped through a common vertex, giving (m−1)(n−1) cases. So this contributes Pairs − (m−1)(n−1).\n\n**Total.**\nN = 1 + H + V + 4K + 2·Pairs − (m−1)(n−1).\n- The constants cancel to −mn.\n- The binomial terms combine as 2[C(m+n−2,m) + 2C(m+n−2,m−1) + C(m+n−2,m−2)] = 2C(m+n,m).\n- Hence N = 2C(m+n,m) + 2(mn−m−n)C(m+n,m)/(m+n) − mn = mn(2C(m+n,m)/(m+n) − 1).\n\nTherefore f = 2N = 4mnC(m+n,m)/(m+n) − 2mn = 4(m+n−1)!/((m−1)!(n−1)!) − 2mn.\n\n**Checks.**\n- f(1,m) = 2m and f(2,m) = 4m^2, matching the small cases.\n- f(2,2) = 16.\n- f(3,3) = 102. Independently: encode the parity condition at the 4 interior vertices as a 2×2 F2-pattern produced by the row-strip choices and by the column-strip choices, and sum products of the counts over the 16 patterns. This gives N = 51.",
+        "solved": true,
+        "suspected_error_in_statement": ""
+      },
+      "request": "rq-85cfea1bdd041e043ff9"
+    },
+    "static": {
+      "assessment": {
+        "counterexamples": [],
+        "difficulty_caps": [],
+        "notes": []
+      },
+      "earlier_duplicates": [],
+      "neighbors": [
+        {
+          "fixture": false,
+          "kind": "corpus",
+          "name": "Putnam 2023 B6",
+          "neighbor_id": "p-0a50a89a7093",
+          "proof_score": 0.1557,
+          "score": 0.0595,
+          "statement": {
+            "enough_math": false,
+            "math_loose": 0.1053,
+            "math_strict": 0.1053,
+            "prose": 0.0595,
+            "score": 0.0595
+          },
+          "text_available": true,
+          "urls": [
+            "https://kskedlaya.org/putnam-archive/2023.tex"
+          ]
+        },
+        {
+          "fixture": false,
+          "kind": "corpus",
+          "name": "Putnam 2023 B5",
+          "neighbor_id": "p-8e08fe145202",
+          "proof_score": 0.1147,
+          "score": 0.058,
+          "statement": {
+            "enough_math": false,
+            "math_loose": 0.2034,
+            "math_strict": 0.2034,
+            "prose": 0.058,
+            "score": 0.058
+          },
+          "text_available": true,
+          "urls": [
+            "https://kskedlaya.org/putnam-archive/2023.tex"
+          ]
+        },
+        {
+          "fixture": false,
+          "kind": "corpus",
+          "name": "Putnam 2023 B2",
+          "neighbor_id": "p-2819eed6a9c9",
+          "proof_score": 0.1143,
+          "score": 0.0556,
+          "statement": {
+            "enough_math": false,
+            "math_loose": 0.5,
+            "math_strict": 0.5,
+            "prose": 0.0556,
+            "score": 0.0556
+          },
+          "text_available": true,
+          "urls": [
+            "https://kskedlaya.org/putnam-archive/2023.tex"
+          ]
+        },
+        {
+          "fixture": false,
+          "kind": "corpus",
+          "name": "Putnam 2023 A2",
+          "neighbor_id": "p-0c53a204092b",
+          "proof_score": 0.1008,
+          "score": 0.0641,
+          "statement": {
+            "enough_math": false,
+            "math_loose": 0.1277,
+            "math_strict": 0.1277,
+            "prose": 0.0641,
+            "score": 0.0641
+          },
+          "text_available": true,
+          "urls": [
+            "https://kskedlaya.org/putnam-archive/2023.tex"
+          ]
+        },
+        {
+          "fixture": false,
+          "kind": "corpus",
+          "name": "Putnam 2023 A1",
+          "neighbor_id": "p-b4b74ecfecd0",
+          "proof_score": 0.0693,
+          "score": 0.05,
+          "statement": {
+            "enough_math": false,
+            "math_loose": 0.2553,
+            "math_strict": 0.2553,
+            "prose": 0.05,
+            "score": 0.05
+          },
+          "text_available": true,
+          "urls": [
+            "https://kskedlaya.org/putnam-archive/2023.tex"
+          ]
+        }
+      ],
+      "proof_fp": {
+        "math": [
+          [
+            "[",
+            "0",
+            ",",
+            "v1",
+            "]",
+            "*",
+            "[",
+            "0",
+            ",",
+            "v2",
+            "]"
+          ],
+          [
+            "v3"
+          ],
+          [
+            "v4"
+          ],
+          [
+            "v4",
+            "-",
+            "1",
+            "\\le",
+            "v3",
+            "\\le",
+            "v4"
+          ],
+          [
+            "v4"
+          ],
+          [
+            "v4",
+            "-",
+            "1",
+            "\\le",
+            "v5",
+            "\\le",
+            "v4"
+          ],
+          [
+            "v6"
+          ],
+          [
+            "v6"
+          ],
+          [
+            "v6"
+          ],
+          [
+            "v7",
+            "=",
+            "2",
+            "v8"
+          ],
+          [
+            "v8"
+          ],
+          [
+            "v6"
+          ],
+          [
+            "v9",
+            "_",
+            "0",
+            "v9",
+            "_",
+            "1",
+            "\\ldots",
+            "v9",
+            "_",
+            "v4"
+          ],
+          [
+            "(",
+            "v5",
+            ",",
+            "v3",
+            ")",
+            "\\rightarrow",
+            "(",
+            "v5",
+            ",",
+            "v3",
+            "+",
+            "1",
+            ")"
+          ],
+          [
+            "(",
+            "v5",
+            "'",
+            ",",
+            "v3",
+            "+",
+            "1",
+            ")",
+            "\\rightarrow",
+            "(",
+            "v5",
+            "'",
+            ",",
+            "v3",
+            ")"
+          ],
+          [
+            "v5",
+            "'",
+            "\\ne",
+            "v5"
+          ],
+          [
+            "v3"
+          ],
+          [
+            "v5"
+          ],
+          [
+            "v6"
+          ],
+          [
+            "v6"
+          ],
+          [
+            "v5"
+          ],
+          [
+            "v3"
+          ],
+          [
+            "v10",
+            "v11"
+          ],
+          [
+            "v12",
+            "v13"
+          ],
+          [
+            "v10",
+            "v12"
+          ],
+          [
+            "v10",
+            "v13"
+          ],
+          [
+            "v11",
+            "v12"
+          ],
+          [
+            "v11",
+            "v13"
+          ],
+          [
+            "v10",
+            "v11"
+          ],
+          [
+            "v12",
+            "v13"
+          ],
+          [
+            "v10",
+            "v12"
+          ],
+          [
+            "v10",
+            "v13"
+          ],
+          [
+            "1",
+            ".",
+            ".",
+            "v14"
+          ],
+          [
+            "v11",
+            "v12"
+          ],
+          [
+            "v11",
+            "v13"
+          ],
+          [
+            "v10",
+            "v12"
+          ],
+          [
+            "v11",
+            "v12"
+          ],
+          [
+            "1",
+            ".",
+            ".",
+            "v15"
+          ],
+          [
+            "v10",
+            "v13"
+          ],
+          [
+            "v11",
+            "v13"
+          ],
+          [
+            "v12",
+            "v13"
+          ],
+          [
+            "v10",
+            "v11"
+          ],
+          [
+            "v10",
+            "v11"
+          ],
+          [
+            "v12",
+            "v13"
+          ],
+          [
+            "v10",
+            "v11"
+          ],
+          [
+            "v12",
+            "v13"
+          ],
+          [
+            "v10",
+            "v12"
+          ],
+          [
+            "v11",
+            "v13"
+          ],
+          [
+            "v10",
+            "v11"
+          ],
+          [
+            "v12",
+            "v13"
+          ],
+          [
+            "v10",
+            "v12"
+          ],
+          [
+            "v10",
+            "v13"
+          ],
+          [
+            "v11",
+            "v12"
+          ],
+          [
+            "\\{",
+            "v10",
+            "v12",
+            ",",
+            "v11",
+            "v13",
+            "\\}"
+          ],
+          [
+            "\\{",
+            "v10",
+            "v13",
+            ",",
+            "v11",
+            "v12",
+            "\\}"
+          ],
+          [
+            "v10",
+            "v12"
+          ],
+          [
+            "v11",
+            "v13"
+          ],
+          [
+            "v8"
+          ],
+          [
+            "v16",
+            "=",
+            "\\binom",
+            "v2",
+            "+",
+            "v1",
+            "v2"
+          ],
+          [
+            "v1",
+            "\\ge",
+            "v17",
+            "_",
+            "1",
+            "\\ge",
+            "\\ldots",
+            "\\ge",
+            "v17",
+            "_",
+            "v2",
+            "\\ge",
+            "0"
+          ],
+          [
+            "0"
+          ],
+          [
+            "v1"
+          ],
+          [
+            "v16",
+            "-",
+            "2"
+          ],
+          [
+            "v16",
+            "-",
+            "2"
+          ],
+          [
+            "(",
+            "v2",
+            "-",
+            "1",
+            ")",
+            "+",
+            "(",
+            "v1",
+            "-",
+            "1",
+            ")"
+          ],
+          [
+            "2",
+            "v16",
+            "-",
+            "v2",
+            "-",
+            "v1",
+            "-",
+            "2"
+          ],
+          [
+            "v10",
+            "v12"
+          ],
+          [
+            "(",
+            "v15",
+            ",",
+            "0",
+            ")"
+          ],
+          [
+            "(",
+            "0",
+            ",",
+            "v14",
+            ")"
+          ],
+          [
+            "v17",
+            "_",
+            "1",
+            "=",
+            "v15",
+            "\\ge",
+            "v17",
+            "_",
+            "2",
+            "\\ge",
+            "\\ldots",
+            "\\ge",
+            "v17",
+            "_",
+            "v14",
+            "\\ge",
+            "1"
+          ],
+          [
+            "\\binom",
+            "v14",
+            "+",
+            "v15",
+            "-",
+            "2",
+            "v14",
+            "-",
+            "1"
+          ],
+          [
+            "v18",
+            "=",
+            "v14",
+            "_",
+            "1",
+            "-",
+            "1"
+          ],
+          [
+            "v19",
+            "=",
+            "v15",
+            "_",
+            "1",
+            "-",
+            "1"
+          ],
+          [
+            "v10",
+            "v12"
+          ],
+          [
+            "v18",
+            "'",
+            "=",
+            "v14",
+            "_",
+            "2",
+            "-",
+            "1"
+          ],
+          [
+            "v19",
+            "'",
+            "=",
+            "v15",
+            "_",
+            "2",
+            "-",
+            "1"
+          ],
+          [
+            "v11",
+            "v13"
+          ],
+          [
+            "v20",
+            "=",
+            "\\sum",
+            "_",
+            "v18",
+            "+",
+            "v18",
+            "'",
+            "\\le",
+            "v2",
+            "-",
+            "2",
+            "\\sum",
+            "_",
+            "v19",
+            "+",
+            "v19",
+            "'",
+            "\\le",
+            "v1",
+            "-",
+            "2",
+            "\\binom",
+            "v18",
+            "+",
+            "v19",
+            "v18",
+            "\\binom",
+            "v18",
+            "'",
+            "+",
+            "v19",
+            "'",
+            "v18",
+            "'",
+            "."
+          ],
+          [
+            "v21",
+            "=",
+            "v18",
+            "+",
+            "v18",
+            "'"
+          ],
+          [
+            "v22",
+            "=",
+            "v19",
+            "+",
+            "v19",
+            "'"
+          ],
+          [
+            "(",
+            "0",
+            ",",
+            "0",
+            ")"
+          ],
+          [
+            "(",
+            "v21",
+            ",",
+            "v22",
+            ")"
+          ],
+          [
+            "(",
+            "v21",
+            "+",
+            "v22",
+            "+",
+            "1",
+            ")",
+            "\\binom",
+            "v21",
+            "+",
+            "v22",
+            "v21",
+            "=",
+            "(",
+            "v21",
+            "+",
+            "1",
+            ")",
+            "\\binom",
+            "v21",
+            "+",
+            "v22",
+            "+",
+            "1",
+            "v21",
+            "+",
+            "1"
+          ],
+          [
+            "v23",
+            "=",
+            "v2",
+            "-",
+            "2"
+          ],
+          [
+            "v24",
+            "=",
+            "v1",
+            "-",
+            "2"
+          ],
+          [
+            "v22",
+            "\\le",
+            "v24"
+          ],
+          [
+            "(",
+            "v21",
+            "+",
+            "1",
+            ")",
+            "\\binom",
+            "v21",
+            "+",
+            "v24",
+            "+",
+            "2",
+            "v24"
+          ],
+          [
+            "(",
+            "v21",
+            "+",
+            "1",
+            ")",
+            "\\binom",
+            "v21",
+            "+",
+            "v24",
+            "+",
+            "2",
+            "v24",
+            "=",
+            "(",
+            "v24",
+            "+",
+            "1",
+            ")",
+            "\\binom",
+            "v21",
+            "+",
+            "v24",
+            "+",
+            "3",
+            "v24",
+            "+",
+            "1",
+            "-",
+            "(",
+            "v24",
+            "+",
+            "2",
+            ")",
+            "\\binom",
+            "v21",
+            "+",
+            "v24",
+            "+",
+            "2",
+            "v24"
+          ],
+          [
+            "(",
+            "v24",
+            "+",
+            "1",
+            ")",
+            "\\binom",
+            "v21",
+            "+",
+            "v24",
+            "+",
+            "3",
+            "v24",
+            "+",
+            "1",
+            "=",
+            "(",
+            "v21",
+            "+",
+            "v24",
+            "+",
+            "3",
+            ")",
+            "\\binom",
+            "v21",
+            "+",
+            "v24",
+            "+",
+            "2",
+            "v24"
+          ],
+          [
+            "v21",
+            "\\le",
+            "v23"
+          ],
+          [
+            "v20",
+            "=",
+            "(",
+            "v24",
+            "+",
+            "1",
+            ")",
+            "[",
+            "\\binom",
+            "v23",
+            "+",
+            "v24",
+            "+",
+            "4",
+            "v24",
+            "+",
+            "2",
+            "-",
+            "(",
+            "v24",
+            "+",
+            "3",
+            ")",
+            "]",
+            "-",
+            "(",
+            "v24",
+            "+",
+            "2",
+            ")",
+            "[",
+            "\\binom",
+            "v23",
+            "+",
+            "v24",
+            "+",
+            "3",
+            "v24",
+            "+",
+            "1",
+            "-",
+            "(",
+            "v24",
+            "+",
+            "2",
+            ")",
+            "]",
+            "=",
+            "(",
+            "v1",
+            "-",
+            "1",
+            ")",
+            "\\binom",
+            "v2",
+            "+",
+            "v1",
+            "v1",
+            "-",
+            "v1",
+            "\\binom",
+            "v2",
+            "+",
+            "v1",
+            "-",
+            "1",
+            "v1",
+            "-",
+            "1",
+            "+",
+            "1",
+            "."
+          ],
+          [
+            "v20"
+          ],
+          [
+            "v14",
+            "_",
+            "1",
+            "+",
+            "v14",
+            "_",
+            "2",
+            "=",
+            "v2"
+          ],
+          [
+            "v15",
+            "_",
+            "1",
+            "+",
+            "v15",
+            "_",
+            "2",
+            "=",
+            "v1"
+          ],
+          [
+            "(",
+            "v2",
+            "-",
+            "1",
+            ")",
+            "(",
+            "v1",
+            "-",
+            "1",
+            ")"
+          ],
+          [
+            "v20",
+            "-",
+            "(",
+            "v2",
+            "-",
+            "1",
+            ")",
+            "(",
+            "v1",
+            "-",
+            "1",
+            ")"
+          ],
+          [
+            "v8",
+            "=",
+            "1",
+            "+",
+            "(",
+            "2",
+            "v16",
+            "-",
+            "v2",
+            "-",
+            "v1",
+            "-",
+            "2",
+            ")",
+            "+",
+            "v20",
+            "+",
+            "v20",
+            "-",
+            "(",
+            "v2",
+            "-",
+            "1",
+            ")",
+            "(",
+            "v1",
+            "-",
+            "1",
+            ")",
+            "=",
+            "2",
+            "v16",
+            "+",
+            "2",
+            "v20",
+            "-",
+            "v2",
+            "v1",
+            "-",
+            "2",
+            "."
+          ],
+          [
+            "v20"
+          ],
+          [
+            "v8",
+            "=",
+            "2",
+            "v1",
+            "[",
+            "\\binom",
+            "v2",
+            "+",
+            "v1",
+            "v1",
+            "-",
+            "\\binom",
+            "v2",
+            "+",
+            "v1",
+            "-",
+            "1",
+            "v1",
+            "-",
+            "1",
+            "]",
+            "-",
+            "v2",
+            "v1",
+            "=",
+            "2",
+            "v1",
+            "\\binom",
+            "v2",
+            "+",
+            "v1",
+            "-",
+            "1",
+            "v1",
+            "-",
+            "v2",
+            "v1",
+            "."
+          ],
+          [
+            "v7",
+            "=",
+            "2",
+            "v8",
+            "=",
+            "4",
+            "v1",
+            "\\binom",
+            "v2",
+            "+",
+            "v1",
+            "-",
+            "1",
+            "v1",
+            "-",
+            "2",
+            "v2",
+            "v1",
+            "=",
+            "(",
+            "4",
+            "(",
+            "v1",
+            "+",
+            "v2",
+            "-",
+            "1",
+            ")",
+            "!",
+            ")",
+            "/",
+            "(",
+            "(",
+            "v1",
+            "-",
+            "1",
+            ")",
+            "!",
+            "(",
+            "v2",
+            "-",
+            "1",
+            ")",
+            "!",
+            ")",
+            "-",
+            "2",
+            "v1",
+            "v2",
+            "."
+          ],
+          [
+            "v2",
+            "=",
+            "1"
+          ],
+          [
+            "2",
+            "v1"
+          ],
+          [
+            "2",
+            "*",
+            "2"
+          ],
+          [
+            "#"
+          ],
+          [
+            "3",
+            "*",
+            "3"
+          ],
+          [
+            "#"
+          ],
+          [
+            "v2",
+            "*",
+            "v2"
+          ],
+          [
+            "2",
+            "v2",
+            "(",
+            "\\binom",
+            "2",
+            "v2",
+            "v2",
+            "-",
+            "v2",
+            ")"
+          ]
+        ],
+        "math_loose": [
+          [
+            "[",
+            "#",
+            ",",
+            "v1",
+            "]",
+            "*",
+            "[",
+            "#",
+            ",",
+            "v2",
+            "]"
+          ],
+          [
+            "v3"
+          ],
+          [
+            "v4"
+          ],
+          [
+            "v4",
+            "-",
+            "#",
+            "\\le",
+            "v3",
+            "\\le",
+            "v4"
+          ],
+          [
+            "v4"
+          ],
+          [
+            "v4",
+            "-",
+            "#",
+            "\\le",
+            "v5",
+            "\\le",
+            "v4"
+          ],
+          [
+            "v6"
+          ],
+          [
+            "v6"
+          ],
+          [
+            "v6"
+          ],
+          [
+            "v7",
+            "=",
+            "#",
+            "v8"
+          ],
+          [
+            "v8"
+          ],
+          [
+            "v6"
+          ],
+          [
+            "v9",
+            "_",
+            "#",
+            "v9",
+            "_",
+            "#",
+            "\\ldots",
+            "v9",
+            "_",
+            "v4"
+          ],
+          [
+            "(",
+            "v5",
+            ",",
+            "v3",
+            ")",
+            "\\rightarrow",
+            "(",
+            "v5",
+            ",",
+            "v3",
+            "+",
+            "#",
+            ")"
+          ],
+          [
+            "(",
+            "v5",
+            "'",
+            ",",
+            "v3",
+            "+",
+            "#",
+            ")",
+            "\\rightarrow",
+            "(",
+            "v5",
+            "'",
+            ",",
+            "v3",
+            ")"
+          ],
+          [
+            "v5",
+            "'",
+            "\\ne",
+            "v5"
+          ],
+          [
+            "v3"
+          ],
+          [
+            "v5"
+          ],
+          [
+            "v6"
+          ],
+          [
+            "v6"
+          ],
+          [
+            "v5"
+          ],
+          [
+            "v3"
+          ],
+          [
+            "v10",
+            "v11"
+          ],
+          [
+            "v12",
+            "v13"
+          ],
+          [
+            "v10",
+            "v12"
+          ],
+          [
+            "v10",
+            "v13"
+          ],
+          [
+            "v11",
+            "v12"
+          ],
+          [
+            "v11",
+            "v13"
+          ],
+          [
+            "v10",
+            "v11"
+          ],
+          [
+            "v12",
+            "v13"
+          ],
+          [
+            "v10",
+            "v12"
+          ],
+          [
+            "v10",
+            "v13"
+          ],
+          [
+            "#",
+            ".",
+            ".",
+            "v14"
+          ],
+          [
+            "v11",
+            "v12"
+          ],
+          [
+            "v11",
+            "v13"
+          ],
+          [
+            "v10",
+            "v12"
+          ],
+          [
+            "v11",
+            "v12"
+          ],
+          [
+            "#",
+            ".",
+            ".",
+            "v15"
+          ],
+          [
+            "v10",
+            "v13"
+          ],
+          [
+            "v11",
+            "v13"
+          ],
+          [
+            "v12",
+            "v13"
+          ],
+          [
+            "v10",
+            "v11"
+          ],
+          [
+            "v10",
+            "v11"
+          ],
+          [
+            "v12",
+            "v13"
+          ],
+          [
+            "v10",
+            "v11"
+          ],
+          [
+            "v12",
+            "v13"
+          ],
+          [
+            "v10",
+            "v12"
+          ],
+          [
+            "v11",
+            "v13"
+          ],
+          [
+            "v10",
+            "v11"
+          ],
+          [
+            "v12",
+            "v13"
+          ],
+          [
+            "v10",
+            "v12"
+          ],
+          [
+            "v10",
+            "v13"
+          ],
+          [
+            "v11",
+            "v12"
+          ],
+          [
+            "\\{",
+            "v10",
+            "v12",
+            ",",
+            "v11",
+            "v13",
+            "\\}"
+          ],
+          [
+            "\\{",
+            "v10",
+            "v13",
+            ",",
+            "v11",
+            "v12",
+            "\\}"
+          ],
+          [
+            "v10",
+            "v12"
+          ],
+          [
+            "v11",
+            "v13"
+          ],
+          [
+            "v8"
+          ],
+          [
+            "v16",
+            "=",
+            "\\binom",
+            "v2",
+            "+",
+            "v1",
+            "v2"
+          ],
+          [
+            "v1",
+            "\\ge",
+            "v17",
+            "_",
+            "#",
+            "\\ge",
+            "\\ldots",
+            "\\ge",
+            "v17",
+            "_",
+            "v2",
+            "\\ge",
+            "#"
+          ],
+          [
+            "#"
+          ],
+          [
+            "v1"
+          ],
+          [
+            "v16",
+            "-",
+            "#"
+          ],
+          [
+            "v16",
+            "-",
+            "#"
+          ],
+          [
+            "(",
+            "v2",
+            "-",
+            "#",
+            ")",
+            "+",
+            "(",
+            "v1",
+            "-",
+            "#",
+            ")"
+          ],
+          [
+            "#",
+            "v16",
+            "-",
+            "v2",
+            "-",
+            "v1",
+            "-",
+            "#"
+          ],
+          [
+            "v10",
+            "v12"
+          ],
+          [
+            "(",
+            "v15",
+            ",",
+            "#",
+            ")"
+          ],
+          [
+            "(",
+            "#",
+            ",",
+            "v14",
+            ")"
+          ],
+          [
+            "v17",
+            "_",
+            "#",
+            "=",
+            "v15",
+            "\\ge",
+            "v17",
+            "_",
+            "#",
+            "\\ge",
+            "\\ldots",
+            "\\ge",
+            "v17",
+            "_",
+            "v14",
+            "\\ge",
+            "#"
+          ],
+          [
+            "\\binom",
+            "v14",
+            "+",
+            "v15",
+            "-",
+            "#",
+            "v14",
+            "-",
+            "#"
+          ],
+          [
+            "v18",
+            "=",
+            "v14",
+            "_",
+            "#",
+            "-",
+            "#"
+          ],
+          [
+            "v19",
+            "=",
+            "v15",
+            "_",
+            "#",
+            "-",
+            "#"
+          ],
+          [
+            "v10",
+            "v12"
+          ],
+          [
+            "v18",
+            "'",
+            "=",
+            "v14",
+            "_",
+            "#",
+            "-",
+            "#"
+          ],
+          [
+            "v19",
+            "'",
+            "=",
+            "v15",
+            "_",
+            "#",
+            "-",
+            "#"
+          ],
+          [
+            "v11",
+            "v13"
+          ],
+          [
+            "v20",
+            "=",
+            "\\sum",
+            "_",
+            "v18",
+            "+",
+            "v18",
+            "'",
+            "\\le",
+            "v2",
+            "-",
+            "#",
+            "\\sum",
+            "_",
+            "v19",
+            "+",
+            "v19",
+            "'",
+            "\\le",
+            "v1",
+            "-",
+            "#",
+            "\\binom",
+            "v18",
+            "+",
+            "v19",
+            "v18",
+            "\\binom",
+            "v18",
+            "'",
+            "+",
+            "v19",
+            "'",
+            "v18",
+            "'",
+            "."
+          ],
+          [
+            "v21",
+            "=",
+            "v18",
+            "+",
+            "v18",
+            "'"
+          ],
+          [
+            "v22",
+            "=",
+            "v19",
+            "+",
+            "v19",
+            "'"
+          ],
+          [
+            "(",
+            "#",
+            ",",
+            "#",
+            ")"
+          ],
+          [
+            "(",
+            "v21",
+            ",",
+            "v22",
+            ")"
+          ],
+          [
+            "(",
+            "v21",
+            "+",
+            "v22",
+            "+",
+            "#",
+            ")",
+            "\\binom",
+            "v21",
+            "+",
+            "v22",
+            "v21",
+            "=",
+            "(",
+            "v21",
+            "+",
+            "#",
+            ")",
+            "\\binom",
+            "v21",
+            "+",
+            "v22",
+            "+",
+            "#",
+            "v21",
+            "+",
+            "#"
+          ],
+          [
+            "v23",
+            "=",
+            "v2",
+            "-",
+            "#"
+          ],
+          [
+            "v24",
+            "=",
+            "v1",
+            "-",
+            "#"
+          ],
+          [
+            "v22",
+            "\\le",
+            "v24"
+          ],
+          [
+            "(",
+            "v21",
+            "+",
+            "#",
+            ")",
+            "\\binom",
+            "v21",
+            "+",
+            "v24",
+            "+",
+            "#",
+            "v24"
+          ],
+          [
+            "(",
+            "v21",
+            "+",
+            "#",
+            ")",
+            "\\binom",
+            "v21",
+            "+",
+            "v24",
+            "+",
+            "#",
+            "v24",
+            "=",
+            "(",
+            "v24",
+            "+",
+            "#",
+            ")",
+            "\\binom",
+            "v21",
+            "+",
+            "v24",
+            "+",
+            "#",
+            "v24",
+            "+",
+            "#",
+            "-",
+            "(",
+            "v24",
+            "+",
+            "#",
+            ")",
+            "\\binom",
+            "v21",
+            "+",
+            "v24",
+            "+",
+            "#",
+            "v24"
+          ],
+          [
+            "(",
+            "v24",
+            "+",
+            "#",
+            ")",
+            "\\binom",
+            "v21",
+            "+",
+            "v24",
+            "+",
+            "#",
+            "v24",
+            "+",
+            "#",
+            "=",
+            "(",
+            "v21",
+            "+",
+            "v24",
+            "+",
+            "#",
+            ")",
+            "\\binom",
+            "v21",
+            "+",
+            "v24",
+            "+",
+            "#",
+            "v24"
+          ],
+          [
+            "v21",
+            "\\le",
+            "v23"
+          ],
+          [
+            "v20",
+            "=",
+            "(",
+            "v24",
+            "+",
+            "#",
+            ")",
+            "[",
+            "\\binom",
+            "v23",
+            "+",
+            "v24",
+            "+",
+            "#",
+            "v24",
+            "+",
+            "#",
+            "-",
+            "(",
+            "v24",
+            "+",
+            "#",
+            ")",
+            "]",
+            "-",
+            "(",
+            "v24",
+            "+",
+            "#",
+            ")",
+            "[",
+            "\\binom",
+            "v23",
+            "+",
+            "v24",
+            "+",
+            "#",
+            "v24",
+            "+",
+            "#",
+            "-",
+            "(",
+            "v24",
+            "+",
+            "#",
+            ")",
+            "]",
+            "=",
+            "(",
+            "v1",
+            "-",
+            "#",
+            ")",
+            "\\binom",
+            "v2",
+            "+",
+            "v1",
+            "v1",
+            "-",
+            "v1",
+            "\\binom",
+            "v2",
+            "+",
+            "v1",
+            "-",
+            "#",
+            "v1",
+            "-",
+            "#",
+            "+",
+            "#",
+            "."
+          ],
+          [
+            "v20"
+          ],
+          [
+            "v14",
+            "_",
+            "#",
+            "+",
+            "v14",
+            "_",
+            "#",
+            "=",
+            "v2"
+          ],
+          [
+            "v15",
+            "_",
+            "#",
+            "+",
+            "v15",
+            "_",
+            "#",
+            "=",
+            "v1"
+          ],
+          [
+            "(",
+            "v2",
+            "-",
+            "#",
+            ")",
+            "(",
+            "v1",
+            "-",
+            "#",
+            ")"
+          ],
+          [
+            "v20",
+            "-",
+            "(",
+            "v2",
+            "-",
+            "#",
+            ")",
+            "(",
+            "v1",
+            "-",
+            "#",
+            ")"
+          ],
+          [
+            "v8",
+            "=",
+            "#",
+            "+",
+            "(",
+            "#",
+            "v16",
+            "-",
+            "v2",
+            "-",
+            "v1",
+            "-",
+            "#",
+            ")",
+            "+",
+            "v20",
+            "+",
+            "v20",
+            "-",
+            "(",
+            "v2",
+            "-",
+            "#",
+            ")",
+            "(",
+            "v1",
+            "-",
+            "#",
+            ")",
+            "=",
+            "#",
+            "v16",
+            "+",
+            "#",
+            "v20",
+            "-",
+            "v2",
+            "v1",
+            "-",
+            "#",
+            "."
+          ],
+          [
+            "v20"
+          ],
+          [
+            "v8",
+            "=",
+            "#",
+            "v1",
+            "[",
+            "\\binom",
+            "v2",
+            "+",
+            "v1",
+            "v1",
+            "-",
+            "\\binom",
+            "v2",
+            "+",
+            "v1",
+            "-",
+            "#",
+            "v1",
+            "-",
+            "#",
+            "]",
+            "-",
+            "v2",
+            "v1",
+            "=",
+            "#",
+            "v1",
+            "\\binom",
+            "v2",
+            "+",
+            "v1",
+            "-",
+            "#",
+            "v1",
+            "-",
+            "v2",
+            "v1",
+            "."
+          ],
+          [
+            "v7",
+            "=",
+            "#",
+            "v8",
+            "=",
+            "#",
+            "v1",
+            "\\binom",
+            "v2",
+            "+",
+            "v1",
+            "-",
+            "#",
+            "v1",
+            "-",
+            "#",
+            "v2",
+            "v1",
+            "=",
+            "(",
+            "#",
+            "(",
+            "v1",
+            "+",
+            "v2",
+            "-",
+            "#",
+            ")",
+            "!",
+            ")",
+            "/",
+            "(",
+            "(",
+            "v1",
+            "-",
+            "#",
+            ")",
+            "!",
+            "(",
+            "v2",
+            "-",
+            "#",
+            ")",
+            "!",
+            ")",
+            "-",
+            "#",
+            "v1",
+            "v2",
+            "."
+          ],
+          [
+            "v2",
+            "=",
+            "#"
+          ],
+          [
+            "#",
+            "v1"
+          ],
+          [
+            "#",
+            "*",
+            "#"
+          ],
+          [
+            "#"
+          ],
+          [
+            "#",
+            "*",
+            "#"
+          ],
+          [
+            "#"
+          ],
+          [
+            "v2",
+            "*",
+            "v2"
+          ],
+          [
+            "#",
+            "v2",
+            "(",
+            "\\binom",
+            "#",
+            "v2",
+            "v2",
+            "-",
+            "v2",
+            ")"
+          ]
+        ],
+        "n_math_tokens": 740,
+        "n_words": 565,
+        "prose": [
+          335066022196,
+          447767413410,
+          1279426066272,
+          1294142582183,
+          1618845640904,
+          1948225234840,
+          2719636162122,
+          3625034909308,
+          3910708411791,
+          3940745862195,
+          4720208783150,
+          5775924930397,
+          6222150680292,
+          6650414524089,
+          6733764955588,
+          6814704726407,
+          7064285356121,
+          7469774599661,
+          7816664348206,
+          8344089816738,
+          8806702713949,
+          10069761893025,
+          10682268769856,
+          11216260456291,
+          11234036883858,
+          11924133407133,
+          12089811162055,
+          12719567066509,
+          13703796814169,
+          14324164864378,
+          14941144523913,
+          15356408371095,
+          15573850342523,
+          16023043058852,
+          16165117085160,
+          17161177734148,
+          17648775311255,
+          19404020200315,
+          19760639155385,
+          20542787103010,
+          20913083479739,
+          21398391708259,
+          21904982467289,
+          22107938398962,
+          22747041053971,
+          23305118914464,
+          23580097303290,
+          24833684639127,
+          25256812647131,
+          26034515193467,
+          26653927087163,
+          27130998750916,
+          27969640931430,
+          28191604379088,
+          28837969856538,
+          29492416193405,
+          30426669734702,
+          30544741200299,
+          30546263790663,
+          30813691708216,
+          31736033755281,
+          32455066715567,
+          32662034774818,
+          32855837523754,
+          33181252906751,
+          33631070039617,
+          34034930987993,
+          34117315936838,
+          34285742914509,
+          34321614473643,
+          35013307679088,
+          35291898766080,
+          35498044926758,
+          36490405807791,
+          37070744416424,
+          37300184402907,
+          37521873945104,
+          37636294077099,
+          37717829917936,
+          38304906734742,
+          38573750377222,
+          38883320159016,
+          39003082814954,
+          39343399998690,
+          40173591576252,
+          42346566082309,
+          42586564698758,
+          42628916304355,
+          42929033034050,
+          43106549735810,
+          43119278817257,
+          43246433676458,
+          43913664654871,
+          43919687777784,
+          44219415556903,
+          45118670459219,
+          45233233473946,
+          45576430209081,
+          45647423058022,
+          45805050537298,
+          46093458050420,
+          46119729105599,
+          46213330435755,
+          46656749720515,
+          46719210723927,
+          47455581391224,
+          48659253624717,
+          49192559226796,
+          49276472558244,
+          49539341827674,
+          49550103005389,
+          49580316217011,
+          50550502168903,
+          51777391101144,
+          52368181715269,
+          52468491129529,
+          52801140224603,
+          52857854593302,
+          52894430621166,
+          53027664339773,
+          53143950827809,
+          53553890302631,
+          53913844448051,
+          54004707114799,
+          54715874197541,
+          54971904872015,
+          55718725209765,
+          56720816703775,
+          57255223420460,
+          57289787090808,
+          57921608193364,
+          58160551258868,
+          58341116330876,
+          58646877221781,
+          59033075283216,
+          59316194331565,
+          59423311934899,
+          59513379694052,
+          59731607786392,
+          59828634848516,
+          60362379608831,
+          60593024754801,
+          60766090375932,
+          61491445356293,
+          62102810796648,
+          62859305262085,
+          63118608006074,
+          63748494323563,
+          63808397637452,
+          63929798354168,
+          64534834018331,
+          64946472073542,
+          65109773877511,
+          65112601966136,
+          65189443942278,
+          65350847630753,
+          65434849237861,
+          65492415492988,
+          66469508187954,
+          67509703421184,
+          67908690775009,
+          68199533490795,
+          68270517466468,
+          68432034855180,
+          69033989622329,
+          69245907483082,
+          69675889599846,
+          69947215861860,
+          70191523912185,
+          70510590657108,
+          70991659423848,
+          71020838986489,
+          71788576469409,
+          72075183938952,
+          72333030021302,
+          73429586680787,
+          74115607750493,
+          74961156000016,
+          75150669682424,
+          75889840795870,
+          75998243283606,
+          76405088803461,
+          76919703833839,
+          77318775142398,
+          77583588270998,
+          77654898486752,
+          77761484604452,
+          78248724363407,
+          79982880606514,
+          81042750057388,
+          81150172214788,
+          81550612535542,
+          84825891109402,
+          85159668986119,
+          86490292735796,
+          87055196472355,
+          87784774167943,
+          87902006261542,
+          88059382587029,
+          88338796161814,
+          88359832422051,
+          88608463574288,
+          88645774396123,
+          89309789657743,
+          89346613765374,
+          89731452458486,
+          90745102002219,
+          90804039022825,
+          90905126498409,
+          91467864246446,
+          92007512102275,
+          93462620920672,
+          94494112041126,
+          94965459981338,
+          95229135833263,
+          95689830444610,
+          95986698717730,
+          96044346204034,
+          96838327108438,
+          97651245285109,
+          99018467291224,
+          99646971097152,
+          99943601766320,
+          100205504489472,
+          100351126757334,
+          100588896082868,
+          100665226809200,
+          100997656347212,
+          101326995689127,
+          101403949166027,
+          101920171553159,
+          102271826860825,
+          102398302461701,
+          102557710680397,
+          102586571077918,
+          102696840259286,
+          103142373653753,
+          103166203919609,
+          104857297313173,
+          104940618080917,
+          105068549654366,
+          105316069294997,
+          105345331994967,
+          105446317371909,
+          105608347980410,
+          106013945642940,
+          106413926036880,
+          106846542486659,
+          108430953925338,
+          108973516984215,
+          109359002665133,
+          110934748536312,
+          111727256181599,
+          111768753417086,
+          112593387564560,
+          112744618192280,
+          112996197865951,
+          115596485508462,
+          115674583663096,
+          116369990800965,
+          116425081197081,
+          116629977600836,
+          117404728039189,
+          117800362495152,
+          118068340242381,
+          118260836159264,
+          121066219500630,
+          121684528113291,
+          122042405822771,
+          122171168626825,
+          122314359479777,
+          122422965706936,
+          122868641177072,
+          123519923207813,
+          123690529624778,
+          124740976746471,
+          124858962371294,
+          125164044030125,
+          125181176636140,
+          125315759946360,
+          125806790454225,
+          126429591035255,
+          126963395194145,
+          127026826625397,
+          127039015270217,
+          127049308466309,
+          128542909057971,
+          129474439740957,
+          129632245803615,
+          130161964822145,
+          130266610012608,
+          130291379611417,
+          130541896192768,
+          130835563774859,
+          131642829434282,
+          132661920346017,
+          133101792812282,
+          133627966740253,
+          133996977822219,
+          134169991983915,
+          134833731869882,
+          135104221254396,
+          135118200103349,
+          135819771250136,
+          136606849147068,
+          136838110891224,
+          137485896590843,
+          137719336711535,
+          138465556176322,
+          138561234518826,
+          138700537340925,
+          139803844243577,
+          139841721438344,
+          140201880543395,
+          140525461292852,
+          140649112331248,
+          141579837573101,
+          142063963929485,
+          142252029847858,
+          142631786943616,
+          142904121677530,
+          143280080000926,
+          144773657055359,
+          145261059438760,
+          145519031497495,
+          146191694852375,
+          147043517884012,
+          148117820518100,
+          148930943362488,
+          148949558406342,
+          150999632746703,
+          151394239011863,
+          151708297920361,
+          152927417762932,
+          153008347461353,
+          153101915121620,
+          153938466503402,
+          155028691348819,
+          155161371428625,
+          155331452571622,
+          156227875204345,
+          157371845315929,
+          157460142722794,
+          158123916684924,
+          158337694739016,
+          159029860397036,
+          159118715622623,
+          160560715219841,
+          160636075153899,
+          160724504749372,
+          161363015063044,
+          162193998606898,
+          163049450169138,
+          163500746589742,
+          163884866250262,
+          164801593527588,
+          164839294535108,
+          165141900067286,
+          165822449069761,
+          166249136639543,
+          166811760130019,
+          167708152060119,
+          168484752121052,
+          168529738586284,
+          168595126875899,
+          168658663319954,
+          169016705507595,
+          169075286824881,
+          171659944727412,
+          172586527966855,
+          175061490522538,
+          175361565302573,
+          175815146418575,
+          176003001715738,
+          176013038678279,
+          176301527642930,
+          176388095906448,
+          176488174747249,
+          176510266373039,
+          176595728990268,
+          176847755298869,
+          176942929072108,
+          177162312044785,
+          177322844376099,
+          177472147853800,
+          178603282671342,
+          178899677320555,
+          179712253352304,
+          179746573865399,
+          179753999725951,
+          180699547246855,
+          180879297860550,
+          181417631308339,
+          181647029523737,
+          182405992163957,
+          182784542400128,
+          183006135167094,
+          183455538813564,
+          183494296098369,
+          183608899173186,
+          183666468565111,
+          183819640163493,
+          183995089194937,
+          184004429425338,
+          184448350301705,
+          184786588135262,
+          184824212063881,
+          185258306042677,
+          185279272562791,
+          185348022285764,
+          185472339355534,
+          185516338048545,
+          185649028130284,
+          185674962128565,
+          186454489964837,
+          187327564555882,
+          187503563479787,
+          187848482131642,
+          188027905293221,
+          188643902318984,
+          189028105694852,
+          189619586563033,
+          189664609406298,
+          191204184856497,
+          193677848058552,
+          194101323477393,
+          194497231499892,
+          195567547576693,
+          195625242462672,
+          195655268077425,
+          197265008350736,
+          197522205145656,
+          197732564269809,
+          198354919803259,
+          198444324173732,
+          199453267358055,
+          199849775752858,
+          200030801641483,
+          201081511190402,
+          201143229452993,
+          201555373875171,
+          201581331064161,
+          202335090939736,
+          202358942937696,
+          202359080853183,
+          203466542147074,
+          204594979521658,
+          204798815335157,
+          204883289359689,
+          205056857067114,
+          205204950265498,
+          206070202674027,
+          206801687534683,
+          207803762242723,
+          207912658833327,
+          208163562646237,
+          208728760422773,
+          210352312598653,
+          210847299121545,
+          211079676082533,
+          211510687064278,
+          211616903564621,
+          211631947556331,
+          211802855155134,
+          212542065204823,
+          213187252657907,
+          213534570529941,
+          213664657696797,
+          214694296784901,
+          214962332057937,
+          215384452622391,
+          216883424450153,
+          216957977642357,
+          217012975902164,
+          217539413213319,
+          217722609701936,
+          217865125016184,
+          217945082852416,
+          218177516753629,
+          218213759612910,
+          218307370888629,
+          218684780527891,
+          218912504223196,
+          219345420658992,
+          219379316568211,
+          219576607517050,
+          220309697191582,
+          220900237050939,
+          220937018472410,
+          221588677723890,
+          221775011925105,
+          222041605597860,
+          222243555828851,
+          222511699519407,
+          222998375199471,
+          224009988434790,
+          225010913234542,
+          226019490140548,
+          226043914456648,
+          226449553871715,
+          227619572341013,
+          227850380756220,
+          228468305966039,
+          228750811609104,
+          228832370396784,
+          229075927301909,
+          229701404101385,
+          229852454240424,
+          229868856388271,
+          231370117833809,
+          232006778565911,
+          232488238078615,
+          232737683203457,
+          232837292241679,
+          233130797626462,
+          233511879074538,
+          233567327993551,
+          235230023310985,
+          236957323547789,
+          237565342417729,
+          237867783162454,
+          238740749375349,
+          238877486443063,
+          238961466892363,
+          239375838802037,
+          240245962212010,
+          240362609594797,
+          240578730910827,
+          240878774155392,
+          240886275015155,
+          241160267028336,
+          241651449027677,
+          241899829991220,
+          242050084093452,
+          242517538312549,
+          242795641777747,
+          242991715775969,
+          243013625988486,
+          244049729512722,
+          244648881408483,
+          244696730888870,
+          245038120607016,
+          245114575962143,
+          245526655482418,
+          245644616423873,
+          245791216770544,
+          246633904125984,
+          246700963926328,
+          246792080824216,
+          246898069923733,
+          247148223879740,
+          247518533511984,
+          247933267497701,
+          248146902868279,
+          248744405303837,
+          249203136695340,
+          249857442366860,
+          249916178146610,
+          250544928004645,
+          251590409207266,
+          251744940453400,
+          252747216762519,
+          252879114591951,
+          253216212013761,
+          253222445555545,
+          253229755208600,
+          253860635041920,
+          253923357356799,
+          254397230487947,
+          254855903965250,
+          255059289379155,
+          255402565018829,
+          255571387351421,
+          255616515048689,
+          256703633933489,
+          258018111937766,
+          259363030807727,
+          259368917934973,
+          259642869049404,
+          259851452714410,
+          260625470705725,
+          260630437785832,
+          261048442293789,
+          261270950424546,
+          261472872921749,
+          261959255472957,
+          262040413504549,
+          262788468294172,
+          263240575148826,
+          263584209568632,
+          263972620312073,
+          263983258739843,
+          264824202325710,
+          265030765745577,
+          265066717760562,
+          265663224297026,
+          267417219869005,
+          269109443990930,
+          269744408306859,
+          269814382728743
+        ]
+      },
+      "scripts": [
+        {
+          "cases_checked": 70,
+          "counterexample": null,
+          "exhaustive": false,
+          "origin": "setter",
+          "ran": true,
+          "seconds": 0.147,
+          "stdout_tail": "{\"counterexample\": null, \"cases_checked\": 70, \"exhaustive\": false}\n"
+        }
+      ],
+      "search_scope": {
+        "collection_problems": 0,
+        "corpus": {
+          "by_source": {
+            "imo-shortlist": 33,
+            "putnam-archive": 12
+          },
+          "problems": 45
+        },
+        "earlier_candidates": 6
+      },
+      "sibling_suspects": [],
+      "statement_fp": {
+        "math": [
+          [
+            "v1",
+            ",",
+            "v2"
+          ],
+          [
+            "v2"
+          ],
+          [
+            "v1"
+          ]
+        ],
+        "math_loose": [
+          [
+            "v1",
+            ",",
+            "v2"
+          ],
+          [
+            "v2"
+          ],
+          [
+            "v1"
+          ]
+        ],
+        "n_math_tokens": 5,
+        "n_words": 37,
+        "prose": [
+          280165954039,
+          2719636162122,
+          16165117085160,
+          28018007929716,
+          31084827203212,
+          34117315936838,
+          35216163848085,
+          41813601123304,
+          43248382332164,
+          51436569470909,
+          57304838243561,
+          62859305262085,
+          66556688350530,
+          73429586680787,
+          77761484604452,
+          87055196472355,
+          90000933643913,
+          94965459981338,
+          97443319251937,
+          101159502780683,
+          107874920928436,
+          121554544575352,
+          126176987855193,
+          127781419747821,
+          134831135970939,
+          137719336711535,
+          142280628985821,
+          147043517884012,
+          147420306431191,
+          148534150428546,
+          150999632746703,
+          162586226027870,
+          167243985348954,
+          168783820050842,
+          170655813931939,
+          175581224962316,
+          176488174747249,
+          180699547246855,
+          184824212063881,
+          200030801641483,
+          201224682144689,
+          203466542147074,
+          219580532469262,
+          220335367306194,
+          225010913234542,
+          236830868896171,
+          239934574384859,
+          245791216770544,
+          251482558613873,
+          258108313468285,
+          259580718954539,
+          260498952610584,
+          263584209568632,
+          264736530027978,
+          267417219869005
+        ]
+      },
+      "statement_leaks": [],
+      "symbolic": {
+        "ran": false,
+        "skipped": "no symbolic claim"
+      }
+    },
+    "verify": {
+      "report": {
+        "adversarial": {
+          "boundary_and_degenerate": "n=1 or m=1 gives 2m or 2n, correct. m=n=1 gives 2, correct. The cross configuration (TB+LR, equivalently touching TR/BL rectangles) is counted exactly once, under (c).",
+          "converse_or_completeness": "Every family of types (a)-(d), minus the touching (d) pairs, is realised and decomposes back to itself, so the counting is a bijection with wall sets.",
+          "counterexample_search": "Hand checks: 1×m gives 2m, 2×3 gives 36 (6^2), 2×2 gives 16, and 3×3 gives 102 via an interval count on the 6-cycle of valid rows. All agree with the formula. A DP brute force over boards up to 7×7 is included in the script.",
+          "equality_cases": "Not applicable (counting problem). The square-board specialisation 2n(C(2n,n)-n) was checked algebraically against the general formula.",
+          "extrema_attained": "Not applicable."
+        },
+        "check_script": "from itertools import product\nfrom math import factorial\nimport json\ndef brute(n,m):\n    rows=[r for r in product((0,1),repeat=m) if sum(r[i]!=r[i+1] for i in range(m-1))<=1]\n    dp={}\n    for r in rows:\n        st=tuple((c,0) for c in r)\n        dp[st]=dp.get(st,0)+1\n    for _ in range(n-1):\n        nd={}\n        for st,v in dp.items():\n            for r in rows:\n                ok=True;ns=[]\n                for (c,k),x in zip(st,r):\n                    k2=k+(x!=c)\n                    if k2>1: ok=False;break\n                    ns.append((x,k2))\n                if ok:\n                    t=tuple(ns);nd[t]=nd.get(t,0)+v\n        dp=nd\n    return sum(dp.values())\ndef formula(n,m):\n    return 4*factorial(m+n-1)//(factorial(m-1)*factorial(n-1))-2*m*n\ncx=None;cnt=0\nfor n in range(1,8):\n    for m in range(1,8):\n        cnt+=1\n        b=brute(n,m);f=formula(n,m)\n        if b!=f and cx is None: cx='n=%d m=%d brute=%d formula=%d'%(n,m,b,f)\n        if n==m:\n            from math import comb\n            if f!=2*n*(comb(2*n,n)-n) and cx is None: cx='square form mismatch n=%d'%n\nprint(json.dumps({'counterexample':cx,'cases_checked':cnt,'exhaustive':False}))",
+        "confidence": 0.93,
+        "formalization_faithful": "not_applicable",
+        "issues": [
+          {
+            "description": "Step 2: when x'=x with horizontal steps in between, the contradiction comes from a backtracking horizontal sub-walk, not literally from reusing the vertical segment. The wording is imprecise but the logic holds.",
+            "severity": "minor"
+          },
+          {
+            "description": "The hockey-stick manipulations in Step 5 are written for P,Q >= 0. The degenerate cases n=1 or m=1 (empty sums) are not discussed, but the closed form gives S=0 there, which is correct.",
+            "severity": "minor"
+          }
+        ],
+        "line_checks": [
+          {
+            "comment": "The board is connected, so a colouring is determined by its wall set E and the colour of one cell. The complement has the same E and is a different colouring.",
+            "status": "ok",
+            "step": "Set-up: F = 2W"
+          },
+          {
+            "comment": "Parity argument around the four cells is correct. Boundary non-corner points lie on exactly one interior segment and corners on none.",
+            "status": "ok",
+            "step": "Step 1: even degree at interior points"
+          },
+          {
+            "comment": "Two opposite consecutive vertical steps put two vertical walls in the same row. The phrase 'same segment would be reused' is slightly loose: if x'=x the horizontal steps in between must backtrack, which the hypothesis excludes. The conclusion is still correct.",
+            "status": "ok",
+            "step": "Step 2: monotonicity, no cycles"
+          },
+          {
+            "comment": "Split paths are still non-backtracking walks in the original grid, so Step 2 applies to them. Degrees become 0 or 2 inside and at most 1 on the boundary, giving disjoint boundary-to-boundary staircases.",
+            "status": "ok",
+            "step": "Step 3: splitting and decomposition into staircases"
+          },
+          {
+            "comment": "Paths use disjoint rows and columns. Only LR can use zero rows and only TB zero columns. TB+LR would form a cross, which the splitting rule turns into TL+BR. Every corner-type pair other than {TL,BR} and {TR,BL} shares row 1, row n, column 1 or column m. Triples are impossible.",
+            "status": "ok",
+            "step": "Step 3: classification (a)-(d)"
+          },
+          {
+            "comment": "Each family is realised by colouring the cut-off regions. Within the bounding-box constraints, touching happens only at the shared box corner, when both paths are rectangle corners. In (c) the splitting rule returns the TL+BR pair; in (d) the touching union would decompose as TL+BR, so those families are rightly excluded.",
+            "status": "ok",
+            "step": "Step 4: converse and injectivity"
+          },
+          {
+            "comment": "Nonincreasing sequences give C(n+m,n). The interior part of the monotone frontier is contiguous, and only the all-0 and all-m diagrams give an empty frontier. The m-1+n-1 straight lines are double counted. Checked for n=1: gives m-1.",
+            "status": "ok",
+            "step": "Step 5(b): single paths 2C-n-m-2"
+          },
+          {
+            "comment": "There are C(r+c-2,r-1) TL paths. The marked-vertex convolution, both hockey-stick sums and the auxiliary identity were verified algebraically. The final S simplifies correctly, and S=0 when n=1 or m=1.",
+            "status": "ok",
+            "step": "Step 5(c): sum S and closed form"
+          },
+          {
+            "comment": "There are (n-1)(m-1) touching pairs. The simplification W = 2C+2S-nm-2 = 2m*C(n+m-1,m) - nm and F = 2W agree with the claimed formula and the square case.",
+            "status": "ok",
+            "step": "Step 5(d) and total"
+          }
+        ],
+        "summary": "The wall decomposition into monotone staircases, the classification into empty, single-path, {TL,BR} and {TR,BL} families, the exclusion of touching {TR,BL} pairs, and all binomial computations check out. Hand computations for 1×m, 2×2, 2×3 and 3×3 match the formula, and the DP script tests boards up to 7×7. Only minor wording imprecisions were found.",
+        "verdict": "verified"
+      },
+      "request": "rq-c1d5fbd7e2c9a3600f2b",
+      "script_result": {
+        "cases_checked": 49,
+        "counterexample": null,
+        "exhaustive": false,
+        "origin": "verifier",
+        "ran": true,
+        "seconds": 0.092,
+        "stdout_tail": "{\"counterexample\": null, \"cases_checked\": 49, \"exhaustive\": false}\n"
+      }
+    }
+  },
+  "band_target": "national-easy",
+  "batch_id": "b-6e957edd",
+  "created": "2026-11-10T18:01:51Z",
+  "decision": null,
+  "fixture": false,
+  "history": [
+    {
+      "at": "2026-11-10T18:09:00Z",
+      "outcome": "proposed",
+      "requests": [
+        "rq-783306348edbed36ce6e",
+        "rq-b27e355e4ebb46555f08"
+      ],
+      "stage": "develop"
+    },
+    {
+      "at": "2026-11-10T18:09:01Z",
+      "outcome": "clear",
+      "requests": [],
+      "stage": "static"
+    },
+    {
+      "at": "2026-11-10T18:10:52Z",
+      "outcome": "verified",
+      "requests": [
+        "rq-c1d5fbd7e2c9a3600f2b"
+      ],
+      "stage": "verify"
+    },
+    {
+      "at": "2026-11-10T18:13:46Z",
+      "outcome": "genuine_insight",
+      "requests": [
+        "rq-85cfea1bdd041e043ff9"
+      ],
+      "stage": "solve"
+    },
+    {
+      "at": "2026-11-10T18:14:03Z",
+      "outcome": "no_close_match",
+      "requests": [
+        "rq-b53d0b252386f7b650ee"
+      ],
+      "stage": "originality"
+    }
+  ],
+  "id": "c-0149ec5331",
+  "parent": "",
+  "route": "exploration",
+  "run_id": "run-20261110T174350760855Z-ed4e",
+  "seed": {
+    "avoid": {
+      "idea_families": [],
+      "proof_patterns": [],
+      "statement_forms": []
+    },
+    "card_ids": [],
+    "object": "colourings of a grid where each row and column sees a constraint"
+  },
+  "stage": "prior_art",
+  "status": "pending",
+  "subject": "combinatorics",
+  "transcript": "",
+  "updated": "2026-11-10T18:14:03Z"
+}

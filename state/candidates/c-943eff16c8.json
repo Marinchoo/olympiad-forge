@@ -1,0 +1,2052 @@
+{
+  "artifacts": {
+    "develop": {
+      "experiments": [
+        {
+          "code": "from sympy import Matrix, ilcm, primefactors\ndef M(n,m):\n    return Matrix(n,n,lambda i,j: m//ilcm(i+1,j+1))\nbad=[]\nfor n in range(1,31):\n    d=M(n,n+1).det()\n    if d!=2**len(primefactors(n+1)): bad.append((n,d))\nprint('m=n+1 mismatches:',bad)\nfor n in range(1,13):\n    print(n,[M(n,n+t).det() for t in range(0,5)])",
+          "purpose": "Verify the conjecture det M(n,n+1) = 2^{omega(n+1)} for n up to 30, and tabulate det M(n,m) for m = n..n+4.",
+          "ran_at": "2026-11-10T17:51:05Z",
+          "result": {
+            "ok": true,
+            "rejected": "",
+            "seconds": 0.797,
+            "stderr": "",
+            "stdout": "m=n+1 mismatches: []\n1 [1, 2, 3, 4, 5]\n2 [1, 2, 4, 6, 9]\n3 [1, 2, 4, 12, 17]\n4 [1, 2, 7, 10, 20]\n5 [1, 4, 7, 14, 24]\n6 [1, 2, 4, 8, 28]\n7 [1, 2, 4, 16, 28]\n8 [1, 2, 8, 14, 52]\n9 [1, 4, 7, 26, 37]\n10 [1, 2, 8, 12, 37]\n11 [1, 4, 8, 26, 89]\n12 [1, 2, 7, 24, 48]\n",
+            "timed_out": false
+          },
+          "round": 0
+        },
+        {
+          "code": "from sympy import Matrix, ilcm, factorint, primefactors\ndef M(n,m):\n    return Matrix(n,n,lambda i,j: m//ilcm(i+1,j+1))\nfor n in range(1,22):\n    d=M(n,n+2).det()\n    print(n,d,factorint(d),'w(n+1)=',len(primefactors(n+1)),'w(n+2)=',len(primefactors(n+2)))",
+          "purpose": "Look for structure in m = n+2 by factoring the determinants and comparing them with arithmetic data of n+1 and n+2.",
+          "ran_at": "2026-11-10T17:51:05Z",
+          "result": {
+            "ok": true,
+            "rejected": "",
+            "seconds": 0.236,
+            "stderr": "",
+            "stdout": "1 3 {3: 1} w(n+1)= 1 w(n+2)= 1\n2 4 {2: 2} w(n+1)= 1 w(n+2)= 1\n3 4 {2: 2} w(n+1)= 1 w(n+2)= 1\n4 7 {7: 1} w(n+1)= 1 w(n+2)= 2\n5 7 {7: 1} w(n+1)= 2 w(n+2)= 1\n6 4 {2: 2} w(n+1)= 1 w(n+2)= 1\n7 4 {2: 2} w(n+1)= 1 w(n+2)= 1\n8 8 {2: 3} w(n+1)= 1 w(n+2)= 2\n9 7 {7: 1} w(n+1)= 2 w(n+2)= 1\n10 8 {2: 3} w(n+1)= 1 w(n+2)= 2\n11 8 {2: 3} w(n+1)= 2 w(n+2)= 1\n12 7 {7: 1} w(n+1)= 1 w(n+2)= 2\n13 15 {3: 1, 5: 1} w(n+1)= 2 w(n+2)= 2\n14 8 {2: 3} w(n+1)= 2 w(n+2)= 1\n15 4 {2: 2} w(n+1)= 1 w(n+2)= 1\n16 8 {2: 3} w(n+1)= 1 w(n+2)= 2\n17 8 {2: 3} w(n+1)= 2 w(n+2)= 1\n18 8 {2: 3} w(n+1)= 1 w(n+2)= 2\n19 16 {2: 4} w(n+1)= 2 w(n+2)= 2\n20 15 {3: 1, 5: 1} w(n+1)= 2 w(n+2)= 2\n21 7 {7: 1} w(n+1)= 2 w(n+2)= 1\n",
+            "timed_out": false
+          },
+          "round": 0
+        },
+        {
+          "code": "from sympy import Matrix\nfor n in [5,11,29]:\n    A=Matrix(n,n+1,lambda i,k: 1 if (k+1)%(i+1)==0 else 0)\n    nz=[]\n    for c in range(n+1):\n        cols=[k for k in range(n+1) if k!=c]\n        d=A[:,cols].det()\n        if d!=0: nz.append((c+1,d))\n    print(n,nz)",
+          "purpose": "Check the Cauchy-Binet decomposition for m=n+1: list the squared maximal minors of A (n×(n+1)) obtained by deleting each column c, and confirm the nonzero ones occur exactly at c | n+1 with (n+1)/c squarefree.",
+          "ran_at": "2026-11-10T17:51:05Z",
+          "result": {
+            "ok": true,
+            "rejected": "",
+            "seconds": 0.457,
+            "stderr": "",
+            "stdout": "5 [(1, -1), (2, -1), (3, 1), (6, 1)]\n11 [(2, 1), (4, -1), (6, -1), (12, 1)]\n29 [(1, 1), (2, 1), (3, -1), (5, -1), (6, -1), (10, -1), (15, 1), (30, 1)]\n",
+            "timed_out": false
+          },
+          "round": 0
+        }
+      ],
+      "final_request": "rq-0afde82b4b6547d2c449",
+      "notes": [
+        "Chose the variant ⌊m/lcm(i,j)⌋ = (A·Aᵀ)_{ij} with A_{ik} = [i|k], k ≤ m, so that it is not the card's convolution count over (k, n−k).",
+        "Derived by hand that det M(n,n+1) = 1 + Σ x_c², where x = A₀⁻¹v. Here A₀ is the square part and v is the column for k = n+1. Möbius inversion gives x_c = −μ((n+1)/c) for c | n+1 with c ≤ n, so the predicted value is 2^{ω(n+1)}.",
+        "Planned experiments to verify this prediction, to explore m = n+2 for a possible harder variant, and to check which columns' deletions give nonzero minors.",
+        "If m = n+1 holds and m = n+2 is messy, the plan is to state only the m = n+1 problem.",
+        "Experiment 0 confirmed det[⌊(n+1)/lcm(i,j)⌋]_{i,j≤n} = 2^{ω(n+1)} for all n ≤ 30, with no mismatches. It also showed that m=n gives det 1 throughout.",
+        "Experiment 1 showed that m=n+2 gives values such as 3, 4, 7, 8, 15, 16. These are not powers of 2 in general, and they do not depend only on ω(n+1) and ω(n+2): for example, n=4 and n=12 give 7 while n=8 and n=16 give 8, with the same ω-pattern. So the m=n+2 variant was dropped.",
+        "Experiment 2 confirmed the Cauchy–Binet picture. The nonzero maximal minors of the n×(n+1) divisibility matrix occur exactly at deleted columns c | n+1 with (n+1)/c squarefree, and each equals ±1. This matches x_c = −μ((n+1)/c).",
+        "The proposal states only the m=n+1 problem. The proof writes M = A₀(I + xxᵀ)A₀ᵀ, where A₀ is the unitriangular divisibility matrix, and computes x = A₀⁻¹v by Möbius inversion."
+      ],
+      "plan": {
+        "experiments": [
+          {
+            "code": "from sympy import Matrix, ilcm, primefactors\ndef M(n,m):\n    return Matrix(n,n,lambda i,j: m//ilcm(i+1,j+1))\nbad=[]\nfor n in range(1,31):\n    d=M(n,n+1).det()\n    if d!=2**len(primefactors(n+1)): bad.append((n,d))\nprint('m=n+1 mismatches:',bad)\nfor n in range(1,13):\n    print(n,[M(n,n+t).det() for t in range(0,5)])",
+            "purpose": "Verify the conjecture det M(n,n+1) = 2^{omega(n+1)} for n up to 30, and tabulate det M(n,m) for m = n..n+4."
+          },
+          {
+            "code": "from sympy import Matrix, ilcm, factorint, primefactors\ndef M(n,m):\n    return Matrix(n,n,lambda i,j: m//ilcm(i+1,j+1))\nfor n in range(1,22):\n    d=M(n,n+2).det()\n    print(n,d,factorint(d),'w(n+1)=',len(primefactors(n+1)),'w(n+2)=',len(primefactors(n+2)))",
+            "purpose": "Look for structure in m = n+2 by factoring the determinants and comparing them with arithmetic data of n+1 and n+2."
+          },
+          {
+            "code": "from sympy import Matrix\nfor n in [5,11,29]:\n    A=Matrix(n,n+1,lambda i,k: 1 if (k+1)%(i+1)==0 else 0)\n    nz=[]\n    for c in range(n+1):\n        cols=[k for k in range(n+1) if k!=c]\n        d=A[:,cols].det()\n        if d!=0: nz.append((c+1,d))\n    print(n,nz)",
+            "purpose": "Check the Cauchy-Binet decomposition for m=n+1: list the squared maximal minors of A (n×(n+1)) obtained by deleting each column c, and confirm the nonzero ones occur exactly at c | n+1 with (n+1)/c squarefree."
+          }
+        ],
+        "notes": [
+          "Chose the variant ⌊m/lcm(i,j)⌋ = (A·Aᵀ)_{ij} with A_{ik} = [i|k], k ≤ m, so that it is not the card's convolution count over (k, n−k).",
+          "Derived by hand that det M(n,n+1) = 1 + Σ x_c², where x = A₀⁻¹v. Here A₀ is the square part and v is the column for k = n+1. Möbius inversion gives x_c = −μ((n+1)/c) for c | n+1 with c ≤ n, so the predicted value is 2^{ω(n+1)}.",
+          "Planned experiments to verify this prediction, to explore m = n+2 for a possible harder variant, and to check which columns' deletions give nonzero minors.",
+          "If m = n+1 holds and m = n+2 is messy, the plan is to state only the m = n+1 problem."
+        ],
+        "question": "For positive integers n and m ≥ n, let M(n,m) be the n×n matrix whose (i,j) entry is the number of integers k with 1 ≤ k ≤ m divisible by both i and j, i.e. ⌊m/lcm(i,j)⌋. When m = n we have M = A·Aᵀ with A_{ik} = [i|k] unitriangular, so det = 1. What is det M(n, n+1)? More generally, is there a clean formula for det M(n,m) when m is slightly larger than n? Heuristic: write M = A·Aᵀ, where A is now n×(n+1). Cauchy–Binet, or the matrix determinant lemma applied to M = A₀A₀ᵀ + vvᵀ, together with Möbius inversion over multiples, predicts det M(n,n+1) = 1 + Σ_{c | n+1, c ≤ n} μ((n+1)/c)² = 2^{ω(n+1)}.",
+        "tempting_claim": "det of [⌊(n+1)/lcm(i,j)⌋]_{i,j=1..n} equals 2^{ω(n+1)}, where ω is the number of distinct prime factors. A possible further hope is that det M(n,m) stays small and is arithmetic for m = n+2, n+3.",
+        "why_worth_answering": "The entries ⌊(n+1)/lcm(i,j)⌋ look irregular. The only visible handle is to factor M through the intermediate index k, which is the card's move pushed one column past the square case. After that, the one extra column is resolved by Möbius inversion, and the answer 2^{ω(n+1)} is surprising and clean. This is a single real idea with careful execution, which fits national-easy. It also avoids the card's convolution (k, n−k) setting, so translating the source would not solve it."
+      },
+      "plan_request": "rq-ffe0fc3ffc66250e0023",
+      "proposal": {
+        "abandon_reason": "",
+        "alternative_solution": "Use the same factorization $M=AA^T$ and apply Cauchy–Binet: $\\det M=\\sum_{c=1}^{N}(\\det A^{(c)})^2$, where $A^{(c)}$ is $A$ with column $c$ deleted.\n\nFor $c=N$ we get $A^{(N)}=A_0$, with determinant $1$. For $c\\le n$, the matrix $A^{(c)}$ is obtained from $A_0$ by replacing column $c$ with $v$ and then moving that column to the last position. Moving a column only changes the sign of the determinant. By Cramer's rule the determinant before the move is $x_c\\det A_0=x_c$, where $x=A_0^{-1}v$. So $(\\det A^{(c)})^2=x_c^2$.\n\nThe Möbius computation above gives $x_c=-\\mu(N/c)$ for $c\\mid N$ and $0$ otherwise. Hence $\\det M=1+\\sum_{c\\mid N,\\,c<N}\\mu(N/c)^2=2^{\\omega(N)}$.",
+        "answer": "$\\det M = 2^{\\omega(n+1)}$, where $\\omega(N)$ denotes the number of distinct prime divisors of $N$.",
+        "changed": "The count is now of common multiples, $k\\le n+1$, rather than the card's convolution split $(k,n-k)$. The matrix is a Gram matrix $AA^T$ with exactly one extra column beyond the square unitriangular case. The whole content is computing that column's contribution, which Möbius inversion does and which gives the arithmetic answer $2^{\\omega(n+1)}$.",
+        "decision": "propose",
+        "decisive_observation": "The entries count common multiples, so $M=AA^T$ with $A$ the $n\\times(n+1)$ divisibility matrix. The square part of $A$ is unitriangular, so the determinant is $1+|x|^2$ for the single extra column, and Möbius inversion computes $x$.",
+        "experiments": [],
+        "extremal_example": "n=5: det[⌊6/lcm(i,j)⌋] = 4 = 2^{ω(6)}; n=29 gives 8 = 2^{ω(30)}.",
+        "failed_conjectures": [
+          {
+            "claim": "det[⌊(n+2)/lcm(i,j)⌋]_{i,j≤n} has a similarly clean power-of-2 form determined by the prime factorization data of n+1, n+2 (e.g. by ω).",
+            "counterexample": "n=4 gives det 7 (and n=13 gives 15), not a power of 2",
+            "evidence_verified": true,
+            "experiment_index": 1,
+            "refuted_by": "experiment"
+          }
+        ],
+        "formal": {
+          "check_script": "import json\nfrom math import gcd\ndef lcm(a,b): return a*b//gcd(a,b)\ndef omega(N):\n    c=0;p=2\n    while p*p<=N:\n        if N%p==0:\n            c+=1\n            while N%p==0: N//=p\n        p+=1\n    if N>1: c+=1\n    return c\ndef det(M):\n    M=[r[:] for r in M]; n=len(M); sign=1; prev=1\n    for k in range(n-1):\n        if M[k][k]==0:\n            sw=None\n            for r in range(k+1,n):\n                if M[r][k]!=0: sw=r;break\n            if sw is None: return 0\n            M[k],M[sw]=M[sw],M[k]; sign=-sign\n        for i in range(k+1,n):\n            for j in range(k+1,n):\n                M[i][j]=(M[i][j]*M[k][k]-M[i][k]*M[k][j])//prev\n        prev=M[k][k]\n    return sign*M[n-1][n-1]\nce=None;cnt=0\nfor n in range(1,61):\n    M=[[(n+1)//lcm(i,j) for j in range(1,n+1)] for i in range(1,n+1)]\n    d=det(M); cnt+=1\n    if d!=2**omega(n+1):\n        ce='n=%d det=%d'%(n,d);break\nprint(json.dumps({\"counterexample\":ce,\"cases_checked\":cnt,\"exhaustive\":False}))",
+          "claim_type": "none",
+          "domain": "none",
+          "lhs": "",
+          "relation": "none",
+          "rhs": "",
+          "variables": ""
+        },
+        "idea_family": "divisibility Gram matrix with one extra column",
+        "ingredients": [
+          {
+            "enabling_line": "(AA^T)_{ij} = #{k ≤ N : i|k, j|k} = ⌊N/lcm(i,j)⌋, so M = AA^T.",
+            "name": "Factorization through an intermediate index",
+            "role": "Writes $\\lfloor N/\\operatorname{lcm}(i,j)\\rfloor$ as $\\sum_k [i\\mid k][j\\mid k]$, i.e. $M=AA^T$ with $A$ a rectangular divisibility matrix.",
+            "source_card": "k-5e69df1853"
+          },
+          {
+            "enabling_line": "M = A_0(I+xx^T)A_0^T, so det M = 1 + Σ x_k^2.",
+            "name": "Rank-one update of a unitriangular Gram matrix (or Cauchy–Binet with Cramer)",
+            "role": "Reduces det M to 1 + |A_0^{-1}v|^2 using det A_0 = 1.",
+            "source_card": "k-5e69df1853"
+          },
+          {
+            "enabling_line": "Σ_{i|k|N} μ(N/k) = [N/i = 1] = 0 for i < N, and the omitted k=N term contributes 1.",
+            "name": "Möbius inversion over the divisors of N",
+            "role": "Solves the triangular system A_0 x = v explicitly, giving x_k = −μ(N/k).",
+            "source_card": ""
+          }
+        ],
+        "inherited": "From the card: factor a counting matrix through an intermediate index $k$ into rectangular divisibility matrices, then evaluate the determinant via Cauchy–Binet or maximal minors of a single divisibility matrix.",
+        "interaction": "The factorization makes $A_0$ the unitriangular divisibility matrix. That is exactly what turns the equation $A_0x=v$ into a divisor-sum system $\\sum_{i\\mid k}x_k=[i\\mid N]$, where Möbius inversion applies. Without the factorization there is no linear system to invert, and the floor entries offer no structure.",
+        "notes": [
+          "Experiment 0 confirmed det[⌊(n+1)/lcm(i,j)⌋]_{i,j≤n} = 2^{ω(n+1)} for all n ≤ 30, with no mismatches. It also showed that m=n gives det 1 throughout.",
+          "Experiment 1 showed that m=n+2 gives values such as 3, 4, 7, 8, 15, 16. These are not powers of 2 in general, and they do not depend only on ω(n+1) and ω(n+2): for example, n=4 and n=12 give 7 while n=8 and n=16 give 8, with the same ω-pattern. So the m=n+2 variant was dropped.",
+          "Experiment 2 confirmed the Cauchy–Binet picture. The nonzero maximal minors of the n×(n+1) divisibility matrix occur exactly at deleted columns c | n+1 with (n+1)/c squarefree, and each equals ±1. This matches x_c = −μ((n+1)/c).",
+          "The proposal states only the m=n+1 problem. The proof writes M = A₀(I + xxᵀ)A₀ᵀ, where A₀ is the unitriangular divisibility matrix, and computes x = A₀⁻¹v by Möbius inversion."
+        ],
+        "proof_pattern": "factor as AA^T, rank-one update, Möbius inversion",
+        "self_assessed_band": "national-easy",
+        "solution": "Put $N=n+1$.\n\n**Factorization.** Let $A$ be the $n\\times N$ matrix with $A_{ik}=1$ if $i\\mid k$ and $A_{ik}=0$ otherwise ($1\\le i\\le n$, $1\\le k\\le N$). Then\n$$(AA^T)_{ij}=\\#\\{k\\le N:\\ i\\mid k,\\ j\\mid k\\}=\\#\\{k\\le N:\\ \\operatorname{lcm}(i,j)\\mid k\\}=\\left\\lfloor\\frac{N}{\\operatorname{lcm}(i,j)}\\right\\rfloor,$$\nso $M=AA^T$.\n\nWrite $A=[A_0\\mid v]$. Here $A_0$ is the square $n\\times n$ matrix formed by the columns $k=1,\\dots,n$, and $v$ is the last column, $v_i=[\\,i\\mid N\\,]$. If $i\\mid k$ then $i\\le k$, so $A_0$ is upper triangular. Its diagonal entries are all $1$, hence $\\det A_0=1$ and $A_0$ is invertible. Let $x=A_0^{-1}v$. Then\n$$M=A_0A_0^T+vv^T=A_0\\,(I+xx^T)\\,A_0^T,\\qquad\\text{so}\\qquad \\det M=\\det(I+xx^T).$$\nThe vector $x$ is an eigenvector of $I+xx^T$ with eigenvalue $1+x^Tx$. Every vector orthogonal to $x$ is an eigenvector with eigenvalue $1$. Hence $\\det(I+xx^T)=1+\\sum_k x_k^2$.\n\n**Computing $x$.** The equation $A_0x=v$ reads\n$$\\sum_{\\substack{k\\le n\\\\ i\\mid k}}x_k=[\\,i\\mid N\\,]\\qquad(1\\le i\\le n).\\tag{$*$}$$\nWe claim the (unique) solution is $x_k=-\\mu(N/k)$ if $k\\mid N$ and $x_k=0$ otherwise, for $1\\le k\\le n$, where $\\mu$ is the Möbius function. Fix $i\\le n$.\n- If $i\\nmid N$: a term $x_k\\neq 0$ with $i\\mid k$ would need $k\\mid N$, which forces $i\\mid N$. So the left side is $0$, matching the right side.\n- If $i\\mid N$: the full sum over all $k$ with $i\\mid k\\mid N$ is $\\sum_{i\\mid k\\mid N}\\mu(N/k)=\\sum_{d\\mid N/i}\\mu(d)=[\\,N/i=1\\,]=0$, because $i\\le n<N$. Our sum omits only $k=N$, whose term is $\\mu(1)=1$. Hence the left side of $(*)$ is $-(0-1)=1$, matching the right side.\n\nSince $A_0$ is invertible, this $x$ is the unique solution.\n\n**Conclusion.**\n$$\\det M=1+\\sum_{\\substack{k\\mid N\\\\k<N}}\\mu(N/k)^2=1+\\#\\{d\\mid N:\\ d>1,\\ d\\text{ squarefree}\\}=1+(2^{\\omega(N)}-1)=2^{\\omega(n+1)}.$$\nThe squarefree divisors of $N$ are exactly the products of subsets of its $\\omega(N)$ distinct primes, so there are $2^{\\omega(N)}$ of them, and we excluded $d=1$. The case $n=1$ is included: $M=[2]$ and $2^{\\omega(2)}=2$.",
+        "statement": "Let $n$ be a positive integer. Determine the determinant of the $n\\times n$ matrix $M$ whose entry in row $i$ and column $j$ ($1\\le i,j\\le n$) is\n$$M_{ij}=\\left\\lfloor \\frac{n+1}{\\operatorname{lcm}(i,j)}\\right\\rfloor .$$",
+        "statement_form": "evaluate an arithmetic determinant"
+      },
+      "round": 1
+    },
+    "originality": {
+      "neighbors_with_text": [
+        "p-b744bdcb0971",
+        "p-0a50a89a7093",
+        "p-0c53a204092b",
+        "p-7bb0469e2fda",
+        "p-8a252a32aaaa"
+      ],
+      "report": {
+        "comparisons": [
+          {
+            "independent_step": "Only noticing that floor(N/lcm(i,j)) counts common multiples, so M=AA^T. This is a standard Smith-determinant-style observation and follows the exact pattern of B6's factorization. The rest (unitriangularity, Cauchy–Binet or the rank-one update, Möbius inversion for the extra column, counting squarefree divisors) is a routine recalculation.",
+            "neighbor_id": "p-0a50a89a7093",
+            "relation": "disguised_copy",
+            "translatable": true,
+            "what_differs": "B6 has entries s(i,j), the number of representations ai+bj=n. It factors as A·B, where A is the n×(n+1) divisibility matrix on columns 0..n and B is its column-reversal. The new problem has entries floor((n+1)/lcm(i,j)), the number of common multiples up to N. It factors as A·A^T, with A the n×(n+1) divisibility matrix on columns 1..N. In both, the square part is unitriangular. In both, the single extra column is written in terms of the others by Möbius inversion, and Cauchy–Binet over the n+1 maximal minors gives the answer. The new problem's version is a symmetric sum of squares, 1+|x|^2, rather than the cross sum ΣC_kC_{n-k}. The extra column is v_N here instead of v_0 (all ones), so x_k=-μ(N/k) for k|N."
+          },
+          {
+            "independent_step": "Entire argument.",
+            "neighbor_id": "p-b744bdcb0971",
+            "relation": "unrelated",
+            "translatable": false,
+            "what_differs": "Polynomial roots via shift operators and base-3 digit sums; no determinant or divisibility matrix."
+          },
+          {
+            "independent_step": "Entire argument.",
+            "neighbor_id": "p-0c53a204092b",
+            "relation": "unrelated",
+            "translatable": false,
+            "what_differs": "Polynomial interpolation and root counting; no connection."
+          },
+          {
+            "independent_step": "Entire argument.",
+            "neighbor_id": "p-7bb0469e2fda",
+            "relation": "unrelated",
+            "translatable": false,
+            "what_differs": "Density of a lattice generated by icosahedron vertices."
+          },
+          {
+            "independent_step": "Entire argument.",
+            "neighbor_id": "p-8a252a32aaaa",
+            "relation": "unrelated",
+            "translatable": false,
+            "what_differs": "Differential inequality and an extremal ODE problem."
+          }
+        ],
+        "confidence": 0.72,
+        "recalled_relatives": [
+          {
+            "confidence": 0.85,
+            "name": "Smith's determinant (H. J. S. Smith, 1875–76): det[gcd(i,j)] = ∏φ(k), proved by factoring the gcd matrix through the divisibility matrix",
+            "relation": "Same factorization-through-divisibility-matrix technique for arithmetic matrices",
+            "translatable": false
+          },
+          {
+            "confidence": 0.4,
+            "name": "Folklore exercise: the n×n matrix [floor(n/lcm(i,j))] equals AA^T with A unitriangular, hence has determinant 1",
+            "relation": "The n-column special case; the new problem adds one extra column",
+            "translatable": true
+          }
+        ],
+        "same_discovery": false,
+        "sibling_of_output": "",
+        "summary": "The decisive mechanism of the new problem is the second official solution of Putnam 2023 B6, which is in the searched corpus. B6 writes the arithmetic matrix as a product of n×(n+1) divisibility matrices with a unitriangular square part. It then applies Cauchy–Binet to the n+1 maximal minors and computes the extra column's coefficients by Möbius inversion. A solver who knows that solution only needs to see the (standard) fact that floor(N/lcm) counts common multiples, giving M=AA^T. After that the proof translates directly, with an easier calculation: 1+Σμ(N/k)^2 = 2^{ω(N)}. The other neighbours are unrelated. The collection is empty, so there is no sibling.",
+        "verdict": "disguised_copy"
+      },
+      "request": "rq-7d7b1cc7f79dc69a667a"
+    },
+    "solve": {
+      "report": {
+        "answer": "$\\det M = 2^{\\omega(n+1)}$, where $\\omega(N)$ is the number of distinct prime divisors of $N$. Equivalently, it is the number of squarefree divisors of $n+1$.",
+        "band_estimate": "national-hard",
+        "confidence": 0.85,
+        "effort_note": "The counting interpretation of the floor gave $M=AA^T$ immediately. The only computation is the Cramer/Möbius step for the minors, which I checked numerically for $n=1,2,3$.",
+        "key_step": "Recognise $\\lfloor N/\\operatorname{lcm}(i,j)\\rfloor=\\#\\{k\\le N: i\\mid k,\\ j\\mid k\\}$, so $M=AA^T$. Then each maximal minor of $A$ that omits column $m<N$ equals $\\pm\\mu(N/m)$.",
+        "recognized_source": "Resembles classical Smith-determinant / Putnam-style lcm-floor determinant problems; exact source not identified.",
+        "route": "known_trick",
+        "route_description": "Write $M=AA^T$ with $A$ the divisibility incidence matrix on $\\{1,\\dots,n\\}\\times\\{1,\\dots,n+1\\}$, apply Cauchy–Binet, and evaluate the maximal minors by Cramer's rule and Möbius inversion.",
+        "solution": "Put $N=n+1$.\n\n**Factorisation.** For any $i,j$, the number $\\lfloor N/\\operatorname{lcm}(i,j)\\rfloor$ counts the $k\\in\\{1,\\dots,N\\}$ divisible by both $i$ and $j$. So $M=AA^T$, where $A$ is the $n\\times N$ matrix with $A_{ik}=[\\,i\\mid k\\,]$.\n\n**Cauchy–Binet.** We get $\\det M=\\sum_S \\det(A_S)^2$, where $S$ runs over the $n$-element subsets of columns. Each such $S$ omits exactly one column $m\\in\\{1,\\dots,N\\}$.\n\n- Omitting $m=N$ leaves $U=(\\,[i\\mid k]\\,)_{i,k\\le n}$. It is upper unitriangular, since $i\\mid k$ forces $i\\le k$ and $U_{ii}=1$. Hence $\\det U=1$.\n- Omitting $m\\le n$ gives, up to a column permutation (sign irrelevant after squaring), the matrix $U$ with column $m$ replaced by $v=([\\,i\\mid N\\,])_{i\\le n}$. Write $v=Uc$. By Cramer's rule this determinant equals $c_m$.\n\n**Solving $Uc=v$.** The system reads $\\sum_{i\\mid k,\\,k\\le n} c_k=[\\,i\\mid N\\,]$ for all $i\\le n$. Möbius inversion over multiples gives\n$$c_k=\\sum_{k\\mid l,\\ l\\le n}\\mu(l/k)\\,[\\,l\\mid N\\,].$$\n- If $k\\nmid N$, the sum is empty, so $c_k=0$.\n- If $k\\mid N$ with $k<N$, the sum runs over $l$ with $k\\mid l\\mid N$ and $l\\ne N$. Hence $c_k=\\sum_{d\\mid N/k}\\mu(d)-\\mu(N/k)=0-\\mu(N/k)=-\\mu(N/k)$, using $N/k>1$.\n\n**Summing.** Therefore\n$$\\det M=1+\\sum_{m\\mid N,\\ m<N}\\mu(N/m)^2=\\sum_{d\\mid N}\\mu(d)^2=2^{\\omega(N)}.$$\n\n**Checks.**\n- $n=1$: $M=[2]$, so $\\det M=2=2^{\\omega(2)}$.\n- $n=2$: $M=\\begin{pmatrix}3&1\\\\1&1\\end{pmatrix}$, so $\\det M=2=2^{\\omega(3)}$.\n- $n=3$: a direct computation gives $\\det M=2=2^{\\omega(4)}$.",
+        "solved": true,
+        "suspected_error_in_statement": ""
+      },
+      "request": "rq-12c96656576f3d73b6b5"
+    },
+    "static": {
+      "assessment": {
+        "counterexamples": [],
+        "difficulty_caps": [],
+        "notes": []
+      },
+      "earlier_duplicates": [],
+      "neighbors": [
+        {
+          "fixture": false,
+          "kind": "corpus",
+          "name": "Putnam 2023 A5",
+          "neighbor_id": "p-b744bdcb0971",
+          "proof_score": 0.0618,
+          "score": 0.3133,
+          "statement": {
+            "enough_math": true,
+            "math_loose": 0.3614,
+            "math_strict": 0.3133,
+            "prose": 0.0571,
+            "score": 0.3133
+          },
+          "text_available": true,
+          "urls": [
+            "https://kskedlaya.org/putnam-archive/2023.tex"
+          ]
+        },
+        {
+          "fixture": false,
+          "kind": "corpus",
+          "name": "Putnam 2023 B6",
+          "neighbor_id": "p-0a50a89a7093",
+          "proof_score": 0.1972,
+          "score": 0.2927,
+          "statement": {
+            "enough_math": true,
+            "math_loose": 0.2649,
+            "math_strict": 0.2517,
+            "prose": 0.2927,
+            "score": 0.2927
+          },
+          "text_available": true,
+          "urls": [
+            "https://kskedlaya.org/putnam-archive/2023.tex"
+          ]
+        },
+        {
+          "fixture": false,
+          "kind": "corpus",
+          "name": "Putnam 2023 A2",
+          "neighbor_id": "p-0c53a204092b",
+          "proof_score": 0.0727,
+          "score": 0.2748,
+          "statement": {
+            "enough_math": true,
+            "math_loose": 0.2748,
+            "math_strict": 0.2748,
+            "prose": 0.093,
+            "score": 0.2748
+          },
+          "text_available": true,
+          "urls": [
+            "https://kskedlaya.org/putnam-archive/2023.tex"
+          ]
+        },
+        {
+          "fixture": false,
+          "kind": "corpus",
+          "name": "Putnam 2023 A4",
+          "neighbor_id": "p-7bb0469e2fda",
+          "proof_score": 0.0455,
+          "score": 0.2524,
+          "statement": {
+            "enough_math": true,
+            "math_loose": 0.2524,
+            "math_strict": 0.2524,
+            "prose": 0.0571,
+            "score": 0.2524
+          },
+          "text_available": true,
+          "urls": [
+            "https://kskedlaya.org/putnam-archive/2023.tex"
+          ]
+        },
+        {
+          "fixture": false,
+          "kind": "corpus",
+          "name": "Putnam 2023 A3",
+          "neighbor_id": "p-8a252a32aaaa",
+          "proof_score": 0.1255,
+          "score": 0.25,
+          "statement": {
+            "enough_math": true,
+            "math_loose": 0.2692,
+            "math_strict": 0.25,
+            "prose": 0.0541,
+            "score": 0.25
+          },
+          "text_available": true,
+          "urls": [
+            "https://kskedlaya.org/putnam-archive/2023.tex"
+          ]
+        }
+      ],
+      "proof_fp": {
+        "math": [
+          [
+            "v1",
+            "=",
+            "v2",
+            "+",
+            "1"
+          ],
+          [
+            "v3"
+          ],
+          [
+            "v2",
+            "*",
+            "v1"
+          ],
+          [
+            "v3",
+            "_",
+            "v4",
+            "v5",
+            "=",
+            "1"
+          ],
+          [
+            "v4",
+            "|",
+            "v5"
+          ],
+          [
+            "v3",
+            "_",
+            "v4",
+            "v5",
+            "=",
+            "0"
+          ],
+          [
+            "1",
+            "\\le",
+            "v4",
+            "\\le",
+            "v2"
+          ],
+          [
+            "1",
+            "\\le",
+            "v5",
+            "\\le",
+            "v1"
+          ],
+          [
+            "(",
+            "v3",
+            "v3",
+            "^",
+            "v6",
+            ")",
+            "_",
+            "v4",
+            "v7",
+            "=",
+            "\\#",
+            "\\{",
+            "v5",
+            "\\le",
+            "v1",
+            ":",
+            "v4",
+            "|",
+            "v5",
+            ",",
+            "v7",
+            "|",
+            "v5",
+            "\\}",
+            "=",
+            "\\#",
+            "\\{",
+            "v5",
+            "\\le",
+            "v1",
+            ":",
+            "v8",
+            "v9",
+            "v10",
+            "(",
+            "v4",
+            ",",
+            "v7",
+            ")",
+            "|",
+            "v5",
+            "\\}",
+            "=",
+            "\\lfloor",
+            "v1",
+            "/",
+            "(",
+            "v8",
+            "v9",
+            "v10",
+            "(",
+            "v4",
+            ",",
+            "v7",
+            ")",
+            ")",
+            "\\rfloor",
+            ","
+          ],
+          [
+            "v11",
+            "=",
+            "v3",
+            "v3",
+            "^",
+            "v6"
+          ],
+          [
+            "v3",
+            "=",
+            "[",
+            "v3",
+            "_",
+            "0",
+            "|",
+            "v12",
+            "]"
+          ],
+          [
+            "v3",
+            "_",
+            "0"
+          ],
+          [
+            "v2",
+            "*",
+            "v2"
+          ],
+          [
+            "v5",
+            "=",
+            "1",
+            ",",
+            "\\ldots",
+            ",",
+            "v2"
+          ],
+          [
+            "v12"
+          ],
+          [
+            "v12",
+            "_",
+            "v4",
+            "=",
+            "[",
+            "v4",
+            "|",
+            "v1",
+            "]"
+          ],
+          [
+            "v4",
+            "|",
+            "v5"
+          ],
+          [
+            "v4",
+            "\\le",
+            "v5"
+          ],
+          [
+            "v3",
+            "_",
+            "0"
+          ],
+          [
+            "1"
+          ],
+          [
+            "\\det",
+            "v3",
+            "_",
+            "0",
+            "=",
+            "1"
+          ],
+          [
+            "v3",
+            "_",
+            "0"
+          ],
+          [
+            "v13",
+            "=",
+            "v3",
+            "_",
+            "0",
+            "^",
+            "-",
+            "1",
+            "v12"
+          ],
+          [
+            "v11",
+            "=",
+            "v3",
+            "_",
+            "0",
+            "v3",
+            "_",
+            "0",
+            "^",
+            "v6",
+            "+",
+            "v12",
+            "v12",
+            "^",
+            "v6",
+            "=",
+            "v3",
+            "_",
+            "0",
+            "(",
+            "v14",
+            "+",
+            "v13",
+            "v13",
+            "^",
+            "v6",
+            ")",
+            "v3",
+            "_",
+            "0",
+            "^",
+            "v6",
+            ",",
+            "v15",
+            "v16",
+            "\\det",
+            "v11",
+            "=",
+            "\\det",
+            "(",
+            "v14",
+            "+",
+            "v13",
+            "v13",
+            "^",
+            "v6",
+            ")",
+            "."
+          ],
+          [
+            "v13"
+          ],
+          [
+            "v14",
+            "+",
+            "v13",
+            "v13",
+            "^",
+            "v6"
+          ],
+          [
+            "1",
+            "+",
+            "v13",
+            "^",
+            "v6",
+            "v13"
+          ],
+          [
+            "v13"
+          ],
+          [
+            "1"
+          ],
+          [
+            "\\det",
+            "(",
+            "v14",
+            "+",
+            "v13",
+            "v13",
+            "^",
+            "v6",
+            ")",
+            "=",
+            "1",
+            "+",
+            "\\sum",
+            "_",
+            "v5",
+            "v13",
+            "_",
+            "v5",
+            "^",
+            "2"
+          ],
+          [
+            "v13"
+          ],
+          [
+            "v3",
+            "_",
+            "0",
+            "v13",
+            "=",
+            "v12"
+          ],
+          [
+            "\\sum",
+            "_",
+            "\\substack",
+            "v5",
+            "\\le",
+            "v2",
+            "v4",
+            "|",
+            "v5",
+            "v13",
+            "_",
+            "v5",
+            "=",
+            "[",
+            "v4",
+            "|",
+            "v1",
+            "]",
+            "(",
+            "1",
+            "\\le",
+            "v4",
+            "\\le",
+            "v2",
+            ")",
+            ".",
+            "\\tag",
+            "$",
+            "*",
+            "$"
+          ],
+          [
+            "v13",
+            "_",
+            "v5",
+            "=",
+            "-",
+            "v17",
+            "(",
+            "v1",
+            "/",
+            "v5",
+            ")"
+          ],
+          [
+            "v5",
+            "|",
+            "v1"
+          ],
+          [
+            "v13",
+            "_",
+            "v5",
+            "=",
+            "0"
+          ],
+          [
+            "1",
+            "\\le",
+            "v5",
+            "\\le",
+            "v2"
+          ],
+          [
+            "v17"
+          ],
+          [
+            "v4",
+            "\\le",
+            "v2"
+          ],
+          [
+            "v4",
+            "\\nmid",
+            "v1"
+          ],
+          [
+            "v13",
+            "_",
+            "v5",
+            "\\ne",
+            "0"
+          ],
+          [
+            "v4",
+            "|",
+            "v5"
+          ],
+          [
+            "v5",
+            "|",
+            "v1"
+          ],
+          [
+            "v4",
+            "|",
+            "v1"
+          ],
+          [
+            "0"
+          ],
+          [
+            "v4",
+            "|",
+            "v1"
+          ],
+          [
+            "v5"
+          ],
+          [
+            "v4",
+            "|",
+            "v5",
+            "|",
+            "v1"
+          ],
+          [
+            "\\sum",
+            "_",
+            "v4",
+            "|",
+            "v5",
+            "|",
+            "v1",
+            "v17",
+            "(",
+            "v1",
+            "/",
+            "v5",
+            ")",
+            "=",
+            "\\sum",
+            "_",
+            "v18",
+            "|",
+            "v1",
+            "/",
+            "v4",
+            "v17",
+            "v18",
+            "=",
+            "[",
+            "v1",
+            "/",
+            "v4",
+            "=",
+            "1",
+            "]",
+            "=",
+            "0"
+          ],
+          [
+            "v4",
+            "\\le",
+            "v2",
+            "<",
+            "v1"
+          ],
+          [
+            "v5",
+            "=",
+            "v1"
+          ],
+          [
+            "v17",
+            "1",
+            "=",
+            "1"
+          ],
+          [
+            "*"
+          ],
+          [
+            "-",
+            "(",
+            "0",
+            "-",
+            "1",
+            ")",
+            "=",
+            "1"
+          ],
+          [
+            "v3",
+            "_",
+            "0"
+          ],
+          [
+            "v13"
+          ],
+          [
+            "\\det",
+            "v11",
+            "=",
+            "1",
+            "+",
+            "\\sum",
+            "_",
+            "\\substack",
+            "v5",
+            "|",
+            "v1",
+            "v5",
+            "<",
+            "v1",
+            "v17",
+            "(",
+            "v1",
+            "/",
+            "v5",
+            ")",
+            "^",
+            "2",
+            "=",
+            "1",
+            "+",
+            "\\#",
+            "\\{",
+            "v18",
+            "|",
+            "v1",
+            ":",
+            "v18",
+            ">",
+            "1",
+            ",",
+            "v18",
+            "v15",
+            "v19",
+            "v20",
+            "v21",
+            "v22",
+            "v23",
+            "v24",
+            "v22",
+            "v23",
+            "v23",
+            "\\}",
+            "=",
+            "1",
+            "+",
+            "(",
+            "2",
+            "^",
+            "v25",
+            "v1",
+            "-",
+            "1",
+            ")",
+            "=",
+            "2",
+            "^",
+            "v25",
+            "(",
+            "v2",
+            "+",
+            "1",
+            ")",
+            "."
+          ],
+          [
+            "v1"
+          ],
+          [
+            "v25",
+            "v1"
+          ],
+          [
+            "2",
+            "^",
+            "v25",
+            "v1"
+          ],
+          [
+            "v18",
+            "=",
+            "1"
+          ],
+          [
+            "v2",
+            "=",
+            "1"
+          ],
+          [
+            "v11",
+            "=",
+            "[",
+            "2",
+            "]"
+          ],
+          [
+            "2",
+            "^",
+            "v25",
+            "2",
+            "=",
+            "2"
+          ]
+        ],
+        "math_loose": [
+          [
+            "v1",
+            "=",
+            "v2",
+            "+",
+            "#"
+          ],
+          [
+            "v3"
+          ],
+          [
+            "v2",
+            "*",
+            "v1"
+          ],
+          [
+            "v3",
+            "_",
+            "v4",
+            "v5",
+            "=",
+            "#"
+          ],
+          [
+            "v4",
+            "|",
+            "v5"
+          ],
+          [
+            "v3",
+            "_",
+            "v4",
+            "v5",
+            "=",
+            "#"
+          ],
+          [
+            "#",
+            "\\le",
+            "v4",
+            "\\le",
+            "v2"
+          ],
+          [
+            "#",
+            "\\le",
+            "v5",
+            "\\le",
+            "v1"
+          ],
+          [
+            "(",
+            "v3",
+            "v3",
+            "^",
+            "v6",
+            ")",
+            "_",
+            "v4",
+            "v7",
+            "=",
+            "\\#",
+            "\\{",
+            "v5",
+            "\\le",
+            "v1",
+            ":",
+            "v4",
+            "|",
+            "v5",
+            ",",
+            "v7",
+            "|",
+            "v5",
+            "\\}",
+            "=",
+            "\\#",
+            "\\{",
+            "v5",
+            "\\le",
+            "v1",
+            ":",
+            "v8",
+            "v9",
+            "v10",
+            "(",
+            "v4",
+            ",",
+            "v7",
+            ")",
+            "|",
+            "v5",
+            "\\}",
+            "=",
+            "\\lfloor",
+            "v1",
+            "/",
+            "(",
+            "v8",
+            "v9",
+            "v10",
+            "(",
+            "v4",
+            ",",
+            "v7",
+            ")",
+            ")",
+            "\\rfloor",
+            ","
+          ],
+          [
+            "v11",
+            "=",
+            "v3",
+            "v3",
+            "^",
+            "v6"
+          ],
+          [
+            "v3",
+            "=",
+            "[",
+            "v3",
+            "_",
+            "#",
+            "|",
+            "v12",
+            "]"
+          ],
+          [
+            "v3",
+            "_",
+            "#"
+          ],
+          [
+            "v2",
+            "*",
+            "v2"
+          ],
+          [
+            "v5",
+            "=",
+            "#",
+            ",",
+            "\\ldots",
+            ",",
+            "v2"
+          ],
+          [
+            "v12"
+          ],
+          [
+            "v12",
+            "_",
+            "v4",
+            "=",
+            "[",
+            "v4",
+            "|",
+            "v1",
+            "]"
+          ],
+          [
+            "v4",
+            "|",
+            "v5"
+          ],
+          [
+            "v4",
+            "\\le",
+            "v5"
+          ],
+          [
+            "v3",
+            "_",
+            "#"
+          ],
+          [
+            "#"
+          ],
+          [
+            "\\det",
+            "v3",
+            "_",
+            "#",
+            "=",
+            "#"
+          ],
+          [
+            "v3",
+            "_",
+            "#"
+          ],
+          [
+            "v13",
+            "=",
+            "v3",
+            "_",
+            "#",
+            "^",
+            "-",
+            "#",
+            "v12"
+          ],
+          [
+            "v11",
+            "=",
+            "v3",
+            "_",
+            "#",
+            "v3",
+            "_",
+            "#",
+            "^",
+            "v6",
+            "+",
+            "v12",
+            "v12",
+            "^",
+            "v6",
+            "=",
+            "v3",
+            "_",
+            "#",
+            "(",
+            "v14",
+            "+",
+            "v13",
+            "v13",
+            "^",
+            "v6",
+            ")",
+            "v3",
+            "_",
+            "#",
+            "^",
+            "v6",
+            ",",
+            "v15",
+            "v16",
+            "\\det",
+            "v11",
+            "=",
+            "\\det",
+            "(",
+            "v14",
+            "+",
+            "v13",
+            "v13",
+            "^",
+            "v6",
+            ")",
+            "."
+          ],
+          [
+            "v13"
+          ],
+          [
+            "v14",
+            "+",
+            "v13",
+            "v13",
+            "^",
+            "v6"
+          ],
+          [
+            "#",
+            "+",
+            "v13",
+            "^",
+            "v6",
+            "v13"
+          ],
+          [
+            "v13"
+          ],
+          [
+            "#"
+          ],
+          [
+            "\\det",
+            "(",
+            "v14",
+            "+",
+            "v13",
+            "v13",
+            "^",
+            "v6",
+            ")",
+            "=",
+            "#",
+            "+",
+            "\\sum",
+            "_",
+            "v5",
+            "v13",
+            "_",
+            "v5",
+            "^",
+            "#"
+          ],
+          [
+            "v13"
+          ],
+          [
+            "v3",
+            "_",
+            "#",
+            "v13",
+            "=",
+            "v12"
+          ],
+          [
+            "\\sum",
+            "_",
+            "\\substack",
+            "v5",
+            "\\le",
+            "v2",
+            "v4",
+            "|",
+            "v5",
+            "v13",
+            "_",
+            "v5",
+            "=",
+            "[",
+            "v4",
+            "|",
+            "v1",
+            "]",
+            "(",
+            "#",
+            "\\le",
+            "v4",
+            "\\le",
+            "v2",
+            ")",
+            ".",
+            "\\tag",
+            "$",
+            "*",
+            "$"
+          ],
+          [
+            "v13",
+            "_",
+            "v5",
+            "=",
+            "-",
+            "v17",
+            "(",
+            "v1",
+            "/",
+            "v5",
+            ")"
+          ],
+          [
+            "v5",
+            "|",
+            "v1"
+          ],
+          [
+            "v13",
+            "_",
+            "v5",
+            "=",
+            "#"
+          ],
+          [
+            "#",
+            "\\le",
+            "v5",
+            "\\le",
+            "v2"
+          ],
+          [
+            "v17"
+          ],
+          [
+            "v4",
+            "\\le",
+            "v2"
+          ],
+          [
+            "v4",
+            "\\nmid",
+            "v1"
+          ],
+          [
+            "v13",
+            "_",
+            "v5",
+            "\\ne",
+            "#"
+          ],
+          [
+            "v4",
+            "|",
+            "v5"
+          ],
+          [
+            "v5",
+            "|",
+            "v1"
+          ],
+          [
+            "v4",
+            "|",
+            "v1"
+          ],
+          [
+            "#"
+          ],
+          [
+            "v4",
+            "|",
+            "v1"
+          ],
+          [
+            "v5"
+          ],
+          [
+            "v4",
+            "|",
+            "v5",
+            "|",
+            "v1"
+          ],
+          [
+            "\\sum",
+            "_",
+            "v4",
+            "|",
+            "v5",
+            "|",
+            "v1",
+            "v17",
+            "(",
+            "v1",
+            "/",
+            "v5",
+            ")",
+            "=",
+            "\\sum",
+            "_",
+            "v18",
+            "|",
+            "v1",
+            "/",
+            "v4",
+            "v17",
+            "v18",
+            "=",
+            "[",
+            "v1",
+            "/",
+            "v4",
+            "=",
+            "#",
+            "]",
+            "=",
+            "#"
+          ],
+          [
+            "v4",
+            "\\le",
+            "v2",
+            "<",
+            "v1"
+          ],
+          [
+            "v5",
+            "=",
+            "v1"
+          ],
+          [
+            "v17",
+            "#",
+            "=",
+            "#"
+          ],
+          [
+            "*"
+          ],
+          [
+            "-",
+            "(",
+            "#",
+            "-",
+            "#",
+            ")",
+            "=",
+            "#"
+          ],
+          [
+            "v3",
+            "_",
+            "#"
+          ],
+          [
+            "v13"
+          ],
+          [
+            "\\det",
+            "v11",
+            "=",
+            "#",
+            "+",
+            "\\sum",
+            "_",
+            "\\substack",
+            "v5",
+            "|",
+            "v1",
+            "v5",
+            "<",
+            "v1",
+            "v17",
+            "(",
+            "v1",
+            "/",
+            "v5",
+            ")",
+            "^",
+            "#",
+            "=",
+            "#",
+            "+",
+            "\\#",
+            "\\{",
+            "v18",
+            "|",
+            "v1",
+            ":",
+            "v18",
+            ">",
+            "#",
+            ",",
+            "v18",
+            "v15",
+            "v19",
+            "v20",
+            "v21",
+            "v22",
+            "v23",
+            "v24",
+            "v22",
+            "v23",
+            "v23",
+            "\\}",
+            "=",
+            "#",
+            "+",
+            "(",
+            "#",
+            "^",
+            "v25",
+            "v1",
+            "-",
+            "#",
+            ")",
+            "=",
+            "#",
+            "^",
+            "v25",
+            "(",
+            "v2",
+            "+",
+            "#",
+            ")",
+            "."
+          ],
+          [
+            "v1"
+          ],
+          [
+            "v25",
+            "v1"
+          ],
+          [
+            "#",
+            "^",
+            "v25",
+            "v1"
+          ],
+          [
+            "v18",
+            "=",
+            "#"
+          ],
+          [
+            "v2",
+            "=",
+            "#"
+          ],
+          [
+            "v11",
+            "=",
+            "[",
+            "#",
+            "]"
+          ],
+          [
+            "#",
+            "^",
+            "v25",
+            "#",
+            "=",
+            "#"
+          ]
+        ],
+        "n_math_tokens": 483,
+        "n_words": 133,
+        "prose": [
+          1107483940112,
+          1279426066272,
+          1913894587326,
+          6526906986574,
+          6625071749260,
+          7509371063067,
+          9181537424978,
+          9537779618772,
+          9748682389778,
+          10556860187941,
+          12132607510875,
+          13873786334842,
+          15646181294555,
+          18015018337728,
+          20511167358517,
+          20786951385247,
+          22248253865603,
+          26584537288904,
+          29583951294328,
+          32068421163099,
+          33264082721950,
+          33784072965708,
+          37300184402907,
+          40514128265647,
+          48539961248383,
+          50468966908008,
+          51734856180146,
+          52794285701951,
+          58341116330876,
+          60058529077248,
+          61083193636207,
+          63412047109532,
+          65189443942278,
+          65853264704217,
+          66766184873296,
+          67595411296120,
+          69535756481302,
+          70209096875411,
+          73835850200701,
+          75869683627198,
+          77654898486752,
+          81341287934188,
+          83554124819016,
+          83790570006369,
+          85207398676964,
+          85207768573153,
+          88338796161814,
+          90905126498409,
+          92030902916069,
+          95986698717730,
+          109409840262904,
+          111324560964092,
+          111545969456651,
+          111757465986359,
+          112873726710055,
+          114357435327001,
+          117141614407985,
+          118219681932512,
+          120233981888621,
+          120680655000930,
+          121554544575352,
+          121580179375573,
+          125224408371399,
+          127052569224123,
+          130835563774859,
+          133863137230857,
+          135104221254396,
+          136769263105070,
+          138091899377142,
+          138521494162049,
+          139221178797109,
+          139874187078840,
+          140222014651968,
+          143140229817710,
+          144169143026238,
+          145261059438760,
+          147109070973775,
+          148949558406342,
+          149520991339593,
+          149902627404519,
+          150999632746703,
+          151394239011863,
+          156227875204345,
+          158337694739016,
+          159188459166940,
+          160560715219841,
+          161363015063044,
+          163871114485150,
+          171514974045813,
+          176671313842223,
+          176942929072108,
+          179212108678187,
+          180132858100719,
+          182293281688305,
+          183995089194937,
+          185649028130284,
+          185674962128565,
+          187396561376748,
+          189876232427210,
+          191786834271387,
+          198143612128757,
+          199849775752858,
+          210070483718174,
+          211802855155134,
+          214026026872244,
+          217172380054645,
+          217924243037175,
+          218727888778171,
+          220538937372189,
+          221072599197644,
+          221461509367840,
+          221681935517337,
+          224009988434790,
+          226984560482258,
+          228610350354668,
+          230882788528459,
+          230942639869210,
+          231321917076958,
+          233943813118522,
+          236957323547789,
+          238215099318539,
+          239442085252963,
+          244773468710573,
+          245201471057469,
+          246556301372227,
+          248232125698163,
+          248434468995604,
+          248825362312261,
+          255643007805403,
+          256600231665485,
+          257304569667552,
+          270423402299871,
+          273086202839716,
+          273849260609896,
+          277084946028426,
+          277428770744983,
+          279285548666421,
+          280076283837447,
+          281207816641172
+        ]
+      },
+      "scripts": [
+        {
+          "cases_checked": 60,
+          "counterexample": null,
+          "exhaustive": false,
+          "origin": "setter",
+          "ran": true,
+          "seconds": 0.138,
+          "stdout_tail": "{\"counterexample\": null, \"cases_checked\": 60, \"exhaustive\": false}\n"
+        }
+      ],
+      "search_scope": {
+        "collection_problems": 0,
+        "corpus": {
+          "by_source": {
+            "imo-shortlist": 33,
+            "putnam-archive": 12
+          },
+          "problems": 45
+        },
+        "earlier_candidates": 2
+      },
+      "sibling_suspects": [],
+      "statement_fp": {
+        "math": [
+          [
+            "v1"
+          ],
+          [
+            "v1",
+            "*",
+            "v1"
+          ],
+          [
+            "v2"
+          ],
+          [
+            "v3"
+          ],
+          [
+            "v4"
+          ],
+          [
+            "1",
+            "\\le",
+            "v3",
+            ",",
+            "v4",
+            "\\le",
+            "v1"
+          ],
+          [
+            "v2",
+            "_",
+            "v3",
+            "v4",
+            "=",
+            "\\lfloor",
+            "(",
+            "v1",
+            "+",
+            "1",
+            ")",
+            "/",
+            "(",
+            "v5",
+            "v6",
+            "v7",
+            "(",
+            "v3",
+            ",",
+            "v4",
+            ")",
+            ")",
+            "\\rfloor",
+            "."
+          ]
+        ],
+        "math_loose": [
+          [
+            "v1"
+          ],
+          [
+            "v1",
+            "*",
+            "v1"
+          ],
+          [
+            "v2"
+          ],
+          [
+            "v3"
+          ],
+          [
+            "v4"
+          ],
+          [
+            "#",
+            "\\le",
+            "v3",
+            ",",
+            "v4",
+            "\\le",
+            "v1"
+          ],
+          [
+            "v2",
+            "_",
+            "v3",
+            "v4",
+            "=",
+            "\\lfloor",
+            "(",
+            "v1",
+            "+",
+            "#",
+            ")",
+            "/",
+            "(",
+            "v5",
+            "v6",
+            "v7",
+            "(",
+            "v3",
+            ",",
+            "v4",
+            ")",
+            ")",
+            "\\rfloor",
+            "."
+          ]
+        ],
+        "n_math_tokens": 38,
+        "n_words": 14,
+        "prose": [
+          12740176363565,
+          72917846678704,
+          85207768573153,
+          90000933643913,
+          94965459981338,
+          139874187078840,
+          145261059438760,
+          150999632746703,
+          158337694739016,
+          161827333900473,
+          167243985348954,
+          219580532469262,
+          224692144655705,
+          227497092292965,
+          236830868896171,
+          248434468995604,
+          263584209568632,
+          265030765745577,
+          265602508664758
+        ]
+      },
+      "statement_leaks": [],
+      "symbolic": {
+        "ran": false,
+        "skipped": "no symbolic claim"
+      }
+    },
+    "verify": {
+      "report": {
+        "adversarial": {
+          "boundary_and_degenerate": "For n=1 the matrix A_0 is 1×1 and the formula holds. When N is prime, x has a single nonzero entry (x_1 = 1), giving det 2. When N is a prime power, det is also 2.",
+          "converse_or_completeness": "The answer is a single closed form valid for every n; the derivation holds for all n ≥ 1.",
+          "counterexample_search": "Checked by hand: n=1 gives M=[2], det 2. n=2 gives M=[[3,1],[1,1]], det 2 = 2^{ω(3)}. A script checks exact determinants (Fraction Gaussian elimination) for n up to 80.",
+          "equality_cases": "Not applicable: this is an exact evaluation, not an inequality.",
+          "extrema_attained": "Not applicable."
+        },
+        "check_script": "from fractions import Fraction\nfrom math import gcd\nimport json\n\ndef omega(m):\n    c=0;p=2\n    while p*p<=m:\n        if m%p==0:\n            c+=1\n            while m%p==0: m//=p\n        p+=1\n    if m>1: c+=1\n    return c\n\ndef det(M):\n    n=len(M);A=[[Fraction(x) for x in r] for r in M];d=Fraction(1)\n    for c in range(n):\n        p=None\n        for r in range(c,n):\n            if A[r][c]!=0: p=r;break\n        if p is None: return Fraction(0)\n        if p!=c: A[c],A[p]=A[p],A[c];d=-d\n        d*=A[c][c]\n        for r in range(c+1,n):\n            f=A[r][c]/A[c][c]\n            if f:\n                for k in range(c,n): A[r][k]-=f*A[c][k]\n    return d\n\nce=None;cnt=0\nfor n in range(1,81):\n    N=n+1\n    M=[[N//(i*j//gcd(i,j)) for j in range(1,n+1)] for i in range(1,n+1)]\n    D=det(M);cnt+=1\n    if D!=2**omega(N):\n        ce='n=%d det=%s expected %d'%(n,D,2**omega(N));break\nprint(json.dumps({\"counterexample\":ce,\"cases_checked\":cnt,\"exhaustive\":False}))",
+        "confidence": 0.97,
+        "formalization_faithful": "not_applicable",
+        "issues": [],
+        "line_checks": [
+          {
+            "comment": "Common multiples of i and j are exactly the multiples of lcm(i,j), and there are floor(N/lcm(i,j)) of them up to N.",
+            "status": "ok",
+            "step": "Factorization M = A A^T with A_{ik}=[i|k], k ≤ N"
+          },
+          {
+            "comment": "i|k implies i ≤ k, and the diagonal entries are [i|i]=1.",
+            "status": "ok",
+            "step": "A_0 is upper unitriangular, so det A_0 = 1"
+          },
+          {
+            "comment": "Since v = A_0 x, we get v v^T = A_0 x x^T A_0^T. The eigenvalue argument (equivalently the matrix determinant lemma) is standard.",
+            "status": "ok",
+            "step": "M = A_0 A_0^T + v v^T = A_0 (I + x x^T) A_0^T, so det M = det(I + x x^T) = 1 + |x|^2"
+          },
+          {
+            "comment": "Case i∤N: every k with x_k ≠ 0 and i|k divides N, which would force i|N, so the sum is 0. Case i|N: the full Möbius sum over i|k|N equals 0 because N/i > 1; dropping the k=N term (equal to 1) and negating gives 1. Uniqueness follows from invertibility of A_0.",
+            "status": "ok",
+            "step": "Solution of A_0 x = v: x_k = -μ(N/k) if k|N, else 0"
+          },
+          {
+            "comment": "μ(N/k)^2 = 1 exactly when N/k is squarefree. The map k ↦ N/k is a bijection from proper divisors k of N onto divisors d > 1 of N.",
+            "status": "ok",
+            "step": "Counting: 1 + #{squarefree d|N, d>1} = 2^{ω(N)}"
+          },
+          {
+            "comment": "Deleting column c ≤ n gives A_0 with column c replaced by v, up to a column permutation (sign only). By Cramer's rule its determinant is x_c, so each squared minor is x_c^2. The result agrees with the first solution.",
+            "status": "ok",
+            "step": "Second solution via Cauchy–Binet and Cramer's rule"
+          }
+        ],
+        "summary": "Every step of both proofs checks. Writing M = A_0(I + x x^T)A_0^T reduces the determinant to 1 + |x|^2. The Möbius solution of A_0 x = v is correct, and counting squarefree divisors of N greater than 1 gives 2^{ω(n+1)}. The Cauchy–Binet route reaches the same result. Small cases (n=1, 2) agree by hand, and the script checks n up to 80.",
+        "verdict": "verified"
+      },
+      "request": "rq-bfe843ce137d102fa305",
+      "script_result": {
+        "cases_checked": 80,
+        "counterexample": null,
+        "exhaustive": false,
+        "origin": "verifier",
+        "ran": true,
+        "seconds": 3.209,
+        "stdout_tail": "{\"counterexample\": null, \"cases_checked\": 80, \"exhaustive\": false}\n"
+      }
+    }
+  },
+  "band_target": "national-easy",
+  "batch_id": "b-6e957edd",
+  "closed": "2026-11-10T17:53:07Z",
+  "created": "2026-11-10T17:50:27Z",
+  "decision": {
+    "band_published": null,
+    "elegance_recorded_not_used": [],
+    "fills_requested_slot": false,
+    "gates": {
+      "correctness": {
+        "notes": [
+          "proof verified line by line by a separate verifier; searches found no counterexample (a search is not a proof)"
+        ],
+        "reasons": [],
+        "status": "pass"
+      },
+      "difficulty": {
+        "assessed_band": null,
+        "evidence": [],
+        "meets_target": false,
+        "notes": [],
+        "reasons": [
+          "difficulty has not been calibrated"
+        ],
+        "status": "quarantine"
+      },
+      "editorial": {
+        "notes": [],
+        "reasons": [
+          "ingredient and hypothesis ablation has not been run"
+        ],
+        "status": "quarantine"
+      },
+      "originality": {
+        "notes": [
+          "possible relative recalled by the reviewer (unverified): Smith's determinant (H. J. S. Smith, 1875–76): det[gcd(i,j)] = ∏φ(k), proved by factoring the gcd matrix through the divisibility matrix - Same factorization-through-divisibility-matrix technique for arithmetic matrices",
+          "possible relative recalled by the reviewer (unverified): Folklore exercise: the n×n matrix [floor(n/lcm(i,j))] equals AA^T with A unitriangular, hence has determinant 1 - The n-column special case; the new problem adds one extra column"
+        ],
+        "reasons": [
+          "a solver who knows p-0a50a89a7093 could translate its proof: B6 has entries s(i,j), the number of representations ai+bj=n. It factors as A·B, where A is the n×(n+1) divisibility matrix on columns 0..n and B is its column-",
+          "originality reviewer: disguised copy. The decisive mechanism of the new problem is the second official solution of Putnam 2023 B6, which is in the searched corpus. B6 writes the arithmetic matrix as a product of n×(n+1) divisibility matri",
+          "independent solver recognised the problem: Resembles classical Smith-determinant / Putnam-style lcm-floor determinant problems; exact source not identified.",
+          "online prior-art search has not been run"
+        ],
+        "status": "reject"
+      }
+    },
+    "outcome": "rejected",
+    "reasons": [
+      "originality: a solver who knows p-0a50a89a7093 could translate its proof: B6 has entries s(i,j), the number of representations ai+bj=n. It factors as A·B, where A is the n×(n+1) divisibility matrix on columns 0..n and B is its column-",
+      "originality: originality reviewer: disguised copy. The decisive mechanism of the new problem is the second official solution of Putnam 2023 B6, which is in the searched corpus. B6 writes the arithmetic matrix as a product of n×(n+1) divisibility matri",
+      "originality: independent solver recognised the problem: Resembles classical Smith-determinant / Putnam-style lcm-floor determinant problems; exact source not identified.",
+      "originality: online prior-art search has not been run"
+    ]
+  },
+  "fixture": false,
+  "history": [
+    {
+      "at": "2026-11-10T17:51:56Z",
+      "outcome": "proposed",
+      "requests": [
+        "rq-ffe0fc3ffc66250e0023",
+        "rq-0afde82b4b6547d2c449"
+      ],
+      "stage": "develop"
+    },
+    {
+      "at": "2026-11-10T17:51:57Z",
+      "outcome": "clear",
+      "requests": [],
+      "stage": "static"
+    },
+    {
+      "at": "2026-11-10T17:52:20Z",
+      "outcome": "verified",
+      "requests": [
+        "rq-bfe843ce137d102fa305"
+      ],
+      "stage": "verify"
+    },
+    {
+      "at": "2026-11-10T17:52:44Z",
+      "outcome": "known_trick",
+      "requests": [
+        "rq-12c96656576f3d73b6b5"
+      ],
+      "stage": "solve"
+    },
+    {
+      "at": "2026-11-10T17:53:07Z",
+      "outcome": "disguised_copy",
+      "requests": [
+        "rq-7d7b1cc7f79dc69a667a"
+      ],
+      "stage": "originality"
+    },
+    {
+      "at": "2026-11-10T17:53:07Z",
+      "outcome": "rejected",
+      "requests": [],
+      "stage": "decide"
+    }
+  ],
+  "id": "c-943eff16c8",
+  "parent": "",
+  "route": "single_idea",
+  "run_id": "run-20261110T174350760855Z-ed4e",
+  "seed": {
+    "avoid": {
+      "idea_families": [],
+      "proof_patterns": [],
+      "statement_forms": []
+    },
+    "card_ids": [
+      "k-5e69df1853"
+    ]
+  },
+  "stage": "done",
+  "status": "rejected",
+  "subject": "algebra",
+  "transcript": "",
+  "updated": "2026-11-10T17:53:07Z"
+}

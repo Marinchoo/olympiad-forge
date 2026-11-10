@@ -1,0 +1,46 @@
+{
+  "at": "2026-11-10T17:43:26Z",
+  "candidate_id": "s-9cc9227663c4",
+  "cost_usd": 0.025296,
+  "effort": "medium",
+  "evidence": {},
+  "input_sha256": "e9d5d18be8d0b28df03112121a10190841a66a05a818a1566a58f96daa943676",
+  "model": "claude-opus-5-5",
+  "model_served": "claude-opus-5-5",
+  "output": {
+    "cards": [
+      {
+        "enabling_feature": "A functional condition p(1/x)=x^2 on a polynomial p of known degree with known leading coefficient (monic), imposed at many points; the unknown middle coefficients are free but the extreme coefficients of the reversed polynomial are pinned.",
+        "example_or_obstruction": "n=2: q=(x^2+ax+b)(x^2-1)(x^2-4). The constant term is 4b=-1, so b=-1/4 and the extra roots are ±1/2. For odd n=1: (x^2+b)(x^2-1) has constant term -b=-1, so b=1 and there are no extra real roots.",
+        "failure_condition": "If p were not monic (unknown leading coefficient), the constant term of q would be unknown and b could not be determined. If the target were x^m for m of different parity, or the known roots were not symmetric, the x^{2n+1} coefficient comparison would not give a=0 so neatly. If n were odd, b=1/(n!)^2>0 and there would be no further real solutions.",
+        "idea_family": "reverse polynomial so known leading coefficient becomes known constant term",
+        "move": "Clear denominators by forming the reversed polynomial q(x)=x^{2n+2}-x^{2n}p(1/x). The roots of q are exactly the nonzero solutions of p(1/x)=x^2. q has degree 2n+2 with leading coefficient 1, and its x^{2n+1} coefficient is 0 because the left side has no x^{2n+1} term. Its constant term is -1, coming from the monic x^{2n} term of p. The 2n known roots give q=(x^2+ax+b)∏(x^2-k^2). Compare the x^{2n+1} coefficients to get a=0, and the constant terms to get b. Note that p's leading coefficient becomes q's constant term under reversal.",
+        "obstacle": "Working with p directly, the 2n interpolation conditions leave one degree of freedom too few to determine p, and the equation p(1/x)=x^2 is not polynomial. A solver may think the answer depends on the unknown coefficients. Reversing turns the problem into factoring a polynomial whose two extreme coefficients are known, so the remaining quadratic factor is forced.",
+        "search_tags": [
+          "reciprocal polynomial",
+          "coefficient comparison",
+          "Vieta",
+          "interpolation"
+        ],
+        "source_step_quote": "@located:{\"offset_nows\": 463, \"length_nows\": 85, \"sha256\": \"4b418a8c33c263ccc3dd0334a83fec97cb3bd71f5cad86ebd5c69604fe414a45\"}",
+        "subject": "algebra"
+      }
+    ],
+    "skip_reason": "",
+    "usable": true
+  },
+  "prompt_version": "miner/1",
+  "provider": "anthropic",
+  "provider_request_id": "",
+  "request_id": "rq-7e5337da7d0c71eb907b",
+  "role": "miner",
+  "stage": "mine",
+  "status": "completed",
+  "step": "miner",
+  "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 1939,
+    "output_tokens": 877
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "at": "2026-11-10T18:01:51Z",
+  "candidate_id": "c-7a690a81a0",
+  "cost_usd": 0.057096,
+  "effort": "high",
+  "evidence": {},
+  "input_sha256": "0beb38efde4703090267847c8dc65ffedca5381173f7095d06e6efd9d92293b1",
+  "model": "claude-opus-5-5",
+  "model_served": "claude-opus-5-5",
+  "output": {
+    "anchor_comparisons": [
+      {
+        "anchor": "IMO 1964 Problem 1",
+        "reason": "Both are routine: one sets up a mechanism (a period mod 7 here, a Newton recurrence there) and checks a few cases. The proposal needs a bit more algebra but no deeper idea.",
+        "relation": "comparable"
+      },
+      {
+        "anchor": "IMO 1959 Problem 1",
+        "reason": "The proposal needs several steps (Vieta, recurrence, the q_6 check, the discriminant), not a single Euclidean step, but it is still computational.",
+        "relation": "harder"
+      },
+      {
+        "anchor": "IMO 1972 Problem 1",
+        "reason": "The 1972 problem needs a genuine pigeonhole idea plus removing the common part. The proposal requires no idea beyond standard symmetric-function machinery.",
+        "relation": "easier"
+      },
+      {
+        "anchor": "IMO 1975 Problem 1",
+        "reason": "Both reduce to a standard tool after expansion. Here the tool is Newton's identities plus the discriminant, there it is rearrangement. The proposal involves somewhat more computation and the q_6 edge case.",
+        "relation": "comparable"
+      }
+    ],
+    "answers_agree": "yes",
+    "assessed_band": "regional",
+    "confidence": 0.72,
+    "decisive_observation": "Since ab+bc+ca=-3, the squares a^2, b^2, c^2 are the roots of X^3-6X^2+9X-t with t=(abc)^2. So q_n=a^{2n}+b^{2n}+c^{2n} obeys an integer-coefficient recurrence apart from t. q_3=54+3t forces 3t to be an integer, and q_6=1458+216m+m^2/3 with m=3t forces t to be an integer. The cubic discriminant 27(4-t)>=0 then caps t at 4. Beyond setting up the recurrence there is no real idea; it is a routine Vieta/Newton computation.",
+    "easiest_route_kind": "direct_computation",
+    "easiest_sound_route": "Form the cubic for a^2, b^2, c^2. Use the Newton recurrence q_n=6q_{n-1}-9q_{n-2}+tq_{n-3} to compute q_3 through q_6, which forces t=(abc)^2 to be an integer. Bound t<=4 by the discriminant of X^3-3X-abc. Sufficiency follows by induction on the integer recurrence. (The solver's stated factorization for r=±2 has a sign slip, (x-2)(x+1)^2 is correct for r=2, but this is immaterial.)",
+    "elegance": 2,
+    "how_a_contestant_finds_it": "Any contestant who sees a symmetric condition on power sums writes down the elementary symmetric functions. Working with the squares is natural because only even powers appear. From there one computes power sums until the integrality condition pins t down. The only thing to watch for is that q_3, q_4 and q_5 each give only 3t in Z, so one must go on to q_6. The reality constraint is the standard cubic discriminant.",
+    "no_credit_factors": [
+      "long expansion of q_4, q_5, q_6 via the recurrence",
+      "hidden edge case that q_3 through q_5 only give 3t in Z and q_6 is needed",
+      "boundary case t=4 with a repeated root"
+    ],
+    "select_recommendation": "do_not_select",
+    "solver_solution_sound": "yes",
+    "strongest_objection": "The problem is pure mechanical computation: Vieta, Newton's recurrence, four terms, then the discriminant. There is no decisive insight. The only 'difficulty' is the trap that q_6 is needed rather than q_3, which is a hidden edge case rather than an idea. It is too routine for a national final."
+  },
+  "prompt_version": "calibrator/1",
+  "provider": "anthropic",
+  "provider_request_id": "",
+  "request_id": "rq-ab74674e68713646392b",
+  "role": "calibrator",
+  "stage": "difficulty",
+  "status": "completed",
+  "step": "calibrator-2",
+  "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 5274,
+    "output_tokens": 1800
+  }
+}

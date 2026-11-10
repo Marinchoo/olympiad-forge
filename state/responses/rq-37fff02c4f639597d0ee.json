@@ -1,0 +1,47 @@
+{
+  "at": "2026-11-10T17:42:19Z",
+  "candidate_id": "s-050b0c4e66fd",
+  "cost_usd": 0.023272,
+  "effort": "medium",
+  "evidence": {},
+  "input_sha256": "b625c0bb9c8e92e63f5631882c0ca4f89c02cd1eeda0b6354305cd1a4ff3ca4a",
+  "model": "claude-opus-5-5",
+  "model_served": "claude-opus-5-5",
+  "output": {
+    "cards": [
+      {
+        "enabling_feature": "The number of coins is exactly (m-1)(n-1), so exactly m+n-1 cells are empty; the move rule requires three specific neighbours to be empty and moves the coin diagonally, which locally flips a corner of the empty region.",
+        "example_or_obstruction": "m=n=2: one coin at (1,1), empty L-path (1,2),(2,2),(2,1). One move gives empty path (1,2),(1,1),(2,1). That makes 2 = C(2,1) configurations.",
+        "failure_condition": "Fails if the coin count or the initial region changes, so the empty set is not a path (e.g., an extra hole). It also fails if the move rule requires fewer empty neighbours, since then the empty region need not stay a connected staircase and the injection breaks.",
+        "idea_family": "empty cells form a monotone staircase; moves are corner flips",
+        "move": "Encode each configuration by its set of empty cells, and show that set is always a monotone lattice path of cells from one corner (1,n) to the opposite corner (m,1), using m-1 steps in one direction and n-1 in the other. A legal move takes an empty corner (i,j+1),(i+1,j+1),(i+1,j) with coin at (i,j) and turns it into the path through (i,j) instead: one corner of the staircase is flipped. So the configuration space injects into such paths. For surjectivity, run the process backwards: any non-initial path has a corner of the opposite orientation, the cell it cuts off is occupied, and the corner can be flipped back. Flipping it moves the path monotonically toward the initial path, so repeating these reverse flips reaches the initial path.",
+        "obstacle": "Searching the space of coin configurations directly looks intractable, since moves interact. The empty-cell staircase invariant reduces the space to lattice paths, counted by a binomial coefficient, and turns moves into elementary corner flips.",
+        "search_tags": [
+          "invariant",
+          "bijection",
+          "lattice paths",
+          "reachability",
+          "work backwards"
+        ],
+        "source_step_quote": "@located:{\"offset_nows\": 52, \"length_nows\": 146, \"sha256\": \"fab5d3a07461d641ad1c03c012f5433ae6b3f3ba903343cb3aac1e220e154ed1\"}",
+        "subject": "combinatorics"
+      }
+    ],
+    "skip_reason": "",
+    "usable": true
+  },
+  "prompt_version": "miner/1",
+  "provider": "anthropic",
+  "provider_request_id": "",
+  "request_id": "rq-37fff02c4f639597d0ee",
+  "role": "miner",
+  "stage": "mine",
+  "status": "completed",
+  "step": "miner",
+  "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 1948,
+    "output_tokens": 774
+  }
+}

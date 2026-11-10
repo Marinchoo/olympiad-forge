@@ -1,0 +1,50 @@
+{
+  "at": "2026-11-10T17:49:41Z",
+  "candidate_id": "c-b66881638f",
+  "cost_usd": 0.053464,
+  "effort": "high",
+  "evidence": {},
+  "input_sha256": "cf96174e19a913e4621da982ec99befa541b23e9752972e1ccee5428bdbe3e9f",
+  "model": "claude-opus-5-5",
+  "model_served": "claude-opus-5-5",
+  "output": {
+    "matches": [
+      {
+        "confidence": 0.85,
+        "quoted_statement": "two circles touch each other externally at point P. AB is the direct common tangent of these circles. Prove that : (i) tangent at point P bisects AB. (ii) angle APB = 90°.",
+        "relation": "shares_technique",
+        "title": "In the given figure, two circles touch each other externally | KnowledgeBoat",
+        "translatable": false,
+        "url": "https://www.knowledgeboat.com/question/in-the-given-figure-two-circles-touch-each-other-externally--775974478967141200",
+        "what_differs": "Uses the same fact that the tangent at the touching point is the radical axis of the two circles, but has no third circle. It contains neither the claim that D lies on the tangent nor DT = DC. Those need the homothety (shooting) lemma and the right-triangle power computation DX·DA = DC². Page is in the retrieved list."
+      },
+      {
+        "confidence": 0.85,
+        "quoted_statement": "",
+        "relation": "unrelated",
+        "title": "Sharygin Olympiads, the best",
+        "translatable": false,
+        "url": "https://artofproblemsolving.com/wiki/index.php/Sharygin_Olympiads,_the_best",
+        "what_differs": "The only keyword hit is a different problem: three circles centred at the vertices of a triangle inscribed in a circle Ω. There is no two-circles-and-a-line configuration. Page is in the retrieved list; the report quotes nothing from it."
+      }
+    ],
+    "search_gaps": "The search hit the tool cap after about six effective queries. The AoPS 'Geometry #6: Tangencies' post failed to load, and the Sharygin 2019 and 2025 PDFs were seen only as snippets. No Russian-language search was run, so problems.ru, Prasolov, and the Sharygin, All-Russian, Moscow and St. Petersburg archives were not searched. The AoPS forum, Math StackExchange and sangaku collections were not searched either. No search targeted the conclusion 'DT = DC' or 'tangent from the top point equals the diameter'. The key lemma (the shooting lemma A, X, D collinear with DX·DA = DC²) was not searched as a lemma. The equal-circles special case and the version with the circle outside segment AB were also not searched. This is a classic configuration with a short proof, so a prior occurrence is plausible and remains unchecked.",
+    "searched_adequately": false,
+    "summary": "None of the retrieved pages contains the problem or a disguised copy. The closest is a school exercise using the fact that the common tangent at T bisects AB, which is the radical-axis idea without the third circle; that is a shared technique only. The Sharygin wiki page is unrelated. The search was short and cut off by the tool limit. The most likely sources (Russian archives, problems.ru, the AoPS forum, sangaku) were never reached, so originality is not established.",
+    "verdict": "related_work_only"
+  },
+  "prompt_version": "prior-art-judge/1",
+  "provider": "anthropic",
+  "provider_request_id": "",
+  "request_id": "rq-5baf9f6d5f0bcdb88644",
+  "role": "online_judge",
+  "stage": "prior_art",
+  "status": "completed",
+  "step": "prior-art-judge",
+  "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 7126,
+    "output_tokens": 1248
+  }
+}

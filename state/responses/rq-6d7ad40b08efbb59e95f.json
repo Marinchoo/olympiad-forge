@@ -1,0 +1,48 @@
+{
+  "at": "2026-11-10T17:53:33Z",
+  "candidate_id": "c-d7d689a2b2",
+  "cost_usd": 0.062556,
+  "effort": "high",
+  "evidence": {},
+  "input_sha256": "dbb5801f41aa549cd3e57e17b13bf3239d63e714deda79dcbd7d8b08e4a6a655",
+  "model": "claude-opus-5-5",
+  "model_served": "claude-opus-5-5",
+  "output": {
+    "experiments": [
+      {
+        "code": "from sympy import Matrix, factorint\ndef cnt(i,j,n,lo):\n    c=0\n    a=lo\n    while a*i<=n:\n        r=n-a*i\n        if r%j==0 and r//j>=lo: c+=1\n        a+=1\n    return c\nfor n in range(3,33):\n    M=Matrix(n-1,n-1,lambda i,j: cnt(i+1,j+1,n,1))\n    d=M.det(method='bareiss')\n    print(n, d, factorint(abs(d)) if d!=0 else 'zero')\n",
+        "purpose": "Compute det M_n for the positive-integer version, n = 3..32, and factor it, to see whether a closed formula (sign times simple product) emerges and to test the ±1 claim."
+      },
+      {
+        "code": "from sympy import Matrix, factorint\ndef cnt(i,j,n,lo):\n    c=0\n    a=lo\n    while a*i<=n:\n        r=n-a*i\n        if r%j==0 and r//j>=lo: c+=1\n        a+=1\n    return c\nfor n in range(2,26):\n    M=Matrix(n,n,lambda i,j: cnt(i+1,j+1,n,0))\n    d=M.det(method='bareiss')\n    print(n, d, factorint(abs(d)) if d!=0 else 'zero')\n",
+        "purpose": "For comparison, compute the nonnegative-count version (n×n, i,j in 1..n, a,b ≥ 0), which is the card's setting, so I can check that my positive variant gives a genuinely different answer rather than a renamed copy."
+      },
+      {
+        "code": "def cnt(i,j,n):\n    c=0;a=1\n    while a*i<n:\n        r=n-a*i\n        if r%j==0: c+=1\n        a+=1\n    return c\nok=True\nfor n in range(3,40):\n    for i in range(n//2+1,n):\n        for j in range(1,n):\n            if cnt(i,j,n)!=(1 if (n-i)%j==0 else 0): ok=False;print('fail',n,i,j)\nprint('indicator rows ok:',ok)\nfor n in range(4,13):\n    small=[i for i in range(1,n) if 2*i<=n]\n    print(n,'rows i<=n/2:')\n    for i in small:\n        print('  ',i,[cnt(i,j,n) for j in range(1,n)])\n",
+        "purpose": "Check the structural claim directly: for i > n/2 the row of M_n equals the indicator of j | n−i. After striking those paired rows and columns, print the leftover core (rows and columns with indices ≤ n/2 not used as pivots) for small n to see its shape."
+      }
+    ],
+    "notes": [
+      "Chose to modify the card's setting by requiring a, b to be positive and indexing i, j over 1..n−1, so that rows with i > n/2 are exactly divisor indicators [j | n−i] with no cleaning step.",
+      "Planned three experiments: determinant table for the positive version, determinant table for the card's nonnegative version as a control, and a structural check of the indicator rows together with a printout of the small-index rows.",
+      "The tempting claim to test is det M_n = ±1 with sign (−1)^{⌊(n−1)/2⌋}; I have not verified it."
+    ],
+    "question": "Let n ≥ 3 and let M_n be the (n−1)×(n−1) symmetric matrix whose (i,j) entry, for 1 ≤ i,j ≤ n−1, is the number of pairs of positive integers (a,b) with ai + bj = n. Is det M_n given by a closed formula, for example a sign times a small product depending on n? If so, can it be proved by noting that every row i > n/2 is exactly the divisor indicator [j | n−i], and then striking unique-1 pivots in the pairs (i, n−i)?",
+    "tempting_claim": "det M_n = ±1 for all n, with sign (−1)^{⌊(n−1)/2⌋}. The guess is that the pair strikes each contribute −1 and the leftover core (around i = n/2) is unimodular.",
+    "why_worth_answering": "The plan is to move to positive integers a, b. This removes the a=0 term, so the large rows (i > n/2) become pure divisor indicators [j | n−i] immediately, with no 'cleaning' row needed. That keeps the pairing-and-striking idea but makes the problem a different one from the nonnegative-count determinant. If the determinant has a clean closed form, the problem has one real idea (recognise the indicator rows and pivot in the pairs i ↔ n−i) plus a careful bookkeeping of the core and the sign, which suits national-easy. The experiments will tell whether the leftover core is bounded and gives a clean answer, or whether it depends on arithmetic of n (parity, primality) in a messy way."
+  },
+  "prompt_version": "setter-plan/1",
+  "provider": "anthropic",
+  "provider_request_id": "",
+  "request_id": "rq-6d7ad40b08efbb59e95f",
+  "role": "setter",
+  "stage": "develop",
+  "status": "completed",
+  "step": "setter-plan",
+  "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 2334,
+    "output_tokens": 2661
+  }
+}

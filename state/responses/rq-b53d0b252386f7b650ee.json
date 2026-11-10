@@ -1,0 +1,82 @@
+{
+  "at": "2026-11-10T18:14:03Z",
+  "candidate_id": "c-0149ec5331",
+  "cost_usd": 0.079048,
+  "effort": "high",
+  "evidence": {},
+  "input_sha256": "37588a74555399443f993878c1b3330746e491b2c1422dacf252c6b863683227",
+  "model": "claude-opus-5-5",
+  "model_served": "claude-opus-5-5",
+  "output": {
+    "comparisons": [
+      {
+        "independent_step": "The whole argument: wall paths are monotone staircases, at most two coexist, and the count follows via Young-diagram and hockey-stick sums.",
+        "neighbor_id": "p-0a50a89a7093",
+        "relation": "unrelated",
+        "translatable": false,
+        "what_differs": "Determinant of a divisor-counting matrix, solved by row and column reduction or Cauchy–Binet with Möbius inversion. It has nothing to do with board colourings or lattice paths."
+      },
+      {
+        "independent_step": "The staircase decomposition of the walls and the classification of path families.",
+        "neighbor_id": "p-8e08fe145202",
+        "relation": "unrelated",
+        "translatable": false,
+        "what_differs": "Number theory and permutation square roots via cycle structure. There is no combinatorial geometry."
+      },
+      {
+        "independent_step": "All of the counting argument.",
+        "neighbor_id": "p-2819eed6a9c9",
+        "relation": "unrelated",
+        "translatable": false,
+        "what_differs": "Binary digit sums of multiples of 2023, solved by CRT and orders mod 7 and 17^2."
+      },
+      {
+        "independent_step": "All of the counting argument.",
+        "neighbor_id": "p-0c53a204092b",
+        "relation": "unrelated",
+        "translatable": false,
+        "what_differs": "Polynomial interpolation and root factorisation."
+      },
+      {
+        "independent_step": "All of the counting argument.",
+        "neighbor_id": "p-b4b74ecfecd0",
+        "relation": "unrelated",
+        "translatable": false,
+        "what_differs": "Second derivative of a cosine product at 0."
+      }
+    ],
+    "confidence": 0.7,
+    "recalled_relatives": [
+      {
+        "confidence": 0.8,
+        "name": "Standard exercise: n×m 0-1 matrices whose rows and columns are all weakly increasing (monotone in a fixed direction) correspond to lattice paths / Young diagrams in a box, counted by C(n+m,n)",
+        "relation": "Shared technique. It covers only the single-staircase case (b) of the new problem. The new problem allows either direction per row and column, which needs the multi-path classification and the TL/BR and TR/BL corner-pair counting.",
+        "translatable": false
+      },
+      {
+        "confidence": 0.2,
+        "name": "Possible olympiad problem (source uncertain, perhaps a Russian or Tournament of Towns problem) on colourings of an n×n board where each row and column changes colour at most once",
+        "relation": "Possibly the same question for square boards. I cannot pin down a source and am not confident it exists.",
+        "translatable": true
+      }
+    ],
+    "same_discovery": false,
+    "sibling_of_output": "",
+    "summary": "All shown neighbours are unrelated Putnam 2023 problems: a determinant, permutation square roots, binary digit sums, polynomial roots and a derivative. None shares the combinatorial content. The only firmly known relative is the standard bijection between monotone 0-1 matrices and lattice paths, which gives just one sub-case. The new problem still needs three independent steps: the monotone staircase decomposition of walls, the at-most-two-paths classification, and the double-sum evaluation. I have a vague, unverifiable recollection that a square-board version may have appeared in some olympiad, but I cannot name it.",
+    "verdict": "no_close_match"
+  },
+  "prompt_version": "originality/1",
+  "provider": "anthropic",
+  "provider_request_id": "",
+  "request_id": "rq-b53d0b252386f7b650ee",
+  "role": "originality",
+  "stage": "originality",
+  "status": "completed",
+  "step": "originality",
+  "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 12282,
+    "output_tokens": 1496
+  }
+}

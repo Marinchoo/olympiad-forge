@@ -1,0 +1,62 @@
+{
+  "at": "2026-11-10T17:42:47Z",
+  "candidate_id": "s-bf66a9e36e6d",
+  "cost_usd": 0.035308,
+  "effort": "medium",
+  "evidence": {},
+  "input_sha256": "564ad58f00bf0ea83846e2e5183a4624f82b1b249687c5e4bf5ea0f98227b1c0",
+  "model": "claude-opus-5-5",
+  "model_served": "claude-opus-5-5",
+  "output": {
+    "cards": [
+      {
+        "enabling_feature": "The recurrence inequality (a_{n+1})^2 + a_n a_{n+2} ≤ a_n + a_{n+2} has terms that are linear in each of a_n, a_{n+2} plus their product, so subtracting 1 lets it factor around the threshold value 1.",
+        "example_or_obstruction": "If a_{n+1} > 1, then (1 − a_n)(a_{n+2} − 1) > 0. So either a_n < 1 < a_{n+2} or a_n > 1 > a_{n+2}; both neighbours being ≤ 1 is impossible.",
+        "failure_condition": "It fails if the constants do not match the threshold, for example (a_{n+1})^2 + a_n a_{n+2} ≤ c(a_n + a_{n+2}) with c^2 ≠ 1 when we still compare to 1. The correct shift is then to c: the identity becomes a_{n+1}^2 − c^2 ≤ (c − a_n)(a_{n+2} − c), and the threshold moves to c.",
+        "idea_family": "shift by threshold to factor a mixed recurrence inequality",
+        "move": "Subtract 1 from both sides and rewrite as a_{n+1}^2 − 1 ≤ (1 − a_n)(a_{n+2} − 1). The sign of each factor then tells you on which side of 1 each term lies. Here the right side is ≤ 0 whenever a_n and a_{n+2} are on the same side of 1, so a middle term exceeding 1 forces its two neighbours onto opposite sides of 1.",
+        "obstacle": "Read directly, the inequality gives no handle on whether a term exceeds 1. Bounding a_{n+1}^2 by a_n + a_{n+2} is too weak, and a solver who does not shift by 1 never sees a sign condition.",
+        "search_tags": [
+          "factoring",
+          "sequence inequality",
+          "sign analysis",
+          "shift by constant"
+        ],
+        "source_step_quote": "@located:{\"offset_nows\": 68, \"length_nows\": 25, \"sha256\": \"c383eb636b4ff399febe7fc78f6fe39772cbcc5a34cd91057ecd54f39c325592\"}",
+        "subject": "algebra"
+      },
+      {
+        "enabling_feature": "Positivity of the terms, combined with the factored form x_{n+1}^2 − 1 ≤ (1 − x_n)(x_{n+2} − 1), where the pattern runs both forward and backward.",
+        "example_or_obstruction": "With a_{n+1} = 2 and a_{n+2} = 3, the first step forces 3 ≤ (1 − a_n)·2 with a_n > 0, which is already impossible since the right side is < 2.",
+        "failure_condition": "It needs a_n > 0 and a_{n+3} > 0, so that 1 − a < 1 + b. It also needs both indices n and n+3 to exist, so it does not apply to the first pair of terms. If terms can be zero or negative, the strict bound 1 − a_n < 1 + a_{n+2} can fail.",
+        "idea_family": "two-sided comparison yields contradictory strict monotonicity",
+        "move": "Suppose two consecutive terms a_{n+1}, a_{n+2} are both > 1. Positivity gives 0 < 1 − a_n < 1 + a_{n+2}, so a_{n+1}^2 − 1 < (a_{n+2} + 1)(a_{n+2} − 1) = a_{n+2}^2 − 1, hence a_{n+1} < a_{n+2}. Applying the same inequality one index later and bounding 1 − a_{n+3} < 1 + a_{n+1} gives a_{n+2} < a_{n+1}. This contradiction shows that no two consecutive terms (beyond the first pair) both exceed 1.",
+        "obstacle": "Knowing only that the neighbours of a large term lie on opposite sides of 1 is not enough. One must exclude the case of a neighbour above 1, and the symmetric pair of strict comparisons does exactly that.",
+        "search_tags": [
+          "contradiction",
+          "symmetric argument",
+          "positivity",
+          "sequence inequality"
+        ],
+        "source_step_quote": "@located:{\"offset_nows\": 221, \"length_nows\": 37, \"sha256\": \"7578da7a69cfd47cd760ebccc61f0098da4deece475816e570e14941c5a286dd\"}",
+        "subject": "algebra"
+      }
+    ],
+    "skip_reason": "",
+    "usable": true
+  },
+  "prompt_version": "miner/1",
+  "provider": "anthropic",
+  "provider_request_id": "",
+  "request_id": "rq-de29036e1a1ab726374b",
+  "role": "miner",
+  "stage": "mine",
+  "status": "completed",
+  "step": "miner",
+  "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 1792,
+    "output_tokens": 1407
+  }
+}

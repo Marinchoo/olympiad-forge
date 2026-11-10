@@ -1,0 +1,1717 @@
+{
+  "artifacts": {
+    "develop": {
+      "experiments": [
+        {
+          "code": "from sympy import Matrix, factorint\ndef cnt(i,j,n,lo):\n    c=0\n    a=lo\n    while a*i<=n:\n        r=n-a*i\n        if r%j==0 and r//j>=lo: c+=1\n        a+=1\n    return c\nfor n in range(3,33):\n    M=Matrix(n-1,n-1,lambda i,j: cnt(i+1,j+1,n,1))\n    d=M.det(method='bareiss')\n    print(n, d, factorint(abs(d)) if d!=0 else 'zero')\n",
+          "purpose": "Compute det M_n for the positive-integer version, n = 3..32, and factor it, to see whether a closed formula (sign times simple product) emerges and to test the ±1 claim.",
+          "ran_at": "2026-11-10T17:53:34Z",
+          "result": {
+            "ok": true,
+            "rejected": "",
+            "seconds": 0.776,
+            "stderr": "",
+            "stdout": "3 -1 {}\n4 -1 {}\n5 1 {}\n6 1 {}\n7 -1 {}\n8 -1 {}\n9 1 {}\n10 1 {}\n11 -1 {}\n12 -1 {}\n13 1 {}\n14 1 {}\n15 -1 {}\n16 -1 {}\n17 1 {}\n18 1 {}\n19 -1 {}\n20 -1 {}\n21 1 {}\n22 1 {}\n23 -1 {}\n24 -1 {}\n25 1 {}\n26 1 {}\n27 -1 {}\n28 -1 {}\n29 1 {}\n30 1 {}\n31 -1 {}\n32 -1 {}\n",
+            "timed_out": false
+          },
+          "round": 0
+        },
+        {
+          "code": "from sympy import Matrix, factorint\ndef cnt(i,j,n,lo):\n    c=0\n    a=lo\n    while a*i<=n:\n        r=n-a*i\n        if r%j==0 and r//j>=lo: c+=1\n        a+=1\n    return c\nfor n in range(2,26):\n    M=Matrix(n,n,lambda i,j: cnt(i+1,j+1,n,0))\n    d=M.det(method='bareiss')\n    print(n, d, factorint(abs(d)) if d!=0 else 'zero')\n",
+          "purpose": "For comparison, compute the nonnegative-count version (n×n, i,j in 1..n, a,b ≥ 0), which is the card's setting, so I can check that my positive variant gives a genuinely different answer rather than a renamed copy.",
+          "ran_at": "2026-11-10T17:53:35Z",
+          "result": {
+            "ok": true,
+            "rejected": "",
+            "seconds": 0.372,
+            "stderr": "",
+            "stdout": "2 2 {2: 1}\n3 -4 {2: 2}\n4 -4 {2: 2}\n5 6 {2: 1, 3: 1}\n6 6 {2: 1, 3: 1}\n7 -8 {2: 3}\n8 -8 {2: 3}\n9 10 {2: 1, 5: 1}\n10 10 {2: 1, 5: 1}\n11 -12 {2: 2, 3: 1}\n12 -12 {2: 2, 3: 1}\n13 14 {2: 1, 7: 1}\n14 14 {2: 1, 7: 1}\n15 -16 {2: 4}\n16 -16 {2: 4}\n17 18 {2: 1, 3: 2}\n18 18 {2: 1, 3: 2}\n19 -20 {2: 2, 5: 1}\n20 -20 {2: 2, 5: 1}\n21 22 {2: 1, 11: 1}\n22 22 {2: 1, 11: 1}\n23 -24 {2: 3, 3: 1}\n24 -24 {2: 3, 3: 1}\n25 26 {2: 1, 13: 1}\n",
+            "timed_out": false
+          },
+          "round": 0
+        },
+        {
+          "code": "def cnt(i,j,n):\n    c=0;a=1\n    while a*i<n:\n        r=n-a*i\n        if r%j==0: c+=1\n        a+=1\n    return c\nok=True\nfor n in range(3,40):\n    for i in range(n//2+1,n):\n        for j in range(1,n):\n            if cnt(i,j,n)!=(1 if (n-i)%j==0 else 0): ok=False;print('fail',n,i,j)\nprint('indicator rows ok:',ok)\nfor n in range(4,13):\n    small=[i for i in range(1,n) if 2*i<=n]\n    print(n,'rows i<=n/2:')\n    for i in small:\n        print('  ',i,[cnt(i,j,n) for j in range(1,n)])\n",
+          "purpose": "Check the structural claim directly: for i > n/2 the row of M_n equals the indicator of j | n−i. After striking those paired rows and columns, print the leftover core (rows and columns with indices ≤ n/2 not used as pivots) for small n to see its shape.",
+          "ran_at": "2026-11-10T17:53:35Z",
+          "result": {
+            "ok": true,
+            "rejected": "",
+            "seconds": 0.012,
+            "stderr": "",
+            "stdout": "indicator rows ok: True\n4 rows i<=n/2:\n   1 [3, 1, 1]\n   2 [1, 1, 0]\n5 rows i<=n/2:\n   1 [4, 2, 1, 1]\n   2 [2, 0, 1, 0]\n6 rows i<=n/2:\n   1 [5, 2, 1, 1, 1]\n   2 [2, 2, 0, 1, 0]\n   3 [1, 0, 1, 0, 0]\n7 rows i<=n/2:\n   1 [6, 3, 2, 1, 1, 1]\n   2 [3, 0, 1, 0, 1, 0]\n   3 [2, 1, 0, 1, 0, 0]\n8 rows i<=n/2:\n   1 [7, 3, 2, 1, 1, 1, 1]\n   2 [3, 3, 1, 1, 0, 1, 0]\n   3 [2, 1, 0, 0, 1, 0, 0]\n   4 [1, 1, 0, 1, 0, 0, 0]\n9 rows i<=n/2:\n   1 [8, 4, 2, 2, 1, 1, 1, 1]\n   2 [4, 0, 1, 0, 1, 0, 1, 0]\n   3 [2, 1, 2, 0, 0, 1, 0, 0]\n   4 [2, 0, 0, 0, 1, 0, 0, 0]\n10 rows i<=n/2:\n   1 [9, 4, 3, 2, 1, 1, 1, 1, 1]\n   2 [4, 4, 1, 2, 0, 1, 0, 1, 0]\n   3 [3, 1, 0, 1, 0, 0, 1, 0, 0]\n   4 [2, 2, 1, 0, 0, 1, 0, 0, 0]\n   5 [1, 0, 0, 0, 1, 0, 0, 0, 0]\n11 rows i<=n/2:\n   1 [10, 5, 3, 2, 2, 1, 1, 1, 1, 1]\n   2 [5, 0, 2, 0, 1, 0, 1, 0, 1, 0]\n   3 [3, 2, 0, 1, 1, 0, 0, 1, 0, 0]\n   4 [2, 0, 1, 0, 0, 0, 1, 0, 0, 0]\n   5 [2, 1, 1, 0, 0, 1, 0, 0, 0, 0]\n12 rows i<=n/2:\n   1 [11, 5, 3, 2, 2, 1, 1, 1, 1, 1, 1]\n   2 [5, 5, 1, 2, 1, 1, 0, 1, 0, 1, 0]\n   3 [3, 1, 3, 0, 0, 1, 0, 0, 1, 0, 0]\n   4 [2, 2, 0, 2, 0, 0, 0, 1, 0, 0, 0]\n   5 [2, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0]\n   6 [1, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0]\n",
+            "timed_out": false
+          },
+          "round": 0
+        }
+      ],
+      "final_request": "rq-9a5fe0c8b5a4639d26f4",
+      "notes": [
+        "Chose to modify the card's setting by requiring a, b to be positive and indexing i, j over 1..n−1, so that rows with i > n/2 are exactly divisor indicators [j | n−i] with no cleaning step.",
+        "Planned three experiments: determinant table for the positive version, determinant table for the card's nonnegative version as a control, and a structural check of the indicator rows together with a printout of the small-index rows.",
+        "The tempting claim to test is det M_n = ±1 with sign (−1)^{⌊(n−1)/2⌋}; I have not verified it.",
+        "Experiment 0 computed det M_n for the positive-integer version for n = 3..32. In every case the value was ±1, and the sign followed (−1)^{⌊(n−1)/2⌋}, i.e. the pattern −1,−1,+1,+1 repeating with period 4. So the tempting claim survived.",
+        "Experiment 1, the control, computed the card's nonnegative version. It gives |det| = 2⌈n/2⌉ with an alternating sign. The positive variant is therefore a genuinely different answer, not a renamed copy.",
+        "Experiment 2 confirmed for n < 40 that each row i > n/2 is exactly the indicator [j | n−i]. It also printed the small-index rows, which are not sparse, so the card's pivot-striking route would need a non-trivial core computation.",
+        "Looking at the structure led to a much cleaner proof. Write M_{ij} = Σ_m [i|m][j|n−m], which gives M = D J D^T. Here D is the unitriangular divisibility matrix and J is the reversal permutation matrix. The determinant follows at once. I chose to propose this, with the determinant formula as the answer.",
+        "The statement extends to n = 2 (a 1×1 matrix with entry 1, determinant 1), which agrees with the formula."
+      ],
+      "plan": {
+        "experiments": [
+          {
+            "code": "from sympy import Matrix, factorint\ndef cnt(i,j,n,lo):\n    c=0\n    a=lo\n    while a*i<=n:\n        r=n-a*i\n        if r%j==0 and r//j>=lo: c+=1\n        a+=1\n    return c\nfor n in range(3,33):\n    M=Matrix(n-1,n-1,lambda i,j: cnt(i+1,j+1,n,1))\n    d=M.det(method='bareiss')\n    print(n, d, factorint(abs(d)) if d!=0 else 'zero')\n",
+            "purpose": "Compute det M_n for the positive-integer version, n = 3..32, and factor it, to see whether a closed formula (sign times simple product) emerges and to test the ±1 claim."
+          },
+          {
+            "code": "from sympy import Matrix, factorint\ndef cnt(i,j,n,lo):\n    c=0\n    a=lo\n    while a*i<=n:\n        r=n-a*i\n        if r%j==0 and r//j>=lo: c+=1\n        a+=1\n    return c\nfor n in range(2,26):\n    M=Matrix(n,n,lambda i,j: cnt(i+1,j+1,n,0))\n    d=M.det(method='bareiss')\n    print(n, d, factorint(abs(d)) if d!=0 else 'zero')\n",
+            "purpose": "For comparison, compute the nonnegative-count version (n×n, i,j in 1..n, a,b ≥ 0), which is the card's setting, so I can check that my positive variant gives a genuinely different answer rather than a renamed copy."
+          },
+          {
+            "code": "def cnt(i,j,n):\n    c=0;a=1\n    while a*i<n:\n        r=n-a*i\n        if r%j==0: c+=1\n        a+=1\n    return c\nok=True\nfor n in range(3,40):\n    for i in range(n//2+1,n):\n        for j in range(1,n):\n            if cnt(i,j,n)!=(1 if (n-i)%j==0 else 0): ok=False;print('fail',n,i,j)\nprint('indicator rows ok:',ok)\nfor n in range(4,13):\n    small=[i for i in range(1,n) if 2*i<=n]\n    print(n,'rows i<=n/2:')\n    for i in small:\n        print('  ',i,[cnt(i,j,n) for j in range(1,n)])\n",
+            "purpose": "Check the structural claim directly: for i > n/2 the row of M_n equals the indicator of j | n−i. After striking those paired rows and columns, print the leftover core (rows and columns with indices ≤ n/2 not used as pivots) for small n to see its shape."
+          }
+        ],
+        "notes": [
+          "Chose to modify the card's setting by requiring a, b to be positive and indexing i, j over 1..n−1, so that rows with i > n/2 are exactly divisor indicators [j | n−i] with no cleaning step.",
+          "Planned three experiments: determinant table for the positive version, determinant table for the card's nonnegative version as a control, and a structural check of the indicator rows together with a printout of the small-index rows.",
+          "The tempting claim to test is det M_n = ±1 with sign (−1)^{⌊(n−1)/2⌋}; I have not verified it."
+        ],
+        "question": "Let n ≥ 3 and let M_n be the (n−1)×(n−1) symmetric matrix whose (i,j) entry, for 1 ≤ i,j ≤ n−1, is the number of pairs of positive integers (a,b) with ai + bj = n. Is det M_n given by a closed formula, for example a sign times a small product depending on n? If so, can it be proved by noting that every row i > n/2 is exactly the divisor indicator [j | n−i], and then striking unique-1 pivots in the pairs (i, n−i)?",
+        "tempting_claim": "det M_n = ±1 for all n, with sign (−1)^{⌊(n−1)/2⌋}. The guess is that the pair strikes each contribute −1 and the leftover core (around i = n/2) is unimodular.",
+        "why_worth_answering": "The plan is to move to positive integers a, b. This removes the a=0 term, so the large rows (i > n/2) become pure divisor indicators [j | n−i] immediately, with no 'cleaning' row needed. That keeps the pairing-and-striking idea but makes the problem a different one from the nonnegative-count determinant. If the determinant has a clean closed form, the problem has one real idea (recognise the indicator rows and pivot in the pairs i ↔ n−i) plus a careful bookkeeping of the core and the sign, which suits national-easy. The experiments will tell whether the leftover core is bounded and gives a clean answer, or whether it depends on arithmetic of n (parity, primality) in a messy way."
+      },
+      "plan_request": "rq-6d7ad40b08efbb59e95f",
+      "proposal": {
+        "abandon_reason": "",
+        "alternative_solution": "",
+        "answer": "$\\det M=(-1)^{\\lfloor (n-1)/2\\rfloor}$, that is, $1$ if $n\\equiv 1,2 \\pmod 4$ and $-1$ if $n\\equiv 0,3\\pmod 4$.",
+        "changed": "The variables are now positive and the indices run over $1,\\dots,n-1$. Then the determinant is a unit, $\\pm1$, with a period-4 sign, instead of the card's $\\pm 2\\lceil n/2\\rceil$. The proof replaces row cleaning and pivot striking by a global factorisation $M=DJD^T$.",
+        "decision": "propose",
+        "decisive_observation": "Counting solutions of $ai+bj=n$ by the split $n=m+(n-m)$ with $m=ai$ gives $m_{ij}=\\sum_m[i\\mid m][j\\mid n-m]$. Hence $M=DJD^T$, where $D$ is the unitriangular divisibility matrix and $J$ is the reversal permutation matrix.",
+        "experiments": [],
+        "extremal_example": "n=3: M=[[1,1],[1,0]], det −1; n=5: det +1",
+        "failed_conjectures": [],
+        "formal": {
+          "check_script": "import json\ndef cnt(i,j,n):\n    c=0;a=1\n    while a*i<n:\n        r=n-a*i\n        if r%j==0: c+=1\n        a+=1\n    return c\ndef bareiss(A):\n    A=[row[:] for row in A];N=len(A);sign=1;prev=1\n    for k in range(N-1):\n        if A[k][k]==0:\n            sw=None\n            for r in range(k+1,N):\n                if A[r][k]!=0: sw=r;break\n            if sw is None: return 0\n            A[k],A[sw]=A[sw],A[k];sign=-sign\n        for i in range(k+1,N):\n            for j in range(k+1,N):\n                A[i][j]=(A[i][j]*A[k][k]-A[i][k]*A[k][j])//prev\n        prev=A[k][k]\n    return sign*A[N-1][N-1]\nce=None;checked=0\nfor n in range(2,71):\n    M=[[cnt(i,j,n) for j in range(1,n)] for i in range(1,n)]\n    d=bareiss(M)\n    exp=(-1)**((n-1)//2)\n    checked+=1\n    if d!=exp:\n        ce='n=%d det=%d expected=%d'%(n,d,exp);break\nprint(json.dumps({\"counterexample\":ce,\"cases_checked\":checked,\"exhaustive\":False}))",
+          "claim_type": "none",
+          "domain": "none",
+          "lhs": "",
+          "relation": "none",
+          "rhs": "",
+          "variables": ""
+        },
+        "idea_family": "counting matrix factors through divisibility matrices",
+        "ingredients": [
+          {
+            "enabling_line": "Step 1: setting $m=ai$ gives a bijection with $m\\in\\{1,\\dots,n-1\\}$, $i\\mid m$, $j\\mid n-m$",
+            "name": "Convolution splitting of the lattice-point count",
+            "role": "Expresses each entry as $\\sum_m [i\\mid m][j\\mid n-m]$, turning a count into a matrix product",
+            "source_card": "k-eb5f375481"
+          },
+          {
+            "enabling_line": "Step 3: $D_{im}=0$ for $i>m$ and $D_{ii}=1$",
+            "name": "Divisibility matrix is unitriangular",
+            "role": "Gives $\\det D=1$, so only the permutation factor survives",
+            "source_card": ""
+          },
+          {
+            "enabling_line": "Step 3: $\\sigma(m)=n-m$ is a product of $\\lfloor(n-1)/2\\rfloor$ disjoint transpositions",
+            "name": "Sign of the reversal permutation",
+            "role": "Computes $\\det J=(-1)^{\\lfloor(n-1)/2\\rfloor}$ as a product of disjoint transpositions",
+            "source_card": ""
+          }
+        ],
+        "inherited": "From the card: the matrix of lattice-point counts of $ai+bj=n$, the divisor-indicator structure of its rows, and the pairing $i\\leftrightarrow n-i$, which reappears as the permutation $J$.",
+        "interaction": "",
+        "notes": [
+          "Experiment 0 computed det M_n for the positive-integer version for n = 3..32. In every case the value was ±1, and the sign followed (−1)^{⌊(n−1)/2⌋}, i.e. the pattern −1,−1,+1,+1 repeating with period 4. So the tempting claim survived.",
+          "Experiment 1, the control, computed the card's nonnegative version. It gives |det| = 2⌈n/2⌉ with an alternating sign. The positive variant is therefore a genuinely different answer, not a renamed copy.",
+          "Experiment 2 confirmed for n < 40 that each row i > n/2 is exactly the indicator [j | n−i]. It also printed the small-index rows, which are not sparse, so the card's pivot-striking route would need a non-trivial core computation.",
+          "Looking at the structure led to a much cleaner proof. Write M_{ij} = Σ_m [i|m][j|n−m], which gives M = D J D^T. Here D is the unitriangular divisibility matrix and J is the reversal permutation matrix. The determinant follows at once. I chose to propose this, with the determinant formula as the answer.",
+          "The statement extends to n = 2 (a 1×1 matrix with entry 1, determinant 1), which agrees with the formula."
+        ],
+        "proof_pattern": "factor as unitriangular times permutation times transpose",
+        "self_assessed_band": "national-easy",
+        "solution": "**Step 1: rewrite each entry as a sum.** Write $[P]$ for $1$ if the statement $P$ holds and $0$ otherwise.\n\nTake a pair $(a,b)$ of positive integers with $ai+bj=n$ and put $m=ai$. Since $bj\\ge 1$ we have $1\\le m\\le n-1$. Moreover $i\\mid m$ and $j\\mid n-m$.\n\nConversely, take any $m\\in\\{1,\\dots,n-1\\}$ with $i\\mid m$ and $j\\mid n-m$. Then $a=m/i$ and $b=(n-m)/j$ are positive integers with $ai+bj=n$.\n\nThese two maps are inverse to each other. Hence\n$$m_{ij}=\\sum_{m=1}^{n-1}[\\,i\\mid m\\,]\\,[\\,j\\mid n-m\\,].$$\n\n**Step 2: factor the matrix.** Define two $(n-1)\\times(n-1)$ matrices indexed by $\\{1,\\dots,n-1\\}$:\n- $D_{im}=[\\,i\\mid m\\,]$;\n- $J_{mk}=[\\,m+k=n\\,]$.\n\nThen\n$$(DJD^{T})_{ij}=\\sum_{m,k}[\\,i\\mid m\\,][\\,m+k=n\\,][\\,j\\mid k\\,]=\\sum_{m=1}^{n-1}[\\,i\\mid m\\,][\\,j\\mid n-m\\,]=m_{ij}.$$\nSo $M=DJD^{T}$.\n\n**Step 3: the two determinants.**\n- If $i>m\\ge1$ then $i\\nmid m$, so $D_{im}=0$. Also $D_{ii}=1$. Thus $D$ is upper triangular with all diagonal entries $1$, and $\\det D=\\det D^{T}=1$.\n- $J$ is the permutation matrix of $\\sigma(m)=n-m$ on $\\{1,\\dots,n-1\\}$. This $\\sigma$ is an involution. Its only possible fixed point is $m=n/2$, which occurs when $n$ is even. So $\\sigma$ is a product of $\\lfloor (n-1)/2\\rfloor$ disjoint transpositions $(m\\;n-m)$ with $m<n/2$. Hence $\\det J=\\operatorname{sgn}\\sigma=(-1)^{\\lfloor (n-1)/2\\rfloor}$.\n\n**Conclusion.** Multiplying, $\\det M=\\det D\\cdot\\det J\\cdot\\det D^{T}=(-1)^{\\lfloor (n-1)/2\\rfloor}$. This equals $1$ for $n\\equiv1,2\\pmod 4$ and $-1$ for $n\\equiv 0,3\\pmod 4$.\n\nAs a check, for $n=2$ the matrix is $(1)$, and for $n=3$ it is $\\begin{pmatrix}1&1\\\\1&0\\end{pmatrix}$ with determinant $-1$.",
+        "statement": "Let $n\\ge 2$ be an integer. For $1\\le i,j\\le n-1$ let $m_{ij}$ be the number of pairs $(a,b)$ of positive integers with $ai+bj=n$. Determine the determinant of the $(n-1)\\times(n-1)$ matrix $M=(m_{ij})_{1\\le i,j\\le n-1}$.",
+        "statement_form": "evaluate a determinant with a parity/period-4 answer"
+      },
+      "round": 1
+    },
+    "static": {
+      "assessment": {
+        "counterexamples": [],
+        "difficulty_caps": [],
+        "notes": []
+      },
+      "earlier_duplicates": [],
+      "neighbors": [
+        {
+          "fixture": false,
+          "kind": "corpus",
+          "name": "Putnam 2023 B6",
+          "neighbor_id": "p-0a50a89a7093",
+          "proof_score": 0.1515,
+          "score": 0.4444,
+          "statement": {
+            "enough_math": true,
+            "math_loose": 0.3647,
+            "math_strict": 0.3529,
+            "prose": 0.4444,
+            "score": 0.4444
+          },
+          "text_available": true,
+          "urls": [
+            "https://kskedlaya.org/putnam-archive/2023.tex"
+          ]
+        },
+        {
+          "fixture": false,
+          "kind": "corpus",
+          "name": "Putnam 2023 B1",
+          "neighbor_id": "p-02bec94ef2f6",
+          "proof_score": 0.1453,
+          "score": 0.3352,
+          "statement": {
+            "enough_math": true,
+            "math_loose": 0.3464,
+            "math_strict": 0.3352,
+            "prose": 0.013,
+            "score": 0.3352
+          },
+          "text_available": true,
+          "urls": [
+            "https://kskedlaya.org/putnam-archive/2023.tex"
+          ]
+        },
+        {
+          "fixture": false,
+          "kind": "corpus",
+          "name": "Putnam 2023 A2",
+          "neighbor_id": "p-0c53a204092b",
+          "proof_score": 0.1386,
+          "score": 0.24,
+          "statement": {
+            "enough_math": true,
+            "math_loose": 0.2533,
+            "math_strict": 0.24,
+            "prose": 0.1795,
+            "score": 0.24
+          },
+          "text_available": true,
+          "urls": [
+            "https://kskedlaya.org/putnam-archive/2023.tex"
+          ]
+        },
+        {
+          "fixture": false,
+          "kind": "corpus",
+          "name": "Putnam 2023 A1",
+          "neighbor_id": "p-b4b74ecfecd0",
+          "proof_score": 0.0732,
+          "score": 0.2381,
+          "statement": {
+            "enough_math": true,
+            "math_loose": 0.0583,
+            "math_strict": 0.2136,
+            "prose": 0.2381,
+            "score": 0.2381
+          },
+          "text_available": true,
+          "urls": [
+            "https://kskedlaya.org/putnam-archive/2023.tex"
+          ]
+        },
+        {
+          "fixture": false,
+          "kind": "corpus",
+          "name": "Putnam 2023 A6",
+          "neighbor_id": "p-625dd2a90be4",
+          "proof_score": 0.1421,
+          "score": 0.2364,
+          "statement": {
+            "enough_math": true,
+            "math_loose": 0.2364,
+            "math_strict": 0.2364,
+            "prose": 0.0444,
+            "score": 0.2364
+          },
+          "text_available": true,
+          "urls": [
+            "https://kskedlaya.org/putnam-archive/2023.tex"
+          ]
+        }
+      ],
+      "proof_fp": {
+        "math": [
+          [
+            "[",
+            "v1",
+            "]"
+          ],
+          [
+            "1"
+          ],
+          [
+            "v1"
+          ],
+          [
+            "0"
+          ],
+          [
+            "(",
+            "v2",
+            ",",
+            "v3",
+            ")"
+          ],
+          [
+            "v2",
+            "v4",
+            "+",
+            "v3",
+            "v5",
+            "=",
+            "v6"
+          ],
+          [
+            "v7",
+            "=",
+            "v2",
+            "v4"
+          ],
+          [
+            "v3",
+            "v5",
+            "\\ge",
+            "1"
+          ],
+          [
+            "1",
+            "\\le",
+            "v7",
+            "\\le",
+            "v6",
+            "-",
+            "1"
+          ],
+          [
+            "v4",
+            "|",
+            "v7"
+          ],
+          [
+            "v5",
+            "|",
+            "v6",
+            "-",
+            "v7"
+          ],
+          [
+            "v7",
+            "\\in",
+            "\\{",
+            "1",
+            ",",
+            "\\ldots",
+            ",",
+            "v6",
+            "-",
+            "1",
+            "\\}"
+          ],
+          [
+            "v4",
+            "|",
+            "v7"
+          ],
+          [
+            "v5",
+            "|",
+            "v6",
+            "-",
+            "v7"
+          ],
+          [
+            "v2",
+            "=",
+            "v7",
+            "/",
+            "v4"
+          ],
+          [
+            "v3",
+            "=",
+            "(",
+            "v6",
+            "-",
+            "v7",
+            ")",
+            "/",
+            "v5"
+          ],
+          [
+            "v2",
+            "v4",
+            "+",
+            "v3",
+            "v5",
+            "=",
+            "v6"
+          ],
+          [
+            "v7",
+            "_",
+            "v4",
+            "v5",
+            "=",
+            "\\sum",
+            "_",
+            "v7",
+            "=",
+            "1",
+            "^",
+            "v6",
+            "-",
+            "1",
+            "[",
+            "v4",
+            "|",
+            "v7",
+            "]",
+            "[",
+            "v5",
+            "|",
+            "v6",
+            "-",
+            "v7",
+            "]",
+            "."
+          ],
+          [
+            "(",
+            "v6",
+            "-",
+            "1",
+            ")",
+            "*",
+            "(",
+            "v6",
+            "-",
+            "1",
+            ")"
+          ],
+          [
+            "\\{",
+            "1",
+            ",",
+            "\\ldots",
+            ",",
+            "v6",
+            "-",
+            "1",
+            "\\}"
+          ],
+          [
+            "v8",
+            "_",
+            "v4",
+            "v7",
+            "=",
+            "[",
+            "v4",
+            "|",
+            "v7",
+            "]"
+          ],
+          [
+            "v9",
+            "_",
+            "v7",
+            "v10",
+            "=",
+            "[",
+            "v7",
+            "+",
+            "v10",
+            "=",
+            "v6",
+            "]"
+          ],
+          [
+            "(",
+            "v8",
+            "v9",
+            "v8",
+            "^",
+            "v11",
+            ")",
+            "_",
+            "v4",
+            "v5",
+            "=",
+            "\\sum",
+            "_",
+            "v7",
+            ",",
+            "v10",
+            "[",
+            "v4",
+            "|",
+            "v7",
+            "]",
+            "[",
+            "v7",
+            "+",
+            "v10",
+            "=",
+            "v6",
+            "]",
+            "[",
+            "v5",
+            "|",
+            "v10",
+            "]",
+            "=",
+            "\\sum",
+            "_",
+            "v7",
+            "=",
+            "1",
+            "^",
+            "v6",
+            "-",
+            "1",
+            "[",
+            "v4",
+            "|",
+            "v7",
+            "]",
+            "[",
+            "v5",
+            "|",
+            "v6",
+            "-",
+            "v7",
+            "]",
+            "=",
+            "v7",
+            "_",
+            "v4",
+            "v5",
+            "."
+          ],
+          [
+            "v12",
+            "=",
+            "v8",
+            "v9",
+            "v8",
+            "^",
+            "v11"
+          ],
+          [
+            "v4",
+            ">",
+            "v7",
+            "\\ge",
+            "1"
+          ],
+          [
+            "v4",
+            "\\nmid",
+            "v7"
+          ],
+          [
+            "v8",
+            "_",
+            "v4",
+            "v7",
+            "=",
+            "0"
+          ],
+          [
+            "v8",
+            "_",
+            "v4",
+            "v4",
+            "=",
+            "1"
+          ],
+          [
+            "v8"
+          ],
+          [
+            "1"
+          ],
+          [
+            "\\det",
+            "v8",
+            "=",
+            "\\det",
+            "v8",
+            "^",
+            "v11",
+            "=",
+            "1"
+          ],
+          [
+            "v9"
+          ],
+          [
+            "v13",
+            "v7",
+            "=",
+            "v6",
+            "-",
+            "v7"
+          ],
+          [
+            "\\{",
+            "1",
+            ",",
+            "\\ldots",
+            ",",
+            "v6",
+            "-",
+            "1",
+            "\\}"
+          ],
+          [
+            "v13"
+          ],
+          [
+            "v7",
+            "=",
+            "v6",
+            "/",
+            "2"
+          ],
+          [
+            "v6"
+          ],
+          [
+            "v13"
+          ],
+          [
+            "\\lfloor",
+            "(",
+            "v6",
+            "-",
+            "1",
+            ")",
+            "/",
+            "2",
+            "\\rfloor"
+          ],
+          [
+            "(",
+            "v7",
+            "v6",
+            "-",
+            "v7",
+            ")"
+          ],
+          [
+            "v7",
+            "<",
+            "v6",
+            "/",
+            "2"
+          ],
+          [
+            "\\det",
+            "v9",
+            "=",
+            "v14",
+            "v15",
+            "v6",
+            "v13",
+            "=",
+            "(",
+            "-",
+            "1",
+            ")",
+            "^",
+            "\\lfloor",
+            "(",
+            "v6",
+            "-",
+            "1",
+            ")",
+            "/",
+            "2",
+            "\\rfloor"
+          ],
+          [
+            "\\det",
+            "v12",
+            "=",
+            "\\det",
+            "v8",
+            "*",
+            "\\det",
+            "v9",
+            "*",
+            "\\det",
+            "v8",
+            "^",
+            "v11",
+            "=",
+            "(",
+            "-",
+            "1",
+            ")",
+            "^",
+            "\\lfloor",
+            "(",
+            "v6",
+            "-",
+            "1",
+            ")",
+            "/",
+            "2",
+            "\\rfloor"
+          ],
+          [
+            "1"
+          ],
+          [
+            "v6",
+            "\\equiv",
+            "1",
+            ",",
+            "2",
+            "\\pmod",
+            "4"
+          ],
+          [
+            "-",
+            "1"
+          ],
+          [
+            "v6",
+            "\\equiv",
+            "0",
+            ",",
+            "3",
+            "\\pmod",
+            "4"
+          ],
+          [
+            "v6",
+            "=",
+            "2"
+          ],
+          [
+            "1"
+          ],
+          [
+            "v6",
+            "=",
+            "3"
+          ],
+          [
+            "\\begin",
+            "v16",
+            "v7",
+            "v2",
+            "v17",
+            "v18",
+            "v4",
+            "v19",
+            "1",
+            "1",
+            "1",
+            "0",
+            "\\end",
+            "v16",
+            "v7",
+            "v2",
+            "v17",
+            "v18",
+            "v4",
+            "v19"
+          ],
+          [
+            "-",
+            "1"
+          ]
+        ],
+        "math_loose": [
+          [
+            "[",
+            "v1",
+            "]"
+          ],
+          [
+            "#"
+          ],
+          [
+            "v1"
+          ],
+          [
+            "#"
+          ],
+          [
+            "(",
+            "v2",
+            ",",
+            "v3",
+            ")"
+          ],
+          [
+            "v2",
+            "v4",
+            "+",
+            "v3",
+            "v5",
+            "=",
+            "v6"
+          ],
+          [
+            "v7",
+            "=",
+            "v2",
+            "v4"
+          ],
+          [
+            "v3",
+            "v5",
+            "\\ge",
+            "#"
+          ],
+          [
+            "#",
+            "\\le",
+            "v7",
+            "\\le",
+            "v6",
+            "-",
+            "#"
+          ],
+          [
+            "v4",
+            "|",
+            "v7"
+          ],
+          [
+            "v5",
+            "|",
+            "v6",
+            "-",
+            "v7"
+          ],
+          [
+            "v7",
+            "\\in",
+            "\\{",
+            "#",
+            ",",
+            "\\ldots",
+            ",",
+            "v6",
+            "-",
+            "#",
+            "\\}"
+          ],
+          [
+            "v4",
+            "|",
+            "v7"
+          ],
+          [
+            "v5",
+            "|",
+            "v6",
+            "-",
+            "v7"
+          ],
+          [
+            "v2",
+            "=",
+            "v7",
+            "/",
+            "v4"
+          ],
+          [
+            "v3",
+            "=",
+            "(",
+            "v6",
+            "-",
+            "v7",
+            ")",
+            "/",
+            "v5"
+          ],
+          [
+            "v2",
+            "v4",
+            "+",
+            "v3",
+            "v5",
+            "=",
+            "v6"
+          ],
+          [
+            "v7",
+            "_",
+            "v4",
+            "v5",
+            "=",
+            "\\sum",
+            "_",
+            "v7",
+            "=",
+            "#",
+            "^",
+            "v6",
+            "-",
+            "#",
+            "[",
+            "v4",
+            "|",
+            "v7",
+            "]",
+            "[",
+            "v5",
+            "|",
+            "v6",
+            "-",
+            "v7",
+            "]",
+            "."
+          ],
+          [
+            "(",
+            "v6",
+            "-",
+            "#",
+            ")",
+            "*",
+            "(",
+            "v6",
+            "-",
+            "#",
+            ")"
+          ],
+          [
+            "\\{",
+            "#",
+            ",",
+            "\\ldots",
+            ",",
+            "v6",
+            "-",
+            "#",
+            "\\}"
+          ],
+          [
+            "v8",
+            "_",
+            "v4",
+            "v7",
+            "=",
+            "[",
+            "v4",
+            "|",
+            "v7",
+            "]"
+          ],
+          [
+            "v9",
+            "_",
+            "v7",
+            "v10",
+            "=",
+            "[",
+            "v7",
+            "+",
+            "v10",
+            "=",
+            "v6",
+            "]"
+          ],
+          [
+            "(",
+            "v8",
+            "v9",
+            "v8",
+            "^",
+            "v11",
+            ")",
+            "_",
+            "v4",
+            "v5",
+            "=",
+            "\\sum",
+            "_",
+            "v7",
+            ",",
+            "v10",
+            "[",
+            "v4",
+            "|",
+            "v7",
+            "]",
+            "[",
+            "v7",
+            "+",
+            "v10",
+            "=",
+            "v6",
+            "]",
+            "[",
+            "v5",
+            "|",
+            "v10",
+            "]",
+            "=",
+            "\\sum",
+            "_",
+            "v7",
+            "=",
+            "#",
+            "^",
+            "v6",
+            "-",
+            "#",
+            "[",
+            "v4",
+            "|",
+            "v7",
+            "]",
+            "[",
+            "v5",
+            "|",
+            "v6",
+            "-",
+            "v7",
+            "]",
+            "=",
+            "v7",
+            "_",
+            "v4",
+            "v5",
+            "."
+          ],
+          [
+            "v12",
+            "=",
+            "v8",
+            "v9",
+            "v8",
+            "^",
+            "v11"
+          ],
+          [
+            "v4",
+            ">",
+            "v7",
+            "\\ge",
+            "#"
+          ],
+          [
+            "v4",
+            "\\nmid",
+            "v7"
+          ],
+          [
+            "v8",
+            "_",
+            "v4",
+            "v7",
+            "=",
+            "#"
+          ],
+          [
+            "v8",
+            "_",
+            "v4",
+            "v4",
+            "=",
+            "#"
+          ],
+          [
+            "v8"
+          ],
+          [
+            "#"
+          ],
+          [
+            "\\det",
+            "v8",
+            "=",
+            "\\det",
+            "v8",
+            "^",
+            "v11",
+            "=",
+            "#"
+          ],
+          [
+            "v9"
+          ],
+          [
+            "v13",
+            "v7",
+            "=",
+            "v6",
+            "-",
+            "v7"
+          ],
+          [
+            "\\{",
+            "#",
+            ",",
+            "\\ldots",
+            ",",
+            "v6",
+            "-",
+            "#",
+            "\\}"
+          ],
+          [
+            "v13"
+          ],
+          [
+            "v7",
+            "=",
+            "v6",
+            "/",
+            "#"
+          ],
+          [
+            "v6"
+          ],
+          [
+            "v13"
+          ],
+          [
+            "\\lfloor",
+            "(",
+            "v6",
+            "-",
+            "#",
+            ")",
+            "/",
+            "#",
+            "\\rfloor"
+          ],
+          [
+            "(",
+            "v7",
+            "v6",
+            "-",
+            "v7",
+            ")"
+          ],
+          [
+            "v7",
+            "<",
+            "v6",
+            "/",
+            "#"
+          ],
+          [
+            "\\det",
+            "v9",
+            "=",
+            "v14",
+            "v15",
+            "v6",
+            "v13",
+            "=",
+            "(",
+            "-",
+            "#",
+            ")",
+            "^",
+            "\\lfloor",
+            "(",
+            "v6",
+            "-",
+            "#",
+            ")",
+            "/",
+            "#",
+            "\\rfloor"
+          ],
+          [
+            "\\det",
+            "v12",
+            "=",
+            "\\det",
+            "v8",
+            "*",
+            "\\det",
+            "v9",
+            "*",
+            "\\det",
+            "v8",
+            "^",
+            "v11",
+            "=",
+            "(",
+            "-",
+            "#",
+            ")",
+            "^",
+            "\\lfloor",
+            "(",
+            "v6",
+            "-",
+            "#",
+            ")",
+            "/",
+            "#",
+            "\\rfloor"
+          ],
+          [
+            "#"
+          ],
+          [
+            "v6",
+            "\\equiv",
+            "#",
+            ",",
+            "#",
+            "\\pmod",
+            "#"
+          ],
+          [
+            "-",
+            "#"
+          ],
+          [
+            "v6",
+            "\\equiv",
+            "#",
+            ",",
+            "#",
+            "\\pmod",
+            "#"
+          ],
+          [
+            "v6",
+            "=",
+            "#"
+          ],
+          [
+            "#"
+          ],
+          [
+            "v6",
+            "=",
+            "#"
+          ],
+          [
+            "\\begin",
+            "v16",
+            "v7",
+            "v2",
+            "v17",
+            "v18",
+            "v4",
+            "v19",
+            "#",
+            "#",
+            "#",
+            "#",
+            "\\end",
+            "v16",
+            "v7",
+            "v2",
+            "v17",
+            "v18",
+            "v4",
+            "v19"
+          ],
+          [
+            "-",
+            "#"
+          ]
+        ],
+        "n_math_tokens": 389,
+        "n_words": 101,
+        "prose": [
+          896425618043,
+          9181537424978,
+          9748682389778,
+          10069761893025,
+          15278773811385,
+          17297873666654,
+          20085945983008,
+          22617615005941,
+          23938904050000,
+          25031170258008,
+          30426669734702,
+          34498619999493,
+          37025865352960,
+          37809791567700,
+          39343399998690,
+          42596099840118,
+          43913664654871,
+          44087274744312,
+          47021053058057,
+          52894430621166,
+          53212371329643,
+          57319009863957,
+          58341116330876,
+          60040874147559,
+          66766184873296,
+          67056890563471,
+          70209096875411,
+          75470166074969,
+          77544048851157,
+          77654898486752,
+          81150172214788,
+          85207398676964,
+          85207768573153,
+          90000933643913,
+          90905126498409,
+          92030902916069,
+          95885613648262,
+          95926702349994,
+          100665226809200,
+          101920171553159,
+          102271826860825,
+          109357574343744,
+          109358553856602,
+          110213118493888,
+          111757465986359,
+          111765733754698,
+          117708825354502,
+          122092317466588,
+          124031308889972,
+          125224408371399,
+          129674076585238,
+          130266610012608,
+          135104221254396,
+          139874187078840,
+          140350438183885,
+          142063963929485,
+          142252029847858,
+          147714532565366,
+          151394239011863,
+          155082992713236,
+          156861672488437,
+          158337694739016,
+          160724504749372,
+          161827333900473,
+          163685119984195,
+          167243985348954,
+          167478500755236,
+          168484752121052,
+          178182089976184,
+          182108831728120,
+          182121079525257,
+          182784542400128,
+          184259977100647,
+          189664609406298,
+          190403570476215,
+          191988042833140,
+          194691693290950,
+          195480738716702,
+          199849775752858,
+          202697586352759,
+          204798815335157,
+          205449759353374,
+          211631947556331,
+          215280520205112,
+          216735600777132,
+          217172380054645,
+          218054436926826,
+          219580532469262,
+          219976549407470,
+          223165177139266,
+          223672822498045,
+          224692144655705,
+          229852454240424,
+          235795516961219,
+          236830868896171,
+          236957323547789,
+          239389622232054,
+          248434468995604,
+          248825362312261,
+          249543649311439,
+          250116481166634,
+          254398765078658,
+          255177606095201,
+          256583864124449,
+          260776368859840,
+          263220432104229,
+          265602508664758,
+          267417219869005,
+          270959592185499,
+          273090574666617,
+          277428770744983,
+          281207816641172
+        ]
+      },
+      "scripts": [
+        {
+          "cases_checked": 69,
+          "counterexample": null,
+          "exhaustive": false,
+          "origin": "setter",
+          "ran": true,
+          "seconds": 0.195,
+          "stdout_tail": "{\"counterexample\": null, \"cases_checked\": 69, \"exhaustive\": false}\n"
+        }
+      ],
+      "search_scope": {
+        "collection_problems": 0,
+        "corpus": {
+          "by_source": {
+            "imo-shortlist": 33,
+            "putnam-archive": 12
+          },
+          "problems": 45
+        },
+        "earlier_candidates": 3
+      },
+      "sibling_suspects": [],
+      "statement_fp": {
+        "math": [
+          [
+            "v1",
+            "\\ge",
+            "2"
+          ],
+          [
+            "1",
+            "\\le",
+            "v2",
+            ",",
+            "v3",
+            "\\le",
+            "v1",
+            "-",
+            "1"
+          ],
+          [
+            "v4",
+            "_",
+            "v2",
+            "v3"
+          ],
+          [
+            "(",
+            "v5",
+            ",",
+            "v6",
+            ")"
+          ],
+          [
+            "v5",
+            "v2",
+            "+",
+            "v6",
+            "v3",
+            "=",
+            "v1"
+          ],
+          [
+            "(",
+            "v1",
+            "-",
+            "1",
+            ")",
+            "*",
+            "(",
+            "v1",
+            "-",
+            "1",
+            ")"
+          ],
+          [
+            "v7",
+            "=",
+            "(",
+            "v4",
+            "_",
+            "v2",
+            "v3",
+            ")",
+            "_",
+            "1",
+            "\\le",
+            "v2",
+            ",",
+            "v3",
+            "\\le",
+            "v1",
+            "-",
+            "1"
+          ]
+        ],
+        "math_loose": [
+          [
+            "v1",
+            "\\ge",
+            "#"
+          ],
+          [
+            "#",
+            "\\le",
+            "v2",
+            ",",
+            "v3",
+            "\\le",
+            "v1",
+            "-",
+            "#"
+          ],
+          [
+            "v4",
+            "_",
+            "v2",
+            "v3"
+          ],
+          [
+            "(",
+            "v5",
+            ",",
+            "v6",
+            ")"
+          ],
+          [
+            "v5",
+            "v2",
+            "+",
+            "v6",
+            "v3",
+            "=",
+            "v1"
+          ],
+          [
+            "(",
+            "v1",
+            "-",
+            "#",
+            ")",
+            "*",
+            "(",
+            "v1",
+            "-",
+            "#",
+            ")"
+          ],
+          [
+            "v7",
+            "=",
+            "(",
+            "v4",
+            "_",
+            "v2",
+            "v3",
+            ")",
+            "_",
+            "#",
+            "\\le",
+            "v2",
+            ",",
+            "v3",
+            "\\le",
+            "v1",
+            "-",
+            "#"
+          ]
+        ],
+        "n_math_tokens": 57,
+        "n_words": 14,
+        "prose": [
+          15278773811385,
+          34117315936838,
+          53212371329643,
+          56504536491731,
+          85207768573153,
+          90000933643913,
+          139874187078840,
+          158337694739016,
+          163345412052301,
+          167243985348954,
+          182405992163957,
+          219580532469262,
+          224692144655705,
+          229852454240424,
+          236830868896171,
+          239389622232054,
+          248434468995604,
+          265602508664758
+        ]
+      },
+      "statement_leaks": [],
+      "symbolic": {
+        "ran": false,
+        "skipped": "no symbolic claim"
+      }
+    },
+    "verify": {
+      "report": {
+        "adversarial": {
+          "boundary_and_degenerate": "For n=2, M=(1) and det=1, which matches the formula. For n=3 the correct matrix [[2,1],[1,0]] has det -1, which also matches.",
+          "converse_or_completeness": "The determinant is a single value, and the formula is proven for every n≥2.",
+          "counterexample_search": "Computed det M directly from the definition for n=2..30 and compared it with (-1)^floor((n-1)/2). There was no mismatch.",
+          "equality_cases": "Not applicable; the claim is an exact formula.",
+          "extrema_attained": "Not applicable."
+        },
+        "check_script": "from fractions import Fraction\nimport json\ndef det(A):\n    A=[[Fraction(x) for x in r] for r in A];n=len(A);d=Fraction(1)\n    for c in range(n):\n        p=next((r for r in range(c,n) if A[r][c]!=0),None)\n        if p is None: return 0\n        if p!=c: A[c],A[p]=A[p],A[c]; d=-d\n        d*=A[c][c]\n        for r in range(c+1,n):\n            f=A[r][c]/A[c][c]\n            if f:\n                for k in range(c,n): A[r][k]-=f*A[c][k]\n    return d\nce=None;cnt=0\nfor n in range(2,31):\n    M=[[sum(1 for a in range(1,n) for b in range(1,n) if a*i+b*j==n) for j in range(1,n)] for i in range(1,n)]\n    d=det(M);cnt+=1\n    if d!=(-1)**((n-1)//2): ce='n=%d det=%s'%(n,d);break\nprint(json.dumps({'counterexample':ce,'cases_checked':cnt,'exhaustive':False}))",
+        "confidence": 0.97,
+        "formalization_faithful": "not_applicable",
+        "issues": [
+          {
+            "description": "In the illustrative check for n=3 the matrix is misstated: the (1,1) entry should be 2, not 1. The determinant -1 is unaffected, and the main argument does not depend on this check.",
+            "severity": "minor"
+          }
+        ],
+        "line_checks": [
+          {
+            "comment": "m=ai lies in [1,n-1] because a,b≥1. The inverse map gives positive integers. The two maps are mutually inverse.",
+            "status": "ok",
+            "step": "Step 1: bijection between solutions (a,b) and m in [1,n-1] with i|m, j|n-m"
+          },
+          {
+            "comment": "The index computation is correct. For each m the sum over k collapses to k=n-m, which lies in [1,n-1].",
+            "status": "ok",
+            "step": "Step 2: M = D J D^T"
+          },
+          {
+            "comment": "D_{im}=0 whenever i>m, so D is upper triangular, and its diagonal entries are all 1.",
+            "status": "ok",
+            "step": "Step 3a: det D = 1"
+          },
+          {
+            "comment": "σ(m)=n-m is an involution with at most the fixed point n/2. The number of transpositions is (n-1)/2 for n odd and (n-2)/2 for n even, which is floor((n-1)/2) in both cases.",
+            "status": "ok",
+            "step": "Step 3b: det J = (-1)^{floor((n-1)/2)}"
+          },
+          {
+            "comment": "The determinants multiply as stated. The parity of floor((n-1)/2) matches the residues: n≡1,2 (mod 4) gives +1 and n≡0,3 (mod 4) gives -1.",
+            "status": "ok",
+            "step": "Conclusion and mod-4 restatement"
+          },
+          {
+            "comment": "The solution gives the matrix as [[1,1],[1,0]], but m_11=2, since (1,2) and (2,1) both solve a+b=3. The correct matrix is [[2,1],[1,0]]. Its determinant is still -1. The error is cosmetic and does not affect the proof.",
+            "status": "error",
+            "step": "Sanity check for n=3"
+          }
+        ],
+        "summary": "The factorization M = D J D^T is correct, D is unitriangular, and J is the permutation matrix of m↦n-m with floor((n-1)/2) transpositions. The answer (-1)^floor((n-1)/2) is therefore proven. The only flaw is a misstated n=3 example matrix, whose determinant is still correct.",
+        "verdict": "verified"
+      },
+      "request": "rq-fd74a605f63ed13d1960",
+      "script_result": {
+        "cases_checked": 29,
+        "counterexample": null,
+        "exhaustive": false,
+        "origin": "verifier",
+        "ran": true,
+        "seconds": 0.187,
+        "stdout_tail": "{\"counterexample\": null, \"cases_checked\": 29, \"exhaustive\": false}\n"
+      }
+    }
+  },
+  "band_target": "national-easy",
+  "batch_id": "b-6e957edd",
+  "closed": "2026-11-10T17:54:37Z",
+  "created": "2026-11-10T17:53:07Z",
+  "decision": {
+    "band_published": null,
+    "elegance_recorded_not_used": [],
+    "fills_requested_slot": false,
+    "gates": {
+      "correctness": {
+        "notes": [],
+        "reasons": [
+          "proof step marked as error: Sanity check for n=3"
+        ],
+        "status": "quarantine"
+      },
+      "difficulty": {
+        "assessed_band": null,
+        "evidence": [],
+        "meets_target": false,
+        "notes": [],
+        "reasons": [
+          "difficulty has not been calibrated"
+        ],
+        "status": "quarantine"
+      },
+      "editorial": {
+        "notes": [],
+        "reasons": [
+          "ingredient and hypothesis ablation has not been run"
+        ],
+        "status": "quarantine"
+      },
+      "originality": {
+        "notes": [],
+        "reasons": [
+          "originality has not been reviewed"
+        ],
+        "status": "quarantine"
+      }
+    },
+    "outcome": "quarantined",
+    "reasons": [
+      "correctness: proof step marked as error: Sanity check for n=3",
+      "originality: originality has not been reviewed",
+      "difficulty: difficulty has not been calibrated",
+      "editorial: ingredient and hypothesis ablation has not been run"
+    ]
+  },
+  "fixture": false,
+  "history": [
+    {
+      "at": "2026-11-10T17:54:19Z",
+      "outcome": "proposed",
+      "requests": [
+        "rq-6d7ad40b08efbb59e95f",
+        "rq-9a5fe0c8b5a4639d26f4"
+      ],
+      "stage": "develop"
+    },
+    {
+      "at": "2026-11-10T17:54:19Z",
+      "outcome": "clear",
+      "requests": [],
+      "stage": "static"
+    },
+    {
+      "at": "2026-11-10T17:54:37Z",
+      "outcome": "verified",
+      "requests": [
+        "rq-fd74a605f63ed13d1960"
+      ],
+      "stage": "verify"
+    },
+    {
+      "at": "2026-11-10T17:54:37Z",
+      "outcome": "quarantined",
+      "requests": [],
+      "stage": "decide"
+    }
+  ],
+  "id": "c-d7d689a2b2",
+  "parent": "",
+  "route": "single_idea",
+  "run_id": "run-20261110T174350760855Z-ed4e",
+  "seed": {
+    "avoid": {
+      "idea_families": [],
+      "proof_patterns": [],
+      "statement_forms": []
+    },
+    "card_ids": [
+      "k-eb5f375481"
+    ]
+  },
+  "stage": "done",
+  "status": "quarantined",
+  "subject": "algebra",
+  "transcript": "",
+  "updated": "2026-11-10T17:54:37Z"
+}

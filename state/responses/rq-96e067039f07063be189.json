@@ -1,0 +1,46 @@
+{
+  "at": "2026-11-10T17:45:25Z",
+  "candidate_id": "c-b66881638f",
+  "cost_usd": 0.202988,
+  "effort": "high",
+  "evidence": {},
+  "input_sha256": "d4a8b8614bf99e464860503d5587ed03dd0aca72f5b4f54371d1247a363a53d2",
+  "model": "claude-opus-5-5",
+  "model_served": "claude-opus-5-5",
+  "output": {
+    "experiments": [
+      {
+        "code": "import math, itertools\ndef config(r1,r2):\n    d=2*math.sqrt(r1*r2)\n    r3=1/(1/math.sqrt(r1)+1/math.sqrt(r2))**2\n    c=2*math.sqrt(r1*r3)\n    def mix(P,Q,t): return (P[0]+t*(Q[0]-P[0]),P[1]+t*(Q[1]-P[1]))\n    O1=(0.0,r1);O2=(d,r2);O3=(c,r3)\n    return {'A':(0.0,0.0),'B':(d,0.0),'C':(c,0.0),'O1':O1,'O2':O2,'O3':O3,'T':mix(O1,O2,r1/(r1+r2)),'X':mix(O1,O3,r1/(r1+r3)),'Y':mix(O2,O3,r2/(r2+r3)),'A2':(0.0,2*r1),'B2':(d,2*r2),'C2':(c,2*r3),'M':(d/2,0.0),'N':(c/2,0.0),'P':((c+d)/2,0.0)}\ndef col(P,Q,R):\n    cr=(Q[0]-P[0])*(R[1]-P[1])-(Q[1]-P[1])*(R[0]-P[0])\n    return abs(cr)<1e-9*(math.dist(P,Q)*math.dist(P,R)+1e-12)\ndef cc(P,Q,R):\n    ax,ay=P;bx,by=Q;cx,cy=R\n    dd=2*(ax*(by-cy)+bx*(cy-ay)+cx*(ay-by))\n    ux=((ax*ax+ay*ay)*(by-cy)+(bx*bx+by*by)*(cy-ay)+(cx*cx+cy*cy)*(ay-by))/dd\n    uy=((ax*ax+ay*ay)*(cx-bx)+(bx*bx+by*by)*(ax-cx)+(cx*cx+cy*cy)*(bx-ax))/dd\n    return (ux,uy),math.dist((ux,uy),P)\ncfs=[config(1,3),config(2,7.3),config(1,10.5)]\nnames=list(cfs[0])\nknown=[set('A B C M N P'.split()),{'O1','T','O2'},{'O1','X','O3'},{'O2','Y','O3'},{'O1','A','A2'},{'O2','B','B2'},{'O3','C','C2'},{'A','T','B2'},{'B','T','A2'},{'C','X','A2'},{'A','X','C2'},{'C','Y','B2'},{'B','Y','C2'},{'M','T'},{'N','X'},{'P','Y'}]\ndef isk(s): return any(s<=k for k in known)\nprint('NONTRIVIAL COLLINEAR:')\nfor t in itertools.combinations(names,3):\n    if not isk(set(t)) and all(col(*[cf[n] for n in t]) for cf in cfs): print(' ',t)\nprint('CONCYCLIC:')\nfor q in itertools.combinations(names,4):\n    c0=cfs[0]\n    if any(col(*[c0[n] for n in tr]) for tr in itertools.combinations(q,3)): continue\n    ok=True\n    for cf in cfs:\n        O,r=cc(cf[q[0]],cf[q[1]],cf[q[2]])\n        if abs(math.dist(O,cf[q[3]])-r)>1e-9*r: ok=False;break\n    if ok: print(' ',q)\nlines=set()\nfor a,b in itertools.combinations(names,2):\n    lines.add(frozenset(n for n in names if all(col(cf[a],cf[b],cf[n]) for cf in cfs)))\nlines=[sorted(L) for L in lines]\ndef inter(P,Q,R,S):\n    d1=(P[0]-Q[0],P[1]-Q[1]);d2=(R[0]-S[0],R[1]-S[1])\n    den=d1[0]*d2[1]-d1[1]*d2[0]\n    if abs(den)<1e-12: return None\n    t=((R[0]-P[0])*d2[1]-(R[1]-P[1])*d2[0])/den\n    return (P[0]-t*d1[0],P[1]-t*d1[1])\nprint('lines:',len(lines))\nprint('CONCURRENT (no shared named point):')\ncnt=0\nfor L1,L2,L3 in itertools.combinations(lines,3):\n    if set(L1)&set(L2)&set(L3): continue\n    ok=True\n    for cf in cfs:\n        I=inter(cf[L1[0]],cf[L1[1]],cf[L2[0]],cf[L2[1]])\n        if I is None or not col(cf[L3[0]],cf[L3[1]],I): ok=False;break\n    if ok:\n        cnt+=1\n        if cnt<=80: print(' ',L1,L2,L3)\nprint('total concurrences',cnt)\nc=cfs[0];I=inter(c['A'],c['Y'],c['B'],c['X'])\nprint('tempting AY,BX,CT: CT through AY∩BX?',[col(cf['C'],cf['T'],inter(cf['A'],cf['Y'],cf['B'],cf['X'])) for cf in cfs])",
+        "purpose": "Search mechanically, over three non-symmetric radius pairs, for every collinear triple, concyclic quadruple and concurrent line triple among 15 named points, filtering out the trivial homothety and tangent-line facts. This also tests the tempting AY, BX, CT claim."
+      },
+      {
+        "code": "import math\nfor r1,r2 in [(1,3),(2,7.3),(1,10.5),(0.4,0.9)]:\n    nx=-(r2-r1)/(r1+r2); ny=math.sqrt(1-nx*nx)\n    O1=(0.0,0.0);O2=(r1+r2,0.0)\n    A=(r1*nx,r1*ny);C=(r1*nx,-r1*ny);B=(O2[0]+r2*nx,r2*ny);D=(O2[0]+r2*nx,-r2*ny)\n    AC=math.dist(A,C);BD=math.dist(B,D);AB=math.dist(A,B);CD=math.dist(C,D)\n    xL=A[0];xR=B[0];cx=(xL+xR)/2;rad=(xR-xL)/2\n    a=B[1]-A[1];b=A[0]-B[0];cc=a*A[0]+b*A[1]\n    dAB=abs(a*cx-cc)/math.hypot(a,b)\n    print('r1,r2=',r1,r2,'AC+BD-AB-CD=%.2e'%(AC+BD-AB-CD),'center-T=%.2e'%(cx-r1),'rad=%.6f dist to AB=%.6f sqrt=%.6f harm=%.6f'%(rad,dAB,math.sqrt(r1*r2),2*r1*r2/(r1+r2)))",
+        "purpose": "Second third-object: the trapezoid formed by the tangency points of both common external tangents. Check whether it is tangential, and locate its incircle center and radius relative to T, √(r1r2) and the harmonic mean."
+      }
+    ],
+    "notes": [
+      "I chose the gap circle ω3 (tangent to ℓ, ω1 and ω2) as the main third object and the double-tangent trapezoid as a second one.",
+      "The coordinate setup puts ℓ on the x-axis with A at the origin, AB = 2√(r1r2), and the gap circle at r3 = 1/(1/√r1+1/√r2)², AC = 2√(r1r3).",
+      "Experiment 1 discards known homothety collinearities (A,T,B' type and C,X,A' type) and the midpoint/tangent-line facts so that only surprising relations are printed.",
+      "Experiment 1 uses three non-symmetric radius pairs to avoid coincidences that hold only when r1 = r2.",
+      "A hand computation for the trapezoid suggests its incircle is centered at T with radius 2r1r2/(r1+r2). Experiment 2 is meant to confirm or refute this, and also to judge whether the fact is too well known to use."
+    ],
+    "question": "Two circles ω1, ω2 touch a line ℓ at A and B and touch each other externally at T. The third object is the circle ω3 that touches ℓ at C and touches ω1 at X and ω2 at Y, sitting in the gap. Which collinearities, concyclicities and concurrences among the natural points (A, B, C, T, X, Y, the centers, the antipodes of A, B, C, and the points where the tangents at T, X, Y meet ℓ) hold for all radii and are not immediate from homothety? A second object to test is the trapezoid cut out by the two common external tangents. Is it always tangential, and where is its incircle?",
+    "tempting_claim": "By analogy with the Gergonne point of three mutually tangent circles, the lines AY, BX and CT are concurrent.",
+    "why_worth_answering": "The standard facts here (AB = 2√(r1r2), ∠ATB = 90°, the 1/√r relation for the gap circle) are well worn. A further identity that holds for every pair of radii, and needs a single idea such as inversion at a tangency point, a radical-axis argument or a homothety chain, would make an honest national-easy problem. Searching mechanically keeps us from settling on a fact we merely expect."
+  },
+  "prompt_version": "setter-plan/1",
+  "provider": "anthropic",
+  "provider_request_id": "",
+  "request_id": "rq-96e067039f07063be189",
+  "role": "setter",
+  "stage": "develop",
+  "status": "completed",
+  "step": "setter-plan",
+  "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 1362,
+    "output_tokens": 9877
+  }
+}

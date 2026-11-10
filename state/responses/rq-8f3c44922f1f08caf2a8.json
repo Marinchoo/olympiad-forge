@@ -1,0 +1,90 @@
+{
+  "at": "2026-11-10T17:50:10Z",
+  "candidate_id": "c-b66881638f",
+  "cost_usd": 0.055852,
+  "effort": "high",
+  "evidence": {},
+  "input_sha256": "08d25cb4484077ae7a199366d28cec9f54f634c8a9a8d10780e2b6c5ddd51347",
+  "model": "claude-opus-5-5",
+  "model_served": "claude-opus-5-5",
+  "output": {
+    "artificial_difficulty": [],
+    "decorative_elements": [],
+    "hypothesis_tests": [
+      {
+        "item": "ω1 and ω2 touch externally at T",
+        "kind": "hypothesis",
+        "needed": true,
+        "what_happens_if_removed": "There is no point T and no tangent at T. The argument still shows D lies on the radical axis of ω1 and ω2, which is a reformulation rather than this statement. The tangency is what makes the radical axis a concrete, visible line."
+      },
+      {
+        "item": "All circles on the same side of ℓ",
+        "kind": "hypothesis",
+        "needed": true,
+        "what_happens_if_removed": "The configuration changes. Step 1 needs O3D and O1A to point in opposite directions relative to ℓ, and the side condition is what fixes D as the point of ω3 away from ℓ. Without it the claim can fail."
+      },
+      {
+        "item": "ω3 touches ω1 and ω2 externally",
+        "kind": "hypothesis",
+        "needed": true,
+        "what_happens_if_removed": "With internal tangency the homothety ratio is positive. Then h(D) is the point of ω1 diametrically opposite A, not A itself, and D, X, A are not collinear in general. The statement fails."
+      },
+      {
+        "item": "ω3 touches ℓ",
+        "kind": "hypothesis",
+        "needed": true,
+        "what_happens_if_removed": "There is no point C, so neither D nor the right angle at C is defined. The problem disappears."
+      },
+      {
+        "item": "D diametrically opposite C",
+        "kind": "definition",
+        "needed": true,
+        "what_happens_if_removed": "This defines the point in question. Any other point of ω3 fails both claims."
+      },
+      {
+        "item": "Conclusion DT = DC",
+        "kind": "hypothesis",
+        "needed": true,
+        "what_happens_if_removed": "The problem still stands with only the collinearity claim. The second claim is a one-line consequence of the power computation, but it is a natural companion statement and costs nothing."
+      }
+    ],
+    "independent_exercises_joined": false,
+    "ingredient_tests": [
+      {
+        "explanation": "The homothety gives the collinearity of A, X, D, with X between D and A. Without it, X is just some point of ω3 with ∠CXD = 90°. Nothing identifies X as the foot of the altitude in triangle ACD, and DX·DA is not yet a power with respect to ω1. The collinearity could be proved another way, for example by angle chasing with the common tangent at X, but some proof of this fact is indispensable.",
+        "ingredient": "Homothety at a point of external tangency",
+        "proof_survives_without_it": false
+      },
+      {
+        "explanation": "This is what converts the secant D-X-A of ω1 into the value DC² for the power of D. It is also why the same value appears for ω2, which gives the equality of powers. Without it the powers are known only as products, not shown to be equal.",
+        "ingredient": "Right-triangle altitude relation (Thales plus similar triangles)",
+        "proof_survives_without_it": false
+      },
+      {
+        "explanation": "Equal powers alone do not locate D. The fact that the radical axis of two externally tangent circles is their common tangent at T gives the first claim. Reading off DT² as the power gives the second.",
+        "ingredient": "Radical axis of two tangent circles",
+        "proof_survives_without_it": false
+      }
+    ],
+    "interaction_line": "The line DA meets ω1 at X and A, and both lie on the same side of D by Step 1. So the power of D with respect to ω1 is DX·DA=DC².",
+    "natural_statement": "Circles ω1 and ω2 touch each other externally at T and both touch a line ℓ from the same side. A circle ω3 on that side touches ℓ at C and touches ω1 and ω2 externally. Let D be the point of ω3 diametrically opposite C. Then D lies on the common tangent at T, and DT = DC.",
+    "simplification_available": false,
+    "simplified_statement": "",
+    "summary": "This is a classical three-step argument and each step feeds the next. The homothety gives the collinearity D-X-A, which makes X the foot of the altitude from the right angle C in triangle ACD. That yields the power DC² with respect to ω1, and likewise for ω2, so the radical axis, which is the tangent at T, finishes the proof. Every hypothesis is used, nothing is decorative, and there are no inflated constants or bookkeeping.",
+    "verdict": "clean"
+  },
+  "prompt_version": "ablation/1",
+  "provider": "anthropic",
+  "provider_request_id": "",
+  "request_id": "rq-8f3c44922f1f08caf2a8",
+  "role": "ablation",
+  "stage": "ablation",
+  "status": "completed",
+  "step": "ablation",
+  "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 3298,
+    "output_tokens": 2133
+  }
+}

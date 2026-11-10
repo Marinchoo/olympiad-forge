@@ -1,0 +1,86 @@
+{
+  "at": "2026-11-10T18:01:32Z",
+  "candidate_id": "c-7a690a81a0",
+  "cost_usd": 0.062368,
+  "effort": "high",
+  "evidence": {},
+  "input_sha256": "d3a3b7e237791349f4d718b8e83238d8b7a12ad153da58ff43487db184f8a2c1",
+  "model": "claude-opus-5-5",
+  "model_served": "claude-opus-5-5",
+  "output": {
+    "artificial_difficulty": [
+      "Computing q_4, q_5, q_6 by the recurrence is mild bookkeeping, but it is short and genuinely needed to reach the m^2/3 term. No large constants or heavy notation are present."
+    ],
+    "decorative_elements": [],
+    "hypothesis_tests": [
+      {
+        "item": "a+b+c=0",
+        "kind": "hypothesis",
+        "needed": true,
+        "what_happens_if_removed": "The squares x,y,z gain a free parameter, since xy+yz+zx would involve abc(a+b+c). The power sums are then no longer controlled by t alone, and the problem changes completely, with no clean finite answer."
+      },
+      {
+        "item": "a^2+b^2+c^2=6",
+        "kind": "constant",
+        "needed": true,
+        "what_happens_if_removed": "With no fixed value the problem is underdetermined. The value 6 is a natural choice: it makes ab+bc+ca=-3, gives integer coefficients 6 and 9 for Q, and yields the clean bound t≤4. Other even values would also work, so 6 is a sensible normalization rather than an arbitrary one."
+      },
+      {
+        "item": "a,b,c real",
+        "kind": "hypothesis",
+        "needed": true,
+        "what_happens_if_removed": "If complex values are allowed, the discriminant bound disappears. Then e^2 can be any integer, so there are infinitely many values of abc and no finite answer."
+      },
+      {
+        "item": "integrality for every positive integer n",
+        "kind": "hypothesis",
+        "needed": true,
+        "what_happens_if_removed": "Necessity uses only n=3 and n=6, but the condition is the natural one. With only finitely many n assumed (for example n≤5), t∈(1/3)Z would survive and the answer would change."
+      },
+      {
+        "item": "even powers 2n (rather than all powers)",
+        "kind": "definition",
+        "needed": true,
+        "what_happens_if_removed": "With all powers, p_3=3abc would already constrain abc directly, giving a different, more arithmetic problem. Restricting to even powers is what produces the twist: abc itself can be irrational (±√2, ±√3) because only (abc)^2 is controlled."
+      }
+    ],
+    "independent_exercises_joined": false,
+    "ingredient_tests": [
+      {
+        "explanation": "This step reduces the condition to an integer recurrence whose only free parameter is t=(abc)^2. Without it, nothing links the integrality of the even power sums to abc. One could run Newton's identities on a,b,c directly, but that is the same idea with more work. Sufficiency also rests on this recurrence.",
+        "ingredient": "Squares as roots of an integer cubic",
+        "proof_survives_without_it": false
+      },
+      {
+        "explanation": "Using q_3 alone gives only 3t∈Z. That would wrongly admit t∈{1/3,2/3,4/3,...}. The q_6 step, with its m^2/3 term, is what forces t to be an integer, so the answer changes without it.",
+        "ingredient": "Two-step denominator elimination",
+        "proof_survives_without_it": false
+      },
+      {
+        "explanation": "Without the discriminant, t is an arbitrary non-negative integer and no finite answer results. The bound t≤4 comes exactly from the requirement that the roots be real. It is also what guarantees real a,b,c in sufficiency.",
+        "ingredient": "Discriminant bound for real roots",
+        "proof_survives_without_it": false
+      }
+    ],
+    "interaction_line": "",
+    "natural_statement": "Real numbers a,b,c satisfy a+b+c=0 and a^2+b^2+c^2=6, and a^{2n}+b^{2n}+c^{2n} is an integer for every positive integer n. Determine all possible values of abc.",
+    "simplification_available": false,
+    "simplified_statement": "",
+    "summary": "This is a single-idea problem. Passing to squares turns the condition into an integer recurrence with parameter t=(abc)^2. Integrality then forces t∈Z through a short two-step denominator argument, and reality caps t at 4 via the discriminant. Every hypothesis earns its place: dropping reality gives infinitely many answers, dropping a+b+c=0 breaks the reduction, and the even-power condition creates the pleasant twist of irrational values ±√2, ±√3. The constant 6 is a natural normalization. No decoration or forced combination was found.",
+    "verdict": "clean"
+  },
+  "prompt_version": "ablation/1",
+  "provider": "anthropic",
+  "provider_request_id": "",
+  "request_id": "rq-8212336fa5deae25f245",
+  "role": "ablation",
+  "stage": "ablation",
+  "status": "completed",
+  "step": "ablation",
+  "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 3222,
+    "output_tokens": 2474
+  }
+}

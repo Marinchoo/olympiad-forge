@@ -1,0 +1,279 @@
+{
+  "at": "2026-11-10T17:49:28Z",
+  "candidate_id": "c-b66881638f",
+  "cost_usd": 0.857956,
+  "effort": "high",
+  "evidence": {
+    "cited": [],
+    "errors": [
+      "url_not_in_prior_context",
+      "url_not_in_prior_context",
+      "url_not_accessible",
+      "url_not_accessible"
+    ],
+    "fetched": [
+      {
+        "similarity": {
+          "math_strict": 0.4724,
+          "prose": 0.0769,
+          "score": 0.4724
+        },
+        "text_chars": 29837,
+        "title": "",
+        "url": "https://artofproblemsolving.com/wiki/index.php/Sharygin_Olympiads,_the_best"
+      },
+      {
+        "text_chars": 0,
+        "title": "",
+        "url": "https://html.duckduckgo.com/html/?q=circles%20touch%20line%20third%20circle%20diametrically%20opposite%20common%20tangent%20olympiad"
+      },
+      {
+        "text_chars": 0,
+        "title": "",
+        "url": "https://www.bing.com/search?q=circles%20touch%20line%20third%20circle%20diametrically%20opposite%20common%20tangent%20olympiad"
+      },
+      {
+        "text_chars": 0,
+        "title": "",
+        "url": "https://artofproblemsolving.com/community/c2307h1031874_geometry_6_tangencies"
+      },
+      {
+        "similarity": {
+          "math_strict": 0.0,
+          "prose": 0.1333,
+          "score": 0.1333
+        },
+        "text_chars": 10351,
+        "title": "In the given figure, two circles touch each other externally | KnowledgeBoat",
+        "url": "https://www.knowledgeboat.com/question/in-the-given-figure-two-circles-touch-each-other-externally--775974478967141200"
+      }
+    ],
+    "queries": [
+      "two circles touch externally line tangent third circle touches both and line diametrically opposite point lies on common tangent",
+      "two circles touch externally line tangent third circle touches both and line diametrically opposite point lies on common tangent",
+      "two circles touch externally line tangent third circle touches both and line diametrically opposite point lies on common tangent",
+      "circle tangent to line and two tangent circles diametrically opposite point common internal tangent olympiad",
+      "\"diametrically opposite\" circle touches line two circles touch externally common tangent at T prove lies on",
+      "three circles tangent to a line pairwise tangent top point of smallest circle lies on radical axis",
+      "Sharygin circles touch line ω3 touches ω1 ω2 point diametrically opposite to C lies on common tangent",
+      "aops circles omega1 omega2 tangent externally at T tangent to line at A B omega3 tangent to line at C point D diametrically opposite"
+    ],
+    "results": [
+      {
+        "title": "If two circles touch externally how many common tangents class 11 maths CBSE",
+        "url": "https://www.vedantu.com/question-answer/if-two-circles-touch-externally-how-many-common-class-11-maths-cbse-5f895a07bfc0737c969802de"
+      },
+      {
+        "title": "Circles Touching Each Other: Internal & External Tangency",
+        "url": "https://bhanzu.com/math/geometry/circles-touching-each-other"
+      },
+      {
+        "title": "Common Tangents : Direct, Transverse, and How Many There Are",
+        "url": "https://bhanzu.com/math/geometry/common-tangents"
+      },
+      {
+        "title": "Circles Touching Each Other",
+        "url": "https://www.cuemath.com/geometry/circles-touching-each-other/"
+      },
+      {
+        "title": "Two Circles Touch each Other",
+        "url": "https://www.math-only-math.com/two-circles-touch-each-other.html"
+      },
+      {
+        "title": "Common Tangents - Matherama",
+        "url": "https://matherama.com/Tutorials/Chapter%2018%20-%20Circles/10%20-%20Common%20Tangents/"
+      },
+      {
+        "title": "Common Tangents - Study Material for IIT JEE",
+        "url": "https://www.askiitians.com/iit-jee-coordinate-geometry/common-tangents.aspx"
+      },
+      {
+        "title": "Section 7.3: Tangents with Two Circles - Elementary Geometry",
+        "url": "http://pageometry.weebly.com/section-73-tangents-with-two-circles.html"
+      },
+      {
+        "title": "arxiv.org",
+        "url": "https://arxiv.org/pdf/2101.02007v2"
+      },
+      {
+        "title": "question two circles touch each other externally at points p and ab is a direct common tangent which touches the circles at a and b respectively is lnq",
+        "url": "https://www.careers360.com/question-two-circles-touch-each-other-externally-at-points-p-and-ab-is-a-direct-common-tangent-which-touches-the-circles-at-a-and-b-respectively-is-lnq"
+      },
+      {
+        "title": "If two circles of different radii touch externally, then what is the maximum number of common tangents that can be drawn to the two circles?",
+        "url": "https://prepp.in/question/if-two-circles-of-different-radii-touch-externally-67446689cb855cc6a12d3b97"
+      },
+      {
+        "title": "Constructing Common Tangents to Circles",
+        "url": "https://jwilson.coe.uga.edu/EMT668/EMAT6680.2000/Simmons/Assign6/Assign6.html"
+      },
+      {
+        "title": "Common Tangents and Tangent Circles",
+        "url": "https://www.ck12.org/section/common-tangents-and-tangent-circles-::of::-circles-::of::-ck-12-geometry/"
+      },
+      {
+        "title": "writeup6:Common External and Internal Tangents",
+        "url": "https://jwilson.coe.uga.edu/emt668/EMT668.Folders.F97/Anderson/writeup6/writeup6.html"
+      },
+      {
+        "title": "Power of a point",
+        "url": "https://en.wikipedia.org/wiki/Power_of_a_point"
+      },
+      {
+        "title": "Performance Improvement by Introducing Mobility in Wireless Communication Networks",
+        "url": "https://arxiv.org/pdf/1712.02436"
+      },
+      {
+        "title": "Tangents Of Circles",
+        "url": "https://www.onlinemathlearning.com/tangent-circle.html"
+      },
+      {
+        "title": "Common External and Internal Tangents - Nakafa",
+        "url": "https://nakafa.com/en/subject/high-school/11/mathematics/circle/external-tangent-line-and-internal-tangent-line"
+      },
+      {
+        "title": "Tangent Circles · USAMO Guide - Olympiad Mathematics Learning Platform",
+        "url": "https://www.usamoguide.com/intermediate/tangent-circles"
+      },
+      {
+        "title": "IRL ABooklet — Geometry — Maths Olympiad Prep",
+        "url": "https://mathsolympiadprep.com/library/problem/mathnet-293cff098adceacacb2b2036/"
+      },
+      {
+        "title": "In the given figure, two circles touch each other externally",
+        "url": "https://www.knowledgeboat.com/question/in-the-given-figure-two-circles-touch-each-other-externally--775974478967141200"
+      },
+      {
+        "title": "Tangent to a circle - Definition, Theorems, Proof, Interactives and Examples",
+        "url": "https://flexbooks.ck12.org/cbook/ck-12-cbse-math-class-10/section/10.2/primary/lesson/tangent-to-a-circle/"
+      },
+      {
+        "title": "Common Tangents",
+        "url": "https://www.cuemath.com/geometry/common-tangents/"
+      },
+      {
+        "title": "Two circles touch each other externally at P. AB is a common tangent to the circle touching them at A and B. The value of ∠ APB is[ a 30∘ b 45∘ c 60∘ d 90∘ [CBSE 2014] ]",
+        "url": "https://byjus.com/question-answer/two-circles-touch-each-other-externally-at-p-ab-is-a-common-tangent-to-the/"
+      },
+      {
+        "title": "8 Two circles touch each other externally at P AB is a ...",
+        "url": "https://studyx.ai/questions/4lgzk4p/8-two-circles-touch-each-other-externally-at-p-ab-is-a-common-tangent-to-the-circle"
+      },
+      {
+        "title": "Radical axis",
+        "url": "https://en.wikipedia.org/wiki/Radical_axis"
+      },
+      {
+        "title": "Tangent Circles -- from Wolfram MathWorld",
+        "url": "https://mathworld.wolfram.com/TangentCircles.html"
+      },
+      {
+        "title": "Tangent as a Radical Axis",
+        "url": "https://www.cut-the-knot.org/Curriculum/Geometry/RadicalTangent.shtml"
+      },
+      {
+        "title": "Homothetic center",
+        "url": "https://en.wikipedia.org/wiki/Homothetic_center"
+      },
+      {
+        "title": "Circles of Apollonius",
+        "url": "https://en.wikipedia.org/wiki/Circles_of_Apollonius"
+      },
+      {
+        "title": "Radical axis - AoPS Wiki",
+        "url": "https://artofproblemsolving.com/wiki/index.php/Radical_axis"
+      },
+      {
+        "title": "Radical Axis: Definition, Properties, Proofs and Solved Example.",
+        "url": "https://testbook.com/maths/radical-axis"
+      },
+      {
+        "title": "Puzzle 2: Solution",
+        "url": "https://people.math.harvard.edu/~elkies/Misc/sol2.html"
+      },
+      {
+        "title": "mathcircle.berkeley.edu",
+        "url": "https://mathcircle.berkeley.edu/sites/default/files/archivedocs/1998_1999/lectures/9899lecturepdf/Inversion2.pdf"
+      },
+      {
+        "title": "On a Configuration with Circle-Conic Tangency and Sharygin Points Petr Kim∗",
+        "url": "https://arxiv.org/pdf/2510.14508"
+      },
+      {
+        "title": "Sharygin Olympiads, the best - AoPS Wiki",
+        "url": "https://artofproblemsolving.com/wiki/index.php/Sharygin_Olympiads,_the_best"
+      },
+      {
+        "title": "XXI GEOMETRICAL OLYMPIAD IN HONOUR OF I.F.SHARYGIN",
+        "url": "https://geometry.ru/olimp/2025/2025_final_sol_eng.pdf"
+      },
+      {
+        "title": "XV GEOMETRICAL OLYMPIAD IN HONOUR OF I.F.SHARYGIN",
+        "url": "https://geometry.ru/olimp/2019/zaoch_sol_eng.pdf"
+      },
+      {
+        "title": "Circle Geometry - Australian Mathematical Sciences Institute",
+        "url": "https://www.amsi.org.au/teacher_modules/Circle_Geometry.html"
+      },
+      {
+        "title": "Circle Tangents — Mathematical Foundations - Senior Stack",
+        "url": "https://senior-stack.uz/Roadmap/Data/datastructures-and-algorithms/20-computational-geometry/15-circle-tangents/professional/"
+      },
+      {
+        "title": "Proof of the Generalization of the Sawayama-Th\\'ebault Theorem",
+        "url": "https://arxiv.org/pdf/2603.18651"
+      },
+      {
+        "title": "Properties of Ajima Circles",
+        "url": "https://arxiv.org/pdf/2310.12896"
+      },
+      {
+        "title": "On the Inscribed Sphere and Concurrent Lines through the Centers of Apollonius Spheres in $\\mathbb{R}^n$",
+        "url": "https://arxiv.org/pdf/2604.03067"
+      },
+      {
+        "title": "2021 AIME I Problems/Problem 13",
+        "url": "https://artofproblemsolving.com/wiki/index.php/2021_AIME_I_Problems/Problem_13"
+      },
+      {
+        "title": "Olympiad topics : Geometry #6: Tangencies",
+        "url": "https://artofproblemsolving.com/community/c2307h1031874_geometry_6_tangencies"
+      },
+      {
+        "title": "2007 AIME II Problems/Problem 15 - AoPS Wiki",
+        "url": "https://artofproblemsolving.com/wiki/index.php/2007_AIME_II_Problems/Problem_15"
+      },
+      {
+        "title": "2023 WSMO Accuracy Round Problems/Problem 9 - AoPS Wiki",
+        "url": "https://artofproblemsolving.com/wiki/index.php?title=2023_WSMO_Accuracy_Round_Problems/Problem_9"
+      },
+      {
+        "title": "2023 IMO Problems/Problem 2 - AoPS Wiki",
+        "url": "https://artofproblemsolving.com/wiki/index.php/2023_IMO_Problems/Problem_2"
+      }
+    ],
+    "searches_billed": 8
+  },
+  "input_sha256": "0046aeff8e91d2b164aa731874dae596412aa2d3aa1d33c5090dcfe58241a69a",
+  "model": "claude-opus-5-5",
+  "model_served": "claude-opus-5-5",
+  "output": {
+    "text": "I couldn't confirm that this problem is original. My search budget ran out after six queries, so the check is far from complete. Nothing I retrieved contains this problem or a disguised copy of it. That should be read as \"not found in a short search,\" not as \"original.\"\n\n**1. Searches**\n\nWeb searches, in order:\n1. two circles touch externally line tangent third circle touches both and line diametrically opposite point lies on common tangent\n2. circle tangent to line and two tangent circles diametrically opposite point common internal tangent olympiad\n3. \"diametrically opposite\" circle touches line two circles touch externally common tangent at T prove lies on\n4. three circles tangent to a line pairwise tangent top point of smallest circle lies on radical axis\n5. Sharygin circles touch line ω3 touches ω1 ω2 point diametrically opposite to C lies on common tangent\n6. aops circles omega1 omega2 tangent externally at T tangent to line at A B omega3 tangent to line at C point D diametrically opposite\n\nA seventh search, in Russian, was refused with \"Server tool use limit exceeded\". Every later search was refused too.\n\nPage fetches:\n- The AoPS page \"Sharygin Olympiads, the best\" loaded.\n- The KnowledgeBoat page from search 3 loaded.\n- The AoPS blog post \"Geometry #6: Tangencies\" failed with \"url_not_accessible\".\n- Fetching search-engine result pages directly was blocked (\"url_not_in_prior_context\").\n\n**2. Findings**\n\nNothing I retrieved is the same problem, a disguised copy or a close variant. These were the nearest results:\n\n- **https://www.knowledgeboat.com/question/in-the-given-figure-two-circles-touch-each-other-externally--775974478967141200** (title in search results: \"In the given figure, two circles touch each other externally\"). The page's own description reads: \"two circles touch each other externally at point P. AB is the direct common tangent of these circles. Prove that : (i) tangent at point P bisects AB. (ii) angle APB = 90°.\"\n  - Relation: shares a fact only. It is a standard school exercise showing that the tangent at the touching point meets AB at its midpoint M, with MA = MB = MT. This is the same radical-axis setup as the new problem, but with no third circle. It does not contain the new claim (that D is on the tangent and DT = DC), which needs the third circle and Steps 1–2.\n\n- **https://artofproblemsolving.com/wiki/index.php/Sharygin_Olympiads,_the_best** (title \"Sharygin Olympiads, the best\"). I fetched it and searched the text for \"diametrically\", \"radical axis\" and \"common tangent\".\n  - Relation: unrelated. The only hit is a different problem about three circles centred at the vertices of a triangle inscribed in a circle Ω. Nothing matches the two-circles-and-a-line setup.\n\n- Other search results were unrelated: school-level pages on common tangents (Vedantu, Cuemath, Bhanzu, BYJU'S), Wikipedia's \"Radical axis\" and \"Power of a point\", MathWorld \"Tangent Circles\", a Sharygin 2019 correspondence-round PDF and a 2025 final-round PDF (only the snippets were seen), several arXiv papers, and 2021 AIME I Problem 13. None of the snippets showed this setup.\n\nOn the leads:\n- **Shooting lemma:** not checked against a specific page. The AoPS \"Tangencies\" post failed to load and there was no budget left to search further. On the mathematics alone, Step 1 is exactly this standard homothety lemma, so the problem shares a technique with it.\n- **Folklore/Russian/Sharygin source:** not resolved. I didn't find it, but I also never reached the places it would most likely be.\n\n**3. Gaps**\n\nThe main gap is that, because of the search cap, the most likely sources were never searched:\n- Russian sources: problems.ru, Prasolov's problem books, the full Sharygin and All-Russian archives, and the Moscow and St. Petersburg olympiads.\n- The AoPS forum and contest collections, Mathematics Stack Exchange, and Japanese temple-geometry (sangaku) collections. A circle touching two touching circles and their common tangent line is a classic sangaku setup.\n\nSpecific searches that should still be run:\n- the claim \"DT = DC\" or \"the tangent from the top point of the small circle equals its diameter\";\n- the right-angle step on its own: a circle with diameter CD touched at X, where A, X, D are collinear and DX·DA = DC²;\n- the special case of two equal circles;\n- the version with the third circle outside segment AB.\n\nI'd treat the second lead as open until those searches are done. A simple statement in a classic setup with a short proof is often already known."
+  },
+  "prompt_version": "prior-art-search/1",
+  "provider": "anthropic",
+  "provider_request_id": "",
+  "request_id": "rq-84bfa4e77f28f276ad28",
+  "role": "searcher",
+  "stage": "prior_art",
+  "status": "completed",
+  "step": "prior-art-search",
+  "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 169599,
+    "output_tokens": 4978,
+    "web_fetch_requests": 6,
+    "web_search_requests": 8
+  }
+}

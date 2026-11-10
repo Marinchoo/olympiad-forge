@@ -1,0 +1,29 @@
+{
+  "accepted": [],
+  "accepted_other_band": [],
+  "args": {
+    "limit": 6
+  },
+  "closed_candidates": {},
+  "detail": "mined 6 solutions: 9 cards kept, 0 refused",
+  "ended": "2026-11-10T17:43:26Z",
+  "errors": [],
+  "id": "run-20261110T174205837998Z-5143",
+  "kind": "mine",
+  "limit_usd": 2.0,
+  "mined": {
+    "cards": 9,
+    "refused": 0,
+    "skipped": 0,
+    "solutions": 6
+  },
+  "month_spent_usd": 0.189,
+  "outcome": "completed",
+  "pending_left": [],
+  "provider": "anthropic",
+  "rejection_summary": {},
+  "spent_usd": 0.189,
+  "started": "2026-11-10T17:42:06Z",
+  "status": "closed",
+  "uncertain_requests_found": 0
+}

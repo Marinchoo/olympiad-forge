@@ -1,0 +1,63 @@
+{
+  "at": "2026-11-10T17:50:25Z",
+  "candidate_id": "c-b66881638f",
+  "cost_usd": 0.048408,
+  "effort": "high",
+  "evidence": {},
+  "input_sha256": "2418d60d298de8f0463b8d420383d74fbc6541dbaafa99a32ef57a0e9c48398e",
+  "model": "claude-opus-5-5",
+  "model_served": "claude-opus-5-5",
+  "output": {
+    "anchor_comparisons": [
+      {
+        "anchor": "IMO 1959 Problem 1",
+        "reason": "One standard tool (power of a point and the radical axis) followed by a one-line computation, just as one Euclidean-algorithm step closes that problem.",
+        "relation": "comparable"
+      },
+      {
+        "anchor": "IMO 1964 Problem 1",
+        "reason": "Short and mechanical once the right framework is chosen; no real insight is needed.",
+        "relation": "comparable"
+      },
+      {
+        "anchor": "IMO 1972 Problem 1",
+        "reason": "That problem needs a non-obvious pigeonhole count plus the trick of removing the common part. Here the reformulation is dictated by the statement and the verification is immediate.",
+        "relation": "easier"
+      },
+      {
+        "anchor": "IMO 1975 Problem 1",
+        "reason": "Comparable length, but there one must recognise that expanding reduces the claim to rearrangement. Here the radical axis is signposted by the conclusion itself.",
+        "relation": "easier"
+      }
+    ],
+    "answers_agree": "not_applicable",
+    "assessed_band": "regional",
+    "confidence": 0.88,
+    "decisive_observation": "The power of D with respect to each ω_i equals DC². Hence D lies on the radical axis of ω1 and ω2, which is their common tangent at T, and DT² = pow(D, ω1) = DC². The statement nearly gives this away: 'D on the tangent at T with DT = DC' is the same as 'pow(D, ω1) = pow(D, ω2) = DC²'.",
+    "easiest_route_kind": "direct_computation",
+    "easiest_sound_route": "Coordinates with ℓ as the x-axis. The external tangency conditions give (c−x_i)² = 4 r r_i, so pow(D, ω_i) = (c−x_i)² + 4r² − 4 r r_i = 4r² = DC². So D lies on the radical axis of ω1 and ω2, which is the common tangent at T, and DT² = DC².",
+    "elegance": 3,
+    "how_a_contestant_finds_it": "Asking for D on the common tangent at T, together with DT = DC, points straight to the radical axis and to the power of D. Put ℓ on the x-axis. The tangency condition for two circles touching the same line is (Δx)² = 4pq. Then pow(D, ω_i) = (c−x_i)² + (2r−r_i)² − r_i² = 4r² in one line. The setter's synthetic route needs a homothety at X to get A, X, D collinear, then the right-triangle altitude relation DX·DA = DC². Both are standard and easy to spot.",
+    "no_credit_factors": [
+      "configuration edge cases: the position of C relative to A and B, and C ≠ A",
+      "the setter's homothety and similar-triangle bookkeeping, which coordinates bypass entirely"
+    ],
+    "select_recommendation": "do_not_select",
+    "solver_solution_sound": "yes",
+    "strongest_objection": "The problem is too easy for a national final. Once the conclusion is restated as a power-of-a-point statement, which the wording invites, a three-line coordinate computation finishes it with no case analysis. It works in every configuration. There is no real idea beyond recognising the radical axis. The configuration is also a well-known lemma about circles tangent to a common line."
+  },
+  "prompt_version": "calibrator/1",
+  "provider": "anthropic",
+  "provider_request_id": "",
+  "request_id": "rq-a379bfdcf8f11dac50c5",
+  "role": "calibrator",
+  "stage": "difficulty",
+  "status": "completed",
+  "step": "calibrator-1",
+  "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 4882,
+    "output_tokens": 1444
+  }
+}

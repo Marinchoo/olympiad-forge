@@ -1,0 +1,62 @@
+{
+  "at": "2026-11-10T17:43:16Z",
+  "candidate_id": "s-3e1ac9291c59",
+  "cost_usd": 0.041472,
+  "effort": "medium",
+  "evidence": {},
+  "input_sha256": "d1051aef6354e7a111fa854d401a3729e8c771fe9c264d46b21afac165d347c0",
+  "model": "claude-opus-5-5",
+  "model_served": "claude-opus-5-5",
+  "output": {
+    "cards": [
+      {
+        "enabling_feature": "The matrix entry counts solutions of a·i + b·j = n, i.e. pairs where one part k = a·i is a multiple of i and the complementary part n−k is a multiple of j, so each entry is a sum over a split point k.",
+        "example_or_obstruction": "For n=5, s(1,1) = Σ_{k=0}^5 [1|k][1|5−k] = 6, which matches the matrix entry.",
+        "failure_condition": "The move needs the count to split as a convolution over one intermediate value with 0/1 indicator factors. If the equation had three or more variables, or weights that do not separate, there is no single-index factorization. The symmetry A ↔ B^T (column reversal) is what makes the Cauchy–Binet terms pair up; with differently shaped constraints for the two parts it would be lost.",
+        "idea_family": "counting matrix as product through intermediate split, then Cauchy–Binet",
+        "move": "Factor the counting matrix as a product S = A·B through an intermediate index k = 0..n. Take A_{ik} = [i | k] (size n×(n+1)) and B_{kj} = [j | n−k] (size (n+1)×n). Because B^T is A with its columns reversed, Cauchy–Binet gives det S = ±Σ_k det(A without column k)·det(A without column n−k). This reduces the problem to the maximal minors of a single divisibility matrix.",
+        "obstacle": "Viewed directly, the entries s(i,j) are irregular and show no usable structure for row reduction. A solver working on S itself has nothing to hold onto. The rectangular factorization exposes divisibility matrices whose minors are tractable.",
+        "search_tags": [
+          "determinant",
+          "Cauchy-Binet",
+          "matrix factorization",
+          "divisibility matrix"
+        ],
+        "source_step_quote": "@located:{\"offset_nows\": 71, \"length_nows\": 57, \"sha256\": \"608da56f1d141a9308d273470d10c40239df83299939040fb9b20cfc553f1e76\"}",
+        "subject": "algebra"
+      },
+      {
+        "enabling_feature": "The columns v_k of the divisibility matrix satisfy v_k = Σ_{d|k} e_d for k ≥ 1. The extra column v_0 is the all-ones vector, since every i divides 0.",
+        "example_or_obstruction": "For n=2: v_0 = (1,1), v_1 = (1,0), v_2 = (1,1). Then C_1 = μ(1) + μ(2) = 0 and C_2 = 1, so v_0 = v_2. Consistently, deleting v_1 leaves two equal columns, and that minor is 0.",
+        "failure_condition": "The move requires the remaining columns to form a unitriangular (invertible) basis. If the rectangular matrix had two or more extra columns, the minors would involve 2×2 determinants of coefficients rather than single coefficients. The closed form Σ_{dk≤n} μ(d) = 1 relies on a full divisor-sum range; it breaks if the sum is restricted.",
+        "idea_family": "maximal minors via linear relation of the extra column",
+        "move": "Apply Möbius inversion to write e_k = Σ_{d|k} μ(d) v_{k/d}. Summing over k expresses v_0 = Σ_k C_k v_k with C_k = Σ_{d ≤ ⌊n/k⌋} μ(d), a Mertens-type sum. Then each maximal minor obtained by deleting column k equals ±C_k times the unipotent minor det(S_0) = 1, by multilinearity / Cramer. Finally Σ_k C_k is evaluated by swapping summation order: Σ_{dk≤n} μ(d) = Σ_{f≤n} Σ_{d|f} μ(d) = 1.",
+        "obstacle": "There are n+1 different minors, each with an irregular pattern. Expressing the one extra column linearly in terms of the others turns all of them into the coefficients of that single linear relation.",
+        "search_tags": [
+          "Mobius inversion",
+          "Mertens function",
+          "maximal minors",
+          "Cramer's rule"
+        ],
+        "source_step_quote": "@located:{\"offset_nows\": 1020, \"length_nows\": 75, \"sha256\": \"9b327744e27cbba9415d5b2b2102468430a08446780d5bb33747e29cccd5b999\"}",
+        "subject": "number_theory"
+      }
+    ],
+    "skip_reason": "",
+    "usable": true
+  },
+  "prompt_version": "miner/1",
+  "provider": "anthropic",
+  "provider_request_id": "",
+  "request_id": "rq-0f4918e54f79781d2c0e",
+  "role": "miner",
+  "stage": "mine",
+  "status": "completed",
+  "step": "miner",
+  "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 3163,
+    "output_tokens": 1441
+  }
+}

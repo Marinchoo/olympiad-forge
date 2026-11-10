@@ -1,0 +1,63 @@
+{
+  "at": "2026-11-10T17:50:27Z",
+  "candidate_id": "c-b66881638f",
+  "cost_usd": 0.050008,
+  "effort": "high",
+  "evidence": {},
+  "input_sha256": "8fd0cac446230467f4f3591eaa8d0ac87f3b086d552dccda1045fd084438f152",
+  "model": "claude-opus-5-5",
+  "model_served": "claude-opus-5-5",
+  "output": {
+    "anchor_comparisons": [
+      {
+        "anchor": "IMO 1959 Problem 1",
+        "reason": "Both need a single short observation followed by a one-line verification. Here that is the power computation using (Δx)^2 = 4pq; there it is one Euclidean step.",
+        "relation": "comparable"
+      },
+      {
+        "anchor": "IMO 1964 Problem 1",
+        "reason": "Both are routine once the standard tool is identified (radical axis here, periodicity mod 7 there), with trivial execution.",
+        "relation": "comparable"
+      },
+      {
+        "anchor": "IMO 1972 Problem 1",
+        "reason": "The pigeonhole anchor needs a counting insight plus removing the common part. The proposed problem needs only a standard tool and a direct computation.",
+        "relation": "easier"
+      },
+      {
+        "anchor": "Erdos divisibility folklore",
+        "reason": "The Erdos problem needs the nontrivial choice of odd-part pigeonholes. Here the reformulation via power of a point is suggested by the statement itself.",
+        "relation": "easier"
+      }
+    ],
+    "answers_agree": "not_applicable",
+    "assessed_band": "regional",
+    "confidence": 0.88,
+    "decisive_observation": "Restate the claim as 'D has power DC^2 = 4r_3^2 with respect to both ω1 and ω2'. D then lies on the radical axis, which for externally tangent circles is the common tangent at T, and DT^2 equals that same power. With ℓ as the x-axis, the tangency condition (c−x_i)^2 = 4 r_3 r_i makes pow(D, ω_i) = (c−x_i)^2 + 4r_3^2 − 4 r_3 r_i collapse to 4r_3^2.",
+    "easiest_route_kind": "direct_computation",
+    "easiest_sound_route": "Put ℓ as the x-axis with O_i = (x_i, r_i) and O3 = (c, r), so D = (c, 2r). External tangency gives (c−x_i)^2 = 4 r r_i. Then pow(D, ω_i) = (c−x_i)^2 + (2r−r_i)^2 − r_i^2 = 4r^2 = DC^2 for both circles. So D lies on the radical axis, which is the common tangent at T, and DT^2 = pow(D, ω1) = DC^2.",
+    "elegance": 3,
+    "how_a_contestant_finds_it": "The conclusion 'D on the common tangent at T, with DT = DC' is the standard description of a point on the radical axis whose tangent length is DC. Any contestant who knows radical axes will aim to compute the power of D. Setting ℓ as the x-axis is the obvious coordinate choice for circles tangent to a line. The relation (Δx)^2 = 4pq for two such circles touching externally is well known, from the same setup as Descartes/Ford circles. Synthetically, the shooting lemma (A, X, D collinear and DX·DA = DC^2) is itself a well-known configuration.",
+    "no_credit_factors": [
+      "Synthetic homothety/shooting-lemma presentation is longer than needed; coordinates finish in one line",
+      "Configuration remarks (C ≠ A, position of ω3 inside or outside the gap) add length without difficulty"
+    ],
+    "select_recommendation": "do_not_select",
+    "solver_solution_sound": "yes",
+    "strongest_objection": "The problem falls to a three-line coordinate computation that needs no case analysis or configuration care. Even the synthetic route is just the standard shooting lemma plus radical axis. There is no real idea beyond 'compute the power of D', so it sits below national-final level and is likely already known to well-prepared contestants."
+  },
+  "prompt_version": "calibrator/1",
+  "provider": "anthropic",
+  "provider_request_id": "",
+  "request_id": "rq-081dbec5ca775f4dc210",
+  "role": "calibrator",
+  "stage": "difficulty",
+  "status": "completed",
+  "step": "calibrator-2",
+  "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 4882,
+    "output_tokens": 1524
+  }
+}

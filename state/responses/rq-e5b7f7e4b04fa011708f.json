@@ -1,0 +1,58 @@
+{
+  "at": "2026-11-10T18:01:48Z",
+  "candidate_id": "c-7a690a81a0",
+  "cost_usd": 0.053636,
+  "effort": "high",
+  "evidence": {},
+  "input_sha256": "631d937fd499c1adfea94ad19e639d01ca4d179a061d069a7b479b6c98338262",
+  "model": "claude-opus-5-5",
+  "model_served": "claude-opus-5-5",
+  "output": {
+    "anchor_comparisons": [
+      {
+        "anchor": "IMO 1964 Problem 1",
+        "reason": "Both are routine computations: a periodicity check there, a recurrence computed to q_6 here. Neither needs a creative step. This one has slightly more bookkeeping.",
+        "relation": "comparable"
+      },
+      {
+        "anchor": "IMO 1972 Problem 1",
+        "reason": "That problem needs the pigeonhole count of subset sums plus the trick of removing the common part. Here no idea beyond standard Newton identities and the discriminant is needed.",
+        "relation": "easier"
+      },
+      {
+        "anchor": "IMO 1975 Problem 1",
+        "reason": "Both reduce to a standard tool, rearrangement there and Newton's identities with the discriminant here, followed by short execution. This one has the extra 'go to q_6' trap but no deeper idea.",
+        "relation": "comparable"
+      }
+    ],
+    "answers_agree": "yes",
+    "assessed_band": "regional",
+    "confidence": 0.7,
+    "decisive_observation": "With ab+bc+ca = -3, the squares a^2, b^2, c^2 are the roots of y^3 - 6y^2 + 9y - t, where t = (abc)^2. So q_n = a^{2n}+b^{2n}+c^{2n} obeys q_n = 6q_{n-1} - 9q_{n-2} + t q_{n-3}, starting from 3, 6, 18. Then q_3 = 54+3t gives 3t ∈ Z. The terms q_4 and q_5 add nothing new, but q_6 = 1458 + 648t + 3t^2 forces t ∈ Z. The cubic discriminant 27(4-t) ≥ 0 caps t ≤ 4.",
+    "easiest_route_kind": "direct_computation",
+    "easiest_sound_route": "Get ab+bc+ca=-3 and pass to the squares, whose cubic is y^3-6y^2+9y-t. Run the Newton recurrence: q_3 gives 3t ∈ Z and q_6 gives t ∈ Z. The discriminant gives t ≤ 4. For the converse, induct on the recurrence, which has integer coefficients and integer initial values. The solver gave exactly this route. It has one harmless sign slip: the factorisation it attaches to r=±2 belongs to r=∓2, which does not matter because the answer set is symmetric.",
+    "elegance": 2,
+    "how_a_contestant_finds_it": "The hypotheses concern only even power sums of a, b, c, so a contestant naturally passes to the squares. Vieta's formulas for the squares come from the symmetric functions already known, and Newton's recurrence is then the textbook tool. One computes terms until the denominator 3 clears, which happens at q_6. Reality of the roots of x^3-3x-e calls for the cubic discriminant, which any olympiad student checks.",
+    "no_credit_factors": [
+      "Hidden edge case: q_3, q_4, q_5 only give 3t ∈ Z, and q_6 is needed to get t ∈ Z",
+      "Long-ish expansion of the recurrence up to q_6"
+    ],
+    "select_recommendation": "do_not_select",
+    "solver_solution_sound": "yes",
+    "strongest_objection": "Essentially the whole problem is a mechanical Newton-identity computation plus a discriminant bound. The only 'difficulty' is that q_3 through q_5 give just 3t ∈ Z and one must compute q_6. That is a hidden trap rather than an idea. Sufficiency is immediate from integer coefficients. There is no genuine insight, so the problem sits below a national final."
+  },
+  "prompt_version": "calibrator/1",
+  "provider": "anthropic",
+  "provider_request_id": "",
+  "request_id": "rq-e5b7f7e4b04fa011708f",
+  "role": "calibrator",
+  "stage": "difficulty",
+  "status": "completed",
+  "step": "calibrator-1",
+  "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 5274,
+    "output_tokens": 1627
+  }
+}

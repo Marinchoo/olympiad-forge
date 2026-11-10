@@ -1,0 +1,45 @@
+{
+  "at": "2026-11-10T18:02:41Z",
+  "candidate_id": "c-0149ec5331",
+  "cost_usd": 0.09964,
+  "effort": "high",
+  "evidence": {},
+  "input_sha256": "3edd0075f0027117d490f55f3bf1ee6dca71dfde273e32cf9daaec7fa955f83d",
+  "model": "claude-opus-5-5",
+  "model_served": "claude-opus-5-5",
+  "output": {
+    "experiments": [
+      {
+        "code": "from itertools import product\nimport sympy as sp\ndef chg(r):\n    return sum(1 for a,b in zip(r,r[1:]) if a!=b)\ndef count(n,m,k,c,exact=False):\n    rows=[r for r in product(range(k),repeat=m) if chg(r)<=c and (not exact or chg(r)==c)]\n    dp={}\n    for r in rows:\n        st=tuple((x,0) for x in r); dp[st]=dp.get(st,0)+1\n    for _ in range(n-1):\n        nd={}\n        for st,v in dp.items():\n            for r in rows:\n                new=[];ok=True\n                for (x,ch),y in zip(st,r):\n                    ch2=ch+(x!=y)\n                    if ch2>c: ok=False;break\n                    new.append((y,ch2))\n                if ok:\n                    t=tuple(new); nd[t]=nd.get(t,0)+v\n        dp=nd\n    return sum(v for st,v in dp.items() if (not exact) or all(ch==c for _,ch in st))\nN=sp.symbols('n')\nfor (k,c,ex,M,NN) in [(2,1,False,6,8),(2,1,True,6,8),(2,2,False,4,6),(3,1,False,4,5)]:\n    print('k=%d c=%d exact=%s'%(k,c,ex))\n    for m in range(1,M+1):\n        vals=[count(n,m,k,c,ex) for n in range(1,NN+1)]\n        pts=list(zip(range(1,NN+1),vals))\n        p=sp.expand(sp.interpolate(pts[:-1],N))\n        good=(p.subs(N,NN)==vals[-1])\n        print(' m=%d'%m,vals,'poly' if good else 'nopoly',p if good else '')\n    diag=[count(n,n,k,c,ex) for n in range(1,min(M,NN)+1)]\n    print(' diagonal',diag)\n",
+        "purpose": "Exact counts via a column-state DP for 2 colours with at most 1 change per line, exactly 1 change per line, and at most 2 changes per line, plus 3 colours with at most 1 change. Print tables and try polynomial interpolation in n for each fixed m."
+      },
+      {
+        "code": "from itertools import product\ndef chg(r):\n    return sum(1 for a,b in zip(r,r[1:]) if a!=b)\ndef valid(g,n,m,c=1):\n    return all(chg(g[i])<=c for i in range(n)) and all(chg([g[i][j] for i in range(n)])<=c for j in range(m))\ndef corner_stair(g,n,m):\n    for col in (0,1):\n        for fi in (False,True):\n            for fj in (False,True):\n                h=[[g[n-1-i if fi else i][m-1-j if fj else j] for j in range(m)] for i in range(n)]\n                ok=True\n                for i in range(n):\n                    for j in range(m):\n                        if h[i][j]==col:\n                            if (i>0 and h[i-1][j]!=col) or (j>0 and h[i][j-1]!=col): ok=False\n                if ok: return True\n    return False\nfor (n,m) in [(2,2),(2,3),(3,3),(3,4)]:\n    tot=0;odd=[]\n    for bits in product((0,1),repeat=n*m):\n        g=[bits[i*m:(i+1)*m] for i in range(n)]\n        if valid(g,n,m):\n            tot+=1\n            if not corner_stair(g,n,m): odd.append(g)\n    print(n,m,'total',tot,'non-single-staircase',len(odd))\n    for g in odd[:6]:\n        print('   ','/'.join(''.join(map(str,r)) for r in g))\n",
+        "purpose": "Check the DP against brute force on tiny grids, and list the 3x3 and 3x4 colourings with at most 1 change per line whose black set is not a single corner staircase, to see what the extra configurations look like."
+      }
+    ],
+    "notes": [
+      "Chose route: grid 2-colourings where every row and column has at most one colour change; variants with exactly one change, at most two changes, and three colours are queued for comparison.",
+      "Avoided the known 'maximum number of colours with at most k colours per line' problem because it is a standard olympiad problem.",
+      "Derived by hand that if all rows have the same orientation then the row thresholds must be monotone, giving single corner staircases; mixed orientations probably allow two-staircase configurations.",
+      "Planned a column-state DP with polynomial fitting in n, and a brute-force cross-check that lists the configurations which are not single staircases."
+    ],
+    "question": "Colour each cell of an n×m grid black or white so that every row and every column changes colour at most once when read along the line, i.e. each line is a block of one colour followed by a block of the other. How many such colourings are there? Is there a clean closed form, and what is the right structural description of the black region? Related variants to test are: exactly one change in every line, at most two changes, and three colours with at most one change per line.",
+    "tempting_claim": "Every valid colouring has a black region that is a single staircase (Young-diagram shape) anchored at one corner, so the count is about 4·C(n+m,n) minus overlaps. I suspect this fails: two opposite-corner staircases, like rows 0011 and 1100 stacked, seem to be allowed. The real count should then be larger and may still have a nice form.",
+    "why_worth_answering": "In a single line the constraint is trivial. Imposed on rows and columns at once it forces a rigid global shape, something like staircases anchored at corners. A national-easy problem could come from either of two outcomes: a surprisingly clean count, or a classification such as 'the black cells form at most two corner staircases'. The solver would need one structural lemma: the sublevel sets of the row thresholds are nested and each one is a prefix or a suffix. Exact counting will show whether the count has a nice formula or whether the variant with 'exactly one change' is the cleaner target."
+  },
+  "prompt_version": "setter-plan/1",
+  "provider": "anthropic",
+  "provider_request_id": "",
+  "request_id": "rq-783306348edbed36ce6e",
+  "role": "setter",
+  "stage": "develop",
+  "status": "completed",
+  "step": "setter-plan",
+  "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 1360,
+    "output_tokens": 4710
+  }
+}

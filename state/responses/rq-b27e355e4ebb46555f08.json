@@ -1,0 +1,107 @@
+{
+  "at": "2026-11-10T18:09:00Z",
+  "candidate_id": "c-0149ec5331",
+  "cost_usd": 0.810044,
+  "effort": "high",
+  "evidence": {},
+  "input_sha256": "53e7264b772cdd8fd7456476facad96142fc7bbc3368fb5eee4c42b880504125",
+  "model": "claude-opus-5-5",
+  "model_served": "claude-opus-5-5",
+  "output": {
+    "abandon_reason": "",
+    "alternative_solution": "",
+    "answer": "$\\displaystyle \\frac{4\\,(m+n-1)!}{(m-1)!\\,(n-1)!}-2mn \\;=\\;4(m+n-1)\\binom{m+n-2}{n-1}-2mn$. For a square $n\\times n$ board this is $2n\\left(\\binom{2n}{n}-n\\right)$.",
+    "changed": "The problem is turned into a global classification. Wall paths are monotone staircases, there are at most two of them, and two sit at opposite corners with disjoint rows and columns. An exact enumeration follows, with the clean answer 4(m+n-1)!/((m-1)!(n-1)!) - 2mn.",
+    "decision": "propose",
+    "decisive_observation": "The segments separating differently coloured cells form monotone staircase paths, since a reversal would put two changes in one row or column. Because different paths need disjoint rows and columns, there are at most two of them, and two can occur only as corner cuts at opposite corners.",
+    "experiments": [],
+    "extremal_example": "The 2x2 cross 10/01, which is both a TL+BR and a TR+BL configuration (the source of the -(n-1)(m-1) correction). Also 001/011/110 in 3x3: a TL path with r=c=2 plus a single BR cell.",
+    "failed_conjectures": [
+      {
+        "claim": "In every valid colouring the black cells form a single staircase (Young diagram) anchored at one corner.",
+        "counterexample": "2 2 total 16 non-single-staircase 2: 01/10 and 10/01",
+        "experiment_index": 1,
+        "refuted_by": "experiment"
+      },
+      {
+        "claim": "Valid colourings are exactly 2 x (empty + single staircase paths + TL/BR pairs + TR/BL pairs), with no overlaps between the pair families.",
+        "counterexample": "This gives 18 for the 2x2 board, but the DP gives F(2,2)=16. The cross 10/01 is counted both as a TL+BR pair and as a TR+BL pair.",
+        "experiment_index": 0,
+        "refuted_by": "experiment"
+      }
+    ],
+    "formal": {
+      "check_script": "from itertools import product\nfrom math import comb, factorial\nimport json\ndef chg(r):\n    return sum(1 for a,b in zip(r,r[1:]) if a!=b)\ndef count(n,m):\n    rows=[r for r in product((0,1),repeat=m) if chg(r)<=1]\n    dp={}\n    for r in rows:\n        st=tuple((x,0) for x in r); dp[st]=dp.get(st,0)+1\n    for _ in range(n-1):\n        nd={}\n        for st,v in dp.items():\n            for r in rows:\n                new=[];ok=True\n                for (x,ch),y in zip(st,r):\n                    c2=ch+(x!=y)\n                    if c2>1: ok=False;break\n                    new.append((y,c2))\n                if ok:\n                    t=tuple(new); nd[t]=nd.get(t,0)+v\n        dp=nd\n    return sum(dp.values())\ndef brute(n,m):\n    t=0\n    for bits in product((0,1),repeat=n*m):\n        g=[bits[i*m:(i+1)*m] for i in range(n)]\n        if all(chg(g[i])<=1 for i in range(n)) and all(chg([g[i][j] for i in range(n)])<=1 for j in range(m)): t+=1\n    return t\ndef formula(n,m):\n    return 4*factorial(m+n-1)//(factorial(m-1)*factorial(n-1))-2*m*n\nce=None;cases=0\nfor n in range(1,5):\n    for m in range(1,5):\n        if n*m<=16:\n            cases+=1\n            if brute(n,m)!=formula(n,m): ce=('brute',n,m,brute(n,m),formula(n,m))\nfor n in range(1,10):\n    for m in range(1,7):\n        cases+=1\n        v=count(n,m)\n        if v!=formula(n,m) and ce is None: ce=('dp',n,m,v,formula(n,m))\nprint(json.dumps({\"counterexample\":None if ce is None else str(ce),\"cases_checked\":cases,\"exhaustive\":False}))\n",
+      "claim_type": "none",
+      "domain": "none",
+      "lhs": "",
+      "relation": "none",
+      "rhs": "",
+      "variables": ""
+    },
+    "idea_family": "grid colourings with monotone line constraints",
+    "ingredients": [
+      {
+        "enabling_line": "Set-up and Step 1",
+        "name": "wall set / dual boundary graph",
+        "role": "turns the colouring into a set of segments with even degree at interior points; colourings = 2 x wall sets",
+        "source_card": ""
+      },
+      {
+        "enabling_line": "Step 2",
+        "name": "no reversal in a line with one change",
+        "role": "forces every wall path to be monotone in both coordinates and excludes cycles",
+        "source_card": ""
+      },
+      {
+        "enabling_line": "Step 3 case analysis",
+        "name": "disjoint row/column usage",
+        "role": "limits the families to one path or an opposite-corner pair",
+        "source_card": ""
+      },
+      {
+        "enabling_line": "Steps 3-5, the term (n-1)(m-1)",
+        "name": "canonical splitting of degree-4 points",
+        "role": "makes the decomposition unique and isolates the (n-1)(m-1) crosses counted twice",
+        "source_card": ""
+      },
+      {
+        "enabling_line": "Step 5, computation of S",
+        "name": "marked-path Vandermonde plus hockey stick",
+        "role": "evaluates the double sum S in closed form",
+        "source_card": ""
+      }
+    ],
+    "inherited": "The starting object was grid colourings with a per-line constraint, at most one colour change in each row and column.",
+    "interaction": "",
+    "notes": [
+      "Experiment 0 (column-state DP) gave the counts F(n,m) for 2 colours with at most one change per line, n<=8 and m<=6. For fixed m the count is a polynomial in n. Diagonal: 2,16,102,528,2470,11016.",
+      "Experiment 0 also showed that the 'exactly one change' count equals F(n-1,m-1). I found an easy bijection by hand: a line has exactly one change iff it has at most one change and its endpoints differ. Delete the last row and column, which are forced. This is too easy for the band, so I dropped it.",
+      "Experiment 1 refuted the tempting single-staircase picture. 01/10 is valid and is not a corner staircase; in 3x3, 36 of the 102 colourings are not single staircases.",
+      "By hand I derived the structure: the wall set (segments between cells of different colour) has even degree at interior points. Every path of walls is a monotone staircase, because two opposite vertical steps would put two walls in one row. Splitting degree-4 points as (left,up)+(right,down) leaves either one boundary-to-boundary staircase, or two corner staircases at opposite corners using disjoint rows and disjoint columns.",
+      "My first pair count ignored that a TL+BR pair of rectangles touching at a point has the same wall set as a TR+BL pair (a cross). It gave 18 for the 2x2 board against the true 16. Removing the (n-1)(m-1) duplicates fixed it.",
+      "Summation: S=sum_{p<=n-2,q<=m-2}(p+q+1)C(p+q,p)=(m-1)C(n+m,m)-mC(n+m-1,m-1)+1. This matches values from the experiments (S(3,3)=11, S(4,4)=71, S(6,6)=1849).",
+      "Final formula F=4(m+n-1)!/((m-1)!(n-1)!)-2mn. Checked by hand against experiment-0 values: (3,3)->102, (4,4)->528, (6,6)->11016, (3,6)->636, (5,8)->15760, (6,8)->41088, (2,8)->256, (1,m)->2m.",
+      "Square case: 2n(C(2n,n)-n)."
+    ],
+    "proof_pattern": "structure lemma via dual boundary paths, then binomial summation",
+    "self_assessed_band": "national-hard",
+    "solution": "**Set-up.** Place the board as $[0,m]\\times[0,n]$ with $y$ increasing downwards. Row $k$ is the strip $k-1\\le y\\le k$ and column $k$ is the strip $k-1\\le x\\le k$. A *wall* is a unit segment shared by two adjacent cells of different colours, so walls are interior segments. The condition says exactly:\n\n(*) every row contains at most one vertical wall, and every column contains at most one horizontal wall.\n\nLet $E$ be the set of walls. The board is connected, so a colouring is determined by $E$ together with the colour of one cell. A colouring and its complement have the same $E$. Hence the answer is $F=2W$, where $W$ is the number of sets $E$ that arise from valid colourings.\n\n**Step 1 (local facts).** Going once around an interior lattice point through its four cells, the colour changes an even number of times. So an even number of walls (0, 2 or 4) meet there. A non-corner boundary point lies on only one interior segment, and a corner lies on none.\n\n**Step 2 (monotonicity).** Let $v_0v_1\\dots v_k$ be a path or a cycle made of walls, with distinct consecutive segments. Suppose two of its vertical steps, consecutive among the vertical steps, go in opposite directions, say $(x,y)\\to(x,y+1)$ and later $(x',y+1)\\to(x',y)$ with only horizontal steps in between. Then $x'\\ne x$, since otherwise the same segment would be reused. So the same row contains two vertical walls, contradicting (*).\n\nHence along any wall path the $y$-coordinate is monotone, and likewise the $x$-coordinate. In particular there is no cycle of walls: a closed walk with vertical steps needs both directions, and one with only horizontal steps cannot close.\n\n**Step 3 (decomposition).** At every point with four walls, split the point into two: one copy carries the left and upper walls, the other carries the right and lower walls. Afterwards every interior point has degree 0 or 2, boundary points have degree at most 1, and there are no cycles (Step 2). So $E$ becomes a disjoint union of paths, each joining two boundary points, and the splitting rule makes this decomposition determined by $E$.\n\nBy Step 2 each path is a staircase, monotone in $x$ and in $y$. Its two ends are not on the same side of the board: that would force a reversal, or a run along the side, which contains no walls. Classify each path by the sides containing its ends: $TB$, $LR$, $TL$, $TR$, $BL$, $BR$.\n\nBy monotonicity a path's vertical walls lie in a set of consecutive rows, one wall per row, and its horizontal walls lie in consecutive columns:\n- $TB$ uses all rows, and $LR$ uses all columns.\n- $TL$ and $TR$ use rows $1..r$; $BL$ and $BR$ use the last rows.\n- $TL$ and $BL$ use columns $1..c$; $TR$ and $BR$ use the last columns.\n\nBy (*), different paths use disjoint sets of rows and disjoint sets of columns. Every path uses at least one row except $LR$, and at least one column except $TB$. So:\n- A $TB$ path can coexist only with an $LR$ path. Then $TB$ uses no column, so it is a vertical line, and $LR$ is a horizontal line. They cross at a point of degree 4, which the splitting rule would have cut into a $TL$ and a $BR$ piece. So $TB$ and $LR$ cannot coexist, and each occurs only alone.\n- $TL$ shares row 1 with $TR$ and column 1 with $BL$.\n\nTherefore the family of paths is one of:\n- (a) empty;\n- (b) one path;\n- (c) $\\{TL,BR\\}$;\n- (d) $\\{TR,BL\\}$.\n\nIn cases (c) and (d) the rows and the columns used by the two paths are disjoint. In case (d) the two paths cannot touch: a common point would have degree 4 and would have been split into a TL piece and a BR piece instead.\n\n**Step 4 (converse).** Each such family is realised, and it is exactly the decomposition of its own union.\n- (b): a single staircase cuts the board into two parts; colour them differently.\n- (c), (d): colour the two cut-off corner regions black and the rest white. The corner regions lie in disjoint row and column ranges, so they are disjoint.\n\nIn every case the walls are exactly the given paths, and (*) holds because the paths use disjoint rows and columns.\n\nIn (c) the paths can meet only at the inner corners of their bounding boxes. This happens when both are rectangle corners meeting at one point, where the $TL$ path carries the left and upper walls and the $BR$ path the right and lower walls. The splitting rule returns exactly these two paths. In (d) the paths are disjoint. So $W$ equals the number of families of types (a)–(d), with the (d)-families that touch excluded.\n\n**Step 5 (counting).** Write $C=\\binom{n+m}{n}$.\n\n*(b): single paths.* A staircase going down-left separates the top-left cell from the bottom-right cell. The cells on the top-left side form a Young diagram: row lengths $m\\ge\\lambda_1\\ge\\dots\\ge\\lambda_n\\ge0$, neither all $0$ nor all $m$. Conversely, the frontier of such a diagram is one such path. This gives $C-2$ paths, and symmetrically $C-2$ down-right paths. The $(n-1)+(m-1)$ straight lines are counted twice, so there are $2C-n-m-2$ single paths.\n\n*(c): $TL$ path joining $(c,0)$ to $(0,r)$.* Such paths correspond to diagrams with $\\lambda_1=c\\ge\\lambda_2\\ge\\dots\\ge\\lambda_r\\ge1$, so there are $\\binom{r+c-2}{r-1}$ of them. With $a=r_1-1$, $b=c_1-1$ for the $TL$ path and $a'=r_2-1$, $b'=c_2-1$ for the $BR$ path, the number of families is\n$$S=\\sum_{a+a'\\le n-2}\\ \\sum_{b+b'\\le m-2}\\binom{a+b}{a}\\binom{a'+b'}{a'}.$$\nFor fixed $p=a+a'$ and $q=b+b'$, the inner sum counts lattice paths from $(0,0)$ to $(p,q)$ with one marked vertex, which equals $(p+q+1)\\binom{p+q}{p}=(p+1)\\binom{p+q+1}{p+1}$. Put $P=n-2$, $Q=m-2$.\n\nSumming over $q\\le Q$ by the hockey stick gives $(p+1)\\binom{p+Q+2}{Q}$. Using\n$$(p+1)\\binom{p+Q+2}{Q}=(Q+1)\\binom{p+Q+3}{Q+1}-(Q+2)\\binom{p+Q+2}{Q}$$\n(check it via $(Q+1)\\binom{p+Q+3}{Q+1}=(p+Q+3)\\binom{p+Q+2}{Q}$) and the hockey stick again over $p\\le P$:\n$$S=(Q+1)\\Big[\\tbinom{P+Q+4}{Q+2}-(Q+3)\\Big]-(Q+2)\\Big[\\tbinom{P+Q+3}{Q+1}-(Q+2)\\Big]=(m-1)\\tbinom{n+m}{m}-m\\tbinom{n+m-1}{m-1}+1.$$\n\n*(d).* By symmetry there are $S$ such pairs before the exclusion. Touching pairs occur exactly when both paths are rectangle corners with $r_1+r_2=n$ and $c_1+c_2=m$, which gives $(n-1)(m-1)$ pairs. So (d) contributes $S-(n-1)(m-1)$.\n\n**Total.**\n$$W=1+(2C-n-m-2)+S+S-(n-1)(m-1)=2C+2S-nm-2.$$\nSubstituting $S$:\n$$W=2m\\left[\\tbinom{n+m}{m}-\\tbinom{n+m-1}{m-1}\\right]-nm=2m\\tbinom{n+m-1}{m}-nm.$$\nTherefore\n$$F=2W=4m\\binom{n+m-1}{m}-2nm=\\frac{4(m+n-1)!}{(m-1)!(n-1)!}-2mn.$$\n\nChecks: for $n=1$ this gives $2m$, for a $2\\times2$ board $16$, and for $3\\times3$ it gives $102$. For a square $n\\times n$ board it equals $2n\\left(\\binom{2n}{n}-n\\right)$.",
+    "statement": "Let $m,n$ be positive integers. Each cell of a board with $n$ rows and $m$ columns is coloured black or white so that, reading along any row or any column, the colour changes at most once. In other words, every row and every column consists of a (possibly empty) block of one colour followed by a (possibly empty) block of the other colour.\n\nDetermine the number of such colourings.",
+    "statement_form": "exact enumeration with closed form"
+  },
+  "prompt_version": "setter-final/1",
+  "provider": "anthropic",
+  "provider_request_id": "",
+  "request_id": "rq-b27e355e4ebb46555f08",
+  "role": "setter",
+  "stage": "develop",
+  "status": "completed",
+  "step": "setter-final-1",
+  "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 7771,
+    "output_tokens": 38948
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "at": "2026-11-10T17:47:03Z",
+  "candidate_id": "c-b66881638f",
+  "cost_usd": 0.249556,
+  "effort": "high",
+  "evidence": {},
+  "input_sha256": "f7bdf2b4b74ed3d3186844fc14d8ef76db92643357e6f0782902046c02e93f10",
+  "model": "claude-opus-5-5",
+  "model_served": "claude-opus-5-5",
+  "output": {
+    "abandon_reason": "",
+    "alternative_solution": "Coordinates. Put $\\ell$ on the $x$-axis, $A=(0,0)$, $s=\\sqrt{r_1}$, $t=\\sqrt{r_2}$.\n\nTangency of $\\omega_1,\\omega_2$ gives $AB=2st$, so $B=(2st,0)$. Tangency of $\\omega_3$ with $\\omega_1$ and $\\omega_2$ gives $AC=2s\\sqrt{r_3}$ and $BC=2t\\sqrt{r_3}$. Write $u=\\sqrt{r_3}$.\n\nIf $C$ is between $A$ and $B$, then $(s+t)u=st$, so $u=st/(s+t)$ and $C=(2s^2t/(s+t),0)$. If $C$ is outside segment $AB$ (say $t>s$, with $C$ beyond $A$), then $u=st/(t-s)$ and $C=(-2s^2t/(t-s),0)$.\n\nThe common tangent at $T$ passes through $M=(st,0)$, since $MA=MT=MB$ by equal tangents. It is perpendicular to $\\overrightarrow{O_1O_2}=(2st,\\,t^2-s^2)$. Also $D=(c,2u^2)$.\n\nIn the first case, $(c-st)\\cdot 2st+2u^2(t^2-s^2)=\\frac{2s^2t^2(s-t)}{s+t}+\\frac{2s^2t^2(t-s)}{s+t}=0$. In the second case the analogous sum is $-\\frac{2s^2t^2(s+t)}{t-s}+\\frac{2s^2t^2(t+s)}{t-s}=0$. So in both cases $D$ lies on the tangent.\n\nThen $DT^2$, the power of $D$ with respect to $\\omega_1$, equals $|DO_1|^2-r_1^2=c^2+(2u^2-s^2)^2-s^4=c^2+4u^4-4u^2s^2$. Using $c^2=4s^2u^2$, this is $4u^4=DC^2$.",
+    "answer": "",
+    "changed": "The new fact is that the far point D of the third circle lies on the common internal tangent at T and satisfies DT = DC. It holds for both circles tangent to ℓ, ω1 and ω2, and it uses neither the 1/√r radius relation nor the trapezoid incircle fact.",
+    "decision": "propose",
+    "decisive_observation": "In the right triangle $ACD$ (right angle at $C$), the tangency point $X$ is the foot of the altitude from $C$. Hence $DX\\cdot DA=DC^2$, so $D$ has the same power $DC^2$ with respect to both $\\omega_1$ and $\\omega_2$.",
+    "experiments": [],
+    "extremal_example": "r1 = r2: then D lies on the perpendicular bisector of AB, which is the tangent at T, and DT = DC = r1/2.",
+    "failed_conjectures": [
+      {
+        "claim": "The lines AY, BX and CT are concurrent (Gergonne-point analogy).",
+        "counterexample": "tempting AY,BX,CT: CT through AY∩BX? [False, False, False] (radii (1,3), (2,7.3), (1,10.5))",
+        "experiment_index": 0,
+        "refuted_by": "experiment"
+      }
+    ],
+    "formal": {
+      "check_script": "import math, random, json\nrandom.seed(1)\ncases=0; bad=None\ndef check(r1,r2,r3,c):\n    d=2*math.sqrt(r1*r2)\n    O1=(0.0,r1);O2=(d,r2);O3=(c,r3)\n    # verify omega3 really is externally tangent to both and touches the x-axis on the same side\n    if abs(math.dist(O1,O3)-(r1+r3))>1e-8*(r1+r3) or abs(math.dist(O2,O3)-(r2+r3))>1e-8*(r2+r3): return 'not tangent'\n    T=(O1[0]+r1/(r1+r2)*(O2[0]-O1[0]),O1[1]+r1/(r1+r2)*(O2[1]-O1[1]))\n    D=(c,2*r3)\n    v=(O2[0]-O1[0],O2[1]-O1[1])\n    dot=((D[0]-T[0])*v[0]+(D[1]-T[1])*v[1])/(math.hypot(*v)*max(1e-12,math.dist(D,T)))\n    if abs(dot)>1e-8: return 'D not on tangent at T, cos=%g'%dot\n    if abs(math.dist(D,T)-2*r3)>1e-8*max(1,2*r3): return 'DT != DC'\n    return None\nfor _ in range(20000):\n    r1=math.exp(random.uniform(-3,3)); r2=math.exp(random.uniform(-3,3))\n    s,t=math.sqrt(r1),math.sqrt(r2)\n    # gap circle between A and B\n    u=s*t/(s+t); res=check(r1,r2,u*u,2*s*u); cases+=1\n    if res and bad is None: bad='gap r1=%g r2=%g: %s'%(r1,r2,res)\n    # outer circle (exists when r1!=r2)\n    if abs(s-t)>1e-3:\n        u=s*t/abs(t-s)\n        c=-2*s*u if t>s else 2*s*u\n        res=check(r1,r2,u*u,c); cases+=1\n        if res and bad is None: bad='outer r1=%g r2=%g: %s'%(r1,r2,res)\nprint(json.dumps({'counterexample':bad,'cases_checked':cases,'exhaustive':False}))",
+      "claim_type": "none",
+      "domain": "none",
+      "lhs": "",
+      "relation": "none",
+      "rhs": "",
+      "variables": ""
+    },
+    "idea_family": "power of a point / radical axis in tangent-circle chains",
+    "ingredients": [
+      {
+        "enabling_line": "Step 1: h(D)=A",
+        "name": "Homothety at a point of external tangency",
+        "role": "Shows that A, X, D are collinear with X between D and A (likewise B, Y, D), turning the tangency into a secant of ω1 through D.",
+        "source_card": ""
+      },
+      {
+        "enabling_line": "Step 2",
+        "name": "Right-triangle altitude relation (Thales plus similar triangles)",
+        "role": "Computes DX·DA = DC² from ∠CXD = ∠ACD = 90°.",
+        "source_card": ""
+      },
+      {
+        "enabling_line": "Step 3",
+        "name": "Radical axis of two tangent circles",
+        "role": "Equal powers place D on the common tangent at T, and give DT = DC.",
+        "source_card": ""
+      }
+    ],
+    "inherited": "The classical configuration of two tangent circles on a line with a third circle touching all three (the Pappus/arbelos-type gap circle), together with the standard homothety collinearities through tangency points.",
+    "interaction": "Step 1 produces the collinearity of D, X, A. Only then is X recognised as the foot of the altitude from C in triangle ACD, which gives DX·DA = DC² in Step 2, and only then is that product the power of D with respect to ω1. Without the homothety, the right angle CXD gives no information about ω1. Equal powers then feed into the radical-axis step.",
+    "notes": [
+      "Experiment 0 refuted the tempting Gergonne-type claim: CT does not pass through AY∩BX for any of the three radius pairs (output [False, False, False]).",
+      "Experiment 0 found three non-trivial collinearities: (T, C2, M), (X, B2, N), (Y, A2, P). It also found the concyclicities A,B,X,Y; A,C,T,Y; B,C,T,X; C,X,Y,C2 and others.",
+      "Analysis by hand: the concyclicity of A,B,X,Y holds for any circle externally tangent to ω1 and ω2 (antihomologous points of the exsimilicenter, which lies on ℓ). That is a classical lemma, so I did not use it as the problem.",
+      "The collinearity (T, C2, M) says that the top point D = C2 of the gap circle lies on the common internal tangent at T, because M, the midpoint of AB, lies on that tangent. This depends on ω3 touching ℓ and on ω1, ω2 touching each other, so it is specific to the configuration.",
+      "Found a short synthetic proof of the collinearity. Homothety at X gives that A, X, D are collinear. In the right triangle ACD, X is the foot of the altitude from C, so DX·DA = DC². The same holds for ω2, so D has equal power with respect to ω1 and ω2 and lies on the radical axis, which is the tangent at T. A byproduct is DT = DC.",
+      "Checked algebraically with s=√r1, t=√r2 that the claim also holds for the second circle tangent to ℓ and externally tangent to ω1, ω2, which lies outside segment AB when r1≠r2. The synthetic proof covers both cases, so the statement does not single out the gap circle.",
+      "Experiment 1 confirmed that the external-tangent trapezoid is tangential, with incircle centered at T and radius equal to the harmonic mean 2r1r2/(r1+r2). This is too well known to use, so I set it aside."
+    ],
+    "proof_pattern": "homothety collinearity, then right-triangle altitude, then equal powers on the radical axis",
+    "self_assessed_band": "national-easy",
+    "solution": "Let $O_1,O_2,O_3$ be the centres and $r_1,r_2,r_3$ the radii. Let $X$ and $Y$ be the points where $\\omega_3$ touches $\\omega_1$ and $\\omega_2$.\n\n**Step 1: $A, X, D$ are collinear, with $X$ between $D$ and $A$.** Since $\\omega_1$ and $\\omega_3$ touch externally at $X$, the homothety $h$ with centre $X$ and ratio $-r_1/r_3$ maps $\\omega_3$ onto $\\omega_1$ and $O_3$ to $O_1$. The vector $\\overrightarrow{O_3D}$ is perpendicular to $\\ell$, has length $r_3$, and points away from $\\ell$, because $CD$ is a diameter perpendicular to $\\ell$. Hence $\\overrightarrow{O_1h(D)}=-\\tfrac{r_1}{r_3}\\overrightarrow{O_3D}$ is perpendicular to $\\ell$, has length $r_1$, and points towards $\\ell$. So $h(D)=A$. Because the ratio is negative, $X$ lies on segment $DA$.\n\n**Step 2: $DX\\cdot DA=DC^2$.** First, $C\\ne A$: otherwise $\\omega_1$ and $\\omega_3$ would touch $\\ell$ at the same point from the same side, so they would be internally tangent, a contradiction. Since $CD$ is a diameter of $\\omega_3$ and $X\\in\\omega_3$ with $X\\ne C,D$, we have $\\angle CXD=90^\\circ$, so $CX\\perp AD$. Also $CD\\perp\\ell$, so $\\angle ACD=90^\\circ$. Thus $X$ is the foot of the altitude from the right angle $C$ in triangle $ACD$. Triangles $DXC$ and $DCA$ share the angle at $D$ and have right angles at $X$ and $C$, so they are similar. Hence $DX/DC=DC/DA$, that is, $DX\\cdot DA=DC^2$.\n\n**Step 3: equal powers.** The line $DA$ meets $\\omega_1$ at $X$ and $A$, and both lie on the same side of $D$ by Step 1. So the power of $D$ with respect to $\\omega_1$ is $DX\\cdot DA=DC^2$. The same argument with $\\omega_2$, $Y$, $B$ shows that $D,Y,B$ are collinear and that the power of $D$ with respect to $\\omega_2$ is $DY\\cdot DB=DC^2$.\n\nSo $D$ has equal power with respect to $\\omega_1$ and $\\omega_2$, and lies on their radical axis. For two externally tangent circles the radical axis is their common tangent at $T$. Hence $D$ lies on this tangent.\n\nFinally, $DT$ is a tangent segment from $D$ to $\\omega_1$, so $DT^2$ equals the power of $D$ with respect to $\\omega_1$, which is $DC^2$. Therefore $DT=DC$. $\\blacksquare$\n\n(The argument does not use the position of $C$ relative to $A$ and $B$. It applies both to the circle in the gap between $\\omega_1$, $\\omega_2$, $\\ell$ and, when $r_1\\ne r_2$, to the circle outside segment $AB$.)",
+    "statement": "Circles $\\omega_1$ and $\\omega_2$ touch each other externally at $T$. Both lie on the same side of a line $\\ell$ and touch $\\ell$ at $A$ and $B$ respectively. A circle $\\omega_3$ lies on the same side of $\\ell$, touches $\\ell$ at $C$, and touches both $\\omega_1$ and $\\omega_2$ externally. Let $D$ be the point of $\\omega_3$ diametrically opposite to $C$. Prove that $D$ lies on the common tangent of $\\omega_1$ and $\\omega_2$ at $T$, and that $DT=DC$.",
+    "statement_form": "prove a point lies on a given line, plus an equal-length corollary"
+  },
+  "prompt_version": "setter-final/1",
+  "provider": "anthropic",
+  "provider_request_id": "",
+  "request_id": "rq-970829d5f4fc8901c18a",
+  "role": "setter",
+  "stage": "develop",
+  "status": "completed",
+  "step": "setter-final-1",
+  "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 9744,
+    "output_tokens": 10529
+  }
+}

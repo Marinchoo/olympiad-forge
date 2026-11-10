@@ -1,0 +1,2513 @@
+{
+  "artifacts": {
+    "ablation": {
+      "report": {
+        "artificial_difficulty": [
+          "Computing q_4, q_5, q_6 by the recurrence is mild bookkeeping, but it is short and genuinely needed to reach the m^2/3 term. No large constants or heavy notation are present."
+        ],
+        "decorative_elements": [],
+        "hypothesis_tests": [
+          {
+            "item": "a+b+c=0",
+            "kind": "hypothesis",
+            "needed": true,
+            "what_happens_if_removed": "The squares x,y,z gain a free parameter, since xy+yz+zx would involve abc(a+b+c). The power sums are then no longer controlled by t alone, and the problem changes completely, with no clean finite answer."
+          },
+          {
+            "item": "a^2+b^2+c^2=6",
+            "kind": "constant",
+            "needed": true,
+            "what_happens_if_removed": "With no fixed value the problem is underdetermined. The value 6 is a natural choice: it makes ab+bc+ca=-3, gives integer coefficients 6 and 9 for Q, and yields the clean bound t≤4. Other even values would also work, so 6 is a sensible normalization rather than an arbitrary one."
+          },
+          {
+            "item": "a,b,c real",
+            "kind": "hypothesis",
+            "needed": true,
+            "what_happens_if_removed": "If complex values are allowed, the discriminant bound disappears. Then e^2 can be any integer, so there are infinitely many values of abc and no finite answer."
+          },
+          {
+            "item": "integrality for every positive integer n",
+            "kind": "hypothesis",
+            "needed": true,
+            "what_happens_if_removed": "Necessity uses only n=3 and n=6, but the condition is the natural one. With only finitely many n assumed (for example n≤5), t∈(1/3)Z would survive and the answer would change."
+          },
+          {
+            "item": "even powers 2n (rather than all powers)",
+            "kind": "definition",
+            "needed": true,
+            "what_happens_if_removed": "With all powers, p_3=3abc would already constrain abc directly, giving a different, more arithmetic problem. Restricting to even powers is what produces the twist: abc itself can be irrational (±√2, ±√3) because only (abc)^2 is controlled."
+          }
+        ],
+        "independent_exercises_joined": false,
+        "ingredient_tests": [
+          {
+            "explanation": "This step reduces the condition to an integer recurrence whose only free parameter is t=(abc)^2. Without it, nothing links the integrality of the even power sums to abc. One could run Newton's identities on a,b,c directly, but that is the same idea with more work. Sufficiency also rests on this recurrence.",
+            "ingredient": "Squares as roots of an integer cubic",
+            "proof_survives_without_it": false
+          },
+          {
+            "explanation": "Using q_3 alone gives only 3t∈Z. That would wrongly admit t∈{1/3,2/3,4/3,...}. The q_6 step, with its m^2/3 term, is what forces t to be an integer, so the answer changes without it.",
+            "ingredient": "Two-step denominator elimination",
+            "proof_survives_without_it": false
+          },
+          {
+            "explanation": "Without the discriminant, t is an arbitrary non-negative integer and no finite answer results. The bound t≤4 comes exactly from the requirement that the roots be real. It is also what guarantees real a,b,c in sufficiency.",
+            "ingredient": "Discriminant bound for real roots",
+            "proof_survives_without_it": false
+          }
+        ],
+        "interaction_line": "",
+        "natural_statement": "Real numbers a,b,c satisfy a+b+c=0 and a^2+b^2+c^2=6, and a^{2n}+b^{2n}+c^{2n} is an integer for every positive integer n. Determine all possible values of abc.",
+        "simplification_available": false,
+        "simplified_statement": "",
+        "summary": "This is a single-idea problem. Passing to squares turns the condition into an integer recurrence with parameter t=(abc)^2. Integrality then forces t∈Z through a short two-step denominator argument, and reality caps t at 4 via the discriminant. Every hypothesis earns its place: dropping reality gives infinitely many answers, dropping a+b+c=0 breaks the reduction, and the even-power condition creates the pleasant twist of irrational values ±√2, ±√3. The constant 6 is a natural normalization. No decoration or forced combination was found.",
+        "verdict": "clean"
+      },
+      "request": "rq-8212336fa5deae25f245"
+    },
+    "develop": {
+      "experiments": [
+        {
+          "code": "import sympy as sp\ne,t=sp.symbols('e t')\np=[sp.Integer(3),sp.Integer(0),sp.Integer(6)]\nfor n in range(3,25):\n    p.append(sp.expand(3*p[n-2]+e*p[n-3]))\nfor n in range(2,25,2):\n    poly=sp.expand(p[n].subs(e,sp.sqrt(t)))\n    print(n, poly, 'intcoeffs' if all(c.is_integer for c in sp.Poly(poly,t).coeffs()) else 'NONINT')\nfor n in range(1,16,2):\n    print('odd',n,sp.factor(p[n]))",
+          "purpose": "Compute the even power sums p_{2k} as polynomials in t = e3^2 via Newton's identities (e1=0, e2=-3). Confirm they have integer coefficients, and confirm my hand formulas for p6, p8, p10 and p12.",
+          "ran_at": "2026-11-10T17:57:57Z",
+          "result": {
+            "ok": true,
+            "rejected": "",
+            "seconds": 0.294,
+            "stderr": "",
+            "stdout": "2 6 intcoeffs\n4 18 intcoeffs\n6 3*t + 54 intcoeffs\n8 24*t + 162 intcoeffs\n10 135*t + 486 intcoeffs\n12 3*t**2 + 648*t + 1458 intcoeffs\n14 42*t**2 + 2835*t + 4374 intcoeffs\n16 360*t**2 + 11664*t + 13122 intcoeffs\n18 3*t**3 + 2430*t**2 + 45927*t + 39366 intcoeffs\n20 60*t**3 + 14175*t**2 + 174960*t + 118098 intcoeffs\n22 693*t**3 + 74844*t**2 + 649539*t + 354294 intcoeffs\n24 3*t**4 + 6048*t**3 + 367416*t**2 + 2361960*t + 1062882 intcoeffs\nodd 1 0\nodd 3 3*e\nodd 5 15*e\nodd 7 63*e\nodd 9 3*e*(e**2 + 81)\nodd 11 33*e*(e**2 + 27)\nodd 13 117*e*(2*e**2 + 27)\nodd 15 3*e*(e**4 + 450*e**2 + 3645)\n",
+            "timed_out": false
+          },
+          "round": 0
+        },
+        {
+          "code": "from fractions import Fraction as F\ndef evens(t,N=40):\n    # work with e3^2=t symbolically: track p_n as (A + B*s) where s=e3, s^2=t\n    # represent value as pair (rational part, coefficient of s)\n    p=[(F(3),F(0)),(F(0),F(0)),(F(6),F(0))]\n    for n in range(3,N+1):\n        a,b=p[n-2]; c,d=p[n-3]\n        # 3*p[n-2] + s*p[n-3]; s*(c+d s)= d t + c s\n        p.append((3*a+d*t,3*b+c))\n    return p\ngood=[];good612=[]\nfor d in range(1,31):\n    for m in range(0,4*d+1):\n        t=F(m,d)\n        if t.denominator!=d: continue\n        p=evens(t)\n        ok=all(p[n][0].denominator==1 and p[n][1]==0 for n in range(2,41,2))\n        if ok: good.append(t)\n        if all(p[n][0].denominator==1 for n in (6,12)): good612.append(t)\nprint('all even up to 40:',good)\nprint('only p6,p12 integral:',good612)",
+          "purpose": "Brute-force check which rational t = abc^2 in [0,4] with small denominators make p_{2k} an integer for all k up to 20. This tests whether only t in {0,1,2,3,4} survives, and whether p6 and p12 alone already decide it.",
+          "ran_at": "2026-11-10T17:57:57Z",
+          "result": {
+            "ok": true,
+            "rejected": "",
+            "seconds": 0.096,
+            "stderr": "",
+            "stdout": "all even up to 40: [Fraction(0, 1), Fraction(1, 1), Fraction(2, 1), Fraction(3, 1), Fraction(4, 1)]\nonly p6,p12 integral: [Fraction(0, 1), Fraction(1, 1), Fraction(2, 1), Fraction(3, 1), Fraction(4, 1)]\n",
+            "timed_out": false
+          },
+          "round": 0
+        },
+        {
+          "code": "import math\nimport sympy as sp\nx=sp.symbols('x')\nfor t in range(5):\n    e3=sp.sqrt(t)\n    r=[complex(z) for z in sp.Poly(x**3-3*x-e3,x).nroots(n=30)]\n    real=all(abs(z.imag)<1e-12 for z in r)\n    rs=[z.real for z in r]\n    ev=[round(sum(z**n for z in rs),6) for n in (2,4,6,8,10,12)]\n    od=[round(sum(z**n for z in rs),6) for n in (3,5,7)]\n    print(t,'real' if real else 'NOTREAL',[round(z,4) for z in rs],ev,od)",
+          "purpose": "Check that each conjectured value abc = ±sqrt(t), t=0..4, gives three real roots of x^3-3x-abc. Compute floating power sums numerically to see the even ones come out as integers and the odd ones (when t is not a square) do not.",
+          "ran_at": "2026-11-10T17:57:58Z",
+          "result": {
+            "ok": false,
+            "rejected": "",
+            "seconds": 0.158,
+            "stderr": "Traceback (most recent call last):\n  File \"/Users/marinhristov/olympiad-forge/.venv/lib/python3.12/site-packages/sympy/polys/polytools.py\", line 3729, in nroots\n    roots = mpmath.polyroots(coeffs, maxsteps=maxsteps,\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/marinhristov/olympiad-forge/.venv/lib/python3.12/site-packages/mpmath/calculus/polynomials.py\", line 196, in polyroots\n    raise ctx.NoConvergence(\"Didn't converge in maxsteps=%d steps.\" \\\nmpmath.libmp.libhyper.NoConvergence: Didn't converge in maxsteps=50 steps.\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/Users/marinhristov/olympiad-forge/.venv/lib/python3.12/site-packages/sympy/polys/polytools.py\", line 3739, in nroots\n    roots = mpmath.polyroots(coeffs, maxsteps=maxsteps,\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/marinhristov/olympiad-forge/.venv/lib/python3.12/site-packages/mpmath/calculus/polynomials.py\", line 196, in polyroots\n    raise ctx.NoConvergence(\"Didn't converge in maxsteps=%d steps.\" \\\nmpmath.libmp.libhyper.NoConvergence: Didn't converge in maxsteps=50 steps.\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/var/folders/47/txff0kd92w319yr3q_j9bvh80000gn/T/forge-sbx-1d_or7qz/script.py\", line 18, in <module>\n    r=[complex(z) for z in sp.Poly(x**3-3*x-e3,x).nroots(n=30)]\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/marinhristov/olympiad-forge/.venv/lib/python3.12/site-packages/sympy/polys/polytools.py\", line 3744, in nroots\n    raise NoConvergence(\nmpmath.libmp.libhyper.NoConvergence: convergence to root failed; try n < 30 or maxsteps > 50\n",
+            "stdout": "0 real [-1.7321, 0.0, 1.7321] [6.0, 18.0, 54.0, 162.0, 486.0, 1458.0] [0.0, 0.0, 0.0]\n1 real [-1.5321, -0.3473, 1.8794] [6.0, 18.0, 57.0, 186.0, 621.0, 2109.0] [3.0, 15.0, 63.0]\n2 real [-1.4142, -0.5176, 1.9319] [6.0, 18.0, 60.0, 210.0, 756.0, 2766.0] [4.242641, 21.213203, 89.095454]\n3 real [-1.2856, -0.684, 1.9696] [6.0, 18.0, 63.0, 234.0, 891.0, 3429.0] [5.196152, 25.980762, 109.119201]\n",
+            "timed_out": false
+          },
+          "round": 0
+        },
+        {
+          "code": "from fractions import Fraction as F\ndef ok(q,t,N=40):\n    p=[(F(3),F(0)),(F(0),F(0)),(F(2*q),F(0))]\n    for n in range(3,N+1):\n        a,b=p[n-2]; c,d=p[n-3]\n        p.append((q*a+d*t,q*b+c))\n    return all(p[n][0].denominator==1 for n in range(2,N+1,2))\nfor q in range(1,9):\n    bound=F(4*q**3,27)\n    res=set()\n    for d in range(1,19):\n        m=0\n        while F(m,d)<=bound:\n            if ok(q,F(m,d)): res.add(F(m,d))\n            m+=1\n    print(q,float(bound),sorted(res))",
+          "purpose": "Check whether the choice a^2+b^2+c^2=6 is special by trying a^2+b^2+c^2=2q for q=1..8. For each q, find the rational t=abc^2 (small denominators, within the reality bound 4q^3/27) for which all even power sums up to 40 are integers.",
+          "ran_at": "2026-11-10T17:58:00Z",
+          "result": {
+            "ok": true,
+            "rejected": "",
+            "seconds": 2.512,
+            "stderr": "",
+            "stdout": "1 0.14814814814814814 [Fraction(0, 1)]\n2 1.1851851851851851 [Fraction(0, 1), Fraction(1, 1)]\n3 4.0 [Fraction(0, 1), Fraction(1, 1), Fraction(2, 1), Fraction(3, 1), Fraction(4, 1)]\n4 9.481481481481481 [Fraction(0, 1), Fraction(1, 1), Fraction(2, 1), Fraction(3, 1), Fraction(4, 1), Fraction(5, 1), Fraction(6, 1), Fraction(7, 1), Fraction(8, 1), Fraction(9, 1)]\n5 18.51851851851852 [Fraction(0, 1), Fraction(1, 1), Fraction(2, 1), Fraction(3, 1), Fraction(4, 1), Fraction(5, 1), Fraction(6, 1), Fraction(7, 1), Fraction(8, 1), Fraction(9, 1), Fraction(10, 1), Fraction(11, 1), Fraction(12, 1), Fraction(13, 1), Fraction(14, 1), Fraction(15, 1), Fraction(16, 1), Fraction(17, 1), Fraction(18, 1)]\n6 32.0 [Fraction(0, 1), Fraction(1, 1), Fraction(2, 1), Fraction(3, 1), Fraction(4, 1), Fraction(5, 1), Fraction(6, 1), Fraction(7, 1), Fraction(8, 1), Fraction(9, 1), Fraction(10, 1), Fraction(11, 1), Fraction(12, 1), Fraction(13, 1), Fraction(14, 1), Fraction(15, 1), Fraction(16, 1), Fraction(17, 1), Fraction(18, 1), Fraction(19, 1), Fraction(20, 1), Fraction(21, 1), Fraction(22, 1), Fraction(23, 1), Fraction(24, 1), Fraction(25, 1), Fraction(26, 1), Fraction(27, 1), Fraction(28, 1), Fraction(29, 1), Fraction(30, 1), Fraction(31, 1), Fraction(32, 1)]\n7 50.81481481481482 [Fraction(0, 1), Fraction(1, 1), Fraction(2, 1), Fraction(3, 1), Fraction(4, 1), Fraction(5, 1), Fraction(6, 1), Fraction(7, 1), Fraction(8, 1), Fraction(9, 1), Fraction(10, 1), Fraction(11, 1), Fraction(12, 1), Fraction(13, 1), Fraction(14, 1), Fraction(15, 1), Fraction(16, 1), Fraction(17, 1), Fraction(18, 1), Fraction(19, 1), Fraction(20, 1), Fraction(21, 1), Fraction(22, 1), Fraction(23, 1), Fraction(24, 1), Fraction(25, 1), Fraction(26, 1), Fraction(27, 1), Fraction(28, 1), Fraction(29, 1), Fraction(30, 1), Fraction(31, 1), Fraction(32, 1), Fraction(33, 1), Fraction(34, 1), Fraction(35, 1), Fraction(36, 1), Fraction(37, 1), Fraction(38, 1), Fraction(39, 1), Fraction(40, 1), Fraction(41, 1), Fraction(42, 1), Fraction(43, 1), Fraction(44, 1), Fraction(45, 1), Fraction(46, 1), Fraction(47, 1), Fraction(48, 1), Fraction(49, 1), Fraction(50, 1)]\n8 75.85185185185185 [Fraction(0, 1), Fraction(1, 1), Fraction(2, 1), Fraction(3, 1), Fraction(4, 1), Fraction(5, 1), Fraction(6, 1), Fraction(7, 1), Fraction(8, 1), Fraction(9, 1), Fraction(10, 1), Fraction(11, 1), Fraction(12, 1), Fraction(13, 1), Fraction(14, 1), Fraction(15, 1), Fraction(16, 1), Fraction(17, 1), Fraction(18, 1), Fraction(19, 1), Fraction(20, 1), Fraction(21, 1), Fraction(22, 1), Fraction(23, 1), Fraction(24, 1), Fraction(25, 1), Fraction(26, 1), Fraction(27, 1), Fraction(28, 1), Fraction(29, 1), Fraction(30, 1), Fraction(31, 1), Fraction(32, 1), Fraction(33, 1), Fraction(34, 1), Fraction(35, 1), Fraction(36, 1), Fraction(37, 1), Fraction(38, 1), Fraction(39, 1), Fraction(40, 1), Fraction(41, 1), Fraction(42, 1), Fraction(43, 1), Fraction(44, 1), Fraction(45, 1), Fraction(46, 1), Fraction(47, 1), Fraction(48, 1), Fraction(49, 1), Fraction(50, 1), Fraction(51, 1), Fraction(52, 1), Fraction(53, 1), Fraction(54, 1), Fraction(55, 1), Fraction(56, 1), Fraction(57, 1), Fraction(58, 1), Fraction(59, 1), Fraction(60, 1), Fraction(61, 1), Fraction(62, 1), Fraction(63, 1), Fraction(64, 1), Fraction(65, 1), Fraction(66, 1), Fraction(67, 1), Fraction(68, 1), Fraction(69, 1), Fraction(70, 1), Fraction(71, 1), Fraction(72, 1), Fraction(73, 1), Fraction(74, 1), Fraction(75, 1)]\n",
+            "timed_out": false
+          },
+          "round": 0
+        }
+      ],
+      "final_request": "rq-3c8f0edadb47196bad39",
+      "notes": [
+        "I fixed a+b+c=0 and a^2+b^2+c^2=6. With these constraints every symmetric expression is a function of e3=abc, and e3 ranges over [-2,2].",
+        "I rejected several candidates as too standard or known: the range of a^2b+b^2c+c^2a, max|(a-b)(b-c)(c-a)|, the variable-interval bounds, the min-gap question, and the p5/p7 identities.",
+        "I noticed that p4=18 is constant. By hand I found p6=54+3t, p8=162+24t, p10=486+135t and p12=1458+648t+3t^2, where t=e3^2.",
+        "I chose to require integrality of the even power sums only, because then the answer set includes irrational abc. My hand argument is: p6 gives 3t ∈ Z, p12 gives 3t^2 ∈ Z, so t ∈ Z, and t ≤ 4.",
+        "The experiments check the polynomial forms, brute-force the rational t values, verify the roots are real, and test whether other sums of squares give similarly clean answers.",
+        "Setting: a+b+c=0 and a^2+b^2+c^2=6, so ab+bc+ca=-3 and every symmetric expression depends only on e=abc.",
+        "Experiment 0 confirmed the hand formulas p6=54+3t, p8=162+24t, p10=486+135t and p12=1458+648t+3t^2, with t=(abc)^2. All even power sums up to p24 are integer polynomials in t.",
+        "Experiment 1 tested every rational t in [0,4] with denominator up to 30. Only t=0,1,2,3,4 make all even power sums up to p40 integral. Requiring only p6 and p12 to be integral already gives the same set, which supports the two-step necessity argument.",
+        "Experiment 2 confirmed real roots and integral even power sums for t=0,1,2,3. It then crashed at t=4 because mpmath failed to converge on the double root. That case is checked by hand instead: x^3-3x-2=(x-2)(x+1)^2, so (a,b,c)=(2,-1,-1), abc=2, and the even power sums 4^n+2 are integers.",
+        "Experiment 3 showed that for a^2+b^2+c^2=2q the admissible t form the full integer range 0..floor(4q^3/27). So the structure is general, and q=3 was chosen because the bound is exactly 4 and the answer has nine values, mixing rational and irrational ones.",
+        "While writing the solution I found a cleaner route than Newton's identities on a,b,c. Put x=a^2, y=b^2, z=c^2. These are the roots of X^3-6X^2+9X-t, so the even power sums of a,b,c are the ordinary power sums of x,y,z. This gives sufficiency at once and makes the necessity computation short."
+      ],
+      "plan": {
+        "experiments": [
+          {
+            "code": "import sympy as sp\ne,t=sp.symbols('e t')\np=[sp.Integer(3),sp.Integer(0),sp.Integer(6)]\nfor n in range(3,25):\n    p.append(sp.expand(3*p[n-2]+e*p[n-3]))\nfor n in range(2,25,2):\n    poly=sp.expand(p[n].subs(e,sp.sqrt(t)))\n    print(n, poly, 'intcoeffs' if all(c.is_integer for c in sp.Poly(poly,t).coeffs()) else 'NONINT')\nfor n in range(1,16,2):\n    print('odd',n,sp.factor(p[n]))",
+            "purpose": "Compute the even power sums p_{2k} as polynomials in t = e3^2 via Newton's identities (e1=0, e2=-3). Confirm they have integer coefficients, and confirm my hand formulas for p6, p8, p10 and p12."
+          },
+          {
+            "code": "from fractions import Fraction as F\ndef evens(t,N=40):\n    # work with e3^2=t symbolically: track p_n as (A + B*s) where s=e3, s^2=t\n    # represent value as pair (rational part, coefficient of s)\n    p=[(F(3),F(0)),(F(0),F(0)),(F(6),F(0))]\n    for n in range(3,N+1):\n        a,b=p[n-2]; c,d=p[n-3]\n        # 3*p[n-2] + s*p[n-3]; s*(c+d s)= d t + c s\n        p.append((3*a+d*t,3*b+c))\n    return p\ngood=[];good612=[]\nfor d in range(1,31):\n    for m in range(0,4*d+1):\n        t=F(m,d)\n        if t.denominator!=d: continue\n        p=evens(t)\n        ok=all(p[n][0].denominator==1 and p[n][1]==0 for n in range(2,41,2))\n        if ok: good.append(t)\n        if all(p[n][0].denominator==1 for n in (6,12)): good612.append(t)\nprint('all even up to 40:',good)\nprint('only p6,p12 integral:',good612)",
+            "purpose": "Brute-force check which rational t = abc^2 in [0,4] with small denominators make p_{2k} an integer for all k up to 20. This tests whether only t in {0,1,2,3,4} survives, and whether p6 and p12 alone already decide it."
+          },
+          {
+            "code": "import math\nimport sympy as sp\nx=sp.symbols('x')\nfor t in range(5):\n    e3=sp.sqrt(t)\n    r=[complex(z) for z in sp.Poly(x**3-3*x-e3,x).nroots(n=30)]\n    real=all(abs(z.imag)<1e-12 for z in r)\n    rs=[z.real for z in r]\n    ev=[round(sum(z**n for z in rs),6) for n in (2,4,6,8,10,12)]\n    od=[round(sum(z**n for z in rs),6) for n in (3,5,7)]\n    print(t,'real' if real else 'NOTREAL',[round(z,4) for z in rs],ev,od)",
+            "purpose": "Check that each conjectured value abc = ±sqrt(t), t=0..4, gives three real roots of x^3-3x-abc. Compute floating power sums numerically to see the even ones come out as integers and the odd ones (when t is not a square) do not."
+          },
+          {
+            "code": "from fractions import Fraction as F\ndef ok(q,t,N=40):\n    p=[(F(3),F(0)),(F(0),F(0)),(F(2*q),F(0))]\n    for n in range(3,N+1):\n        a,b=p[n-2]; c,d=p[n-3]\n        p.append((q*a+d*t,q*b+c))\n    return all(p[n][0].denominator==1 for n in range(2,N+1,2))\nfor q in range(1,9):\n    bound=F(4*q**3,27)\n    res=set()\n    for d in range(1,19):\n        m=0\n        while F(m,d)<=bound:\n            if ok(q,F(m,d)): res.add(F(m,d))\n            m+=1\n    print(q,float(bound),sorted(res))",
+            "purpose": "Check whether the choice a^2+b^2+c^2=6 is special by trying a^2+b^2+c^2=2q for q=1..8. For each q, find the rational t=abc^2 (small denominators, within the reality bound 4q^3/27) for which all even power sums up to 40 are integers."
+          }
+        ],
+        "notes": [
+          "I fixed a+b+c=0 and a^2+b^2+c^2=6. With these constraints every symmetric expression is a function of e3=abc, and e3 ranges over [-2,2].",
+          "I rejected several candidates as too standard or known: the range of a^2b+b^2c+c^2a, max|(a-b)(b-c)(c-a)|, the variable-interval bounds, the min-gap question, and the p5/p7 identities.",
+          "I noticed that p4=18 is constant. By hand I found p6=54+3t, p8=162+24t, p10=486+135t and p12=1458+648t+3t^2, where t=e3^2.",
+          "I chose to require integrality of the even power sums only, because then the answer set includes irrational abc. My hand argument is: p6 gives 3t ∈ Z, p12 gives 3t^2 ∈ Z, so t ∈ Z, and t ≤ 4.",
+          "The experiments check the polynomial forms, brute-force the rational t values, verify the roots are real, and test whether other sums of squares give similarly clean answers."
+        ],
+        "question": "Real numbers a, b, c satisfy a+b+c=0 and a^2+b^2+c^2=6. Suppose a^{2k}+b^{2k}+c^{2k} is an integer for every positive integer k, with no condition on odd powers. Which values can abc take? My working conjecture: abc^2 must be an integer in {0,1,2,3,4}, so abc ∈ {0, ±1, ±√2, ±√3, ±2}. That is nine values, several of them irrational.",
+        "tempting_claim": "Since p3 = 3abc is no longer constrained, a solver might expect either that abc must still be an integer (using p6 = 54+3(abc)^2 carelessly), or that 3(abc)^2 ∈ Z is enough. The first claim misses abc = ±√2, ±√3. The second would allow abc^2 = 1/3, 2/3 and so on, which should fail at p12.",
+        "why_worth_answering": "Under this constraint every symmetric expression depends only on e3 = abc, and |e3| ≤ 2 because the cubic x^3-3x-e3 must have three real roots. The flip (a,b,c)->(-a,-b,-c) sends e3 to -e3, so each even power sum is a polynomial in t = e3^2 with integer coefficients. The solver needs one idea: since p4 = 18 is constant, p6 = 54+3t and p12 = 1458+648t+3t^2 give 3t ∈ Z and then 3t^2 ∈ Z, which forces t ∈ Z. The reality bound then caps t at 4. Requiring every power sum to be an integer gives the easy answer abc ∈ Z. Dropping the odd powers changes the answer in a way that is surprising but short to prove, which suits the national-easy band."
+      },
+      "plan_request": "rq-9164ba0c5470191f711b",
+      "proposal": {
+        "abandon_reason": "",
+        "alternative_solution": "Work directly with $p_n=a^n+b^n+c^n$. Newton's recurrence for $X^3-3X-e$ is $p_n=3p_{n-2}+e\\,p_{n-3}$, with $p_0=3$, $p_1=0$, $p_2=6$.\n\nNecessity: computing successively gives $p_3=3e$, $p_4=18$, $p_5=15e$, $p_6=54+3e^2$, $p_7=63e$, $p_8=162+24e^2$, $p_9=243e+3e^3$, $p_{10}=486+135e^2$, $p_{12}=1458+648e^2+3e^4$. Integrality of $p_6$ and $p_{12}$ gives $e^2\\in\\mathbb Z$ exactly as before, and the discriminant gives $e^2\\le4$.\n\nSufficiency: when $e^2=t\\in\\mathbb Z$, prove by induction that $p_n\\in\\mathbb Z$ for even $n$ and $p_n\\in e\\mathbb Z$ for odd $n$. For even $n$, $p_{n-2}\\in\\mathbb Z$ and $e\\,p_{n-3}\\in e^2\\mathbb Z=t\\mathbb Z$. For odd $n$, $p_{n-2}\\in e\\mathbb Z$ and $e\\,p_{n-3}\\in e\\mathbb Z$. Hence every even power sum is an integer.",
+        "answer": "$abc\\in\\{0,\\ \\pm1,\\ \\pm\\sqrt2,\\ \\pm\\sqrt3,\\ \\pm2\\}$",
+        "changed": "The integrality condition is imposed on even power sums only. This makes the problem depend on (abc)^2 rather than abc, so the answer set includes the irrational values ±√2 and ±√3. The proof also needs the second step through q_6 to clear the denominator 3 left by q_3.",
+        "decision": "propose",
+        "decisive_observation": "The even power sums of a,b,c are the power sums of a^2,b^2,c^2, which are the roots of X^3-6X^2+9X-(abc)^2. Their integrality is therefore governed by t=(abc)^2. The third power sum only gives 3t∈Z, and one must go on to the sixth power sum, 1458+648t+3t^2, to remove the factor 3.",
+        "experiments": [],
+        "extremal_example": "(a,b,c)=(2,-1,-1) with abc=2 (double root, discriminant zero); abc=√2 with roots ≈ -1.4142, -0.5176, 1.9319",
+        "failed_conjectures": [
+          {
+            "claim": "The condition 3(abc)^2 ∈ Z (from p6 integral) is sufficient, so e.g. (abc)^2=1/3 or 2/3 would be admissible.",
+            "counterexample": "only p6,p12 integral: [Fraction(0, 1), Fraction(1, 1), Fraction(2, 1), Fraction(3, 1), Fraction(4, 1)] — t=1/3, 2/3, etc. fail at p12",
+            "evidence_verified": true,
+            "experiment_index": 1,
+            "refuted_by": "experiment"
+          }
+        ],
+        "formal": {
+          "check_script": "from fractions import Fraction as F\nimport json, math\n# q_n = a^{2n}+b^{2n}+c^{2n} satisfies q_n=6q_{n-1}-9q_{n-2}+t q_{n-3}, t=(abc)^2, derived independently via a^2,b^2,c^2 roots of X^3-6X^2+9X-t\ndef qs(t,N):\n    q=[F(3),F(6),F(18)]\n    for n in range(3,N+1):\n        q.append(6*q[n-1]-9*q[n-2]+t*q[n-3])\n    return q\ndef real_ok(t):\n    return 108-27*t>=0\ncex=None; cases=0\n# 1) every claimed value works: real roots and all even power sums integral up to n=80\nfor t in range(5):\n    cases+=1\n    if not real_ok(F(t)) or any(v.denominator!=1 for v in qs(F(t),80)):\n        cex='claimed value t=%d fails'%t\n# also numerical cross-check via actual roots for t<4 (distinct roots)\nimport cmath\nfor t in range(4):\n    e=math.sqrt(t)\n    # trig roots of x^3-3x-e: x=2cos(theta), cos(3theta)=e/2\n    th=math.acos(e/2)/3\n    r=[2*math.cos(th+2*math.pi*k/3) for k in range(3)]\n    s2=sum(x*x for x in r)\n    if abs(sum(r))>1e-9 or abs(s2-6)>1e-9 or abs(r[0]*r[1]*r[2]-e)>1e-9: cex='root check failed t=%d'%t\n    for n in range(1,8):\n        v=sum(x**(2*n) for x in r)\n        if abs(v-round(v))>1e-6: cex='numeric even sum not integral t=%d n=%d'%(t,n)\n    cases+=1\n# 2) no other rational t in [0,4] with denominator up to 300 works (checking up to n=20)\nfor d in range(1,301):\n    for m in range(0,4*d+1):\n        if math.gcd(m,d)!=1: continue\n        t=F(m,d)\n        cases+=1\n        ok=real_ok(t) and all(v.denominator==1 for v in qs(t,20))\n        if ok and t.denominator!=1:\n            cex='extra value t=%s'%t\n# 3) integers t>4 give non-real roots\nfor t in range(5,200):\n    cases+=1\n    if real_ok(F(t)): cex='t=%d real'%t\nprint(json.dumps({'counterexample':cex,'cases_checked':cases,'exhaustive':False}))",
+          "claim_type": "none",
+          "domain": "none",
+          "lhs": "",
+          "relation": "none",
+          "rhs": "",
+          "variables": ""
+        },
+        "idea_family": "integrality of power sums under symmetric constraints",
+        "ingredients": [
+          {
+            "enabling_line": "x,y,z are the roots of Q(X)=X^3-6X^2+9X-t",
+            "name": "Squares as roots of an integer cubic",
+            "role": "Reduces the even power sums of a,b,c to ordinary power sums of x=a^2, y=b^2, z=c^2, which satisfy an integer linear recurrence whose only non-integer parameter is t=(abc)^2.",
+            "source_card": ""
+          },
+          {
+            "enabling_line": "Because q_3 is an integer, m:=3t is an integer; then q_6 ... so 3|m^2",
+            "name": "Two-step denominator elimination",
+            "role": "q_3 gives 3t∈Z, and q_6=1458+216m+m^2/3 then forces 3|m, so t∈Z.",
+            "source_card": ""
+          },
+          {
+            "enabling_line": "discriminant -4(-3)^3-27e^2=27(4-e^2) must be ≥0",
+            "name": "Discriminant bound for real roots",
+            "role": "Caps t at 4 for necessity, and guarantees real a,b,c for each admissible value in sufficiency.",
+            "source_card": ""
+          }
+        ],
+        "inherited": "The standard reduction of symmetric expressions under fixed e1 and e2 to a single parameter abc, together with Newton's identities for power sums.",
+        "interaction": "",
+        "notes": [
+          "Setting: a+b+c=0 and a^2+b^2+c^2=6, so ab+bc+ca=-3 and every symmetric expression depends only on e=abc.",
+          "Experiment 0 confirmed the hand formulas p6=54+3t, p8=162+24t, p10=486+135t and p12=1458+648t+3t^2, with t=(abc)^2. All even power sums up to p24 are integer polynomials in t.",
+          "Experiment 1 tested every rational t in [0,4] with denominator up to 30. Only t=0,1,2,3,4 make all even power sums up to p40 integral. Requiring only p6 and p12 to be integral already gives the same set, which supports the two-step necessity argument.",
+          "Experiment 2 confirmed real roots and integral even power sums for t=0,1,2,3. It then crashed at t=4 because mpmath failed to converge on the double root. That case is checked by hand instead: x^3-3x-2=(x-2)(x+1)^2, so (a,b,c)=(2,-1,-1), abc=2, and the even power sums 4^n+2 are integers.",
+          "Experiment 3 showed that for a^2+b^2+c^2=2q the admissible t form the full integer range 0..floor(4q^3/27). So the structure is general, and q=3 was chosen because the bound is exactly 4 and the answer has nine values, mixing rational and irrational ones.",
+          "While writing the solution I found a cleaner route than Newton's identities on a,b,c. Put x=a^2, y=b^2, z=c^2. These are the roots of X^3-6X^2+9X-t, so the even power sums of a,b,c are the ordinary power sums of x,y,z. This gives sufficiency at once and makes the necessity computation short."
+        ],
+        "proof_pattern": "reduce to one parameter, extract denominators from two power sums, bound by discriminant, verify by recurrence induction",
+        "self_assessed_band": "national-easy",
+        "solution": "Let $e=abc$ and $t=e^2$. From $a+b+c=0$ we get $ab+bc+ca=\\tfrac12\\big((a+b+c)^2-(a^2+b^2+c^2)\\big)=-3$. Hence $a,b,c$ are the roots of $P(X)=X^3-3X-e$.\n\n**Passing to squares.** Put $x=a^2$, $y=b^2$, $z=c^2$. Then\n- $x+y+z=6$,\n- $xy+yz+zx=(ab+bc+ca)^2-2abc(a+b+c)=9$,\n- $xyz=t$.\n\nSo $x,y,z$ are the roots of $Q(X)=X^3-6X^2+9X-t$. Write $q_n=x^n+y^n+z^n=a^{2n}+b^{2n}+c^{2n}$. Since each of $x,y,z$ is a root of $Q$, multiplying $Q(x)=0$ by $x^{n-3}$ and summing over the three roots gives\n$$q_n=6q_{n-1}-9q_{n-2}+t\\,q_{n-3}\\qquad(n\\ge 3),$$\nwith $q_0=3$, $q_1=6$ and $q_2=36-2\\cdot 9=18$.\n\n**Necessity.** Applying the recurrence:\n- $q_3=6\\cdot18-9\\cdot6+3t=54+3t$,\n- $q_4=6q_3-9q_2+6t=162+24t$,\n- $q_5=6q_4-9q_3+18t=486+135t$,\n- $q_6=6q_5-9q_4+t\\,q_3=1458+648t+3t^2$.\n\nBecause $q_3$ is an integer, $m:=3t$ is an integer. Then $q_6=1458+216m+\\frac{m^2}{3}$ is an integer, so $3\\mid m^2$, hence $3\\mid m$, and therefore $t=e^2$ is a non-negative integer.\n\nFurthermore $a,b,c$ are real, so $P$ has three real roots. Its discriminant $-4(-3)^3-27e^2=27(4-e^2)$ must therefore be $\\ge0$, giving $e^2\\le4$. Thus $e^2\\in\\{0,1,2,3,4\\}$, that is, $abc\\in\\{0,\\pm1,\\pm\\sqrt2,\\pm\\sqrt3,\\pm2\\}$.\n\n**Sufficiency.** Let $e$ be any of these nine numbers, so $t=e^2\\in\\{0,1,2,3,4\\}$. The discriminant of $X^3-3X-e$ is $27(4-t)\\ge0$, so this cubic has three real roots $a,b,c$, counted with multiplicity. For $e=\\pm2$ these are $\\pm(2,-1,-1)$.\n\nBy Vieta's formulas, $a+b+c=0$, $ab+bc+ca=-3$ and $abc=e$. Hence $a^2+b^2+c^2=0-2(-3)=6$. As shown above, $q_n=a^{2n}+b^{2n}+c^{2n}$ then satisfies $q_n=6q_{n-1}-9q_{n-2}+tq_{n-3}$ with integer initial values $3,6,18$. Since $t$ is an integer, induction shows that every $q_n$ is an integer. So all nine values occur, and these are exactly the possible values of $abc$.",
+        "statement": "Real numbers $a,b,c$ satisfy\n$$a+b+c=0\\qquad\\text{and}\\qquad a^2+b^2+c^2=6 .$$\nSuppose that $a^{2n}+b^{2n}+c^{2n}$ is an integer for every positive integer $n$. Determine all possible values of $abc$.",
+        "statement_form": "determine all values of a symmetric function"
+      },
+      "round": 1
+    },
+    "difficulty": {
+      "reports": [
+        {
+          "anchor_comparisons": [
+            {
+              "anchor": "IMO 1964 Problem 1",
+              "reason": "Both are routine computations: a periodicity check there, a recurrence computed to q_6 here. Neither needs a creative step. This one has slightly more bookkeeping.",
+              "relation": "comparable"
+            },
+            {
+              "anchor": "IMO 1972 Problem 1",
+              "reason": "That problem needs the pigeonhole count of subset sums plus the trick of removing the common part. Here no idea beyond standard Newton identities and the discriminant is needed.",
+              "relation": "easier"
+            },
+            {
+              "anchor": "IMO 1975 Problem 1",
+              "reason": "Both reduce to a standard tool, rearrangement there and Newton's identities with the discriminant here, followed by short execution. This one has the extra 'go to q_6' trap but no deeper idea.",
+              "relation": "comparable"
+            }
+          ],
+          "answers_agree": "yes",
+          "assessed_band": "regional",
+          "confidence": 0.7,
+          "decisive_observation": "With ab+bc+ca = -3, the squares a^2, b^2, c^2 are the roots of y^3 - 6y^2 + 9y - t, where t = (abc)^2. So q_n = a^{2n}+b^{2n}+c^{2n} obeys q_n = 6q_{n-1} - 9q_{n-2} + t q_{n-3}, starting from 3, 6, 18. Then q_3 = 54+3t gives 3t ∈ Z. The terms q_4 and q_5 add nothing new, but q_6 = 1458 + 648t + 3t^2 forces t ∈ Z. The cubic discriminant 27(4-t) ≥ 0 caps t ≤ 4.",
+          "easiest_route_kind": "direct_computation",
+          "easiest_sound_route": "Get ab+bc+ca=-3 and pass to the squares, whose cubic is y^3-6y^2+9y-t. Run the Newton recurrence: q_3 gives 3t ∈ Z and q_6 gives t ∈ Z. The discriminant gives t ≤ 4. For the converse, induct on the recurrence, which has integer coefficients and integer initial values. The solver gave exactly this route. It has one harmless sign slip: the factorisation it attaches to r=±2 belongs to r=∓2, which does not matter because the answer set is symmetric.",
+          "elegance": 2,
+          "how_a_contestant_finds_it": "The hypotheses concern only even power sums of a, b, c, so a contestant naturally passes to the squares. Vieta's formulas for the squares come from the symmetric functions already known, and Newton's recurrence is then the textbook tool. One computes terms until the denominator 3 clears, which happens at q_6. Reality of the roots of x^3-3x-e calls for the cubic discriminant, which any olympiad student checks.",
+          "no_credit_factors": [
+            "Hidden edge case: q_3, q_4, q_5 only give 3t ∈ Z, and q_6 is needed to get t ∈ Z",
+            "Long-ish expansion of the recurrence up to q_6"
+          ],
+          "select_recommendation": "do_not_select",
+          "solver_solution_sound": "yes",
+          "strongest_objection": "Essentially the whole problem is a mechanical Newton-identity computation plus a discriminant bound. The only 'difficulty' is that q_3 through q_5 give just 3t ∈ Z and one must compute q_6. That is a hidden trap rather than an idea. Sufficiency is immediate from integer coefficients. There is no genuine insight, so the problem sits below a national final."
+        },
+        {
+          "anchor_comparisons": [
+            {
+              "anchor": "IMO 1964 Problem 1",
+              "reason": "Both are routine: one sets up a mechanism (a period mod 7 here, a Newton recurrence there) and checks a few cases. The proposal needs a bit more algebra but no deeper idea.",
+              "relation": "comparable"
+            },
+            {
+              "anchor": "IMO 1959 Problem 1",
+              "reason": "The proposal needs several steps (Vieta, recurrence, the q_6 check, the discriminant), not a single Euclidean step, but it is still computational.",
+              "relation": "harder"
+            },
+            {
+              "anchor": "IMO 1972 Problem 1",
+              "reason": "The 1972 problem needs a genuine pigeonhole idea plus removing the common part. The proposal requires no idea beyond standard symmetric-function machinery.",
+              "relation": "easier"
+            },
+            {
+              "anchor": "IMO 1975 Problem 1",
+              "reason": "Both reduce to a standard tool after expansion. Here the tool is Newton's identities plus the discriminant, there it is rearrangement. The proposal involves somewhat more computation and the q_6 edge case.",
+              "relation": "comparable"
+            }
+          ],
+          "answers_agree": "yes",
+          "assessed_band": "regional",
+          "confidence": 0.72,
+          "decisive_observation": "Since ab+bc+ca=-3, the squares a^2, b^2, c^2 are the roots of X^3-6X^2+9X-t with t=(abc)^2. So q_n=a^{2n}+b^{2n}+c^{2n} obeys an integer-coefficient recurrence apart from t. q_3=54+3t forces 3t to be an integer, and q_6=1458+216m+m^2/3 with m=3t forces t to be an integer. The cubic discriminant 27(4-t)>=0 then caps t at 4. Beyond setting up the recurrence there is no real idea; it is a routine Vieta/Newton computation.",
+          "easiest_route_kind": "direct_computation",
+          "easiest_sound_route": "Form the cubic for a^2, b^2, c^2. Use the Newton recurrence q_n=6q_{n-1}-9q_{n-2}+tq_{n-3} to compute q_3 through q_6, which forces t=(abc)^2 to be an integer. Bound t<=4 by the discriminant of X^3-3X-abc. Sufficiency follows by induction on the integer recurrence. (The solver's stated factorization for r=±2 has a sign slip, (x-2)(x+1)^2 is correct for r=2, but this is immaterial.)",
+          "elegance": 2,
+          "how_a_contestant_finds_it": "Any contestant who sees a symmetric condition on power sums writes down the elementary symmetric functions. Working with the squares is natural because only even powers appear. From there one computes power sums until the integrality condition pins t down. The only thing to watch for is that q_3, q_4 and q_5 each give only 3t in Z, so one must go on to q_6. The reality constraint is the standard cubic discriminant.",
+          "no_credit_factors": [
+            "long expansion of q_4, q_5, q_6 via the recurrence",
+            "hidden edge case that q_3 through q_5 only give 3t in Z and q_6 is needed",
+            "boundary case t=4 with a repeated root"
+          ],
+          "select_recommendation": "do_not_select",
+          "solver_solution_sound": "yes",
+          "strongest_objection": "The problem is pure mechanical computation: Vieta, Newton's recurrence, four terms, then the discriminant. There is no decisive insight. The only 'difficulty' is the trap that q_6 is needed rather than q_3, which is a hidden edge case rather than an idea. It is too routine for a national final."
+        }
+      ],
+      "requests": [
+        "rq-e5b7f7e4b04fa011708f",
+        "rq-ab74674e68713646392b"
+      ]
+    },
+    "originality": {
+      "neighbors_with_text": [
+        "p-0c53a204092b",
+        "p-b744bdcb0971",
+        "p-8a252a32aaaa",
+        "p-b4b74ecfecd0",
+        "p-625dd2a90be4"
+      ],
+      "report": {
+        "comparisons": [
+          {
+            "independent_step": "Passing to the squares a^2,b^2,c^2 and using the sixth power sum to force (abc)^2 to be an integer.",
+            "neighbor_id": "p-0c53a204092b",
+            "relation": "unrelated",
+            "translatable": false,
+            "what_differs": "This neighbour determines a polynomial from prescribed values and finds its remaining roots by factoring. The new problem is about integrality of power sums via Newton/Vieta recurrences and a discriminant bound."
+          },
+          {
+            "independent_step": "The recurrence for the even power sums and the 3-adic argument from q_3 and q_6.",
+            "neighbor_id": "p-b744bdcb0971",
+            "relation": "unrelated",
+            "translatable": false,
+            "what_differs": "This neighbour uses shift operators and finite differences to locate polynomial roots. It shares no technique with the symmetric-function and integrality argument."
+          },
+          {
+            "independent_step": "The entire symmetric-polynomial argument.",
+            "neighbor_id": "p-8a252a32aaaa",
+            "relation": "unrelated",
+            "translatable": false,
+            "what_differs": "This neighbour is a differential inequality problem in analysis, with no connection to the new problem."
+          },
+          {
+            "independent_step": "The entire argument.",
+            "neighbor_id": "p-b4b74ecfecd0",
+            "relation": "unrelated",
+            "translatable": false,
+            "what_differs": "This neighbour is a derivative computation for a product of cosines, with no connection to the new problem."
+          },
+          {
+            "independent_step": "The entire argument.",
+            "neighbor_id": "p-625dd2a90be4",
+            "relation": "unrelated",
+            "translatable": false,
+            "what_differs": "This neighbour is a combinatorial game on permutations, with no connection to the new problem."
+          }
+        ],
+        "confidence": 0.8,
+        "recalled_relatives": [
+          {
+            "confidence": 0.4,
+            "name": "Standard exercise (various olympiad training sources): if the power sums of a few numbers are integers for small n then all power sums are integers / the elementary symmetric functions are integers; the classic case is x+y, x^2+y^2, x^3+y^3, x^4+y^4 integers implies x^n+y^n is an integer for all n",
+            "relation": "Same general technique: Newton identities, plus removing the denominator 3 in p_3 = e_1^3 - 3e_1e_2 + 3e_3 by examining a higher power sum.",
+            "translatable": false
+          }
+        ],
+        "same_discovery": false,
+        "sibling_of_output": "",
+        "summary": "None of the shown neighbours (Putnam 2023 problems) is related beyond superficial polynomial content. The new problem uses a familiar technique: Newton recurrences for power sums and lifting integrality past the factor 3 via a higher power sum. It combines this with passing to squares and a discriminant bound, and I recall no specific known problem it translates from.",
+        "verdict": "no_close_match"
+      },
+      "request": "rq-4fd8d6eb9c1cf2ee7e58"
+    },
+    "prior_art": {
+      "assessment": {
+        "checked_on": "2026-11-10",
+        "matches": [
+          {
+            "confidence": 0.95,
+            "quote_similarity": 0.0,
+            "quoted_statement": "",
+            "relation": "unrelated",
+            "title": "a^2 + b^2 + c^2 Formula - Examples",
+            "translatable": false,
+            "url": "https://www.cuemath.com/a-square-plus-b-square-plus-c-square-formula/",
+            "url_retrieved": true,
+            "what_differs": "An elementary explainer of the identity a²+b²+c² = (a+b+c)² − 2(ab+bc+ca). It poses no problem about integrality of power sums or about the possible values of abc. The only overlap is the trivial first step of the solution. The page is in the retrieved list."
+          }
+        ],
+        "page_similarity": [],
+        "pages_read": 0,
+        "queries": [
+          "a+b+c=0 a^2+b^2+c^2=6 a^{2n}+b^{2n}+c^{2n} integer abc",
+          "a+b+c=0 a^2+b^2+c^2=6 a^{2n}+b^{2n}+c^{2n} integer abc",
+          "a+b+c=0 a^2+b^2+c^2=6 a^{2n}+b^{2n}+c^{2n} integer abc",
+          "a+b+c=0, a^2+b^2+c^2=6, find all possible values of abc integer power sums",
+          "\"a^2+b^2+c^2=6\" \"a+b+c=0\" abc integer for all n",
+          "real numbers a+b+c=0 a^{2n}+b^{2n}+c^{2n} integer for all n olympiad",
+          "x+y, x^2+y^2, x^3+y^3, x^4+y^4 integers then x^n+y^n integer for all n",
+          "a^n+b^n+c^n integer for all n a+b+c=0 abc possible values"
+        ],
+        "results_seen": 50,
+        "searches_executed": 8,
+        "tool_errors": []
+      },
+      "enabled": true,
+      "judgment": {
+        "matches": [
+          {
+            "confidence": 0.95,
+            "quoted_statement": "",
+            "relation": "unrelated",
+            "title": "a^2 + b^2 + c^2 Formula - Examples",
+            "translatable": false,
+            "url": "https://www.cuemath.com/a-square-plus-b-square-plus-c-square-formula/",
+            "what_differs": "An elementary explainer of the identity a²+b²+c² = (a+b+c)² − 2(ab+bc+ca). It poses no problem about integrality of power sums or about the possible values of abc. The only overlap is the trivial first step of the solution. The page is in the retrieved list."
+          }
+        ],
+        "search_gaps": "In effect only one query was run and only its first result was read; the tool limit blocked everything else. The searches never covered the problem's angles: the exact conditions in other letters, the cubic x³−3x−k or a 2cos form, the answer set {0, ±1, ±√2, ±√3, ±2} or (abc)² ∈ {0,…,4}, the key step of using p₆ to clear the factor 3, generalisations to all power sums or other values of a²+b²+c², and AoPS, StackExchange and olympiad archives. Several possibly relevant retrieved pages were never read or assessed. These include the Medium and Quora pages on the classic 'x+y, x²+y², x³+y³, x⁴+y⁴ integers ⇒ xⁿ+yⁿ integer' exercise, which most likely only shares the technique. They also include the Quora page on a+b+c=0, a²+b²+c²=6, a³+b³+c³=6, which is a routine power-sum computation and probably not this problem.",
+        "searched_adequately": false,
+        "summary": "The searcher's tool failed after essentially one query. The only page the report discusses (Cuemath, on the identity for a²+b²+c²) is unrelated. No same problem, disguised copy or close variant was found. Because the search was nowhere near adequate, this verdict says little about originality and a full search is still needed. The most likely related item is the classic two-variable power-sum integrality exercise, which at most shares the recurrence technique. The new problem additionally asks for a specific set of values of abc and needs the discriminant bound.",
+        "verdict": "no_match_found"
+      },
+      "registered_relatives": [],
+      "report": "I couldn't do this check. The search tool hit its usage limit after one query, so I can't say whether this problem is original or already published. The one search found nothing close, but that tells you almost nothing.\n\n**1. Searches**\n\n1. `a+b+c=0 a^2+b^2+c^2=6 a^{2n}+b^{2n}+c^{2n} integer abc`: this returned results, but a formatting error in my code stopped me from reading them. I ran it again and read only the first result.\n2. A third run went through a batch of seven queries. They were never searched because the tool limit was hit, and every later call failed the same way:\n   - `a+b+c=0, a^2+b^2+c^2=6, find all possible values of abc integer power sums`\n   - `\"a^2+b^2+c^2=6\" \"a+b+c=0\" abc integer for all n`\n   - `real numbers a+b+c=0 a^{2n}+b^{2n}+c^{2n} integer for all n olympiad`\n   - `x+y, x^2+y^2, x^3+y^3, x^4+y^4 integers then x^n+y^n integer for all n` (the reviewer's lead)\n   - `a^n+b^n+c^n integer for all n a+b+c=0 abc possible values`\n   - `x^3-3x-e roots power sums integers abc^2 integer`\n   - `sum of even powers integer a+b+c=0 a^2+b^2+c^2 abc squared integer olympiad problem`\n3. One last attempt on the lead (`x+y x^2+y^2 x^3+y^3 x^4+y^4 integers x^n+y^n integer`) also failed.\n\n**2. Findings**\n\n- https://www.cuemath.com/a-square-plus-b-square-plus-c-square-formula/, titled \"a^2 + b^2 + c^2 Formula - Examples\". This is a basic page explaining the identity a²+b²+c² = (a+b+c)² − 2ab − 2bc − 2ca. It contains no problem like this one. Verdict: unrelated, and its only overlap is the elementary identity.\n\nI fetched no pages, so I found no match of any kind: not the same problem, not a disguised copy, not a close variant.\n\n**3. Gaps**\n\nThe whole planned search is still to be done. These are the angles that need a manual check:\n\n- **Exact conditions:** a+b+c=0 and a²+b²+c²=6, written with other letters. Also the equivalent form \"a, b, c are the roots of x³ − 3x − k\", which might show up as 2cos-type roots or a trigonometric disguise.\n- **The answer:** the set {0, ±1, ±√2, ±√3, ±2}, or the equivalent \"(abc)² ∈ {0,1,2,3,4}\".\n- **The key step:** knowing p₃ ∈ ℤ only gives 3t ∈ ℤ, and you have to use p₆ (or another higher power sum) to clear the 3.\n- **Special cases and generalisations:** all power sums integral (not just even ones), and other values of a²+b²+c².\n- **The reviewer's lead:** the classic \"x+y, x²+y², x³+y³, x⁴+y⁴ integers ⇒ xⁿ+yⁿ ∈ ℤ\" exercise and its three-variable versions. From memory, and not checked, this is a well-known training problem that uses the same technique. A real check should compare it statement by statement. My expectation is that it shares the technique but is not this problem, since the new problem asks you to find a specific set of values of abc and also needs the discriminant bound.\n- **Places to look:** AoPS (Art of Problem Solving) forums, Math StackExchange, national olympiad and shortlist archives, and the problem columns of Crux Mathematicorum, Mathematical Reflections and the AMM (American Mathematical Monthly).\n\nPlease treat this report as unfinished and run the searches again when the tool is available.",
+      "requests": [
+        "rq-f5da21c5330e363a10c5",
+        "rq-947a82ec29a7a24de96b"
+      ]
+    },
+    "solve": {
+      "report": {
+        "answer": "abc ∈ {0, ±1, ±√2, ±√3, ±2}",
+        "band_estimate": "national-easy",
+        "confidence": 0.93,
+        "effort_note": "Straightforward. I set up the recurrence for the squares and computed q_3 through q_6. The only subtlety is that q_3, q_4 and q_5 only force 3s ∈ Z, and q_6 is needed to get s ∈ Z.",
+        "key_step": "q_6 = integer + t^2/3 with t = 3(abc)^2, so q_3 and q_6 together force (abc)^2 ∈ Z; combined with the discriminant bound |abc| ≤ 2.",
+        "recognized_source": "",
+        "route": "direct_computation",
+        "route_description": "Use Newton's identities for the power sums of a^2, b^2, c^2 (roots of y^3−6y^2+9y−(abc)^2) and compute the first few terms to force (abc)^2 to be an integer.",
+        "solution": "Let r = abc.\n\n**Setting up the polynomial.** From a+b+c=0 we get ab+bc+ca = ((a+b+c)^2 − 6)/2 = −3. So a, b, c are the roots of x^3 − 3x − r.\n\n**Reality condition.** This cubic has three real roots iff its discriminant is nonnegative: −4(−3)^3 − 27r^2 = 108 − 27r^2 ≥ 0, i.e. |r| ≤ 2.\n\n**Passing to the squares.** Write s = r^2. The numbers a^2, b^2, c^2 have\n- sum a^2+b^2+c^2 = 6,\n- pairwise sum a^2b^2+b^2c^2+c^2a^2 = (ab+bc+ca)^2 − 2abc(a+b+c) = 9,\n- product a^2b^2c^2 = s.\n\nSo they are the roots of y^3 − 6y^2 + 9y − s.\n\nLet q_n = a^{2n}+b^{2n}+c^{2n}. Newton's identities give q_n = 6q_{n−1} − 9q_{n−2} + s·q_{n−3}, with q_0 = 3, q_1 = 6, q_2 = 18.\n\n**Necessity.**\n- q_3 = 108 − 54 + 3s = 54 + 3s. So t := 3s must be an integer.\n- q_4 = 6q_3 − 9q_2 + s·q_1 = 162 + 24s = 162 + 8t, an integer.\n- q_5 = 6q_4 − 9q_3 + s·q_2 = 486 + 135s = 486 + 45t, an integer.\n- q_6 = 6q_5 − 9q_4 + s·q_3. The first two terms are integers, and s·q_3 = (t/3)(54+t) = 18t + t^2/3.\n- Hence q_6 is an integer iff 3 | t^2, iff 3 | t, iff s is an integer.\n\nCombined with 0 ≤ s = r^2 ≤ 4, this forces s ∈ {0,1,2,3,4}.\n\n**Sufficiency.** If s is a nonnegative integer with s ≤ 4, the recurrence has integer coefficients and integer initial values, so every q_n is an integer. Also |r| ≤ 2, so a, b, c are real; for r = ±2 the cubic factors as (x∓1)^2(x±2), still with real roots. The constraints a+b+c = 0 and a^2+b^2+c^2 = 6 hold by construction.\n\n**Conclusion.** Since r = ±√s with s ∈ {0,1,2,3,4}, we get abc ∈ {0, ±1, ±√2, ±√3, ±2}.",
+        "solved": true,
+        "suspected_error_in_statement": ""
+      },
+      "request": "rq-d7e9f13261923ac2d77b"
+    },
+    "static": {
+      "assessment": {
+        "counterexamples": [],
+        "difficulty_caps": [],
+        "notes": []
+      },
+      "earlier_duplicates": [],
+      "neighbors": [
+        {
+          "fixture": false,
+          "kind": "corpus",
+          "name": "Putnam 2023 A2",
+          "neighbor_id": "p-0c53a204092b",
+          "proof_score": 0.1591,
+          "score": 0.3188,
+          "statement": {
+            "enough_math": true,
+            "math_loose": 0.3333,
+            "math_strict": 0.3188,
+            "prose": 0.2703,
+            "score": 0.3188
+          },
+          "text_available": true,
+          "urls": [
+            "https://kskedlaya.org/putnam-archive/2023.tex"
+          ]
+        },
+        {
+          "fixture": false,
+          "kind": "corpus",
+          "name": "Putnam 2023 A5",
+          "neighbor_id": "p-b744bdcb0971",
+          "proof_score": 0.0926,
+          "score": 0.2889,
+          "statement": {
+            "enough_math": true,
+            "math_loose": 0.4,
+            "math_strict": 0.2889,
+            "prose": 0.1562,
+            "score": 0.2889
+          },
+          "text_available": true,
+          "urls": [
+            "https://kskedlaya.org/putnam-archive/2023.tex"
+          ]
+        },
+        {
+          "fixture": false,
+          "kind": "corpus",
+          "name": "Putnam 2023 A3",
+          "neighbor_id": "p-8a252a32aaaa",
+          "proof_score": 0.1152,
+          "score": 0.2581,
+          "statement": {
+            "enough_math": true,
+            "math_loose": 0.2523,
+            "math_strict": 0.2162,
+            "prose": 0.2581,
+            "score": 0.2581
+          },
+          "text_available": true,
+          "urls": [
+            "https://kskedlaya.org/putnam-archive/2023.tex"
+          ]
+        },
+        {
+          "fixture": false,
+          "kind": "corpus",
+          "name": "Putnam 2023 A1",
+          "neighbor_id": "p-b4b74ecfecd0",
+          "proof_score": 0.1165,
+          "score": 0.2273,
+          "statement": {
+            "enough_math": true,
+            "math_loose": 0.1978,
+            "math_strict": 0.1758,
+            "prose": 0.2273,
+            "score": 0.2273
+          },
+          "text_available": true,
+          "urls": [
+            "https://kskedlaya.org/putnam-archive/2023.tex"
+          ]
+        },
+        {
+          "fixture": false,
+          "kind": "corpus",
+          "name": "Putnam 2023 A6",
+          "neighbor_id": "p-625dd2a90be4",
+          "proof_score": 0.1124,
+          "score": 0.2245,
+          "statement": {
+            "enough_math": true,
+            "math_loose": 0.2245,
+            "math_strict": 0.2245,
+            "prose": 0.0674,
+            "score": 0.2245
+          },
+          "text_available": true,
+          "urls": [
+            "https://kskedlaya.org/putnam-archive/2023.tex"
+          ]
+        }
+      ],
+      "proof_fp": {
+        "math": [
+          [
+            "v1",
+            "=",
+            "v2",
+            "v3",
+            "v4"
+          ],
+          [
+            "v5",
+            "=",
+            "v1",
+            "^",
+            "2"
+          ],
+          [
+            "v2",
+            "+",
+            "v3",
+            "+",
+            "v4",
+            "=",
+            "0"
+          ],
+          [
+            "v2",
+            "v3",
+            "+",
+            "v3",
+            "v4",
+            "+",
+            "v4",
+            "v2",
+            "=",
+            "1",
+            "/",
+            "2",
+            "(",
+            "(",
+            "v2",
+            "+",
+            "v3",
+            "+",
+            "v4",
+            ")",
+            "^",
+            "2",
+            "-",
+            "(",
+            "v2",
+            "^",
+            "2",
+            "+",
+            "v3",
+            "^",
+            "2",
+            "+",
+            "v4",
+            "^",
+            "2",
+            ")",
+            ")",
+            "=",
+            "-",
+            "3"
+          ],
+          [
+            "v2",
+            ",",
+            "v3",
+            ",",
+            "v4"
+          ],
+          [
+            "v6",
+            "v7",
+            "=",
+            "v7",
+            "^",
+            "3",
+            "-",
+            "3",
+            "v7",
+            "-",
+            "v1"
+          ],
+          [
+            "v8",
+            "=",
+            "v2",
+            "^",
+            "2"
+          ],
+          [
+            "v9",
+            "=",
+            "v3",
+            "^",
+            "2"
+          ],
+          [
+            "v10",
+            "=",
+            "v4",
+            "^",
+            "2"
+          ],
+          [
+            "v8",
+            "+",
+            "v9",
+            "+",
+            "v10",
+            "=",
+            "6"
+          ],
+          [
+            "v8",
+            "v9",
+            "+",
+            "v9",
+            "v10",
+            "+",
+            "v10",
+            "v8",
+            "=",
+            "(",
+            "v2",
+            "v3",
+            "+",
+            "v3",
+            "v4",
+            "+",
+            "v4",
+            "v2",
+            ")",
+            "^",
+            "2",
+            "-",
+            "2",
+            "v2",
+            "v3",
+            "v4",
+            "(",
+            "v2",
+            "+",
+            "v3",
+            "+",
+            "v4",
+            ")",
+            "=",
+            "9"
+          ],
+          [
+            "v8",
+            "v9",
+            "v10",
+            "=",
+            "v5"
+          ],
+          [
+            "v8",
+            ",",
+            "v9",
+            ",",
+            "v10"
+          ],
+          [
+            "v11",
+            "v7",
+            "=",
+            "v7",
+            "^",
+            "3",
+            "-",
+            "6",
+            "v7",
+            "^",
+            "2",
+            "+",
+            "9",
+            "v7",
+            "-",
+            "v5"
+          ],
+          [
+            "v12",
+            "_",
+            "v13",
+            "=",
+            "v8",
+            "^",
+            "v13",
+            "+",
+            "v9",
+            "^",
+            "v13",
+            "+",
+            "v10",
+            "^",
+            "v13",
+            "=",
+            "v2",
+            "^",
+            "2",
+            "v13",
+            "+",
+            "v3",
+            "^",
+            "2",
+            "v13",
+            "+",
+            "v4",
+            "^",
+            "2",
+            "v13"
+          ],
+          [
+            "v8",
+            ",",
+            "v9",
+            ",",
+            "v10"
+          ],
+          [
+            "v11"
+          ],
+          [
+            "v11",
+            "v8",
+            "=",
+            "0"
+          ],
+          [
+            "v8",
+            "^",
+            "v13",
+            "-",
+            "3"
+          ],
+          [
+            "v12",
+            "_",
+            "v13",
+            "=",
+            "6",
+            "v12",
+            "_",
+            "v13",
+            "-",
+            "1",
+            "-",
+            "9",
+            "v12",
+            "_",
+            "v13",
+            "-",
+            "2",
+            "+",
+            "v5",
+            "v12",
+            "_",
+            "v13",
+            "-",
+            "3",
+            "(",
+            "v13",
+            "\\ge",
+            "3",
+            ")",
+            ","
+          ],
+          [
+            "v12",
+            "_",
+            "0",
+            "=",
+            "3"
+          ],
+          [
+            "v12",
+            "_",
+            "1",
+            "=",
+            "6"
+          ],
+          [
+            "v12",
+            "_",
+            "2",
+            "=",
+            "#",
+            "-",
+            "2",
+            "*",
+            "9",
+            "=",
+            "#"
+          ],
+          [
+            "v12",
+            "_",
+            "3",
+            "=",
+            "6",
+            "*",
+            "#",
+            "-",
+            "9",
+            "*",
+            "6",
+            "+",
+            "3",
+            "v5",
+            "=",
+            "#",
+            "+",
+            "3",
+            "v5"
+          ],
+          [
+            "v12",
+            "_",
+            "4",
+            "=",
+            "6",
+            "v12",
+            "_",
+            "3",
+            "-",
+            "9",
+            "v12",
+            "_",
+            "2",
+            "+",
+            "6",
+            "v5",
+            "=",
+            "#",
+            "+",
+            "#",
+            "v5"
+          ],
+          [
+            "v12",
+            "_",
+            "5",
+            "=",
+            "6",
+            "v12",
+            "_",
+            "4",
+            "-",
+            "9",
+            "v12",
+            "_",
+            "3",
+            "+",
+            "#",
+            "v5",
+            "=",
+            "#",
+            "+",
+            "#",
+            "v5"
+          ],
+          [
+            "v12",
+            "_",
+            "6",
+            "=",
+            "6",
+            "v12",
+            "_",
+            "5",
+            "-",
+            "9",
+            "v12",
+            "_",
+            "4",
+            "+",
+            "v5",
+            "v12",
+            "_",
+            "3",
+            "=",
+            "#",
+            "+",
+            "#",
+            "v5",
+            "+",
+            "3",
+            "v5",
+            "^",
+            "2"
+          ],
+          [
+            "v12",
+            "_",
+            "3"
+          ],
+          [
+            "v14",
+            ":",
+            "=",
+            "3",
+            "v5"
+          ],
+          [
+            "v12",
+            "_",
+            "6",
+            "=",
+            "#",
+            "+",
+            "#",
+            "v14",
+            "+",
+            "(",
+            "v14",
+            "^",
+            "2",
+            ")",
+            "/",
+            "3"
+          ],
+          [
+            "3",
+            "|",
+            "v14",
+            "^",
+            "2"
+          ],
+          [
+            "3",
+            "|",
+            "v14"
+          ],
+          [
+            "v5",
+            "=",
+            "v1",
+            "^",
+            "2"
+          ],
+          [
+            "v2",
+            ",",
+            "v3",
+            ",",
+            "v4"
+          ],
+          [
+            "v6"
+          ],
+          [
+            "-",
+            "4",
+            "(",
+            "-",
+            "3",
+            ")",
+            "^",
+            "3",
+            "-",
+            "#",
+            "v1",
+            "^",
+            "2",
+            "=",
+            "#",
+            "(",
+            "4",
+            "-",
+            "v1",
+            "^",
+            "2",
+            ")"
+          ],
+          [
+            "\\ge",
+            "0"
+          ],
+          [
+            "v1",
+            "^",
+            "2",
+            "\\le",
+            "4"
+          ],
+          [
+            "v1",
+            "^",
+            "2",
+            "\\in",
+            "\\{",
+            "0",
+            ",",
+            "1",
+            ",",
+            "2",
+            ",",
+            "3",
+            ",",
+            "4",
+            "\\}"
+          ],
+          [
+            "v2",
+            "v3",
+            "v4",
+            "\\in",
+            "\\{",
+            "0",
+            ",",
+            "\\pm",
+            "1",
+            ",",
+            "\\pm",
+            "\\sqrt",
+            "2",
+            ",",
+            "\\pm",
+            "\\sqrt",
+            "3",
+            ",",
+            "\\pm",
+            "2",
+            "\\}"
+          ],
+          [
+            "v1"
+          ],
+          [
+            "v5",
+            "=",
+            "v1",
+            "^",
+            "2",
+            "\\in",
+            "\\{",
+            "0",
+            ",",
+            "1",
+            ",",
+            "2",
+            ",",
+            "3",
+            ",",
+            "4",
+            "\\}"
+          ],
+          [
+            "v7",
+            "^",
+            "3",
+            "-",
+            "3",
+            "v7",
+            "-",
+            "v1"
+          ],
+          [
+            "#",
+            "(",
+            "4",
+            "-",
+            "v5",
+            ")",
+            "\\ge",
+            "0"
+          ],
+          [
+            "v2",
+            ",",
+            "v3",
+            ",",
+            "v4"
+          ],
+          [
+            "v1",
+            "=",
+            "\\pm",
+            "2"
+          ],
+          [
+            "\\pm",
+            "(",
+            "2",
+            ",",
+            "-",
+            "1",
+            ",",
+            "-",
+            "1",
+            ")"
+          ],
+          [
+            "v2",
+            "+",
+            "v3",
+            "+",
+            "v4",
+            "=",
+            "0"
+          ],
+          [
+            "v2",
+            "v3",
+            "+",
+            "v3",
+            "v4",
+            "+",
+            "v4",
+            "v2",
+            "=",
+            "-",
+            "3"
+          ],
+          [
+            "v2",
+            "v3",
+            "v4",
+            "=",
+            "v1"
+          ],
+          [
+            "v2",
+            "^",
+            "2",
+            "+",
+            "v3",
+            "^",
+            "2",
+            "+",
+            "v4",
+            "^",
+            "2",
+            "=",
+            "0",
+            "-",
+            "2",
+            "(",
+            "-",
+            "3",
+            ")",
+            "=",
+            "6"
+          ],
+          [
+            "v12",
+            "_",
+            "v13",
+            "=",
+            "v2",
+            "^",
+            "2",
+            "v13",
+            "+",
+            "v3",
+            "^",
+            "2",
+            "v13",
+            "+",
+            "v4",
+            "^",
+            "2",
+            "v13"
+          ],
+          [
+            "v12",
+            "_",
+            "v13",
+            "=",
+            "6",
+            "v12",
+            "_",
+            "v13",
+            "-",
+            "1",
+            "-",
+            "9",
+            "v12",
+            "_",
+            "v13",
+            "-",
+            "2",
+            "+",
+            "v5",
+            "v12",
+            "_",
+            "v13",
+            "-",
+            "3"
+          ],
+          [
+            "3",
+            ",",
+            "6",
+            ",",
+            "#"
+          ],
+          [
+            "v5"
+          ],
+          [
+            "v12",
+            "_",
+            "v13"
+          ],
+          [
+            "v2",
+            "v3",
+            "v4"
+          ]
+        ],
+        "math_loose": [
+          [
+            "v1",
+            "=",
+            "v2",
+            "v3",
+            "v4"
+          ],
+          [
+            "v5",
+            "=",
+            "v1",
+            "^",
+            "#"
+          ],
+          [
+            "v2",
+            "+",
+            "v3",
+            "+",
+            "v4",
+            "=",
+            "#"
+          ],
+          [
+            "v2",
+            "v3",
+            "+",
+            "v3",
+            "v4",
+            "+",
+            "v4",
+            "v2",
+            "=",
+            "#",
+            "/",
+            "#",
+            "(",
+            "(",
+            "v2",
+            "+",
+            "v3",
+            "+",
+            "v4",
+            ")",
+            "^",
+            "#",
+            "-",
+            "(",
+            "v2",
+            "^",
+            "#",
+            "+",
+            "v3",
+            "^",
+            "#",
+            "+",
+            "v4",
+            "^",
+            "#",
+            ")",
+            ")",
+            "=",
+            "-",
+            "#"
+          ],
+          [
+            "v2",
+            ",",
+            "v3",
+            ",",
+            "v4"
+          ],
+          [
+            "v6",
+            "v7",
+            "=",
+            "v7",
+            "^",
+            "#",
+            "-",
+            "#",
+            "v7",
+            "-",
+            "v1"
+          ],
+          [
+            "v8",
+            "=",
+            "v2",
+            "^",
+            "#"
+          ],
+          [
+            "v9",
+            "=",
+            "v3",
+            "^",
+            "#"
+          ],
+          [
+            "v10",
+            "=",
+            "v4",
+            "^",
+            "#"
+          ],
+          [
+            "v8",
+            "+",
+            "v9",
+            "+",
+            "v10",
+            "=",
+            "#"
+          ],
+          [
+            "v8",
+            "v9",
+            "+",
+            "v9",
+            "v10",
+            "+",
+            "v10",
+            "v8",
+            "=",
+            "(",
+            "v2",
+            "v3",
+            "+",
+            "v3",
+            "v4",
+            "+",
+            "v4",
+            "v2",
+            ")",
+            "^",
+            "#",
+            "-",
+            "#",
+            "v2",
+            "v3",
+            "v4",
+            "(",
+            "v2",
+            "+",
+            "v3",
+            "+",
+            "v4",
+            ")",
+            "=",
+            "#"
+          ],
+          [
+            "v8",
+            "v9",
+            "v10",
+            "=",
+            "v5"
+          ],
+          [
+            "v8",
+            ",",
+            "v9",
+            ",",
+            "v10"
+          ],
+          [
+            "v11",
+            "v7",
+            "=",
+            "v7",
+            "^",
+            "#",
+            "-",
+            "#",
+            "v7",
+            "^",
+            "#",
+            "+",
+            "#",
+            "v7",
+            "-",
+            "v5"
+          ],
+          [
+            "v12",
+            "_",
+            "v13",
+            "=",
+            "v8",
+            "^",
+            "v13",
+            "+",
+            "v9",
+            "^",
+            "v13",
+            "+",
+            "v10",
+            "^",
+            "v13",
+            "=",
+            "v2",
+            "^",
+            "#",
+            "v13",
+            "+",
+            "v3",
+            "^",
+            "#",
+            "v13",
+            "+",
+            "v4",
+            "^",
+            "#",
+            "v13"
+          ],
+          [
+            "v8",
+            ",",
+            "v9",
+            ",",
+            "v10"
+          ],
+          [
+            "v11"
+          ],
+          [
+            "v11",
+            "v8",
+            "=",
+            "#"
+          ],
+          [
+            "v8",
+            "^",
+            "v13",
+            "-",
+            "#"
+          ],
+          [
+            "v12",
+            "_",
+            "v13",
+            "=",
+            "#",
+            "v12",
+            "_",
+            "v13",
+            "-",
+            "#",
+            "-",
+            "#",
+            "v12",
+            "_",
+            "v13",
+            "-",
+            "#",
+            "+",
+            "v5",
+            "v12",
+            "_",
+            "v13",
+            "-",
+            "#",
+            "(",
+            "v13",
+            "\\ge",
+            "#",
+            ")",
+            ","
+          ],
+          [
+            "v12",
+            "_",
+            "#",
+            "=",
+            "#"
+          ],
+          [
+            "v12",
+            "_",
+            "#",
+            "=",
+            "#"
+          ],
+          [
+            "v12",
+            "_",
+            "#",
+            "=",
+            "#",
+            "-",
+            "#",
+            "*",
+            "#",
+            "=",
+            "#"
+          ],
+          [
+            "v12",
+            "_",
+            "#",
+            "=",
+            "#",
+            "*",
+            "#",
+            "-",
+            "#",
+            "*",
+            "#",
+            "+",
+            "#",
+            "v5",
+            "=",
+            "#",
+            "+",
+            "#",
+            "v5"
+          ],
+          [
+            "v12",
+            "_",
+            "#",
+            "=",
+            "#",
+            "v12",
+            "_",
+            "#",
+            "-",
+            "#",
+            "v12",
+            "_",
+            "#",
+            "+",
+            "#",
+            "v5",
+            "=",
+            "#",
+            "+",
+            "#",
+            "v5"
+          ],
+          [
+            "v12",
+            "_",
+            "#",
+            "=",
+            "#",
+            "v12",
+            "_",
+            "#",
+            "-",
+            "#",
+            "v12",
+            "_",
+            "#",
+            "+",
+            "#",
+            "v5",
+            "=",
+            "#",
+            "+",
+            "#",
+            "v5"
+          ],
+          [
+            "v12",
+            "_",
+            "#",
+            "=",
+            "#",
+            "v12",
+            "_",
+            "#",
+            "-",
+            "#",
+            "v12",
+            "_",
+            "#",
+            "+",
+            "v5",
+            "v12",
+            "_",
+            "#",
+            "=",
+            "#",
+            "+",
+            "#",
+            "v5",
+            "+",
+            "#",
+            "v5",
+            "^",
+            "#"
+          ],
+          [
+            "v12",
+            "_",
+            "#"
+          ],
+          [
+            "v14",
+            ":",
+            "=",
+            "#",
+            "v5"
+          ],
+          [
+            "v12",
+            "_",
+            "#",
+            "=",
+            "#",
+            "+",
+            "#",
+            "v14",
+            "+",
+            "(",
+            "v14",
+            "^",
+            "#",
+            ")",
+            "/",
+            "#"
+          ],
+          [
+            "#",
+            "|",
+            "v14",
+            "^",
+            "#"
+          ],
+          [
+            "#",
+            "|",
+            "v14"
+          ],
+          [
+            "v5",
+            "=",
+            "v1",
+            "^",
+            "#"
+          ],
+          [
+            "v2",
+            ",",
+            "v3",
+            ",",
+            "v4"
+          ],
+          [
+            "v6"
+          ],
+          [
+            "-",
+            "#",
+            "(",
+            "-",
+            "#",
+            ")",
+            "^",
+            "#",
+            "-",
+            "#",
+            "v1",
+            "^",
+            "#",
+            "=",
+            "#",
+            "(",
+            "#",
+            "-",
+            "v1",
+            "^",
+            "#",
+            ")"
+          ],
+          [
+            "\\ge",
+            "#"
+          ],
+          [
+            "v1",
+            "^",
+            "#",
+            "\\le",
+            "#"
+          ],
+          [
+            "v1",
+            "^",
+            "#",
+            "\\in",
+            "\\{",
+            "#",
+            ",",
+            "#",
+            ",",
+            "#",
+            ",",
+            "#",
+            ",",
+            "#",
+            "\\}"
+          ],
+          [
+            "v2",
+            "v3",
+            "v4",
+            "\\in",
+            "\\{",
+            "#",
+            ",",
+            "\\pm",
+            "#",
+            ",",
+            "\\pm",
+            "\\sqrt",
+            "#",
+            ",",
+            "\\pm",
+            "\\sqrt",
+            "#",
+            ",",
+            "\\pm",
+            "#",
+            "\\}"
+          ],
+          [
+            "v1"
+          ],
+          [
+            "v5",
+            "=",
+            "v1",
+            "^",
+            "#",
+            "\\in",
+            "\\{",
+            "#",
+            ",",
+            "#",
+            ",",
+            "#",
+            ",",
+            "#",
+            ",",
+            "#",
+            "\\}"
+          ],
+          [
+            "v7",
+            "^",
+            "#",
+            "-",
+            "#",
+            "v7",
+            "-",
+            "v1"
+          ],
+          [
+            "#",
+            "(",
+            "#",
+            "-",
+            "v5",
+            ")",
+            "\\ge",
+            "#"
+          ],
+          [
+            "v2",
+            ",",
+            "v3",
+            ",",
+            "v4"
+          ],
+          [
+            "v1",
+            "=",
+            "\\pm",
+            "#"
+          ],
+          [
+            "\\pm",
+            "(",
+            "#",
+            ",",
+            "-",
+            "#",
+            ",",
+            "-",
+            "#",
+            ")"
+          ],
+          [
+            "v2",
+            "+",
+            "v3",
+            "+",
+            "v4",
+            "=",
+            "#"
+          ],
+          [
+            "v2",
+            "v3",
+            "+",
+            "v3",
+            "v4",
+            "+",
+            "v4",
+            "v2",
+            "=",
+            "-",
+            "#"
+          ],
+          [
+            "v2",
+            "v3",
+            "v4",
+            "=",
+            "v1"
+          ],
+          [
+            "v2",
+            "^",
+            "#",
+            "+",
+            "v3",
+            "^",
+            "#",
+            "+",
+            "v4",
+            "^",
+            "#",
+            "=",
+            "#",
+            "-",
+            "#",
+            "(",
+            "-",
+            "#",
+            ")",
+            "=",
+            "#"
+          ],
+          [
+            "v12",
+            "_",
+            "v13",
+            "=",
+            "v2",
+            "^",
+            "#",
+            "v13",
+            "+",
+            "v3",
+            "^",
+            "#",
+            "v13",
+            "+",
+            "v4",
+            "^",
+            "#",
+            "v13"
+          ],
+          [
+            "v12",
+            "_",
+            "v13",
+            "=",
+            "#",
+            "v12",
+            "_",
+            "v13",
+            "-",
+            "#",
+            "-",
+            "#",
+            "v12",
+            "_",
+            "v13",
+            "-",
+            "#",
+            "+",
+            "v5",
+            "v12",
+            "_",
+            "v13",
+            "-",
+            "#"
+          ],
+          [
+            "#",
+            ",",
+            "#",
+            ",",
+            "#"
+          ],
+          [
+            "v5"
+          ],
+          [
+            "v12",
+            "_",
+            "v13"
+          ],
+          [
+            "v2",
+            "v3",
+            "v4"
+          ]
+        ],
+        "n_math_tokens": 600,
+        "n_words": 118,
+        "prose": [
+          5254726750141,
+          10069761893025,
+          15278773811385,
+          28191604379088,
+          29583951294328,
+          30925963065139,
+          31279136807076,
+          32123309688515,
+          32366075727622,
+          32906484160372,
+          33026280153537,
+          33264082721950,
+          34117315936838,
+          43919687777784,
+          45397839292843,
+          49192559226796,
+          49841769026595,
+          49849094012878,
+          54805726722448,
+          55624526792666,
+          57289787090808,
+          59799139057916,
+          60040874147559,
+          61333558283879,
+          62102810796648,
+          63455044619412,
+          63808397637452,
+          64608334366973,
+          66096452493269,
+          66766184873296,
+          68154048875090,
+          68708766142995,
+          74099960525213,
+          75150669682424,
+          76714122261964,
+          77654898486752,
+          77888256621108,
+          78248724363407,
+          79528906677162,
+          79574380397087,
+          79706056317598,
+          81150172214788,
+          89714921412479,
+          90000933643913,
+          90905126498409,
+          92149560840779,
+          97906789132374,
+          98151162329226,
+          103948224320459,
+          114806323786164,
+          115104418890227,
+          117678720267269,
+          118219681932512,
+          122964019855087,
+          124667719216441,
+          125693529239998,
+          127055085654108,
+          128481028533660,
+          128987751512245,
+          129134345047049,
+          131712685189434,
+          135126676379598,
+          139877697503121,
+          141479665538517,
+          145679316376234,
+          145694748459765,
+          148108072280497,
+          148949558406342,
+          152138698057847,
+          156861672488437,
+          158337694739016,
+          163345412052301,
+          164354379561264,
+          164804643777164,
+          167157618456809,
+          167527695917264,
+          168484752121052,
+          169778715678109,
+          171883733367738,
+          172073777167309,
+          173536905672088,
+          176909349868597,
+          178182089976184,
+          178428805134269,
+          183349692261942,
+          187026579633498,
+          187395761885312,
+          190403570476215,
+          197381561121195,
+          199744935530806,
+          203506834886661,
+          204348660139642,
+          204544488933412,
+          207386575693196,
+          211802855155134,
+          215965026582682,
+          218727888778171,
+          223672822498045,
+          228412187027630,
+          231321917076958,
+          237911577969364,
+          241991751917543,
+          244479988652776,
+          258244450687918,
+          258712467843692,
+          261048442293789,
+          265943967885966,
+          266769341219999,
+          272976594309825,
+          277533573845263,
+          280494058385448
+        ]
+      },
+      "scripts": [
+        {
+          "cases_checked": 109797,
+          "counterexample": null,
+          "exhaustive": false,
+          "origin": "setter",
+          "ran": true,
+          "seconds": 4.741,
+          "stdout_tail": "{\"counterexample\": null, \"cases_checked\": 109797, \"exhaustive\": false}\n"
+        }
+      ],
+      "search_scope": {
+        "collection_problems": 0,
+        "corpus": {
+          "by_source": {
+            "imo-shortlist": 33,
+            "putnam-archive": 12
+          },
+          "problems": 45
+        },
+        "earlier_candidates": 5
+      },
+      "sibling_suspects": [],
+      "statement_fp": {
+        "math": [
+          [
+            "v1",
+            ",",
+            "v2",
+            ",",
+            "v3"
+          ],
+          [
+            "v1",
+            "+",
+            "v2",
+            "+",
+            "v3",
+            "=",
+            "0",
+            "v1",
+            "v4",
+            "v5",
+            "v1",
+            "^",
+            "2",
+            "+",
+            "v2",
+            "^",
+            "2",
+            "+",
+            "v3",
+            "^",
+            "2",
+            "=",
+            "6",
+            "."
+          ],
+          [
+            "v1",
+            "^",
+            "2",
+            "v4",
+            "+",
+            "v2",
+            "^",
+            "2",
+            "v4",
+            "+",
+            "v3",
+            "^",
+            "2",
+            "v4"
+          ],
+          [
+            "v4"
+          ],
+          [
+            "v1",
+            "v2",
+            "v3"
+          ]
+        ],
+        "math_loose": [
+          [
+            "v1",
+            ",",
+            "v2",
+            ",",
+            "v3"
+          ],
+          [
+            "v1",
+            "+",
+            "v2",
+            "+",
+            "v3",
+            "=",
+            "#",
+            "v1",
+            "v4",
+            "v5",
+            "v1",
+            "^",
+            "#",
+            "+",
+            "v2",
+            "^",
+            "#",
+            "+",
+            "v3",
+            "^",
+            "#",
+            "=",
+            "#",
+            "."
+          ],
+          [
+            "v1",
+            "^",
+            "#",
+            "v4",
+            "+",
+            "v2",
+            "^",
+            "#",
+            "v4",
+            "+",
+            "v3",
+            "^",
+            "#",
+            "v4"
+          ],
+          [
+            "v4"
+          ],
+          [
+            "v1",
+            "v2",
+            "v3"
+          ]
+        ],
+        "n_math_tokens": 47,
+        "n_words": 13,
+        "prose": [
+          7216532794370,
+          15278773811385,
+          32123309688515,
+          34117315936838,
+          49841769026595,
+          90000933643913,
+          124561232547234,
+          126303362415530,
+          151338791805504,
+          158337694739016,
+          163345412052301,
+          167243985348954,
+          178182089976184,
+          215965026582682,
+          223840661798726,
+          236830868896171,
+          237911577969364,
+          241011545922226,
+          244479988652776
+        ]
+      },
+      "statement_leaks": [],
+      "symbolic": {
+        "ran": false,
+        "skipped": "no symbolic claim"
+      }
+    },
+    "verify": {
+      "report": {
+        "adversarial": {
+          "boundary_and_degenerate": "Zero root (e=0) and repeated roots (e=±2) are handled: the recurrence remains valid and the discriminant is ≥0.",
+          "converse_or_completeness": "Necessity uses only q3 and q6 plus the discriminant. Sufficiency is checked for all nine values, so the list is complete and correct.",
+          "counterexample_search": "Tested all nine claimed values with numerical roots against the exact recurrence. Also checked that non-integer t in [0,4] (e.g. 1/3, 2/3, 1/2) gives non-integer q_3 or q_6.",
+          "equality_cases": "e=±2 gives a double root (2,-1,-1) up to sign; q_n=4^n+2 is an integer. e=0 gives roots 0, ±√3; q_n=2·3^n.",
+          "extrema_attained": "|abc|≤2 is attained at e=±2."
+        },
+        "check_script": "import sympy as sp\nfrom fractions import Fraction\nimport json\ncases=0\nbad=None\nfor t in range(5):\n    for s in ([1,-1] if t else [1]):\n        e=s*sp.sqrt(t)\n        X=sp.symbols('X')\n        roots=sp.Poly(X**3-3*X-e,X).nroots(n=50)\n        if any(abs(sp.im(r))>1e-20 for r in roots): bad=('nonreal',e)\n        q=[3,6,18]\n        for n in range(3,25): q.append(6*q[-1]-9*q[-2]+t*q[-3])\n        for n in range(1,25):\n            val=sum(sp.re(r)**(2*n) for r in roots)\n            cases+=1\n            if abs(val-q[n])>1e-20*max(1,abs(q[n])): bad=('mismatch',e,n)\n# non-integer t check\nfor num in range(0,41):\n    for den in range(1,11):\n        tt=Fraction(num,den)\n        if tt.denominator==1: continue\n        q3=54+3*tt; q6=1458+648*tt+3*tt*tt\n        cases+=1\n        if q3.denominator==1 and q6.denominator==1: bad=('noninteger t passes',tt)\nprint(json.dumps({\"counterexample\":None if bad is None else str(bad),\"cases_checked\":cases,\"exhaustive\":False}))",
+        "confidence": 0.96,
+        "formalization_faithful": "not_applicable",
+        "issues": [],
+        "line_checks": [
+          {
+            "comment": "Follows from (a+b+c)^2 = sum of squares + 2·sum of products.",
+            "status": "ok",
+            "step": "ab+bc+ca=-3 and P(X)=X^3-3X-e"
+          },
+          {
+            "comment": "The values 6, 9, t are correct. Newton-type recurrence with q0=3, q1=6, q2=18 is correct, including when some root is 0, using the convention x^0=1.",
+            "status": "ok",
+            "step": "Elementary symmetric functions of x=a^2, y=b^2, z=c^2 and the recurrence for q_n"
+          },
+          {
+            "comment": "Rechecked: 54+3t, 162+24t, 486+135t, 1458+648t+3t^2.",
+            "status": "ok",
+            "step": "Computation of q3..q6"
+          },
+          {
+            "comment": "648t=216m and 3t^2=m^2/3, so the argument holds.",
+            "status": "ok",
+            "step": "3t integer, then 3 | m^2, so t integer"
+          },
+          {
+            "comment": "-4p^3-27q^2 with p=-3, q=-e gives 108-27e^2.",
+            "status": "ok",
+            "step": "Discriminant 27(4-e^2) ≥ 0"
+          },
+          {
+            "comment": "A nonnegative discriminant gives three real roots. Vieta recovers both constraints, and induction on the integer recurrence gives integrality.",
+            "status": "ok",
+            "step": "Sufficiency: real roots exist and the integer recurrence gives integer q_n"
+          },
+          {
+            "comment": "p_6=q_3 and p_12=q_6 match. The induction showing even p_n in Z and odd p_n in eZ is sound, including e=0.",
+            "status": "ok",
+            "step": "Second solution: p_n recurrence and parity induction"
+          }
+        ],
+        "summary": "Both proofs are correct. Necessity: q3 integer gives 3t∈Z, q6 integer then forces t∈Z, and the discriminant gives t≤4. Sufficiency follows from the integer recurrence with integer initial values. The answer {0, ±1, ±√2, ±√3, ±2} is correct.",
+        "verdict": "verified"
+      },
+      "request": "rq-ea176ba82d66664510ef",
+      "script_result": {
+        "origin": "verifier",
+        "ran": false,
+        "seconds": 0.281,
+        "skipped": "no JSON report",
+        "stderr": "9bvh80000gn/T/forge-sbx-t0ngg8lw/script.py\", line 22, in <module>\n    roots=sp.Poly(X**3-3*X-e,X).nroots(n=50)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/marinhristov/olympiad-forge/.venv/lib/python3.12/site-packages/sympy/polys/polytools.py\", line 3744, in nroots\n    raise NoConvergence(\nmpmath.libmp.libhyper.NoConvergence: convergence to root failed; try n < 50 or maxsteps > 50\n",
+        "stdout_tail": ""
+      }
+    }
+  },
+  "band_target": "national-easy",
+  "batch_id": "b-6e957edd",
+  "closed": "2026-11-10T18:01:51Z",
+  "created": "2026-11-10T17:56:28Z",
+  "decision": {
+    "band_published": null,
+    "elegance_recorded_not_used": [
+      2,
+      2
+    ],
+    "fills_requested_slot": false,
+    "gates": {
+      "correctness": {
+        "notes": [
+          "proof verified line by line by a separate verifier; searches found no counterexample (a search is not a proof)"
+        ],
+        "reasons": [],
+        "status": "pass"
+      },
+      "difficulty": {
+        "assessed_band": "regional",
+        "confidence": 0.7,
+        "disagreement_bands": 0,
+        "evidence": [
+          {
+            "band": "regional",
+            "confidence": 0.7,
+            "detail": "Get ab+bc+ca=-3 and pass to the squares, whose cubic is y^3-6y^2+9y-t. Run the Newton recurrence: q_3 gives 3t ∈ Z and q_6 gives t ∈ Z. The discriminant gives t ≤ 4. For the converse, induct on the re",
+            "source": "calibrator 1"
+          },
+          {
+            "band": "national-easy",
+            "detail": "direct_computation: Use Newton's identities for the power sums of a^2, b^2, c^2 (roots of y^3−6y^2+9y−(abc)^2) and compute the first few terms to force (abc)^2 to be an integer.",
+            "source": "independent solver (judged sound)"
+          },
+          {
+            "band": "regional",
+            "confidence": 0.72,
+            "detail": "Form the cubic for a^2, b^2, c^2. Use the Newton recurrence q_n=6q_{n-1}-9q_{n-2}+tq_{n-3} to compute q_3 through q_6, which forces t=(abc)^2 to be an integer. Bound t<=4 by the discriminant of X^3-3X",
+            "source": "calibrator 2"
+          }
+        ],
+        "meets_target": false,
+        "no_credit_factors": [
+          "Hidden edge case: q_3, q_4, q_5 only give 3t ∈ Z, and q_6 is needed to get t ∈ Z",
+          "Long-ish expansion of the recurrence up to q_6",
+          "boundary case t=4 with a repeated root",
+          "hidden edge case that q_3 through q_5 only give 3t in Z and q_6 is needed",
+          "long expansion of q_4, q_5, q_6 via the recurrence"
+        ],
+        "notes": [],
+        "reasons": [
+          "easiest credible route puts the problem at regional, below the requested national-easy"
+        ],
+        "status": "pass"
+      },
+      "editorial": {
+        "dropped_ingredient_claims": [],
+        "notes": [
+          "artificial difficulty noted (no credit given): Computing q_4, q_5, q_6 by the recurrence is mild bookkeeping, but it is short and genuinely needed to reach the m^2/3 term. No large constants or heavy notation are present."
+        ],
+        "reasons": [],
+        "status": "pass"
+      },
+      "originality": {
+        "notes": [],
+        "reasons": [
+          "online search judged inadequate: In effect only one query was run and only its first result was read; the tool limit blocked everything else. The searches never covered the problem's angles: the exact conditions in other letters, the"
+        ],
+        "status": "quarantine"
+      }
+    },
+    "outcome": "quarantined",
+    "reasons": [
+      "originality: online search judged inadequate: In effect only one query was run and only its first result was read; the tool limit blocked everything else. The searches never covered the problem's angles: the exact conditions in other letters, the"
+    ]
+  },
+  "fixture": false,
+  "history": [
+    {
+      "at": "2026-11-10T17:59:06Z",
+      "outcome": "proposed",
+      "requests": [
+        "rq-9164ba0c5470191f711b",
+        "rq-3c8f0edadb47196bad39"
+      ],
+      "stage": "develop"
+    },
+    {
+      "at": "2026-11-10T17:59:11Z",
+      "outcome": "clear",
+      "requests": [],
+      "stage": "static"
+    },
+    {
+      "at": "2026-11-10T17:59:34Z",
+      "outcome": "verified",
+      "requests": [
+        "rq-ea176ba82d66664510ef"
+      ],
+      "stage": "verify"
+    },
+    {
+      "at": "2026-11-10T17:59:57Z",
+      "outcome": "direct_computation",
+      "requests": [
+        "rq-d7e9f13261923ac2d77b"
+      ],
+      "stage": "solve"
+    },
+    {
+      "at": "2026-11-10T18:00:12Z",
+      "outcome": "no_close_match",
+      "requests": [
+        "rq-4fd8d6eb9c1cf2ee7e58"
+      ],
+      "stage": "originality"
+    },
+    {
+      "at": "2026-11-10T18:01:07Z",
+      "outcome": "no_match_found",
+      "requests": [
+        "rq-f5da21c5330e363a10c5",
+        "rq-947a82ec29a7a24de96b"
+      ],
+      "stage": "prior_art"
+    },
+    {
+      "at": "2026-11-10T18:01:32Z",
+      "outcome": "clean",
+      "requests": [
+        "rq-8212336fa5deae25f245"
+      ],
+      "stage": "ablation"
+    },
+    {
+      "at": "2026-11-10T18:01:51Z",
+      "outcome": "regional, regional",
+      "requests": [
+        "rq-e5b7f7e4b04fa011708f",
+        "rq-ab74674e68713646392b"
+      ],
+      "stage": "difficulty"
+    },
+    {
+      "at": "2026-11-10T18:01:51Z",
+      "outcome": "quarantined",
+      "requests": [],
+      "stage": "decide"
+    }
+  ],
+  "id": "c-7a690a81a0",
+  "parent": "",
+  "route": "exploration",
+  "run_id": "run-20261110T174350760855Z-ed4e",
+  "seed": {
+    "avoid": {
+      "idea_families": [],
+      "proof_patterns": [],
+      "statement_forms": []
+    },
+    "card_ids": [],
+    "object": "symmetric expressions in three real variables under a constraint on their sum and sum of squares"
+  },
+  "stage": "done",
+  "status": "quarantined",
+  "subject": "algebra",
+  "transcript": "",
+  "updated": "2026-11-10T18:01:51Z"
+}
