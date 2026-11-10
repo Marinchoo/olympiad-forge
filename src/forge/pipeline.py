@@ -421,12 +421,17 @@ def _anchor_view(ctx: Context, target: str) -> str:
 
 
 def stage_difficulty(ctx: Context, cand: dict) -> str:
+    """Independent calibration reports. Seats run as parallel calls; the ledger makes sure their
+    combined reservations never exceed the budget, and finished seats are reused on resume."""
+    from concurrent.futures import ThreadPoolExecutor
+
     prop = proposal_of(cand)
     solve = cand["artifacts"]["solve"]["report"]
     v, system = roles.prompt("calibrator")
-    reports, requests = [], []
-    for seat in range(1, int(ctx.cfg.data["review"]["calibrators"]) + 1):
-        user = "\n\n".join([
+    seats = list(range(1, int(ctx.cfg.data["review"]["calibrators"]) + 1))
+
+    def seat_call(seat: int) -> dict:
+        user = "\n\n".join(x for x in [
             f"Committee seat {seat}. Requested band: {cand['band_target']}",
             _band_brief(ctx.cfg, cand["band_target"]),
             "Anchors (well-known problems, for calibration only)\n" + _anchor_view(ctx, cand["band_target"]),
@@ -438,14 +443,27 @@ def stage_difficulty(ctx: Context, cand: dict) -> str:
                                                 "effort_note", "band_estimate", "confidence")}, indent=2, ensure_ascii=False)
             + "\n\nSolver's solution:\n" + (solve["solution"] or "(none)"),
             "Computational notes: " + "; ".join(cand["artifacts"]["static"]["assessment"]["notes"] or ["none"]),
-        ])
-        res = ctx.client.call(role="calibrator", prompt_version=v, system=system, user=user,
-                              schema=roles.calibrator(ctx.cfg.band_names),
-                              meta=_meta(cand, "difficulty", f"calibrator-{seat}"))
-        reports.append(res["output"])
-        requests.append(res["request_id"])
-        cand["artifacts"]["difficulty"] = {"reports": reports, "requests": requests}
-        ctx.store.save_candidate(cand)
+        ] if x)
+        return ctx.client.call(role="calibrator", prompt_version=v, system=system, user=user,
+                               schema=roles.calibrator(ctx.cfg.band_names),
+                               meta=_meta(cand, "difficulty", f"calibrator-{seat}"))
+
+    workers = max(1, min(len(seats), int(ctx.cfg.data["budget"].get("parallel_calls", 1))))
+    results: dict[int, dict] = {}
+    errors: list[BaseException] = []
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        futures = {seat: pool.submit(seat_call, seat) for seat in seats}
+        for seat, fut in futures.items():
+            try:
+                results[seat] = fut.result()
+            except BaseException as e:          # collected so every seat finishes or fails cleanly
+                errors.append(e)
+    if errors:
+        from .budget import BudgetExhausted
+        raise next((e for e in errors if isinstance(e, BudgetExhausted)), errors[0])
+    reports = [results[s]["output"] for s in seats]
+    requests = [results[s]["request_id"] for s in seats]
+    cand["artifacts"]["difficulty"] = {"reports": reports, "requests": requests}
     _record(cand, "difficulty", ", ".join(r["assessed_band"] for r in reports), requests)
     return "decide"
 

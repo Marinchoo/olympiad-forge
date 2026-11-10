@@ -308,6 +308,8 @@ def scheduled_body():
         goal = prof.get("collection_goal")
         n = run.resume_pending()
         if prof.get("mine_cards", 0):
+            from .sources.registry import restore_missing_text
+            run.record["text_restored"] = restore_missing_text(run.cfg, run.ctx.corpus)
             mined = run.mine(int(prof["mine_cards"]))
             run.record["mined"] = mined
         if goal and len([e for e in run.ctx.collection.entries if not e.get("fixture")]) >= int(goal):

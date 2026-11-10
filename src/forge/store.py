@@ -76,7 +76,9 @@ class Store:
 
     # --- runs and batches --------------------------------------------------------------------
     def new_run_id(self) -> str:
-        return "run-" + now_iso().replace(":", "").replace("-", "") + "-" + short_hash(os.getpid(), time.time(), n=4)
+        import datetime as dt
+        stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%S%f")      # sortable to the microsecond
+        return f"run-{stamp}Z-" + short_hash(os.getpid(), time.time(), n=4)
 
     def save_run(self, run: dict) -> None:
         write_json(self.runs_dir / f"{run['id']}.json", run)

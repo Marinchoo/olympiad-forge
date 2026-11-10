@@ -105,10 +105,14 @@ def merge_into(corpus, raw: RawProblem, fixture: bool = False) -> tuple[str, str
         text = {"problem_id": pid, "statement": raw.statement, "solutions": []}
         status = "new"
     else:
-        if any(p["sha256"] == digest and p["source"] == raw.source for p in row["provenance"]):
+        known = any(p["sha256"] == digest and p["source"] == raw.source for p in row["provenance"])
+        text = corpus.text(pid)
+        if known and text is not None:
             return pid, "unchanged"
-        text = corpus.text(pid) or {"problem_id": pid, "statement": raw.statement, "solutions": []}
-        status = "merged"
+        # On a fresh machine the index knows the problem but the uncommitted text cache is empty:
+        # the same material is merged again, which rebuilds the text without changing the index.
+        status = "restored" if known else "merged"
+        text = text or {"problem_id": pid, "statement": raw.statement, "solutions": []}
         if name != " ".join(str(x) for x in (row["contest"], row["year"], row["label"]) if x) and name not in row["aliases"]:
             row["aliases"].append(name)
         # Prefer the statement with the most faithful notation.
@@ -138,7 +142,12 @@ def merge_into(corpus, raw: RawProblem, fixture: bool = False) -> tuple[str, str
         entry = {"solution_id": "s-" + short_hash(pid, sha256_text(sol.text), n=12), "kind": sol.kind,
                  "author": sol.author, "url": sol.url or raw.url, "source": raw.source, "retrieved": retrieved,
                  "fp": pfp, "mirrors": []}
-        if twin is None:
+        have_text = {t["solution_id"] for t in text["solutions"]}
+        if twin is not None and row["solutions"][twin]["solution_id"] == entry["solution_id"]:
+            if entry["solution_id"] not in have_text:        # identical solution, text cache was empty
+                text["solutions"].append({"solution_id": entry["solution_id"], "kind": sol.kind,
+                                          "author": sol.author, "text": sol.text, "url": entry["url"]})
+        elif twin is None:
             row["solutions"].append(entry)
             text["solutions"].append({"solution_id": entry["solution_id"], "kind": sol.kind, "author": sol.author,
                                       "text": sol.text, "url": entry["url"]})

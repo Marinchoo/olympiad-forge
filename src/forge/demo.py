@@ -95,7 +95,16 @@ def run_demo(root: Path, out_dir: Path, names: list[str], log=print, fresh: bool
     if fresh and out_dir.exists():
         shutil.rmtree(out_dir)
     cfg = fixture_config(root, out_dir)
-    run = Run(cfg, kind="demo", max_cost_usd=25.0, provider=ReplayProvider(root), log=log, args={"names": names})
+    mode = os.environ.get("FORGE_GIT_CHECKPOINT", "off")
+    checkpoint = None
+    if mode not in ("", "off", "0"):
+        from .gitsync import GitCheckpointer
+        rel = os.path.relpath(out_dir, root)
+        checkpoint = GitCheckpointer(root, [f"{rel}/state", f"{rel}/problems"], "demo", push=mode != "local")
+    run = Run(cfg, kind="demo", max_cost_usd=25.0, provider=ReplayProvider(root), log=log, args={"names": names},
+              checkpoint=checkpoint, strict_checkpoint=mode == "strict")
+    if checkpoint is not None:
+        checkpoint.message = f"forge {run.run_id}: state checkpoint"
     results: dict[str, dict] = {}
 
     def body(r: Run):

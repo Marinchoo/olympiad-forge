@@ -8,6 +8,7 @@ fails the run stops rather than risk overlapping writers.
 from __future__ import annotations
 
 import subprocess
+import threading
 from pathlib import Path
 
 
@@ -24,6 +25,7 @@ class GitCheckpointer:
         self.remote = remote
         self.last_pushed: str | None = None
         self.message = f"forge {run_id}: state checkpoint"
+        self._lock = threading.Lock()
 
     def _git(self, *args: str, check: bool = True) -> subprocess.CompletedProcess:
         return subprocess.run(["git", *args], cwd=self.root, capture_output=True, text=True, check=check)
@@ -32,6 +34,10 @@ class GitCheckpointer:
         return self._git("rev-parse", "--abbrev-ref", "HEAD").stdout.strip()
 
     def __call__(self, label: str = "") -> None:
+        with self._lock:
+            self._checkpoint()
+
+    def _checkpoint(self) -> None:
         existing = [p for p in self.paths if (self.root / p).exists()]
         if not existing:
             return

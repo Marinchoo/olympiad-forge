@@ -34,6 +34,6 @@ def import_file(corpus, path: Path, source: str = "local-import", fixture: bool 
     counts = {"new": 0, "merged": 0, "unchanged": 0}
     for raw in load_records(path, source):
         _, status = merge_into(corpus, raw, fixture=fixture)
-        counts[status] += 1
+        counts[status] = counts.get(status, 0) + 1
     corpus.save()
     return counts

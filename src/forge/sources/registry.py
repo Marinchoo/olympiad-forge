@@ -54,6 +54,29 @@ def ingest(cfg, corpus, name: str, years: list[int] | None = None, limit: int | 
         counts["network_requests"] = fetcher.network_requests
     for raw in problems[: limit or None]:
         _, status = merge_into(corpus, raw)
-        counts[status] += 1
+        counts[status] = counts.get(status, 0) + 1
     corpus.save()
     return counts
+
+
+def restore_missing_text(cfg, corpus, max_fetches: int = 3) -> dict:
+    """Refetch source files for indexed problems whose text is not in the local cache.
+
+    The index is committed and the text is not, so a fresh machine starts with an empty cache.
+    Only fetchable sources are restored, a few (source, year) files per run, politely.
+    """
+    wanted: dict[tuple[str, int], int] = {}
+    for row in corpus.rows.values():
+        if row.get("fixture") or corpus.text(row["problem_id"]) is not None:
+            continue
+        for prov in row.get("provenance", []):
+            src = cfg.data["sources"].get(prov["source"], {})
+            if src.get("kind") in ("putnam", "imo_shortlist") and src.get("enabled", True) and row.get("year"):
+                wanted[(prov["source"], int(row["year"]))] = wanted.get((prov["source"], int(row["year"])), 0) + 1
+    done = {"restored": 0, "fetched": [], "errors": []}
+    for (source, year), _n in sorted(wanted.items(), key=lambda kv: -kv[1])[:max_fetches]:
+        counts = ingest(cfg, corpus, source, years=[year])
+        done["restored"] += counts.get("restored", 0)
+        done["fetched"].append(f"{source} {year}")
+        done["errors"] += counts["errors"]
+    return done

@@ -35,7 +35,8 @@ output = 2.5
 default_run_usd = 5.0
 monthly_ceiling_usd = 60.0   # hard stop across all runs in a calendar month (UTC)
 max_attempts_per_request = 3 # bound on re-issuing a request whose outcome is unknown
-parallel_candidates = 1
+parallel_calls = 2           # independent review calls issued at the same time
+max_candidates_per_slot = 6  # new candidates a run may start per requested problem before reporting a shortfall
 
 # Relative sampling weights.
 [subjects]
