@@ -1,0 +1,21 @@
+\documentclass{article}
+\newcommand{\ZZ}{\mathbb{Z}}
+\DeclareMathOperator{\lcm}{lcm}
+\begin{document}
+\begin{itemize}
+\item[A1]
+\textbf{First solution.}
+We have $n^3-n=(n-1)n(n+1)$, a product of three consecutive elements of $\ZZ$. One of them is divisible by $3$ and at least one is even, hence the product is divisible by $\lcm(2,3)=6$.
+
+\noindent
+\textbf{Second solution.} (by A. Reader)
+Induct on $n$: the claim holds for $n=1$, and $(n+1)^3-(n+1)-(n^3-n)=3n(n+1)$ is divisible by $6$ because $n(n+1)$ is even. Thus the claim follows for all $n$.
+
+\noindent
+\textbf{Remark.}
+The same argument shows $n^5-n$ is divisible by $30$.
+
+\item[A2]
+The answer is $x=2$ and $x=3$. Indeed $x^2-5x+6=(x-2)(x-3)$, and both roots are positive integers.
+\end{itemize}
+\end{document}

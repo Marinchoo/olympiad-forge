@@ -19,6 +19,11 @@ from ..util import sha256_text, short_hash, today
 KIND_RANK = {"official": 0, "compiled": 1, "alternative": 2, "forum-unverified": 3}
 NOTATION_RANK = {"tex": 0, "html-latex": 1, "pdf-text": 2}
 MIRROR_SIMILARITY = 0.90
+CONTEST_ALIASES = {
+    "isl": "imo shortlist", "imo sl": "imo shortlist", "imo shortlist": "imo shortlist",
+    "international olympiad shortlist": "imo shortlist", "international olympiad": "imo",
+    "usa olympiad": "usamo", "united states of america olympiad": "usamo",
+}
 SAME_SOLUTION_SIMILARITY = 0.85
 
 
@@ -48,8 +53,9 @@ class RawProblem:
 
 def _norm_contest(s: str) -> str:
     s = re.sub(r"[^a-z0-9]+", " ", (s or "").lower()).strip()
-    s = re.sub(r"\b(the|international|competition|contest)\b", " ", s)
-    return re.sub(r"\s+", " ", s).strip()
+    s = re.sub(r"\b(the|competition|contest|william lowell|mathematical|mathematics)\b", " ", s)
+    s = re.sub(r"\s+", " ", s).strip()
+    return CONTEST_ALIASES.get(s, s)
 
 
 def _norm_label(s: str) -> str:

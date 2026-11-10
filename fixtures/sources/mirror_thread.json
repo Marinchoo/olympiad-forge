@@ -1,0 +1,9 @@
+{
+  "note": "Synthetic mirror of fixture problem 3 under a different name and notation, for dedupe tests.",
+  "title": "FO day one, third problem", "url": "fixture://mirror/fo-3",
+  "contest": "FO Day One", "label": "3",
+  "posts": [
+    {"author": "mirror_admin", "text": "Prove that among any five integers one can choose three whose sum is divisible by \\(3\\)."},
+    {"author": "mirror_admin", "text": "Short answer only: yes, always possible, the bound five is sharp since $0,0,1,1$ has no such triple."}
+  ]
+}

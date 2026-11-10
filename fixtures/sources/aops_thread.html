@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<!-- Synthetic thread written for olympiad-forge tests. It imitates the layout of a saved forum
+     thread (posts with class "cmty-post", LaTeX rendered as images with TeX in alt). Not real forum content. -->
+<html><head><title>Fixture Olympiad 2001 Problem 3</title>
+<link rel="canonical" href="fixture://forum/t0001"></head>
+<body>
+<div class="cmty-topic-subject">Fixture Olympiad 2001 Problem 3</div>
+<div class="cmty-post"><span class="cmty-post-username">poster_one</span>
+ <div class="cmty-post-html">Prove that among any five integers one can choose three whose sum is divisible by
+ <img class="latex" alt="$3$" src="x.png">.</div></div>
+<div class="cmty-post"><span class="cmty-post-username">solver_a</span>
+ <div class="cmty-post-html">Look at the residues of the five integers modulo <img class="latex" alt="$3$" src="x.png">.
+ If all three residues <img class="latex" alt="$0,1,2$" src="x.png"> occur, take one integer from each class: their sum is congruent to
+ <img class="latex" alt="$0+1+2\equiv 0\pmod 3$" src="x.png">. Otherwise at most two residues occur, so by the pigeonhole
+ principle some residue <img class="latex" alt="$r$" src="x.png"> occurs at least three times, and three integers with that residue
+ have sum congruent to <img class="latex" alt="$3r\equiv 0\pmod 3$" src="x.png">. Hence we are done.</div></div>
+<div class="cmty-post"><span class="cmty-post-username">solver_b</span>
+ <div class="cmty-post-html">A different approach with Chevalley-Warning. Let the integers be
+ <img class="latex" alt="$x_1,\dots,x_5$" src="x.png"> and consider over <img class="latex" alt="$\mathbb{F}_3$" src="x.png"> the system
+ <img class="latex" alt="$\sum_{i=1}^5 x_i y_i^2 = 0$" src="x.png">, <img class="latex" alt="$\sum_{i=1}^5 y_i^2 = 0$" src="x.png">
+ in the unknowns <img class="latex" alt="$y_1,\dots,y_5$" src="x.png">. The degrees add up to <img class="latex" alt="$4<5$" src="x.png">,
+ so the number of solutions is divisible by <img class="latex" alt="$3$" src="x.png">; since the zero vector is a solution, it follows that
+ there is a nonzero solution. Let <img class="latex" alt="$I$" src="x.png"> be its support. Since <img class="latex" alt="$y_i^2=1$" src="x.png">
+ for <img class="latex" alt="$i\in I$" src="x.png">, the second equation gives <img class="latex" alt="$|I|\equiv 0 \pmod 3$" src="x.png">,
+ thus <img class="latex" alt="$|I|=3$" src="x.png">, and the first equation gives
+ <img class="latex" alt="$\sum_{i\in I} x_i\equiv 0\pmod 3$" src="x.png">, as desired.</div></div>
+<div class="cmty-post"><span class="cmty-post-username">guesser</span>
+ <div class="cmty-post-html">I think the same works for <img class="latex" alt="$2n-1$" src="x.png"> integers and sums of
+ <img class="latex" alt="$n$" src="x.png">, not sure how to prove it though. Any ideas?</div></div>
+<div class="cmty-post"><span class="cmty-post-username">fan</span><div class="cmty-post-html">Nice problem!</div></div>
+</body></html>
