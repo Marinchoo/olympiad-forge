@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+# Fetched source material stays out of git (reuse terms differ per source); see docs/SOURCES.md
+.cache/
+# Local-only writer lock
+state/.lock
+.env
