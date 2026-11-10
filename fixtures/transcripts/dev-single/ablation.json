@@ -1,0 +1,46 @@
+{
+  "output": {
+    "ingredient_tests": [
+      {
+        "ingredient": "unit gap for a nonzero integer",
+        "proof_survives_without_it": false,
+        "explanation": "Without it there is no lower bound on the numerator."
+      }
+    ],
+    "independent_exercises_joined": false,
+    "interaction_line": "",
+    "hypothesis_tests": [
+      {
+        "item": "b^2 != ac",
+        "kind": "hypothesis",
+        "needed": true,
+        "what_happens_if_removed": "Geometric progressions such as (1, 2, 4) give the value 0 and the question is empty."
+      },
+      {
+        "item": "c <= N",
+        "kind": "hypothesis",
+        "needed": true,
+        "what_happens_if_removed": "Without a size bound the values tend to 0 and no minimum exists."
+      },
+      {
+        "item": "a < b < c",
+        "kind": "hypothesis",
+        "needed": true,
+        "what_happens_if_removed": "With equal entries allowed, a = b = c gives 0."
+      },
+      {
+        "item": "N >= 3",
+        "kind": "hypothesis",
+        "needed": true,
+        "what_happens_if_removed": "There are no triples for N < 3."
+      }
+    ],
+    "decorative_elements": [],
+    "natural_statement": "",
+    "simplification_available": false,
+    "simplified_statement": "",
+    "artificial_difficulty": [],
+    "verdict": "clean",
+    "summary": "A single idea with nothing superfluous; every hypothesis is what makes the minimum exist and be positive."
+  }
+}

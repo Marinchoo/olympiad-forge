@@ -1,0 +1,1252 @@
+{
+  "accepted_at": "2026-11-10T16:56:24Z",
+  "artifacts": {
+    "ablation": {
+      "report": {
+        "artificial_difficulty": [],
+        "decorative_elements": [],
+        "hypothesis_tests": [
+          {
+            "item": "b^2 != ac",
+            "kind": "hypothesis",
+            "needed": true,
+            "what_happens_if_removed": "Geometric progressions such as (1, 2, 4) give the value 0 and the question is empty."
+          },
+          {
+            "item": "c <= N",
+            "kind": "hypothesis",
+            "needed": true,
+            "what_happens_if_removed": "Without a size bound the values tend to 0 and no minimum exists."
+          },
+          {
+            "item": "a < b < c",
+            "kind": "hypothesis",
+            "needed": true,
+            "what_happens_if_removed": "With equal entries allowed, a = b = c gives 0."
+          },
+          {
+            "item": "N >= 3",
+            "kind": "hypothesis",
+            "needed": true,
+            "what_happens_if_removed": "There are no triples for N < 3."
+          }
+        ],
+        "independent_exercises_joined": false,
+        "ingredient_tests": [
+          {
+            "explanation": "Without it there is no lower bound on the numerator.",
+            "ingredient": "unit gap for a nonzero integer",
+            "proof_survives_without_it": false
+          }
+        ],
+        "interaction_line": "",
+        "natural_statement": "",
+        "simplification_available": false,
+        "simplified_statement": "",
+        "summary": "A single idea with nothing superfluous; every hypothesis is what makes the minimum exist and be positive.",
+        "verdict": "clean"
+      },
+      "request": "rq-f891662cd0f72c8a4c71"
+    },
+    "develop": {
+      "experiments": [
+        {
+          "code": "from fractions import Fraction\nprint(\"N  min |b/a - c/b| over 1<=a<b<c<=N   a minimiser\")\nfor N in range(3, 13):\n    best = None\n    for a in range(1, N + 1):\n        for b in range(a + 1, N + 1):\n            for c in range(b + 1, N + 1):\n                v = abs(Fraction(b, a) - Fraction(c, b))\n                if best is None or v < best[0]:\n                    best = (v, (a, b, c))\n    print(N, best[0], best[1])\n",
+          "purpose": "Minimum of |b/a - c/b| over all triples 1 <= a < b < c <= N for N = 3..12, with a minimiser.",
+          "ran_at": "2026-11-10T16:56:24Z",
+          "result": {
+            "ok": true,
+            "rejected": "",
+            "seconds": 0.017,
+            "stderr": "",
+            "stdout": "N  min |b/a - c/b| over 1<=a<b<c<=N   a minimiser\n3 1/2 (1, 2, 3)\n4 0 (1, 2, 4)\n5 0 (1, 2, 4)\n6 0 (1, 2, 4)\n7 0 (1, 2, 4)\n8 0 (1, 2, 4)\n9 0 (1, 2, 4)\n10 0 (1, 2, 4)\n11 0 (1, 2, 4)\n12 0 (1, 2, 4)\n",
+            "timed_out": false
+          },
+          "round": 0
+        },
+        {
+          "code": "from fractions import Fraction\nprint(\"N  min over non-geometric triples  1/((N-1)(N-2))  all minimisers\")\nfor N in range(3, 15):\n    best, where = None, []\n    for a in range(1, N + 1):\n        for b in range(a + 1, N + 1):\n            for c in range(b + 1, N + 1):\n                if b * b == a * c:\n                    continue\n                v = abs(Fraction(b, a) - Fraction(c, b))\n                if best is None or v < best:\n                    best, where = v, [(a, b, c)]\n                elif v == best:\n                    where.append((a, b, c))\n    print(N, best, Fraction(1, (N - 1) * (N - 2)), where)\n",
+          "purpose": "Minimum over triples that are not geometric progressions (b^2 != ac), N = 3..14, compared with 1/((N-1)(N-2)), with all minimisers.",
+          "ran_at": "2026-11-10T16:56:24Z",
+          "result": {
+            "ok": true,
+            "rejected": "",
+            "seconds": 0.018,
+            "stderr": "",
+            "stdout": "N  min over non-geometric triples  1/((N-1)(N-2))  all minimisers\n3 1/2 1/2 [(1, 2, 3)]\n4 1/6 1/6 [(2, 3, 4)]\n5 1/12 1/12 [(3, 4, 5)]\n6 1/20 1/20 [(4, 5, 6)]\n7 1/30 1/30 [(5, 6, 7)]\n8 1/42 1/42 [(6, 7, 8)]\n9 1/56 1/56 [(7, 8, 9)]\n10 1/72 1/72 [(8, 9, 10)]\n11 1/90 1/90 [(9, 10, 11)]\n12 1/110 1/110 [(10, 11, 12)]\n13 1/132 1/132 [(11, 12, 13)]\n14 1/156 1/156 [(12, 13, 14)]\n",
+            "timed_out": false
+          },
+          "round": 1
+        }
+      ],
+      "final_request": "rq-122cf2d9fc3ac75be532",
+      "notes": [
+        "Chose to apply the unit gap to the integer b^2 - ac instead of to a difference of two given integers.",
+        "Planned an exhaustive search for small N to see whether the three largest numbers are extremal.",
+        "Experiment 0: the minimum is 0 for every N >= 4, because geometric progressions such as (1, 2, 4) fit.",
+        "The question is degenerate as posed; excluding geometric progressions (b^2 != ac) is the natural repair, since that is exactly when the integer b^2 - ac is nonzero.",
+        "Experiment 1: over non-geometric triples the minimum equals 1/((N-1)(N-2)) for every N from 3 to 14, with (N-2, N-1, N) the only minimiser.",
+        "The proof is the unit gap on b^2 - ac plus the size bound ab <= (N-1)(N-2); uniqueness needs the second sign case to be excluded."
+      ],
+      "plan": {
+        "experiments": [
+          {
+            "code": "from fractions import Fraction\nprint(\"N  min |b/a - c/b| over 1<=a<b<c<=N   a minimiser\")\nfor N in range(3, 13):\n    best = None\n    for a in range(1, N + 1):\n        for b in range(a + 1, N + 1):\n            for c in range(b + 1, N + 1):\n                v = abs(Fraction(b, a) - Fraction(c, b))\n                if best is None or v < best[0]:\n                    best = (v, (a, b, c))\n    print(N, best[0], best[1])\n",
+            "purpose": "Minimum of |b/a - c/b| over all triples 1 <= a < b < c <= N for N = 3..12, with a minimiser."
+          }
+        ],
+        "notes": [
+          "Chose to apply the unit gap to the integer b^2 - ac instead of to a difference of two given integers.",
+          "Planned an exhaustive search for small N to see whether the three largest numbers are extremal."
+        ],
+        "question": "The unit gap says a nonzero integer has absolute value at least 1. For integers $a<b<c\\le N$, how close can the consecutive ratios $b/a$ and $c/b$ be? Their difference is $(b^2-ac)/(ab)$, an integer over a bounded denominator.",
+        "tempting_claim": "For every $N\\ge 3$ the minimum of $|b/a-c/b|$ over $1\\le a<b<c\\le N$ is positive and is attained at the three largest numbers $(N-2,N-1,N)$.",
+        "why_worth_answering": "It moves the unit gap from a comparison of two integers to the integer b^2 - ac, where it is less visible, and asks for the exact minimum and its minimisers rather than a bound."
+      },
+      "plan_request": "rq-cbb9f9aa7c5082de32c9",
+      "proposal": {
+        "abandon_reason": "",
+        "alternative_solution": "",
+        "answer": "The minimum is $\\frac{1}{(N-1)(N-2)}$, attained only for $(a,b,c)=(N-2,N-1,N)$.",
+        "changed": "The gap is applied to the derived integer $b^2-ac$ rather than to a given strict inequality, the excluded case (geometric progressions) is exactly where that integer vanishes, and uniqueness requires ruling out $b^2-ac=-1$.",
+        "decision": "propose",
+        "decisive_observation": "The difference of the two ratios is $(b^2-ac)/(ab)$ with a nonzero integer numerator, so it is at least $1/(ab)$.",
+        "experiments": [],
+        "extremal_example": "three consecutive largest integers",
+        "failed_conjectures": [
+          {
+            "claim": "For every $N\\ge 3$ the minimum of $|b/a-c/b|$ over $1\\le a<b<c\\le N$ is positive and attained at $(N-2,N-1,N)$.",
+            "counterexample": "N = 4: the triple (1, 2, 4) gives 0",
+            "evidence_verified": true,
+            "experiment_index": 0,
+            "refuted_by": "experiment"
+          }
+        ],
+        "formal": {
+          "check_script": "\nimport json\nfrom fractions import Fraction\ncounterexample = None\ncases = 0\nfor N in range(3, 41):\n    best, where = None, []\n    for a in range(1, N + 1):\n        for b in range(a + 1, N + 1):\n            for c in range(b + 1, N + 1):\n                if b * b == a * c:\n                    continue\n                cases += 1\n                v = abs(Fraction(b, a) - Fraction(c, b))\n                if best is None or v < best:\n                    best, where = v, [(a, b, c)]\n                elif v == best:\n                    where.append((a, b, c))\n    if best != Fraction(1, (N - 1) * (N - 2)) or where != [(N - 2, N - 1, N)]:\n        counterexample = {\"N\": N, \"minimum\": str(best), \"minimisers\": where}\n        break\nprint(json.dumps({\"counterexample\": counterexample, \"cases_checked\": cases, \"exhaustive\": False}))\n",
+          "claim_type": "none",
+          "domain": "none",
+          "lhs": "",
+          "relation": "none",
+          "rhs": "",
+          "variables": ""
+        },
+        "idea_family": "strict integer inequality gives a unit gap",
+        "ingredients": [
+          {
+            "enabling_line": "The numerator is a nonzero integer, so it is at least 1.",
+            "name": "unit gap for a nonzero integer",
+            "role": "bounds the numerator b^2 - ac below by 1 in absolute value",
+            "source_card": "k-be51b1c1ad"
+          }
+        ],
+        "inherited": "The unit gap between integers together with a size constraint, and the question of when the bound is attained.",
+        "interaction": "",
+        "notes": [
+          "Experiment 1: over non-geometric triples the minimum equals 1/((N-1)(N-2)) for every N from 3 to 14, with (N-2, N-1, N) the only minimiser.",
+          "The proof is the unit gap on b^2 - ac plus the size bound ab <= (N-1)(N-2); uniqueness needs the second sign case to be excluded."
+        ],
+        "proof_pattern": "common denominator then nonzero integer numerator",
+        "self_assessed_band": "regional",
+        "solution": "We have $\\left|\\frac ba-\\frac cb\\right|=\\frac{|b^2-ac|}{ab}$. The numerator is a nonzero integer, so it is at least $1$. Since $a<b<c\\le N$ are integers, $b\\le N-1$ and $a\\le N-2$, so $ab\\le (N-1)(N-2)$. Hence the expression is at least $\\frac{1}{(N-1)(N-2)}$.\n\nEquality requires $a=N-2$, $b=N-1$ and $|b^2-ac|=1$, that is, $(N-2)c=(N-1)^2\\mp 1$. With the minus sign, $(N-2)c=N(N-2)$ gives $c=N$, which is allowed. With the plus sign, $c=\\frac{(N-1)^2+1}{N-2}=N+\\frac{2}{N-2}>N$, which is not allowed. For $(a,b,c)=(N-2,N-1,N)$ we have $b^2-ac=1\\ne 0$, so the triple is admissible. Therefore the minimum is $\\frac{1}{(N-1)(N-2)}$, attained only at $(N-2,N-1,N)$.",
+        "statement": "Let $N\\ge 3$ be an integer. Over all triples of integers $1\\le a<b<c\\le N$ with $b^2\\ne ac$, determine the minimum value of $\\left|\\frac{b}{a}-\\frac{c}{b}\\right|$ and all triples for which it is attained.",
+        "statement_form": "exact minimum with all minimisers"
+      },
+      "round": 2,
+      "round_notes": [
+        "Experiment 0: the minimum is 0 for every N >= 4, because geometric progressions such as (1, 2, 4) fit.",
+        "The question is degenerate as posed; excluding geometric progressions (b^2 != ac) is the natural repair, since that is exactly when the integer b^2 - ac is nonzero."
+      ]
+    },
+    "difficulty": {
+      "reports": [
+        {
+          "anchor_comparisons": [
+            {
+              "anchor": "IMO 1959 Problem 1",
+              "reason": "A single short observation settles the main claim.",
+              "relation": "comparable"
+            },
+            {
+              "anchor": "IMO 1964 Problem 1",
+              "reason": "A small amount of case checking after the main step.",
+              "relation": "comparable"
+            }
+          ],
+          "answers_agree": "yes",
+          "assessed_band": "regional",
+          "confidence": 0.8,
+          "decisive_observation": "Over the common denominator the difference of the two ratios is $(b^2-ac)/(ab)$, and its numerator is a nonzero integer.",
+          "easiest_route_kind": "known_trick",
+          "easiest_sound_route": "Common denominator, nonzero integer numerator, size bound on ab, then two sign cases for uniqueness.",
+          "elegance": 2,
+          "how_a_contestant_finds_it": "Subtracting two fractions invites a common denominator; once the numerator b^2 - ac is on the page, the hypothesis b^2 != ac reads as 'this integer is not zero', which is the whole bound.",
+          "no_credit_factors": [],
+          "select_recommendation": "borderline",
+          "solver_solution_sound": "yes",
+          "strongest_objection": "The main bound is a one-line observation and the uniqueness is routine, so it may be too light even for a regional paper."
+        },
+        {
+          "anchor_comparisons": [
+            {
+              "anchor": "IMO 1959 Problem 1",
+              "reason": "A single short observation settles the main claim.",
+              "relation": "comparable"
+            },
+            {
+              "anchor": "IMO 1964 Problem 1",
+              "reason": "A small amount of case checking after the main step.",
+              "relation": "comparable"
+            }
+          ],
+          "answers_agree": "yes",
+          "assessed_band": "regional",
+          "confidence": 0.75,
+          "decisive_observation": "Over the common denominator the difference of the two ratios is $(b^2-ac)/(ab)$, and its numerator is a nonzero integer.",
+          "easiest_route_kind": "known_trick",
+          "easiest_sound_route": "Common denominator, nonzero integer numerator, size bound on ab, then two sign cases for uniqueness.",
+          "elegance": 2,
+          "how_a_contestant_finds_it": "The exclusion of geometric progressions points straight at b^2 - ac. A contestant who asks why that case is excluded will write the difference as (b^2 - ac)/(ab) and see the bound.",
+          "no_credit_factors": [],
+          "select_recommendation": "borderline",
+          "solver_solution_sound": "yes",
+          "strongest_objection": "It is a direct instance of the fact that distinct fractions differ by at least the reciprocal of the product of their denominators."
+        }
+      ],
+      "requests": [
+        "rq-45bc1032adee14b6e7be",
+        "rq-9142d9898a326f8aa86d"
+      ]
+    },
+    "originality": {
+      "neighbors_with_text": [
+        "p-db36ca53e746",
+        "c-7472786f12",
+        "p-c844c5a73f22",
+        "p-0e2474ae161d"
+      ],
+      "report": {
+        "comparisons": [
+          {
+            "independent_step": "Recognise the difference of the ratios as a nonzero integer over ab, then settle uniqueness by the sign cases.",
+            "neighbor_id": "p-db36ca53e746",
+            "relation": "shares_technique",
+            "translatable": false,
+            "what_differs": "The neighbour applies the unit gap to a given strict inequality a < b. Here the integer whose size matters, b^2 - ac, has to be produced first, and the excluded case is where it vanishes."
+          },
+          {
+            "independent_step": "",
+            "neighbor_id": "p-c844c5a73f22",
+            "relation": "unrelated",
+            "translatable": false,
+            "what_differs": "A structure lemma for square products; no extremal question."
+          },
+          {
+            "independent_step": "The integer b^2 - ac and the size bound on ab.",
+            "neighbor_id": "c-7472786f12",
+            "relation": "shares_technique",
+            "translatable": false,
+            "what_differs": "The collection problem needs a parametrisation before discreteness can be used; this one needs no structure, only the right integer."
+          }
+        ],
+        "confidence": 0.7,
+        "recalled_relatives": [
+          {
+            "confidence": 0.8,
+            "name": "Standard fact: two distinct fractions with denominators q and s differ by at least 1/(qs)",
+            "relation": "The lower bound is this fact applied to b/a and c/b; the exact minimum and the unique minimiser are extra.",
+            "translatable": false
+          }
+        ],
+        "same_discovery": false,
+        "sibling_of_output": "",
+        "summary": "An instance of a standard discreteness fact, turned into an exact extremal question with a uniqueness check. Nothing in the searched corpus is close.",
+        "verdict": "no_close_match"
+      },
+      "request": "rq-42db906d8a84ef6cbac0"
+    },
+    "solve": {
+      "report": {
+        "answer": "Minimum $\\frac{1}{(N-1)(N-2)}$, only at $(N-2,N-1,N)$.",
+        "band_estimate": "regional",
+        "confidence": 0.85,
+        "effort_note": "The common denominator is the first thing to try and it finishes the bound; the uniqueness is a two-case check.",
+        "key_step": "$|b^2-ac|\\ge 1$.",
+        "recognized_source": "",
+        "route": "known_trick",
+        "route_description": "Put the two ratios over a common denominator and use that a nonzero integer is at least 1 in absolute value.",
+        "solution": "Write $\\left|\\frac ba-\\frac cb\\right|=\\frac{|b^2-ac|}{ab}\\ge\\frac1{ab}\\ge\\frac{1}{(N-1)(N-2)}$, using that $b^2-ac$ is a nonzero integer and $a\\le N-2$, $b\\le N-1$. For equality we need $a=N-2$, $b=N-1$ and $(N-1)^2-(N-2)c=\\pm1$; $+1$ gives $c=N$, while $-1$ gives $(N-2)c=N^2-2N+2$, i.e. $c=N+\\frac{2}{N-2}>N$. So the minimum is attained exactly at $(N-2,N-1,N)$.",
+        "solved": true,
+        "suspected_error_in_statement": ""
+      },
+      "request": "rq-a599e48604ebc50e9022"
+    },
+    "static": {
+      "assessment": {
+        "counterexamples": [],
+        "difficulty_caps": [],
+        "notes": []
+      },
+      "earlier_duplicates": [],
+      "neighbors": [
+        {
+          "fixture": true,
+          "kind": "corpus",
+          "name": "Fixture Olympiad 2001 Problem 1",
+          "neighbor_id": "p-db36ca53e746",
+          "proof_score": 0.2572,
+          "score": 0.3793,
+          "statement": {
+            "enough_math": true,
+            "math_loose": 0.3793,
+            "math_strict": 0.3793,
+            "prose": 0.1364,
+            "score": 0.3793
+          },
+          "text_available": true,
+          "urls": [
+            "fixture://olympiad/2001/1"
+          ]
+        },
+        {
+          "kind": "output",
+          "name": "collection regional/c-7472786f12",
+          "neighbor_id": "c-7472786f12",
+          "proof_score": 0.1953,
+          "score": 0.3768,
+          "statement": {
+            "enough_math": true,
+            "math_loose": 0.3768,
+            "math_strict": 0.3768,
+            "prose": 0.0909,
+            "score": 0.3768
+          },
+          "text_available": true
+        },
+        {
+          "fixture": true,
+          "kind": "corpus",
+          "name": "Fixture Olympiad 2001 Problem 2",
+          "neighbor_id": "p-c844c5a73f22",
+          "proof_score": 0.2006,
+          "score": 0.2414,
+          "statement": {
+            "enough_math": true,
+            "math_loose": 0.2759,
+            "math_strict": 0.2414,
+            "prose": 0.1304,
+            "score": 0.2414
+          },
+          "text_available": true,
+          "urls": [
+            "fixture://olympiad/2001/2"
+          ]
+        },
+        {
+          "fixture": true,
+          "kind": "corpus",
+          "name": "Fixture Olympiad 2001 Problem 3",
+          "neighbor_id": "p-0e2474ae161d",
+          "proof_score": 0.0556,
+          "score": 0.0357,
+          "statement": {
+            "enough_math": false,
+            "math_loose": 0.0,
+            "math_strict": 0.0,
+            "prose": 0.0357,
+            "score": 0.0357
+          },
+          "text_available": true,
+          "urls": [
+            "fixture://olympiad/2001/3"
+          ]
+        }
+      ],
+      "proof_fp": {
+        "math": [
+          [
+            "|",
+            "v1",
+            "/",
+            "v2",
+            "-",
+            "v3",
+            "/",
+            "v1",
+            "|",
+            "=",
+            "(",
+            "|",
+            "v1",
+            "^",
+            "2",
+            "-",
+            "v2",
+            "v3",
+            "|",
+            ")",
+            "/",
+            "(",
+            "v2",
+            "v1",
+            ")"
+          ],
+          [
+            "1"
+          ],
+          [
+            "v2",
+            "<",
+            "v1",
+            "<",
+            "v3",
+            "\\le",
+            "v4"
+          ],
+          [
+            "v1",
+            "\\le",
+            "v4",
+            "-",
+            "1"
+          ],
+          [
+            "v2",
+            "\\le",
+            "v4",
+            "-",
+            "2"
+          ],
+          [
+            "v2",
+            "v1",
+            "\\le",
+            "(",
+            "v4",
+            "-",
+            "1",
+            ")",
+            "(",
+            "v4",
+            "-",
+            "2",
+            ")"
+          ],
+          [
+            "1",
+            "/",
+            "(",
+            "(",
+            "v4",
+            "-",
+            "1",
+            ")",
+            "(",
+            "v4",
+            "-",
+            "2",
+            ")",
+            ")"
+          ],
+          [
+            "v2",
+            "=",
+            "v4",
+            "-",
+            "2"
+          ],
+          [
+            "v1",
+            "=",
+            "v4",
+            "-",
+            "1"
+          ],
+          [
+            "|",
+            "v1",
+            "^",
+            "2",
+            "-",
+            "v2",
+            "v3",
+            "|",
+            "=",
+            "1"
+          ],
+          [
+            "(",
+            "v4",
+            "-",
+            "2",
+            ")",
+            "v3",
+            "=",
+            "(",
+            "v4",
+            "-",
+            "1",
+            ")",
+            "^",
+            "2",
+            "\\mp",
+            "1"
+          ],
+          [
+            "(",
+            "v4",
+            "-",
+            "2",
+            ")",
+            "v3",
+            "=",
+            "v4",
+            "(",
+            "v4",
+            "-",
+            "2",
+            ")"
+          ],
+          [
+            "v3",
+            "=",
+            "v4"
+          ],
+          [
+            "v3",
+            "=",
+            "(",
+            "(",
+            "v4",
+            "-",
+            "1",
+            ")",
+            "^",
+            "2",
+            "+",
+            "1",
+            ")",
+            "/",
+            "(",
+            "v4",
+            "-",
+            "2",
+            ")",
+            "=",
+            "v4",
+            "+",
+            "2",
+            "/",
+            "(",
+            "v4",
+            "-",
+            "2",
+            ")",
+            ">",
+            "v4"
+          ],
+          [
+            "(",
+            "v2",
+            ",",
+            "v1",
+            ",",
+            "v3",
+            ")",
+            "=",
+            "(",
+            "v4",
+            "-",
+            "2",
+            ",",
+            "v4",
+            "-",
+            "1",
+            ",",
+            "v4",
+            ")"
+          ],
+          [
+            "v1",
+            "^",
+            "2",
+            "-",
+            "v2",
+            "v3",
+            "=",
+            "1",
+            "\\ne",
+            "0"
+          ],
+          [
+            "1",
+            "/",
+            "(",
+            "(",
+            "v4",
+            "-",
+            "1",
+            ")",
+            "(",
+            "v4",
+            "-",
+            "2",
+            ")",
+            ")"
+          ],
+          [
+            "(",
+            "v4",
+            "-",
+            "2",
+            ",",
+            "v4",
+            "-",
+            "1",
+            ",",
+            "v4",
+            ")"
+          ]
+        ],
+        "math_loose": [
+          [
+            "|",
+            "v1",
+            "/",
+            "v2",
+            "-",
+            "v3",
+            "/",
+            "v1",
+            "|",
+            "=",
+            "(",
+            "|",
+            "v1",
+            "^",
+            "#",
+            "-",
+            "v2",
+            "v3",
+            "|",
+            ")",
+            "/",
+            "(",
+            "v2",
+            "v1",
+            ")"
+          ],
+          [
+            "#"
+          ],
+          [
+            "v2",
+            "<",
+            "v1",
+            "<",
+            "v3",
+            "\\le",
+            "v4"
+          ],
+          [
+            "v1",
+            "\\le",
+            "v4",
+            "-",
+            "#"
+          ],
+          [
+            "v2",
+            "\\le",
+            "v4",
+            "-",
+            "#"
+          ],
+          [
+            "v2",
+            "v1",
+            "\\le",
+            "(",
+            "v4",
+            "-",
+            "#",
+            ")",
+            "(",
+            "v4",
+            "-",
+            "#",
+            ")"
+          ],
+          [
+            "#",
+            "/",
+            "(",
+            "(",
+            "v4",
+            "-",
+            "#",
+            ")",
+            "(",
+            "v4",
+            "-",
+            "#",
+            ")",
+            ")"
+          ],
+          [
+            "v2",
+            "=",
+            "v4",
+            "-",
+            "#"
+          ],
+          [
+            "v1",
+            "=",
+            "v4",
+            "-",
+            "#"
+          ],
+          [
+            "|",
+            "v1",
+            "^",
+            "#",
+            "-",
+            "v2",
+            "v3",
+            "|",
+            "=",
+            "#"
+          ],
+          [
+            "(",
+            "v4",
+            "-",
+            "#",
+            ")",
+            "v3",
+            "=",
+            "(",
+            "v4",
+            "-",
+            "#",
+            ")",
+            "^",
+            "#",
+            "\\mp",
+            "#"
+          ],
+          [
+            "(",
+            "v4",
+            "-",
+            "#",
+            ")",
+            "v3",
+            "=",
+            "v4",
+            "(",
+            "v4",
+            "-",
+            "#",
+            ")"
+          ],
+          [
+            "v3",
+            "=",
+            "v4"
+          ],
+          [
+            "v3",
+            "=",
+            "(",
+            "(",
+            "v4",
+            "-",
+            "#",
+            ")",
+            "^",
+            "#",
+            "+",
+            "#",
+            ")",
+            "/",
+            "(",
+            "v4",
+            "-",
+            "#",
+            ")",
+            "=",
+            "v4",
+            "+",
+            "#",
+            "/",
+            "(",
+            "v4",
+            "-",
+            "#",
+            ")",
+            ">",
+            "v4"
+          ],
+          [
+            "(",
+            "v2",
+            ",",
+            "v1",
+            ",",
+            "v3",
+            ")",
+            "=",
+            "(",
+            "v4",
+            "-",
+            "#",
+            ",",
+            "v4",
+            "-",
+            "#",
+            ",",
+            "v4",
+            ")"
+          ],
+          [
+            "v1",
+            "^",
+            "#",
+            "-",
+            "v2",
+            "v3",
+            "=",
+            "#",
+            "\\ne",
+            "#"
+          ],
+          [
+            "#",
+            "/",
+            "(",
+            "(",
+            "v4",
+            "-",
+            "#",
+            ")",
+            "(",
+            "v4",
+            "-",
+            "#",
+            ")",
+            ")"
+          ],
+          [
+            "(",
+            "v4",
+            "-",
+            "#",
+            ",",
+            "v4",
+            "-",
+            "#",
+            ",",
+            "v4",
+            ")"
+          ]
+        ],
+        "n_math_tokens": 207,
+        "n_words": 40,
+        "prose": [
+          3844781566627,
+          10069761893025,
+          10653829873846,
+          12662728431217,
+          15278773811385,
+          28484626290843,
+          33382086052822,
+          49928572256704,
+          63760267354609,
+          65158871109715,
+          67430727612006,
+          69324098912579,
+          72361043659970,
+          75150669682424,
+          77654898486752,
+          81139196845703,
+          83721366197374,
+          84074407978637,
+          85284457726959,
+          89662815146975,
+          90000933643913,
+          90905126498409,
+          96653448049913,
+          100154194794744,
+          106413926036880,
+          110313549030274,
+          114129991001676,
+          125860676300044,
+          128586521288758,
+          140690736975775,
+          142529960643226,
+          158337694739016,
+          163345412052301,
+          168484752121052,
+          180234824589746,
+          186572051520015,
+          190403570476215,
+          192401244943156,
+          202949689307818,
+          216632193211506,
+          220924540827499,
+          224108651787842,
+          226304344787811,
+          244620813876642,
+          245466194186218,
+          246633904125984,
+          248240169294650,
+          256851924922501,
+          261048442293789
+        ]
+      },
+      "scripts": [
+        {
+          "cases_checked": 100790,
+          "counterexample": null,
+          "exhaustive": false,
+          "origin": "setter",
+          "ran": true,
+          "seconds": 0.151,
+          "stdout_tail": "{\"counterexample\": null, \"cases_checked\": 100790, \"exhaustive\": false}\n"
+        }
+      ],
+      "search_scope": {
+        "collection_problems": 1,
+        "corpus": {
+          "by_source": {
+            "fixture-corpus": 3
+          },
+          "problems": 3
+        },
+        "earlier_candidates": 2
+      },
+      "sibling_suspects": [],
+      "statement_fp": {
+        "math": [
+          [
+            "v1",
+            "\\ge",
+            "3"
+          ],
+          [
+            "1",
+            "\\le",
+            "v2",
+            "<",
+            "v3",
+            "<",
+            "v4",
+            "\\le",
+            "v1"
+          ],
+          [
+            "v3",
+            "^",
+            "2",
+            "\\ne",
+            "v2",
+            "v4"
+          ],
+          [
+            "|",
+            "v3",
+            "/",
+            "v2",
+            "-",
+            "v4",
+            "/",
+            "v3",
+            "|"
+          ]
+        ],
+        "math_loose": [
+          [
+            "v1",
+            "\\ge",
+            "#"
+          ],
+          [
+            "#",
+            "\\le",
+            "v2",
+            "<",
+            "v3",
+            "<",
+            "v4",
+            "\\le",
+            "v1"
+          ],
+          [
+            "v3",
+            "^",
+            "#",
+            "\\ne",
+            "v2",
+            "v4"
+          ],
+          [
+            "|",
+            "v3",
+            "/",
+            "v2",
+            "-",
+            "v4",
+            "/",
+            "v3",
+            "|"
+          ]
+        ],
+        "n_math_tokens": 27,
+        "n_words": 11,
+        "prose": [
+          15278773811385,
+          32002591127415,
+          53123395713499,
+          64806535420758,
+          90000933643913,
+          115448934106764,
+          139871241857349,
+          142529960643226,
+          147626853095218,
+          158337694739016,
+          163345412052301,
+          192984171727229,
+          195800929097051,
+          245466194186218,
+          248917497871301
+        ]
+      },
+      "statement_leaks": [],
+      "symbolic": {
+        "ran": false,
+        "skipped": "no symbolic claim"
+      }
+    },
+    "verify": {
+      "report": {
+        "adversarial": {
+          "boundary_and_degenerate": "N = 3 has the single triple (1, 2, 3), which is not geometric; value 1/2 = 1/(2*1).",
+          "converse_or_completeness": "Both the value and the uniqueness of the minimiser are proved.",
+          "counterexample_search": "Checked N = 3, 4, 5 by hand; the minima 1/2, 1/6, 1/12 match.",
+          "equality_cases": "Only (N-2, N-1, N); the case b^2 - ac = -1 with a = N-2, b = N-1 would need c > N.",
+          "extrema_attained": "The minimum is attained, by the triple exhibited."
+        },
+        "check_script": "\nimport json\nfrom fractions import Fraction\ncounterexample = None\ncases = 0\nfor N in range(3, 31):\n    target = Fraction(1, (N - 1) * (N - 2))\n    hits = []\n    for c in range(3, N + 1):\n        for b in range(2, c):\n            for a in range(1, b):\n                if b * b == a * c:\n                    continue\n                cases += 1\n                v = abs(Fraction(b * b - a * c, a * b))\n                if v < target:\n                    counterexample = {\"N\": N, \"triple\": [a, b, c], \"value\": str(v)}\n                if v == target:\n                    hits.append([a, b, c])\n    if counterexample is None and hits != [[N - 2, N - 1, N]]:\n        counterexample = {\"N\": N, \"minimisers\": hits}\n    if counterexample:\n        break\nprint(json.dumps({\"counterexample\": counterexample, \"cases_checked\": cases, \"exhaustive\": False}))\n",
+        "confidence": 0.95,
+        "formalization_faithful": "not_applicable",
+        "issues": [],
+        "line_checks": [
+          {
+            "comment": "Common denominator; $a,b>0$.",
+            "status": "ok",
+            "step": "$|b/a-c/b|=|b^2-ac|/(ab)$"
+          },
+          {
+            "comment": "Nonzero by the hypothesis $b^2\\ne ac$.",
+            "status": "ok",
+            "step": "The numerator is a nonzero integer, so at least 1"
+          },
+          {
+            "comment": "From $a<b<c\\le N$ with integers.",
+            "status": "ok",
+            "step": "$b\\le N-1$, $a\\le N-2$, so $ab\\le(N-1)(N-2)$"
+          },
+          {
+            "comment": "Both factors of $ab$ must be maximal, and the numerator must equal 1.",
+            "status": "ok",
+            "step": "Equality forces $a=N-2$, $b=N-1$, $|b^2-ac|=1$"
+          },
+          {
+            "comment": "$(N-1)^2-1=N(N-2)$ and $(N-1)^2+1=N(N-2)+2$; the second gives $c>N$ for every $N\\ge3$.",
+            "status": "ok",
+            "step": "Sign cases: $c=N$ or $c=N+2/(N-2)>N$"
+          },
+          {
+            "comment": "$b^2-ac=1\\neq0$; for $N=3$ it is $(1,2,3)$.",
+            "status": "ok",
+            "step": "The triple $(N-2,N-1,N)$ is admissible"
+          }
+        ],
+        "summary": "Complete: bound, attainment and uniqueness are all justified.",
+        "verdict": "verified"
+      },
+      "request": "rq-001e448cc943829630e7",
+      "script_result": {
+        "cases_checked": 31228,
+        "counterexample": null,
+        "exhaustive": false,
+        "origin": "verifier",
+        "ran": true,
+        "seconds": 0.045,
+        "stdout_tail": "{\"counterexample\": null, \"cases_checked\": 31228, \"exhaustive\": false}\n"
+      }
+    }
+  },
+  "band_target": "regional",
+  "batch_id": "",
+  "closed": "2026-11-10T16:56:24Z",
+  "created": "2026-11-10T16:56:24Z",
+  "decision": {
+    "band_published": "regional",
+    "elegance_recorded_not_used": [
+      2,
+      2
+    ],
+    "fills_requested_slot": true,
+    "gates": {
+      "correctness": {
+        "notes": [
+          "proof verified line by line by a separate verifier; searches found no counterexample (a search is not a proof)"
+        ],
+        "reasons": [],
+        "status": "pass"
+      },
+      "difficulty": {
+        "assessed_band": "regional",
+        "confidence": 0.75,
+        "disagreement_bands": 0,
+        "evidence": [
+          {
+            "band": "regional",
+            "confidence": 0.8,
+            "detail": "Common denominator, nonzero integer numerator, size bound on ab, then two sign cases for uniqueness.",
+            "source": "calibrator 1"
+          },
+          {
+            "band": "regional",
+            "detail": "known_trick: Put the two ratios over a common denominator and use that a nonzero integer is at least 1 in absolute value.",
+            "source": "independent solver (judged sound)"
+          },
+          {
+            "band": "regional",
+            "confidence": 0.75,
+            "detail": "Common denominator, nonzero integer numerator, size bound on ab, then two sign cases for uniqueness.",
+            "source": "calibrator 2"
+          }
+        ],
+        "meets_target": true,
+        "no_credit_factors": [],
+        "notes": [],
+        "reasons": [],
+        "status": "pass"
+      },
+      "editorial": {
+        "dropped_ingredient_claims": [],
+        "notes": [],
+        "reasons": [],
+        "status": "pass"
+      },
+      "originality": {
+        "notes": [
+          "possible relative recalled by the reviewer (unverified): Standard fact: two distinct fractions with denominators q and s differ by at least 1/(qs) - The lower bound is this fact applied to b/a and c/b; the exact minimum and the unique minimiser are extra.",
+          "no close match found in the searched corpus"
+        ],
+        "reasons": [],
+        "status": "pass"
+      }
+    },
+    "outcome": "accepted",
+    "reasons": []
+  },
+  "fixture": true,
+  "history": [
+    {
+      "at": "2026-11-10T16:56:24Z",
+      "outcome": "proposed",
+      "requests": [
+        "rq-cbb9f9aa7c5082de32c9",
+        "rq-313d0f8fb4b532d89617",
+        "rq-122cf2d9fc3ac75be532"
+      ],
+      "stage": "develop"
+    },
+    {
+      "at": "2026-11-10T16:56:24Z",
+      "outcome": "clear",
+      "requests": [],
+      "stage": "static"
+    },
+    {
+      "at": "2026-11-10T16:56:24Z",
+      "outcome": "verified",
+      "requests": [
+        "rq-001e448cc943829630e7"
+      ],
+      "stage": "verify"
+    },
+    {
+      "at": "2026-11-10T16:56:24Z",
+      "outcome": "known_trick",
+      "requests": [
+        "rq-a599e48604ebc50e9022"
+      ],
+      "stage": "solve"
+    },
+    {
+      "at": "2026-11-10T16:56:24Z",
+      "outcome": "no_close_match",
+      "requests": [
+        "rq-42db906d8a84ef6cbac0"
+      ],
+      "stage": "originality"
+    },
+    {
+      "at": "2026-11-10T16:56:24Z",
+      "outcome": "clean",
+      "requests": [
+        "rq-f891662cd0f72c8a4c71"
+      ],
+      "stage": "ablation"
+    },
+    {
+      "at": "2026-11-10T16:56:24Z",
+      "outcome": "regional, regional",
+      "requests": [
+        "rq-45bc1032adee14b6e7be",
+        "rq-9142d9898a326f8aa86d"
+      ],
+      "stage": "difficulty"
+    },
+    {
+      "at": "2026-11-10T16:56:24Z",
+      "outcome": "accepted",
+      "requests": [],
+      "stage": "decide"
+    },
+    {
+      "at": "2026-11-10T16:56:24Z",
+      "outcome": "written",
+      "requests": [],
+      "stage": "publish"
+    }
+  ],
+  "id": "c-0cdecde438",
+  "parent": "",
+  "published": {
+    "band": "regional",
+    "created": true,
+    "index_entry_added": true,
+    "path": "problems/regional/c-0cdecde438"
+  },
+  "route": "single_idea",
+  "run_id": "run-20261110T165623Z-bb31",
+  "seed": {
+    "avoid": {},
+    "card_ids": [
+      "k-be51b1c1ad"
+    ]
+  },
+  "stage": "done",
+  "status": "accepted",
+  "subject": "number_theory",
+  "transcript": "fixtures/transcripts/dev-single",
+  "updated": "2026-11-10T16:56:24Z"
+}

@@ -1,6 +1,17 @@
 [
   {
-    "accepted": "2026-11-10T16:49:43Z",
+    "accepted": "2026-11-10T16:56:24Z",
+    "band": "regional",
+    "band_target": "regional",
+    "fixture": true,
+    "id": "c-0cdecde438",
+    "idea_family": "strict integer inequality gives a unit gap",
+    "path": "regional/c-0cdecde438",
+    "statement_form": "exact minimum with all minimisers",
+    "subject": "number_theory"
+  },
+  {
+    "accepted": "2026-11-10T16:56:24Z",
     "band": "regional",
     "band_target": "regional",
     "fixture": true,

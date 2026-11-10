@@ -1,0 +1,47 @@
+{
+  "at": "2026-11-10T16:56:24Z",
+  "candidate_id": "c-0cdecde438",
+  "cost_usd": 0.017628,
+  "effort": "high",
+  "input_sha256": "682ea62d79179defa23ec74545850cff2864c5c32b450b234cfa8156f506eb6e",
+  "model": "claude-opus-5-5",
+  "model_served": "replay:claude-opus-5-5",
+  "output": {
+    "anchor_comparisons": [
+      {
+        "anchor": "IMO 1959 Problem 1",
+        "reason": "A single short observation settles the main claim.",
+        "relation": "comparable"
+      },
+      {
+        "anchor": "IMO 1964 Problem 1",
+        "reason": "A small amount of case checking after the main step.",
+        "relation": "comparable"
+      }
+    ],
+    "answers_agree": "yes",
+    "assessed_band": "regional",
+    "confidence": 0.75,
+    "decisive_observation": "Over the common denominator the difference of the two ratios is $(b^2-ac)/(ab)$, and its numerator is a nonzero integer.",
+    "easiest_route_kind": "known_trick",
+    "easiest_sound_route": "Common denominator, nonzero integer numerator, size bound on ab, then two sign cases for uniqueness.",
+    "elegance": 2,
+    "how_a_contestant_finds_it": "The exclusion of geometric progressions points straight at b^2 - ac. A contestant who asks why that case is excluded will write the difference as (b^2 - ac)/(ab) and see the bound.",
+    "no_credit_factors": [],
+    "select_recommendation": "borderline",
+    "solver_solution_sound": "yes",
+    "strongest_objection": "It is a direct instance of the fact that distinct fractions differ by at least the reciprocal of the product of their denominators."
+  },
+  "prompt_version": "calibrator/1",
+  "provider": "replay",
+  "provider_request_id": "replay-rq-9142d9898a326f8aa86d",
+  "request_id": "rq-9142d9898a326f8aa86d",
+  "role": "calibrator",
+  "stage": "difficulty",
+  "status": "completed",
+  "step": "calibrator-2",
+  "usage": {
+    "input_tokens": 2047,
+    "output_tokens": 472
+  }
+}

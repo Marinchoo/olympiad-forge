@@ -1,0 +1,65 @@
+{
+  "at": "2026-11-10T16:56:24Z",
+  "candidate_id": "c-0cdecde438",
+  "cost_usd": 0.014452,
+  "effort": "high",
+  "input_sha256": "dba7e61eef9a18e14f43549cfce1aaace1745b8bb03243532cc5528560686f03",
+  "model": "claude-opus-5-5",
+  "model_served": "replay:claude-opus-5-5",
+  "output": {
+    "artificial_difficulty": [],
+    "decorative_elements": [],
+    "hypothesis_tests": [
+      {
+        "item": "b^2 != ac",
+        "kind": "hypothesis",
+        "needed": true,
+        "what_happens_if_removed": "Geometric progressions such as (1, 2, 4) give the value 0 and the question is empty."
+      },
+      {
+        "item": "c <= N",
+        "kind": "hypothesis",
+        "needed": true,
+        "what_happens_if_removed": "Without a size bound the values tend to 0 and no minimum exists."
+      },
+      {
+        "item": "a < b < c",
+        "kind": "hypothesis",
+        "needed": true,
+        "what_happens_if_removed": "With equal entries allowed, a = b = c gives 0."
+      },
+      {
+        "item": "N >= 3",
+        "kind": "hypothesis",
+        "needed": true,
+        "what_happens_if_removed": "There are no triples for N < 3."
+      }
+    ],
+    "independent_exercises_joined": false,
+    "ingredient_tests": [
+      {
+        "explanation": "Without it there is no lower bound on the numerator.",
+        "ingredient": "unit gap for a nonzero integer",
+        "proof_survives_without_it": false
+      }
+    ],
+    "interaction_line": "",
+    "natural_statement": "",
+    "simplification_available": false,
+    "simplified_statement": "",
+    "summary": "A single idea with nothing superfluous; every hypothesis is what makes the minimum exist and be positive.",
+    "verdict": "clean"
+  },
+  "prompt_version": "ablation/1",
+  "provider": "replay",
+  "provider_request_id": "replay-rq-f891662cd0f72c8a4c71",
+  "request_id": "rq-f891662cd0f72c8a4c71",
+  "role": "ablation",
+  "stage": "ablation",
+  "status": "completed",
+  "step": "ablation",
+  "usage": {
+    "input_tokens": 1263,
+    "output_tokens": 470
+  }
+}

@@ -1,0 +1,209 @@
+{
+  "accepted": "2026-11-10T16:56:24Z",
+  "batch_id": "",
+  "difficulty": {
+    "assessed": "regional",
+    "calibrator_disagreement_bands": 0,
+    "confidence": 0.75,
+    "evidence": [
+      {
+        "band": "regional",
+        "confidence": 0.8,
+        "detail": "Common denominator, nonzero integer numerator, size bound on ab, then two sign cases for uniqueness.",
+        "source": "calibrator 1"
+      },
+      {
+        "band": "regional",
+        "detail": "known_trick: Put the two ratios over a common denominator and use that a nonzero integer is at least 1 in absolute value.",
+        "source": "independent solver (judged sound)"
+      },
+      {
+        "band": "regional",
+        "confidence": 0.75,
+        "detail": "Common denominator, nonzero integer numerator, size bound on ab, then two sign cases for uniqueness.",
+        "source": "calibrator 2"
+      }
+    ],
+    "fills_requested_slot": true,
+    "no_credit_factors": [],
+    "target": "regional"
+  },
+  "editorial": {
+    "ablation_verdict": "clean",
+    "notes": []
+  },
+  "elegance_recorded_not_used": [
+    2,
+    2
+  ],
+  "fixture": true,
+  "id": "c-0cdecde438",
+  "models": {
+    "provider": "replay",
+    "roles": {
+      "ablation": "claude-opus-5-5",
+      "calibrator": "claude-opus-5-5",
+      "originality": "claude-opus-5-5",
+      "setter": "claude-opus-5-5",
+      "solver": "claude-opus-5-5",
+      "verifier": "claude-opus-5-5"
+    }
+  },
+  "nearest_relatives": [
+    {
+      "id": "p-db36ca53e746",
+      "kind": "corpus",
+      "links": [
+        "fixture://olympiad/2001/1"
+      ],
+      "name": "Fixture Olympiad 2001 Problem 1",
+      "proof_similarity": 0.2572,
+      "statement_similarity": 0.3793
+    },
+    {
+      "id": "c-7472786f12",
+      "kind": "output",
+      "links": [],
+      "name": "collection regional/c-7472786f12",
+      "proof_similarity": 0.1953,
+      "statement_similarity": 0.3768
+    },
+    {
+      "id": "p-c844c5a73f22",
+      "kind": "corpus",
+      "links": [
+        "fixture://olympiad/2001/2"
+      ],
+      "name": "Fixture Olympiad 2001 Problem 2",
+      "proof_similarity": 0.2006,
+      "statement_similarity": 0.2414
+    },
+    {
+      "id": "p-0e2474ae161d",
+      "kind": "corpus",
+      "links": [
+        "fixture://olympiad/2001/3"
+      ],
+      "name": "Fixture Olympiad 2001 Problem 3",
+      "proof_similarity": 0.0556,
+      "statement_similarity": 0.0357
+    }
+  ],
+  "originality": {
+    "claim": "no close match found in the searched corpus",
+    "comparisons": [
+      {
+        "independent_step": "Recognise the difference of the ratios as a nonzero integer over ab, then settle uniqueness by the sign cases.",
+        "neighbor_id": "p-db36ca53e746",
+        "relation": "shares_technique",
+        "translatable": false,
+        "what_differs": "The neighbour applies the unit gap to a given strict inequality a < b. Here the integer whose size matters, b^2 - ac, has to be produced first, and the excluded case is where it vanishes."
+      },
+      {
+        "independent_step": "",
+        "neighbor_id": "p-c844c5a73f22",
+        "relation": "unrelated",
+        "translatable": false,
+        "what_differs": "A structure lemma for square products; no extremal question."
+      },
+      {
+        "independent_step": "The integer b^2 - ac and the size bound on ab.",
+        "neighbor_id": "c-7472786f12",
+        "relation": "shares_technique",
+        "translatable": false,
+        "what_differs": "The collection problem needs a parametrisation before discreteness can be used; this one needs no structure, only the right integer."
+      }
+    ],
+    "notes": [
+      "possible relative recalled by the reviewer (unverified): Standard fact: two distinct fractions with denominators q and s differ by at least 1/(qs) - The lower bound is this fact applied to b/a and c/b; the exact minimum and the unique minimiser are extra.",
+      "no close match found in the searched corpus"
+    ],
+    "recalled_relatives_unverified": [
+      {
+        "confidence": 0.8,
+        "name": "Standard fact: two distinct fractions with denominators q and s differ by at least 1/(qs)",
+        "relation": "The lower bound is this fact applied to b/a and c/b; the exact minimum and the unique minimiser are extra.",
+        "translatable": false
+      }
+    ],
+    "search_scope": {
+      "collection_problems": 1,
+      "corpus": {
+        "by_source": {
+          "fixture-corpus": 3
+        },
+        "problems": 3
+      },
+      "earlier_candidates": 2
+    },
+    "verdict": "no_close_match"
+  },
+  "parent": "",
+  "patterns": {
+    "extremal_example": "three consecutive largest integers",
+    "idea_family": "strict integer inequality gives a unit gap",
+    "proof_pattern": "common denominator then nonzero integer numerator",
+    "statement_form": "exact minimum with all minimisers"
+  },
+  "provenance": [
+    {
+      "card_id": "k-be51b1c1ad",
+      "links": [
+        "fixture://olympiad/2001/1"
+      ],
+      "solution_author": "fixture jury",
+      "solution_kind": "official",
+      "source": "Fixture Olympiad 2001 Problem 1"
+    }
+  ],
+  "requests": [
+    "rq-cbb9f9aa7c5082de32c9",
+    "rq-313d0f8fb4b532d89617",
+    "rq-122cf2d9fc3ac75be532",
+    "rq-001e448cc943829630e7",
+    "rq-a599e48604ebc50e9022",
+    "rq-42db906d8a84ef6cbac0",
+    "rq-f891662cd0f72c8a4c71",
+    "rq-45bc1032adee14b6e7be",
+    "rq-9142d9898a326f8aa86d"
+  ],
+  "route": "single_idea",
+  "run_id": "run-20261110T165623Z-bb31",
+  "seed_object": "",
+  "subject": "number_theory",
+  "verification": {
+    "computational_checks": {
+      "scripts": [
+        {
+          "cases_checked": 100790,
+          "counterexample": null,
+          "exhaustive": false,
+          "origin": "setter",
+          "ran": true
+        },
+        {
+          "cases_checked": 31228,
+          "counterexample": null,
+          "exhaustive": false,
+          "origin": "verifier",
+          "ran": true
+        }
+      ],
+      "symbolic": {
+        "counterexample": null,
+        "evaluated": null,
+        "ran": false,
+        "skipped": "no symbolic claim"
+      }
+    },
+    "human_review": "pending",
+    "independent_solver": {
+      "band_estimate": "regional",
+      "route": "known_trick",
+      "solved": true
+    },
+    "status": "proof verified by a separate model verifier; human review pending",
+    "verifier_confidence": 0.95,
+    "verifier_verdict": "verified"
+  }
+}

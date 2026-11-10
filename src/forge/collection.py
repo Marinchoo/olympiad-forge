@@ -110,7 +110,8 @@ class Collection:
             lines += [f"## {band}", "", "| Problem | Subject | Idea family | Accepted | Opening |", "|---|---|---|---|---|"]
             for e in by_band[band]:
                 opening = re.sub(r"\s+", " ", e.get("opening", "")).replace("|", "\\|")
-                lines.append(f"| [{e['id']}]({band}/{e['id']}/statement.md) | {e.get('subject', '')} | "
+                tag = " (fixture)" if e.get("fixture") else ""
+                lines.append(f"| [{e['id']}]({band}/{e['id']}/statement.md){tag} | {e.get('subject', '')} | "
                              f"{e.get('idea_family', '')} | {e.get('accepted', '')[:10]} | {opening} |")
             lines.append("")
         atomic_write_text(self.problems_dir / "INDEX.md", "\n".join(lines))

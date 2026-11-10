@@ -1,0 +1,28 @@
+{
+  "output": {
+    "decisive_observation": "Over the common denominator the difference of the two ratios is $(b^2-ac)/(ab)$, and its numerator is a nonzero integer.",
+    "how_a_contestant_finds_it": "The exclusion of geometric progressions points straight at b^2 - ac. A contestant who asks why that case is excluded will write the difference as (b^2 - ac)/(ab) and see the bound.",
+    "strongest_objection": "It is a direct instance of the fact that distinct fractions differ by at least the reciprocal of the product of their denominators.",
+    "solver_solution_sound": "yes",
+    "answers_agree": "yes",
+    "easiest_sound_route": "Common denominator, nonzero integer numerator, size bound on ab, then two sign cases for uniqueness.",
+    "easiest_route_kind": "known_trick",
+    "anchor_comparisons": [
+      {
+        "anchor": "IMO 1959 Problem 1",
+        "relation": "comparable",
+        "reason": "A single short observation settles the main claim."
+      },
+      {
+        "anchor": "IMO 1964 Problem 1",
+        "relation": "comparable",
+        "reason": "A small amount of case checking after the main step."
+      }
+    ],
+    "assessed_band": "regional",
+    "confidence": 0.75,
+    "no_credit_factors": [],
+    "elegance": 2,
+    "select_recommendation": "borderline"
+  }
+}

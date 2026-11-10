@@ -1,0 +1,59 @@
+{
+  "at": "2026-11-10T16:56:24Z",
+  "candidate_id": "c-0cdecde438",
+  "cost_usd": 0.023452,
+  "effort": "high",
+  "input_sha256": "74bc8be18868bad6d9b82214adcb43135422d068949ab79f76bd5253dec43212",
+  "model": "claude-opus-5-5",
+  "model_served": "replay:claude-opus-5-5",
+  "output": {
+    "comparisons": [
+      {
+        "independent_step": "Recognise the difference of the ratios as a nonzero integer over ab, then settle uniqueness by the sign cases.",
+        "neighbor_id": "p-db36ca53e746",
+        "relation": "shares_technique",
+        "translatable": false,
+        "what_differs": "The neighbour applies the unit gap to a given strict inequality a < b. Here the integer whose size matters, b^2 - ac, has to be produced first, and the excluded case is where it vanishes."
+      },
+      {
+        "independent_step": "",
+        "neighbor_id": "p-c844c5a73f22",
+        "relation": "unrelated",
+        "translatable": false,
+        "what_differs": "A structure lemma for square products; no extremal question."
+      },
+      {
+        "independent_step": "The integer b^2 - ac and the size bound on ab.",
+        "neighbor_id": "c-7472786f12",
+        "relation": "shares_technique",
+        "translatable": false,
+        "what_differs": "The collection problem needs a parametrisation before discreteness can be used; this one needs no structure, only the right integer."
+      }
+    ],
+    "confidence": 0.7,
+    "recalled_relatives": [
+      {
+        "confidence": 0.8,
+        "name": "Standard fact: two distinct fractions with denominators q and s differ by at least 1/(qs)",
+        "relation": "The lower bound is this fact applied to b/a and c/b; the exact minimum and the unique minimiser are extra.",
+        "translatable": false
+      }
+    ],
+    "same_discovery": false,
+    "sibling_of_output": "",
+    "summary": "An instance of a standard discreteness fact, turned into an exact extremal question with a uniqueness check. Nothing in the searched corpus is close.",
+    "verdict": "no_close_match"
+  },
+  "prompt_version": "originality/1",
+  "provider": "replay",
+  "provider_request_id": "replay-rq-42db906d8a84ef6cbac0",
+  "request_id": "rq-42db906d8a84ef6cbac0",
+  "role": "originality",
+  "stage": "originality",
+  "status": "completed",
+  "step": "originality",
+  "usage": {
+    "input_tokens": 2788,
+    "output_tokens": 615
+  }
+}

@@ -1,22 +1,29 @@
 {
   "accepted": [
-    "c-7472786f12"
+    "c-7472786f12",
+    "c-0cdecde438"
   ],
   "accepted_other_band": [],
   "args": {
     "names": [
-      "dev-combo"
+      "dev-combo",
+      "dev-single"
     ]
   },
   "closed_candidates": {
+    "c-0cdecde438": {
+      "outcome": "accepted",
+      "reasons": [],
+      "status": "accepted"
+    },
     "c-7472786f12": {
       "outcome": "accepted",
       "reasons": [],
       "status": "accepted"
     }
   },
-  "detail": "fixture demo: dev-combo",
-  "ended": "2026-11-10T16:49:43Z",
+  "detail": "fixture demo: dev-combo, dev-single",
+  "ended": "2026-11-10T16:56:24Z",
   "errors": [],
   "fixture_mining": [
     {
@@ -39,16 +46,16 @@
       "solution": "s-6cd3d941d722"
     }
   ],
-  "id": "run-20261110T164942Z-a365",
+  "id": "run-20261110T165623Z-bb31",
   "kind": "demo",
   "limit_usd": 25.0,
-  "month_spent_usd": 0.268,
+  "month_spent_usd": 0.4662,
   "outcome": "completed",
   "pending_left": [],
   "provider": "replay",
   "rejection_summary": {},
-  "spent_usd": 0.268,
-  "started": "2026-11-10T16:49:42Z",
+  "spent_usd": 0.4662,
+  "started": "2026-11-10T16:56:23Z",
   "status": "closed",
   "uncertain_requests_found": 0
 }
