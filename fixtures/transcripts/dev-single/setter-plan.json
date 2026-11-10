@@ -1,0 +1,17 @@
+{
+  "output": {
+    "question": "The unit gap says a nonzero integer has absolute value at least 1. For integers $a<b<c\\le N$, how close can the consecutive ratios $b/a$ and $c/b$ be? Their difference is $(b^2-ac)/(ab)$, an integer over a bounded denominator.",
+    "why_worth_answering": "It moves the unit gap from a comparison of two integers to the integer b^2 - ac, where it is less visible, and asks for the exact minimum and its minimisers rather than a bound.",
+    "tempting_claim": "For every $N\\ge 3$ the minimum of $|b/a-c/b|$ over $1\\le a<b<c\\le N$ is positive and is attained at the three largest numbers $(N-2,N-1,N)$.",
+    "experiments": [
+      {
+        "purpose": "Minimum of |b/a - c/b| over all triples 1 <= a < b < c <= N for N = 3..12, with a minimiser.",
+        "code": "from fractions import Fraction\nprint(\"N  min |b/a - c/b| over 1<=a<b<c<=N   a minimiser\")\nfor N in range(3, 13):\n    best = None\n    for a in range(1, N + 1):\n        for b in range(a + 1, N + 1):\n            for c in range(b + 1, N + 1):\n                v = abs(Fraction(b, a) - Fraction(c, b))\n                if best is None or v < best[0]:\n                    best = (v, (a, b, c))\n    print(N, best[0], best[1])\n"
+      }
+    ],
+    "notes": [
+      "Chose to apply the unit gap to the integer b^2 - ac instead of to a difference of two given integers.",
+      "Planned an exhaustive search for small N to see whether the three largest numbers are extremal."
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "output": {
+    "solved": true,
+    "answer": "Equality exactly for $a=n^k$, $b=(n+1)^k$.",
+    "solution": "Since $a^{k-1}b$ is a $k$-th power, so is $a^k\\cdot\\frac{b}{a}$, hence $\\frac ba=\\left(\\frac pq\\right)^k$ for coprime positive integers $p>q$. From $bq^k=ap^k$ and $\\gcd(p,q)=1$ we get $q^k\\mid a$, say $a=dq^k$, and then $b=dp^k$. Thus $\\sqrt[k]{b}-\\sqrt[k]{a}=\\sqrt[k]{d}(p-q)\\ge 1$, with equality iff $d=1$ and $p=q+1$, i.e. $a=q^k$, $b=(q+1)^k$; these pairs do satisfy the hypothesis.",
+    "route": "known_trick",
+    "route_description": "Parametrise the pair as a common factor times two coprime k-th powers, then use that distinct integers differ by at least one.",
+    "key_step": "$a=dq^k$, $b=dp^k$ with integers $p>q$.",
+    "effort_note": "Direct expansion and size estimates on a, b give nothing; the parametrisation is the first structural thing to try and finishes at once.",
+    "suspected_error_in_statement": "",
+    "recognized_source": "",
+    "band_estimate": "regional",
+    "confidence": 0.8
+  }
+}

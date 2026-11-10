@@ -1,0 +1,17 @@
+{
+  "output": {
+    "question": "If $a<b$ are positive integers whose product is a perfect square, how close together can they be? What is the smallest possible $b$ for a given $a$, and is there a clean sharp bound?",
+    "why_worth_answering": "The unit-gap card alone gives $b\\ge a+1$, which is never attained here because $a(a+1)$ is not a square. The structure card suggests that the real gap lives on the parameters $x,y$ rather than on $a,b$; the question is what bound that produces and whether it is sharp.",
+    "tempting_claim": "If $a<b$ and $ab$ is a perfect square, then $b\\ge 4a$ (the first examples $(1,4)$, $(2,8)$, $(3,12)$ all have $b=4a$).",
+    "experiments": [
+      {
+        "purpose": "For each a up to 30, find the smallest b > a with ab a perfect square, and the ratio b/a.",
+        "code": "from math import isqrt\ndef is_sq(n):\n    r = isqrt(n)\n    return r * r == n\nprint(\"a  smallest b>a with ab square  b/a\")\nfor a in range(1, 31):\n    b = next(b for b in range(a + 1, 100 * a + 2) if is_sq(a * b))\n    print(a, b, round(b / a, 3))\n"
+      }
+    ],
+    "notes": [
+      "Chose to combine the square-product parametrisation with the unit gap between integers.",
+      "Planned an enumeration of the smallest partner b for each a to test the tempting claim b >= 4a."
+    ]
+  }
+}

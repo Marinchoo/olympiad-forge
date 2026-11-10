@@ -1,0 +1,36 @@
+{
+  "note": "Negative control: a false inequality (it fails at x = y = 1) with a plausible-looking but wrong proof.",
+  "band": "regional",
+  "subject": "algebra",
+  "route": "exploration",
+  "proposal": {
+    "decision": "propose",
+    "abandon_reason": "",
+    "experiments": [],
+    "notes": [],
+    "failed_conjectures": [],
+    "statement": "Prove that for all real numbers $x$ and $y$, $$x^4+y^4+1\\ \\ge\\ 4xy.$$",
+    "answer": "",
+    "solution": "By the AM-GM inequality applied to the four non-negative numbers $x^4$, $y^4$, $\\tfrac12$, $\\tfrac12$ we get $x^4+y^4+1\\ge 4\\sqrt[4]{x^4y^4\\cdot\\tfrac14}$, and the right-hand side is at least $4xy$.",
+    "alternative_solution": "",
+    "decisive_observation": "Split the constant 1 into two halves and apply AM-GM to four terms.",
+    "ingredients": [],
+    "interaction": "",
+    "inherited": "",
+    "changed": "",
+    "idea_family": "am-gm with a split constant",
+    "proof_pattern": "single AM-GM",
+    "statement_form": "two-variable inequality",
+    "extremal_example": "x = y = 1",
+    "formal": {
+      "claim_type": "inequality",
+      "variables": "x y",
+      "domain": "real",
+      "lhs": "x^4 + y^4 + 1",
+      "relation": ">=",
+      "rhs": "4*x*y",
+      "check_script": ""
+    },
+    "self_assessed_band": "regional"
+  }
+}

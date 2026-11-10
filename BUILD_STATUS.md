@@ -25,7 +25,7 @@ Requirements live in `PROJECT_BRIEF.md` (verbatim owner prompt).
 
 | # | Milestone | Acceptance check | Status |
 |---|-----------|------------------|--------|
-| 1 | Repository and vertical slice | `forge demo` sends the offline fixture through every stage into `sample_output/`; `pytest tests/test_slice.py` | pending |
+| 1 | Repository and vertical slice | `forge demo` sends the offline fixture through every stage into `sample_output/`; `pytest tests/test_slice.py` | **done** (2 tests pass; `forge controls` 5/5) |
 | 2 | Source ingestion | `pytest tests/test_ingest.py` (multi-solution thread, mirrored contest problem, incremental refresh); `forge ingest --source putnam-archive --years 2023` live | pending |
 | 3 | Idea mining and development | `pytest tests/test_ideas.py tests/test_workshop.py`; `forge demo --name dev-single` and `--name dev-combo` | pending |
 | 4 | Proof and editorial review | `pytest tests/test_review.py tests/test_gates.py` (rejection fixtures per failure mode) | pending |
@@ -34,11 +34,15 @@ Requirements live in `PROJECT_BRIEF.md` (verbatim owner prompt).
 
 ## Next action
 
-Implement milestone 1: `src/forge/` package skeleton (`cli.py`, `config.py`, `store.py`), `forge.toml`,
-the offline fixture under `fixtures/`, and `forge demo`. Then run
-`.venv/bin/python -m pytest -q tests/test_slice.py`.
+Implement milestone 2 in `src/forge/sources/`: `http.py` (robots check, rate limit, cache, backoff),
+`putnam.py` (TeX), `imo_shortlist.py` (PDF text), `aops.py` (saved-thread importer, gated direct
+fetch), `registry.py` (`forge ingest`). Add `tests/test_ingest.py` covering a multi-solution thread,
+a mirrored contest problem and incremental refresh, then run
+`.venv/bin/forge ingest --source putnam-archive --years 2023`.
 
 ## Log
 
 - 2026-11-10: repo initialised locally; brief saved verbatim; identity verified over SSH; remote repo
   creation blocked on missing API credentials (see Outstanding setup).
+- 2026-11-10: milestone 1 done. Core package (config, ledger, resumable model calls, sandbox, stages,
+  gates, publisher, runner, CLI), fixture corpus and transcripts, `forge demo`, `forge controls`.

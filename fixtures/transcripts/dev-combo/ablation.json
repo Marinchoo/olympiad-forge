@@ -1,0 +1,45 @@
+{
+  "output": {
+    "ingredient_tests": [
+      {
+        "ingredient": "k-th power structure of the pair",
+        "proof_survives_without_it": false,
+        "explanation": "Without the parametrisation only b >= a + 1 is available, which does not give a gap of 1 between the roots."
+      },
+      {
+        "ingredient": "unit gap between integers",
+        "proof_survives_without_it": false,
+        "explanation": "After the parametrisation the inequality is exactly p - q >= 1; nothing else supplies it."
+      }
+    ],
+    "independent_exercises_joined": false,
+    "interaction_line": "Now $p$ and $q$ are integers with $p>q$, hence $p-q\\ge 1$.",
+    "hypothesis_tests": [
+      {
+        "item": "a < b",
+        "kind": "hypothesis",
+        "needed": true,
+        "what_happens_if_removed": "With a = b the difference is 0 and the claim is false."
+      },
+      {
+        "item": "a^{k-1} b is a perfect k-th power",
+        "kind": "hypothesis",
+        "needed": true,
+        "what_happens_if_removed": "b = a + 1 makes the difference of the roots arbitrarily small."
+      },
+      {
+        "item": "k >= 2",
+        "kind": "hypothesis",
+        "needed": true,
+        "what_happens_if_removed": "For k = 1 the statement degenerates to b - a >= 1; the restriction only removes this empty case."
+      }
+    ],
+    "decorative_elements": [],
+    "natural_statement": "",
+    "simplification_available": false,
+    "simplified_statement": "",
+    "artificial_difficulty": [],
+    "verdict": "clean",
+    "summary": "Both ingredients are needed and they interact in one line. The hypothesis could equally be phrased as 'b/a is the k-th power of a rational number'; the two forms are equivalent and neither is simpler."
+  }
+}

@@ -1,0 +1,244 @@
+"""Acceptance gates.
+
+Correctness, originality and difficulty are separate gates, with an editorial gate for forced
+combinations, contrived statements and siblings. Each gate returns pass, reject, or quarantine
+(unresolved or not yet reviewed). One failed gate decides the outcome; nothing, including the
+recorded elegance score, can compensate for it. The function is pure: it reads stage artifacts and
+configuration and nothing else, and never looks at candidate or fixture identifiers.
+"""
+from __future__ import annotations
+
+import re
+
+PASS, REJECT, QUARANTINE = "pass", "reject", "quarantine"
+CHEAP_ROUTES = {"direct_computation", "standard_theorem", "brute_force_or_casework", "known_trick"}
+_SEVERITY = {PASS: 0, QUARANTINE: 1, REJECT: 2}
+
+
+def _gate() -> dict:
+    return {"status": PASS, "reasons": [], "notes": []}
+
+
+def _raise(g: dict, status: str, reason: str) -> None:
+    g["reasons"].append(reason)
+    if _SEVERITY[status] > _SEVERITY[g["status"]]:
+        g["status"] = status
+
+
+def _nwords(s: str) -> int:
+    return len(re.findall(r"[A-Za-z0-9\\$]+", s or ""))
+
+
+def review_is_specific(report: dict) -> list[str]:
+    """A calibration report must name the decisive observation, a route to it, and an objection."""
+    missing = []
+    if _nwords(report.get("decisive_observation", "")) < 6:
+        missing.append("decisive observation not named")
+    if _nwords(report.get("how_a_contestant_finds_it", "")) < 10:
+        missing.append("no account of how a contestant could find it")
+    if _nwords(report.get("strongest_objection", "")) < 6:
+        missing.append("no strongest objection")
+    if not report.get("anchor_comparisons"):
+        missing.append("no comparison with anchors")
+    return missing
+
+
+def correctness_gate(art: dict) -> dict:
+    g = _gate()
+    static = art.get("static", {})
+    for c in static.get("assessment", {}).get("counterexamples", []):
+        _raise(g, REJECT, f"counterexample from {c['origin']}: {c['detail']}")
+    if g["status"] == REJECT:
+        return g
+    verify = art.get("verify")
+    if not verify:
+        _raise(g, QUARANTINE, "proof has not been verified")
+        return g
+    rep = verify["report"]
+    script = verify.get("script_result", {})
+    if rep["verdict"] == "false":
+        _raise(g, REJECT, "verifier found the claim or proof to be wrong: " + rep.get("summary", ""))
+    elif rep["verdict"] == "gap":
+        _raise(g, QUARANTINE, "verifier found a gap: " + rep.get("summary", ""))
+    for lc in rep.get("line_checks", []):
+        if lc["status"] == "error":
+            _raise(g, REJECT if rep["verdict"] == "false" else QUARANTINE,
+                   f"proof step marked as error: {lc['step'][:120]}")
+        elif lc["status"] == "gap":
+            _raise(g, QUARANTINE, f"proof step marked as gap: {lc['step'][:120]}")
+    for issue in rep.get("issues", []):
+        if issue["severity"] in ("fatal", "major"):
+            _raise(g, QUARANTINE, f"{issue['severity']} issue: {issue['description'][:200]}")
+    if script.get("ran") and script.get("counterexample"):
+        # A verifier-written script can itself be wrong, so this is unresolved rather than final,
+        # unless the verifier also judged the claim false.
+        _raise(g, REJECT if rep["verdict"] == "false" else QUARANTINE,
+               f"verifier check script reports a counterexample: {script['counterexample']}")
+    if rep.get("formalization_faithful") == "no":
+        g["notes"].append("the formal shadow does not match the prose statement; computational checks say nothing about it")
+    solve = art.get("solve")
+    if solve and solve["report"].get("suspected_error_in_statement", "").strip():
+        _raise(g, QUARANTINE, "independent solver suspects an error in the statement: "
+               + solve["report"]["suspected_error_in_statement"][:200])
+    for rep_c in art.get("difficulty", {}).get("reports", []):
+        if rep_c.get("answers_agree") == "no":
+            _raise(g, QUARANTINE, "setter's and solver's answers disagree")
+    if g["status"] == PASS:
+        g["notes"].append("proof verified line by line by a separate verifier; searches found no counterexample "
+                          "(a search is not a proof)")
+    return g
+
+
+def originality_gate(art: dict, review_cfg: dict) -> dict:
+    g = _gate()
+    static = art.get("static", {})
+    hard = review_cfg["hard_similarity"]
+    close = review_cfg["close_similarity"]
+    neighbors = static.get("neighbors", [])
+    for n in neighbors:
+        if n["score"] >= hard:
+            what = "an earlier output" if n["kind"] != "corpus" else "a source problem"
+            _raise(g, REJECT, f"statement matches {what} after normalisation "
+                              f"({n['neighbor_id']} {n.get('name', '')}, similarity {n['score']})")
+    for d in static.get("earlier_duplicates", []):
+        _raise(g, REJECT, f"duplicate of earlier candidate {d['candidate_id']} ({d['status']}), similarity {d['score']}")
+    if g["status"] == REJECT:
+        return g
+    orig = art.get("originality")
+    if not orig:
+        _raise(g, QUARANTINE, "originality has not been reviewed")
+        return g
+    rep = orig["report"]
+    compared = {c["neighbor_id"]: c for c in rep.get("comparisons", [])}
+    for n in neighbors:
+        if n["score"] >= close and n.get("text_available") and n["neighbor_id"] not in compared:
+            _raise(g, QUARANTINE, f"close neighbour {n['neighbor_id']} was not compared explicitly")
+    for c in rep.get("comparisons", []):
+        if c["translatable"] or c["relation"] == "disguised_copy":
+            _raise(g, REJECT, f"a solver who knows {c['neighbor_id']} could translate its proof: {c['what_differs'][:160]}")
+        elif c["relation"] == "close_variant" and _nwords(c.get("independent_step", "")) < 4:
+            _raise(g, REJECT, f"close variant of {c['neighbor_id']} with no independently discoverable step named")
+    if rep["verdict"] == "disguised_copy":
+        _raise(g, REJECT, "originality reviewer: disguised copy. " + rep.get("summary", "")[:200])
+    for r in rep.get("recalled_relatives", []):
+        if r["translatable"] and r["confidence"] >= 0.6:
+            _raise(g, REJECT, f"reviewer recalls a known problem whose proof translates: {r['name']}")
+        elif r["translatable"] or r["confidence"] >= 0.6:
+            g["notes"].append(f"possible relative recalled by the reviewer (unverified): {r['name']} - {r['relation']}")
+    solve = art.get("solve")
+    if solve and solve["report"].get("recognized_source", "").strip():
+        _raise(g, QUARANTINE, "independent solver recognised the problem: " + solve["report"]["recognized_source"][:160])
+    if g["status"] == PASS:
+        g["notes"].append("no close match found in the searched corpus")
+    return g
+
+
+def difficulty_gate(art: dict, band_names: list[str], target: str) -> dict:
+    g = _gate()
+    rank = {b: i for i, b in enumerate(band_names)}
+    evidence = []
+    for cap in art.get("static", {}).get("assessment", {}).get("difficulty_caps", []):
+        evidence.append({"band": cap["band"], "source": "computational shortcut", "detail": cap["reason"]})
+        if rank[cap["band"]] < rank[target]:
+            # A deterministic shortcut settles the question for the requested slot at no cost.
+            _raise(g, REJECT, f"routine shortcut defeats the {target} label: {cap['reason']}")
+    reports = art.get("difficulty", {}).get("reports", [])
+    solver = art.get("solve", {}).get("report")
+    valid = []
+    for i, rep in enumerate(reports):
+        missing = review_is_specific(rep)
+        if missing:
+            _raise(g, QUARANTINE, f"calibration report {i + 1} is not specific: " + "; ".join(missing))
+            continue
+        valid.append(rep)
+        evidence.append({"band": rep["assessed_band"], "source": f"calibrator {i + 1}",
+                         "detail": rep["easiest_sound_route"][:200], "confidence": rep["confidence"]})
+        if solver and solver.get("solved") and rep.get("solver_solution_sound") == "yes" \
+                and solver.get("route") in CHEAP_ROUTES \
+                and not any(e["source"].startswith("independent solver") for e in evidence):
+            evidence.append({"band": solver["band_estimate"], "source": "independent solver (judged sound)",
+                             "detail": f"{solver['route']}: {solver['route_description'][:160]}"})
+    if not reports and not evidence:
+        _raise(g, QUARANTINE, "difficulty has not been calibrated")
+    assessed = None
+    if evidence:
+        assessed = min((e["band"] for e in evidence), key=lambda b: rank[b])
+    g["assessed_band"] = assessed
+    g["evidence"] = evidence
+    if valid:
+        ranks = [rank[r["assessed_band"]] for r in valid]
+        g["disagreement_bands"] = max(ranks) - min(ranks)
+        g["confidence"] = min(r["confidence"] for r in valid)
+        g["no_credit_factors"] = sorted({f for r in valid for f in r.get("no_credit_factors", [])})
+    g["meets_target"] = assessed is not None and rank[assessed] >= rank[target]
+    if assessed is not None and not g["meets_target"]:
+        g["reasons"].append(f"easiest credible route puts the problem at {assessed}, below the requested {target}")
+    return g
+
+
+def editorial_gate(art: dict, route: str) -> dict:
+    g = _gate()
+    static = art.get("static", {})
+    for leak in static.get("statement_leaks", []):
+        _raise(g, REJECT, f"statement leaks a hint or source: {leak}")
+    orig = art.get("originality", {}).get("report")
+    if orig and orig.get("same_discovery"):
+        _raise(g, REJECT, f"sibling of {orig.get('sibling_of_output') or 'an earlier output'}: the same discovery solves both")
+    abl = art.get("ablation", {}).get("report")
+    if not abl:
+        if g["status"] == PASS:
+            _raise(g, QUARANTINE, "ingredient and hypothesis ablation has not been run")
+        return g
+    dropped = [t["ingredient"] for t in abl.get("ingredient_tests", []) if t["proof_survives_without_it"]]
+    g["dropped_ingredient_claims"] = dropped
+    if abl.get("independent_exercises_joined"):
+        _raise(g, REJECT, "forced combination: independent exercises joined together")
+    advertised = len(abl.get("ingredient_tests", []))
+    if route == "combination" and advertised - len(dropped) >= 2 and not abl.get("interaction_line", "").strip():
+        _raise(g, REJECT, "combination with no line where one idea changes what the other can do")
+    if dropped:
+        g["notes"].append("ingredient claims dropped because the proof survives without them: " + ", ".join(dropped))
+    if abl["verdict"] == "contrived":
+        _raise(g, REJECT, "contrived statement: " + abl.get("summary", "")[:200])
+    elif abl["verdict"] == "simplify" or abl.get("simplification_available"):
+        _raise(g, QUARANTINE, "a simpler, more natural statement exists and has not been adopted")
+    unneeded = [h["item"] for h in abl.get("hypothesis_tests", []) if not h["needed"]]
+    if unneeded and abl["verdict"] == "clean":
+        _raise(g, QUARANTINE, "ablation calls the statement clean but lists unneeded elements: " + "; ".join(unneeded)[:200])
+    if abl.get("artificial_difficulty"):
+        g["notes"].append("artificial difficulty noted (no credit given): " + "; ".join(abl["artificial_difficulty"])[:300])
+    return g
+
+
+def evaluate(cand: dict, cfg) -> dict:
+    art = cand["artifacts"]
+    review_cfg = cfg.data["review"]
+    target = cand["band_target"]
+    gates = {
+        "correctness": correctness_gate(art),
+        "originality": originality_gate(art, review_cfg),
+        "difficulty": difficulty_gate(art, cfg.band_names, target),
+        "editorial": editorial_gate(art, cand.get("route", "")),
+    }
+    statuses = [gates[k]["status"] for k in ("correctness", "originality", "editorial")] + [gates["difficulty"]["status"]]
+    reasons = [f"{name}: {r}" for name, gate in gates.items() for r in gate["reasons"]]
+    diff = gates["difficulty"]
+    if REJECT in statuses:
+        outcome, band = "rejected", None
+    elif QUARANTINE in statuses:
+        outcome, band = "quarantined", None
+    elif diff["meets_target"]:
+        outcome, band = "accepted", diff["assessed_band"]
+    elif review_cfg.get("allow_lower_band_accept", True) and diff["assessed_band"] is not None:
+        outcome, band = "accepted_lower_band", diff["assessed_band"]
+    else:
+        outcome, band = "rejected", None
+    elegance = [r.get("elegance") for r in art.get("difficulty", {}).get("reports", [])]
+    return {
+        "outcome": outcome,
+        "band_published": band,
+        "fills_requested_slot": outcome == "accepted",
+        "gates": gates,
+        "reasons": reasons,
+        "elegance_recorded_not_used": elegance,
+    }

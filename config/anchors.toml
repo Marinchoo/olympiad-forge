@@ -1,0 +1,78 @@
+# Calibration anchors: well-known contest problems per difficulty band, described in our own words.
+# Calibrators compare the easiest sound solution of a candidate against these. They are never shown
+# to the setter. Edit freely: the more anchors per band and subject, the better the calibration.
+
+[[regional]]
+name = "IMO 1959 Problem 1"
+gist = "Show that the fraction (21n+4)/(14n+3) is irreducible for every natural number n."
+crux = "One step of the Euclidean algorithm: 3(14n+3) - 2(21n+4) = 1."
+
+[[regional]]
+name = "IMO 1964 Problem 1"
+gist = "Find all positive integers n for which 2^n - 1 is divisible by 7, and show 2^n + 1 never is."
+crux = "Powers of 2 modulo 7 have period 3; a three-case check."
+
+[[national-easy]]
+name = "IMO 1972 Problem 1"
+gist = "Any set of ten distinct two-digit numbers has two disjoint non-empty subsets with equal sums."
+crux = "Pigeonhole on the 1023 subset sums, all below 1000, then remove the common part."
+
+[[national-easy]]
+name = "IMO 1975 Problem 1"
+gist = "For two decreasing real sequences x_i, y_i and any permutation z of the y_i, the sum of (x_i - y_i)^2 is at most the sum of (x_i - z_i)^2."
+crux = "Expand; it reduces to the rearrangement inequality for the sum of x_i z_i."
+
+[[national-easy]]
+name = "Erdos divisibility folklore"
+gist = "Among any n+1 integers chosen from 1..2n, one divides another."
+crux = "Write each number as a power of two times an odd part and apply pigeonhole to the n odd parts."
+
+[[national-hard]]
+name = "IMO 2019 Problem 1"
+gist = "Find all functions f from the integers to the integers with f(2a) + 2f(b) = f(f(a+b)) for all a, b."
+crux = "Compare substitutions to show f(b+1) - f(b) is constant, so f is linear; answers f = 0 and f(x) = 2x + c."
+
+[[national-hard]]
+name = "IMO 2017 Problem 1"
+gist = "a_0 > 1 an integer, a_{n+1} = sqrt(a_n) if that is an integer and a_n + 3 otherwise. Find all a_0 for which some value occurs infinitely often."
+crux = "Work modulo 3: residue 2 never reaches a square, multiples of 3 fall into the cycle 3, 6, 9, and residue 1 eventually reaches residue 2."
+
+[[national-hard]]
+name = "IMO 2014 Problem 1"
+gist = "For an increasing sequence of positive integers a_0 < a_1 < ..., show there is a unique n >= 1 with a_n < (a_0 + ... + a_n)/n <= a_{n+1}."
+crux = "Define d_n = (a_0 + ... + a_n) - n a_n, a strictly decreasing integer sequence starting positive; locate where it first becomes non-positive."
+
+[[national-hard]]
+name = "IMO 2006 Problem 1"
+gist = "In triangle ABC with incentre I, a point P inside satisfies angle PBA + angle PCA = angle PBC + angle PCB. Show AP >= AI with equality iff P = I."
+crux = "The angle condition puts P on the circle BIC, whose centre is the midpoint of arc BC; then the triangle inequality through that centre."
+
+[[imo-medium]]
+name = "IMO 2011 Problem 2"
+gist = "The windmill: a line pivots through a finite set of points in general position, switching pivot whenever it meets another point; show some start makes every point a pivot infinitely often."
+crux = "Start with a line through one point that splits the rest evenly; the number of points on each side is invariant, so after a half turn the line has swept across every point."
+
+[[imo-medium]]
+name = "IMO 2015 Problem 2"
+gist = "Find all triples of positive integers (a, b, c) such that ab - c, bc - a, ca - b are all powers of 2."
+crux = "Careful size and 2-adic comparisons after ordering the variables, with several genuinely different cases."
+
+[[imo-medium]]
+name = "IMO 2018 Problem 2"
+gist = "Find all n >= 3 for which there are reals a_1..a_{n+2} with a_{n+1} = a_1, a_{n+2} = a_2 and a_i a_{i+1} + 1 = a_{i+2}."
+crux = "Sign-pattern analysis or a sum-of-squares identity forces period 3; answer: multiples of 3."
+
+[[imo-hard]]
+name = "IMO 1988 Problem 6"
+gist = "If ab + 1 divides a^2 + b^2 for positive integers a, b, then the quotient is a perfect square."
+crux = "Vieta jumping: fix the quotient, take a minimal solution, and use the other root of the quadratic to descend."
+
+[[imo-hard]]
+name = "IMO 2007 Problem 6"
+gist = "Find the least number of planes whose union contains all points of {0..n}^3 except the origin, without containing the origin."
+crux = "A polynomial degree argument (combinatorial Nullstellensatz style) gives the lower bound 3n."
+
+[[imo-hard]]
+name = "IMO 2017 Problem 3"
+gist = "A hunter tracks an invisible rabbit that moves distance 1 each round, with a tracking device accurate to distance 1; can the hunter guarantee to be within distance 100 after 10^9 rounds?"
+crux = "The rabbit can force the uncertainty to grow by a small but accumulating amount over long blocks of moves; the answer is no."

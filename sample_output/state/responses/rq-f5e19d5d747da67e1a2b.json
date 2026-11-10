@@ -1,0 +1,42 @@
+{
+  "at": "2026-11-10T16:49:42Z",
+  "candidate_id": "s-6cd3d941d722",
+  "cost_usd": 0.014056,
+  "effort": "medium",
+  "input_sha256": "295153003aa0185226f3387cd58b7b56cd4215476e7aadc3b25a7f8628127150",
+  "model": "claude-opus-5-5",
+  "model_served": "replay:claude-opus-5-5",
+  "output": {
+    "cards": [
+      {
+        "enabling_feature": "Both quantities are integers, the hypothesis relating them is the strict inequality $a<b$, and one of them is bounded above by a parameter $M$.",
+        "example_or_obstruction": "For $M=3$ the largest value is $3/7$, attained at $(a,b)=(3,4)$.",
+        "failure_condition": "If $a,b$ are only real numbers, or the inequality is the weak $a\\le b$, the unit gap disappears and the bound degenerates to $1/2$; without a size constraint on $a$ the bound cannot improve on $1/2$ either.",
+        "idea_family": "strict integer inequality gives a unit gap",
+        "move": "For integers, the strict inequality $a<b$ upgrades to $b\\ge a+1$. Substituting the extreme case $b=a+1$ turns $\\frac{a}{a+b}$ into the one-variable expression $\\frac{a}{2a+1}$, which increases with $a$, so the size bound $a\\le M$ finishes with the sharp constant $\\frac{M}{2M+1}$.",
+        "obstacle": "Over the reals the supremum of $a/(a+b)$ subject to $a<b$ is $1/2$ and is not attained, so no bound depending on $M$ is visible until integrality is used.",
+        "search_tags": [
+          "integrality",
+          "strict inequality",
+          "extremal"
+        ],
+        "source_step_quote": "@located:{\"offset_nows\": 35, \"length_nows\": 15, \"sha256\": \"9c1270c7ebbc93274b60426453020793f1a747b09f784aabf86cc42003e5026f\"}",
+        "subject": "number_theory"
+      }
+    ],
+    "skip_reason": "",
+    "usable": true
+  },
+  "prompt_version": "miner/1",
+  "provider": "replay",
+  "provider_request_id": "replay-rq-f5e19d5d747da67e1a2b",
+  "request_id": "rq-f5e19d5d747da67e1a2b",
+  "role": "miner",
+  "stage": "mine",
+  "status": "completed",
+  "step": "miner",
+  "usage": {
+    "input_tokens": 1024,
+    "output_tokens": 498
+  }
+}

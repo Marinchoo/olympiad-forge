@@ -1,0 +1,47 @@
+{
+  "at": "2026-11-10T16:49:43Z",
+  "candidate_id": "c-7472786f12",
+  "cost_usd": 0.019512,
+  "effort": "high",
+  "input_sha256": "242be4ef60db1cf465b1b5120e512b4573bc8f3fee6e1253c8cc3e1a2fb380be",
+  "model": "claude-opus-5-5",
+  "model_served": "replay:claude-opus-5-5",
+  "output": {
+    "anchor_comparisons": [
+      {
+        "anchor": "IMO 1959 Problem 1",
+        "reason": "One standard step followed by a one-line conclusion.",
+        "relation": "comparable"
+      },
+      {
+        "anchor": "IMO 1972 Problem 1",
+        "reason": "No idea comparable to setting up the pigeonhole on subset sums is needed.",
+        "relation": "easier"
+      }
+    ],
+    "answers_agree": "yes",
+    "assessed_band": "regional",
+    "confidence": 0.75,
+    "decisive_observation": "The ratio $b/a$ is the $k$-th power of a reduced fraction $p/q$, so $a=dq^k$ and $b=dp^k$; the inequality is then just $p-q\\ge 1$.",
+    "easiest_route_kind": "known_trick",
+    "easiest_sound_route": "Parametrise a = d q^k, b = d p^k and use p - q >= 1.",
+    "elegance": 3,
+    "how_a_contestant_finds_it": "Trying k = 2 with small numbers (4 and 9, 8 and 18, 12 and 27) shows that the pairs are a common factor times two squares. Writing the pair that way makes the difference of the square roots equal to sqrt(d)(y - x), and the bound is immediate; the same computation works for every k.",
+    "no_credit_factors": [],
+    "select_recommendation": "borderline",
+    "solver_solution_sound": "yes",
+    "strongest_objection": "The first step is a standard lemma and the second is one line, so strong contestants finish in minutes; for k = 2 the content is close to a folklore exercise about products of integers between consecutive squares."
+  },
+  "prompt_version": "calibrator/1",
+  "provider": "replay",
+  "provider_request_id": "replay-rq-ca0cb6bc0c43afaefd56",
+  "request_id": "rq-ca0cb6bc0c43afaefd56",
+  "role": "calibrator",
+  "stage": "difficulty",
+  "status": "completed",
+  "step": "calibrator-1",
+  "usage": {
+    "input_tokens": 2188,
+    "output_tokens": 538
+  }
+}

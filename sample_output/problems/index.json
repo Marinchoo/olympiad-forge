@@ -1,0 +1,13 @@
+[
+  {
+    "accepted": "2026-11-10T16:49:43Z",
+    "band": "regional",
+    "band_target": "regional",
+    "fixture": true,
+    "id": "c-7472786f12",
+    "idea_family": "rational k-th power ratio forces a common cofactor",
+    "path": "regional/c-7472786f12",
+    "statement_form": "sharp inequality with equality classification",
+    "subject": "number_theory"
+  }
+]

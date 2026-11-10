@@ -1,0 +1,36 @@
+{
+  "output": {
+    "usable": true,
+    "skip_reason": "",
+    "cards": [
+      {
+        "enabling_feature": "A product of two positive integers is a perfect square, which constrains the prime exponents of the two factors jointly but says nothing about either factor alone.",
+        "move": "Divide out $d=\\gcd(a,b)$: the cofactors $a_1,b_1$ are coprime and their product is a perfect square, so each cofactor is a perfect square, which gives the parametrisation $a=dx^2$, $b=dy^2$ with positive integers $d,x,y$.",
+        "obstacle": "The hypothesis that $ab$ is a square gives no direct information about $a$ or $b$ separately; the parametrisation replaces it by free integer parameters $d,x,y$ on which size and divisibility arguments can act.",
+        "failure_condition": "If the product is only a square up to a bounded factor, or if three or more integers have square product, the coprime cofactors need not be squares and no two-parameter form exists; for rational $a,b$ the gcd step is unavailable.",
+        "source_step_quote": "each of them is a perfect square",
+        "example_or_obstruction": "$a=12$, $b=27$: $d=3$, $x=2$, $y=3$.",
+        "search_tags": [
+          "perfect squares",
+          "gcd",
+          "coprime factors"
+        ],
+        "idea_family": "square product forces a common squarefree-type cofactor",
+        "subject": "number_theory"
+      },
+      {
+        "enabling_feature": "The numbers are integers.",
+        "move": "Use the gcd.",
+        "obstacle": "The problem is hard otherwise.",
+        "failure_condition": "It fails for non-integers.",
+        "source_step_quote": "Let $d=\\gcd(a,b)$",
+        "example_or_obstruction": "",
+        "search_tags": [
+          "gcd"
+        ],
+        "idea_family": "gcd",
+        "subject": "number_theory"
+      }
+    ]
+  }
+}

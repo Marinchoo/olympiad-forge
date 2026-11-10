@@ -1,0 +1,54 @@
+{
+  "accepted": [
+    "c-7472786f12"
+  ],
+  "accepted_other_band": [],
+  "args": {
+    "names": [
+      "dev-combo"
+    ]
+  },
+  "closed_candidates": {
+    "c-7472786f12": {
+      "outcome": "accepted",
+      "reasons": [],
+      "status": "accepted"
+    }
+  },
+  "detail": "fixture demo: dev-combo",
+  "ended": "2026-11-10T16:49:43Z",
+  "errors": [],
+  "fixture_mining": [
+    {
+      "kept": 1,
+      "refused": [
+        {
+          "move": "Use the gcd.",
+          "problems": [
+            "move is too short to state a lemma with its hypotheses",
+            "enabling feature is missing or generic",
+            "failure condition is missing or generic"
+          ]
+        }
+      ],
+      "solution": "s-3b8dbac51d42"
+    },
+    {
+      "kept": 1,
+      "refused": [],
+      "solution": "s-6cd3d941d722"
+    }
+  ],
+  "id": "run-20261110T164942Z-a365",
+  "kind": "demo",
+  "limit_usd": 25.0,
+  "month_spent_usd": 0.268,
+  "outcome": "completed",
+  "pending_left": [],
+  "provider": "replay",
+  "rejection_summary": {},
+  "spent_usd": 0.268,
+  "started": "2026-11-10T16:49:42Z",
+  "status": "closed",
+  "uncertain_requests_found": 0
+}

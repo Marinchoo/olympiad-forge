@@ -1,0 +1,209 @@
+{
+  "accepted": "2026-11-10T16:49:43Z",
+  "batch_id": "",
+  "difficulty": {
+    "assessed": "regional",
+    "calibrator_disagreement_bands": 0,
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "band": "regional",
+        "confidence": 0.75,
+        "detail": "Parametrise a = d q^k, b = d p^k and use p - q >= 1.",
+        "source": "calibrator 1"
+      },
+      {
+        "band": "regional",
+        "detail": "known_trick: Parametrise the pair as a common factor times two coprime k-th powers, then use that distinct integers differ by at least one.",
+        "source": "independent solver (judged sound)"
+      },
+      {
+        "band": "regional",
+        "confidence": 0.7,
+        "detail": "Parametrise a = d q^k, b = d p^k and use p - q >= 1.",
+        "source": "calibrator 2"
+      }
+    ],
+    "fills_requested_slot": true,
+    "no_credit_factors": [],
+    "target": "regional"
+  },
+  "editorial": {
+    "ablation_verdict": "clean",
+    "notes": []
+  },
+  "elegance_recorded_not_used": [
+    3,
+    3
+  ],
+  "fixture": true,
+  "id": "c-7472786f12",
+  "models": {
+    "provider": "replay",
+    "roles": {
+      "ablation": "claude-opus-5-5",
+      "calibrator": "claude-opus-5-5",
+      "originality": "claude-opus-5-5",
+      "setter": "claude-opus-5-5",
+      "solver": "claude-opus-5-5",
+      "verifier": "claude-opus-5-5"
+    }
+  },
+  "nearest_relatives": [
+    {
+      "id": "p-db36ca53e746",
+      "kind": "corpus",
+      "links": [
+        "fixture://olympiad/2001/1"
+      ],
+      "name": "Fixture Olympiad 2001 Problem 1",
+      "proof_similarity": 0.2306,
+      "statement_similarity": 0.4615
+    },
+    {
+      "id": "p-c844c5a73f22",
+      "kind": "corpus",
+      "links": [
+        "fixture://olympiad/2001/2"
+      ],
+      "name": "Fixture Olympiad 2001 Problem 2",
+      "proof_similarity": 0.1768,
+      "statement_similarity": 0.28
+    },
+    {
+      "id": "p-0e2474ae161d",
+      "kind": "corpus",
+      "links": [
+        "fixture://olympiad/2001/3"
+      ],
+      "name": "Fixture Olympiad 2001 Problem 3",
+      "proof_similarity": 0.051,
+      "statement_similarity": 0.0294
+    }
+  ],
+  "originality": {
+    "claim": "no close match found in the searched corpus",
+    "comparisons": [
+      {
+        "independent_step": "Apply the unit gap to the parameters p > q and read it as a gap of one between the k-th roots; classify equality.",
+        "neighbor_id": "p-c844c5a73f22",
+        "relation": "shares_technique",
+        "translatable": false,
+        "what_differs": "The neighbour only asks for the parametrisation when ab is a square. The new problem needs it for k-th powers and then a further step."
+      },
+      {
+        "independent_step": "Find the parametrisation a = d q^k, b = d p^k before any gap argument can work.",
+        "neighbor_id": "p-db36ca53e746",
+        "relation": "shares_technique",
+        "translatable": false,
+        "what_differs": "The neighbour applies the unit gap directly to a < b under a size bound. Here the gap applied to a < b is useless; it has to be applied to hidden parameters."
+      },
+      {
+        "independent_step": "",
+        "neighbor_id": "p-0e2474ae161d",
+        "relation": "unrelated",
+        "translatable": false,
+        "what_differs": "A pigeonhole statement about residues."
+      }
+    ],
+    "notes": [
+      "no close match found in the searched corpus"
+    ],
+    "recalled_relatives_unverified": [
+      {
+        "confidence": 0.5,
+        "name": "Folklore exercise: two distinct integers strictly between consecutive perfect squares never have a perfect-square product (source not pinned down)",
+        "relation": "Equivalent in content to the case k = 2 without the equality classification.",
+        "translatable": false
+      }
+    ],
+    "search_scope": {
+      "collection_problems": 0,
+      "corpus": {
+        "by_source": {
+          "fixture-corpus": 3
+        },
+        "problems": 3
+      },
+      "earlier_candidates": 1
+    },
+    "verdict": "no_close_match"
+  },
+  "parent": "",
+  "patterns": {
+    "extremal_example": "consecutive perfect k-th powers",
+    "idea_family": "rational k-th power ratio forces a common cofactor",
+    "proof_pattern": "structure lemma then discreteness of the parameters",
+    "statement_form": "sharp inequality with equality classification"
+  },
+  "provenance": [
+    {
+      "card_id": "k-3d56e37991",
+      "links": [
+        "fixture://olympiad/2001/2"
+      ],
+      "solution_author": "fixture jury",
+      "solution_kind": "official",
+      "source": "Fixture Olympiad 2001 Problem 2"
+    },
+    {
+      "card_id": "k-be51b1c1ad",
+      "links": [
+        "fixture://olympiad/2001/1"
+      ],
+      "solution_author": "fixture jury",
+      "solution_kind": "official",
+      "source": "Fixture Olympiad 2001 Problem 1"
+    }
+  ],
+  "requests": [
+    "rq-6b2ae87ec8aeea27e860",
+    "rq-090ceb58e762785535fe",
+    "rq-5db65196ede2a8ba6bb7",
+    "rq-5aba46740d132c165967",
+    "rq-c16cd06c90b1f5208eec",
+    "rq-c6191a619d987e83f5e9",
+    "rq-1e90be3c1c714bdd6e20",
+    "rq-ca0cb6bc0c43afaefd56",
+    "rq-6cdc49b2314f835fba44"
+  ],
+  "route": "combination",
+  "run_id": "run-20261110T164942Z-a365",
+  "seed_object": "",
+  "subject": "number_theory",
+  "verification": {
+    "computational_checks": {
+      "scripts": [
+        {
+          "cases_checked": 2779,
+          "counterexample": null,
+          "exhaustive": false,
+          "origin": "setter",
+          "ran": true
+        },
+        {
+          "cases_checked": 1167,
+          "counterexample": null,
+          "exhaustive": false,
+          "origin": "verifier",
+          "ran": true
+        }
+      ],
+      "symbolic": {
+        "counterexample": null,
+        "evaluated": null,
+        "ran": false,
+        "skipped": "no symbolic claim"
+      }
+    },
+    "human_review": "pending",
+    "independent_solver": {
+      "band_estimate": "regional",
+      "route": "known_trick",
+      "solved": true
+    },
+    "status": "proof verified by a separate model verifier; human review pending",
+    "verifier_confidence": 0.93,
+    "verifier_verdict": "verified"
+  }
+}

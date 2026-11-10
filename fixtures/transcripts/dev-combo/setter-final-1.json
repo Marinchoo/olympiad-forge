@@ -1,0 +1,52 @@
+{
+  "output": {
+    "decision": "more_experiments",
+    "abandon_reason": "",
+    "experiments": [
+      {
+        "purpose": "Test the refined guess sqrt(b) - sqrt(a) >= 1 over all pairs a < b <= 3000 with ab a perfect square, and list equality cases.",
+        "code": "from math import isqrt\ndef is_sq(n):\n    r = isqrt(n)\n    return r * r == n\nviolation = None\nequality = []\ncount = 0\nfor a in range(1, 3001):\n    for b in range(a + 1, 3001):\n        if is_sq(a * b):\n            count += 1\n            # sqrt(b) - sqrt(a) >= 1  <=>  b - a - 1 >= 2 sqrt(a)  <=>  (b - a - 1)^2 >= 4a   (b > a)\n            lhs = (b - a - 1) ** 2\n            if lhs < 4 * a and violation is None:\n                violation = (a, b)\n            if lhs == 4 * a and a <= 40:\n                equality.append((a, b))\nprint(\"pairs a<b<=3000 with ab a perfect square:\", count)\nprint(\"first violation of sqrt(b)-sqrt(a) >= 1:\", violation)\nprint(\"equality cases with a <= 40:\", equality)\n"
+      },
+      {
+        "purpose": "Same question for cubes: pairs with a^2*b a perfect cube, gap between cube roots.",
+        "code": "def icbrt(n):\n    r = round(n ** (1 / 3))\n    while r ** 3 > n:\n        r -= 1\n    while (r + 1) ** 3 <= n:\n        r += 1\n    return r\nsmallest = None\nequality = []\ncount = 0\nfor a in range(1, 401):\n    for b in range(a + 1, 401):\n        m = icbrt(a * a * b)\n        if m ** 3 == a * a * b:\n            count += 1\n            gap = b ** (1 / 3) - a ** (1 / 3)\n            if smallest is None or gap < smallest[0]:\n                smallest = (gap, a, b)\n            if abs(gap - 1) < 1e-9:\n                equality.append((a, b))\nprint(\"pairs a<b<=400 with a^2*b a perfect cube:\", count)\nprint(\"smallest value of cbrt(b)-cbrt(a):\", round(smallest[0], 9), \"at\", smallest[1:])\nprint(\"pairs with gap equal to 1:\", equality)\n"
+      }
+    ],
+    "notes": [
+      "Experiment 0 refutes b >= 4a: for a = 4 the smallest partner is b = 9.",
+      "For square a the smallest partner is the next square (4 -> 9, 9 -> 16, 16 -> 25, 25 -> 36), which suggests comparing square roots instead of the numbers themselves.",
+      "New guess: sqrt(b) - sqrt(a) >= 1 with equality for consecutive squares; a cube analogue is tested as well."
+    ],
+    "failed_conjectures": [
+      {
+        "claim": "If $a<b$ and $ab$ is a perfect square, then $b\\ge 4a$.",
+        "refuted_by": "experiment",
+        "experiment_index": 0,
+        "counterexample": "a = 4 has smallest partner b = 9, ratio 2.25"
+      }
+    ],
+    "statement": "",
+    "answer": "",
+    "solution": "",
+    "alternative_solution": "",
+    "decisive_observation": "",
+    "ingredients": [],
+    "interaction": "",
+    "inherited": "",
+    "changed": "",
+    "idea_family": "",
+    "proof_pattern": "",
+    "statement_form": "",
+    "extremal_example": "",
+    "formal": {
+      "claim_type": "none",
+      "variables": "",
+      "domain": "none",
+      "lhs": "",
+      "relation": "none",
+      "rhs": "",
+      "check_script": ""
+    },
+    "self_assessed_band": "regional"
+  }
+}

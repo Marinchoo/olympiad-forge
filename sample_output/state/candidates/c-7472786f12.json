@@ -1,0 +1,1453 @@
+{
+  "accepted_at": "2026-11-10T16:49:43Z",
+  "artifacts": {
+    "ablation": {
+      "report": {
+        "artificial_difficulty": [],
+        "decorative_elements": [],
+        "hypothesis_tests": [
+          {
+            "item": "a < b",
+            "kind": "hypothesis",
+            "needed": true,
+            "what_happens_if_removed": "With a = b the difference is 0 and the claim is false."
+          },
+          {
+            "item": "a^{k-1} b is a perfect k-th power",
+            "kind": "hypothesis",
+            "needed": true,
+            "what_happens_if_removed": "b = a + 1 makes the difference of the roots arbitrarily small."
+          },
+          {
+            "item": "k >= 2",
+            "kind": "hypothesis",
+            "needed": true,
+            "what_happens_if_removed": "For k = 1 the statement degenerates to b - a >= 1; the restriction only removes this empty case."
+          }
+        ],
+        "independent_exercises_joined": false,
+        "ingredient_tests": [
+          {
+            "explanation": "Without the parametrisation only b >= a + 1 is available, which does not give a gap of 1 between the roots.",
+            "ingredient": "k-th power structure of the pair",
+            "proof_survives_without_it": false
+          },
+          {
+            "explanation": "After the parametrisation the inequality is exactly p - q >= 1; nothing else supplies it.",
+            "ingredient": "unit gap between integers",
+            "proof_survives_without_it": false
+          }
+        ],
+        "interaction_line": "Now $p$ and $q$ are integers with $p>q$, hence $p-q\\ge 1$.",
+        "natural_statement": "",
+        "simplification_available": false,
+        "simplified_statement": "",
+        "summary": "Both ingredients are needed and they interact in one line. The hypothesis could equally be phrased as 'b/a is the k-th power of a rational number'; the two forms are equivalent and neither is simpler.",
+        "verdict": "clean"
+      },
+      "request": "rq-1e90be3c1c714bdd6e20"
+    },
+    "develop": {
+      "experiments": [
+        {
+          "code": "from math import isqrt\ndef is_sq(n):\n    r = isqrt(n)\n    return r * r == n\nprint(\"a  smallest b>a with ab square  b/a\")\nfor a in range(1, 31):\n    b = next(b for b in range(a + 1, 100 * a + 2) if is_sq(a * b))\n    print(a, b, round(b / a, 3))\n",
+          "purpose": "For each a up to 30, find the smallest b > a with ab a perfect square, and the ratio b/a.",
+          "ran_at": "2026-11-10T16:49:42Z",
+          "result": {
+            "ok": true,
+            "rejected": "",
+            "seconds": 0.011,
+            "stderr": "",
+            "stdout": "a  smallest b>a with ab square  b/a\n1 4 4.0\n2 8 4.0\n3 12 4.0\n4 9 2.25\n5 20 4.0\n6 24 4.0\n7 28 4.0\n8 18 2.25\n9 16 1.778\n10 40 4.0\n11 44 4.0\n12 27 2.25\n13 52 4.0\n14 56 4.0\n15 60 4.0\n16 25 1.562\n17 68 4.0\n18 32 1.778\n19 76 4.0\n20 45 2.25\n21 84 4.0\n22 88 4.0\n23 92 4.0\n24 54 2.25\n25 36 1.44\n26 104 4.0\n27 48 1.778\n28 63 2.25\n29 116 4.0\n30 120 4.0\n",
+            "timed_out": false
+          },
+          "round": 0
+        },
+        {
+          "code": "from math import isqrt\ndef is_sq(n):\n    r = isqrt(n)\n    return r * r == n\nviolation = None\nequality = []\ncount = 0\nfor a in range(1, 3001):\n    for b in range(a + 1, 3001):\n        if is_sq(a * b):\n            count += 1\n            # sqrt(b) - sqrt(a) >= 1  <=>  b - a - 1 >= 2 sqrt(a)  <=>  (b - a - 1)^2 >= 4a   (b > a)\n            lhs = (b - a - 1) ** 2\n            if lhs < 4 * a and violation is None:\n                violation = (a, b)\n            if lhs == 4 * a and a <= 40:\n                equality.append((a, b))\nprint(\"pairs a<b<=3000 with ab a perfect square:\", count)\nprint(\"first violation of sqrt(b)-sqrt(a) >= 1:\", violation)\nprint(\"equality cases with a <= 40:\", equality)\n",
+          "purpose": "Test the refined guess sqrt(b) - sqrt(a) >= 1 over all pairs a < b <= 3000 with ab a perfect square, and list equality cases.",
+          "ran_at": "2026-11-10T16:49:43Z",
+          "result": {
+            "ok": true,
+            "rejected": "",
+            "seconds": 0.34,
+            "stderr": "",
+            "stdout": "pairs a<b<=3000 with ab a perfect square: 5998\nfirst violation of sqrt(b)-sqrt(a) >= 1: None\nequality cases with a <= 40: [(1, 4), (4, 9), (9, 16), (16, 25), (25, 36), (36, 49)]\n",
+            "timed_out": false
+          },
+          "round": 1
+        },
+        {
+          "code": "def icbrt(n):\n    r = round(n ** (1 / 3))\n    while r ** 3 > n:\n        r -= 1\n    while (r + 1) ** 3 <= n:\n        r += 1\n    return r\nsmallest = None\nequality = []\ncount = 0\nfor a in range(1, 401):\n    for b in range(a + 1, 401):\n        m = icbrt(a * a * b)\n        if m ** 3 == a * a * b:\n            count += 1\n            gap = b ** (1 / 3) - a ** (1 / 3)\n            if smallest is None or gap < smallest[0]:\n                smallest = (gap, a, b)\n            if abs(gap - 1) < 1e-9:\n                equality.append((a, b))\nprint(\"pairs a<b<=400 with a^2*b a perfect cube:\", count)\nprint(\"smallest value of cbrt(b)-cbrt(a):\", round(smallest[0], 9), \"at\", smallest[1:])\nprint(\"pairs with gap equal to 1:\", equality)\n",
+          "purpose": "Same question for cubes: pairs with a^2*b a perfect cube, gap between cube roots.",
+          "ran_at": "2026-11-10T16:49:43Z",
+          "result": {
+            "ok": true,
+            "rejected": "",
+            "seconds": 0.031,
+            "stderr": "",
+            "stdout": "pairs a<b<=400 with a^2*b a perfect cube: 110\nsmallest value of cbrt(b)-cbrt(a): 1.0 at (27, 64)\npairs with gap equal to 1: [(1, 8), (8, 27), (27, 64), (64, 125), (125, 216), (216, 343)]\n",
+            "timed_out": false
+          },
+          "round": 1
+        }
+      ],
+      "final_request": "rq-5db65196ede2a8ba6bb7",
+      "notes": [
+        "Chose to combine the square-product parametrisation with the unit gap between integers.",
+        "Planned an enumeration of the smallest partner b for each a to test the tempting claim b >= 4a.",
+        "Experiment 0 refutes b >= 4a: for a = 4 the smallest partner is b = 9.",
+        "For square a the smallest partner is the next square (4 -> 9, 9 -> 16, 16 -> 25, 25 -> 36), which suggests comparing square roots instead of the numbers themselves.",
+        "New guess: sqrt(b) - sqrt(a) >= 1 with equality for consecutive squares; a cube analogue is tested as well.",
+        "Experiment 1 found no violation of sqrt(b) - sqrt(a) >= 1 among the 5998 pairs up to 3000, with equality exactly at consecutive squares.",
+        "Experiment 2 showed the same behaviour for cubes when a^2*b is a perfect cube: the smallest gap between cube roots is 1, at consecutive cubes.",
+        "Generalised to k-th powers with the hypothesis that a^(k-1)*b is a perfect k-th power; the proof is uniform in k.",
+        "Dropped the size constraint of the unit-gap card: here the equality classification is the natural question."
+      ],
+      "plan": {
+        "experiments": [
+          {
+            "code": "from math import isqrt\ndef is_sq(n):\n    r = isqrt(n)\n    return r * r == n\nprint(\"a  smallest b>a with ab square  b/a\")\nfor a in range(1, 31):\n    b = next(b for b in range(a + 1, 100 * a + 2) if is_sq(a * b))\n    print(a, b, round(b / a, 3))\n",
+            "purpose": "For each a up to 30, find the smallest b > a with ab a perfect square, and the ratio b/a."
+          }
+        ],
+        "notes": [
+          "Chose to combine the square-product parametrisation with the unit gap between integers.",
+          "Planned an enumeration of the smallest partner b for each a to test the tempting claim b >= 4a."
+        ],
+        "question": "If $a<b$ are positive integers whose product is a perfect square, how close together can they be? What is the smallest possible $b$ for a given $a$, and is there a clean sharp bound?",
+        "tempting_claim": "If $a<b$ and $ab$ is a perfect square, then $b\\ge 4a$ (the first examples $(1,4)$, $(2,8)$, $(3,12)$ all have $b=4a$).",
+        "why_worth_answering": "The unit-gap card alone gives $b\\ge a+1$, which is never attained here because $a(a+1)$ is not a square. The structure card suggests that the real gap lives on the parameters $x,y$ rather than on $a,b$; the question is what bound that produces and whether it is sharp."
+      },
+      "plan_request": "rq-6b2ae87ec8aeea27e860",
+      "proposal": {
+        "abandon_reason": "",
+        "alternative_solution": "",
+        "answer": "Equality holds exactly when $a=n^k$ and $b=(n+1)^k$ for some positive integer $n$.",
+        "changed": "The gap is measured between $k$-th roots instead of between the integers; the hypothesis is generalised from a square product to $a^{k-1}b$ being a $k$-th power (equivalently, $b/a$ is the $k$-th power of a rational number); and the size constraint of the unit-gap card is replaced by a classification of equality.",
+        "decision": "propose",
+        "decisive_observation": "The hypothesis makes $b/a$ the $k$-th power of a rational number $p/q$ in lowest terms, which forces $a=dq^k$ and $b=dp^k$; the unit gap then applies to the integers $p>q$ rather than to $a<b$.",
+        "experiments": [],
+        "extremal_example": "consecutive perfect k-th powers",
+        "failed_conjectures": [
+          {
+            "claim": "If $a<b$ and $ab$ is a perfect square, then $b\\ge 4a$.",
+            "counterexample": "a = 4 has smallest partner b = 9, ratio 2.25",
+            "evidence_verified": true,
+            "experiment_index": 0,
+            "refuted_by": "experiment"
+          }
+        ],
+        "formal": {
+          "check_script": "\nimport json\n\ndef iroot(n, k):\n    r = round(n ** (1.0 / k))\n    while r ** k > n:\n        r -= 1\n    while (r + 1) ** k <= n:\n        r += 1\n    return r\n\ndef is_kth_power(n, k):\n    return iroot(n, k) ** k == n\n\ncounterexample = None\ncases = 0\nfor k, bound in ((2, 1500), (3, 300), (4, 160), (5, 100)):\n    for a in range(1, bound + 1):\n        for b in range(a + 1, bound + 1):\n            m = iroot(a ** (k - 1) * b, k)\n            if m ** k != a ** (k - 1) * b:\n                continue\n            cases += 1\n            # (m/a)^k = b/a, so b^(1/k) - a^(1/k) = a^(1/k) (m - a)/a.  This is >= 1 exactly when\n            # (m - a)^k >= a^(k-1), with equality in one exactly when equality in the other.\n            holds = (m - a) ** k >= a ** (k - 1)\n            equality = (m - a) ** k == a ** (k - 1)\n            n = iroot(a, k)\n            consecutive = n ** k == a and (n + 1) ** k == b\n            if not holds or equality != consecutive:\n                counterexample = {\"k\": k, \"a\": a, \"b\": b}\n                break\n        if counterexample:\n            break\n    if counterexample:\n        break\nprint(json.dumps({\"counterexample\": counterexample, \"cases_checked\": cases, \"exhaustive\": False}))\n",
+          "claim_type": "none",
+          "domain": "none",
+          "lhs": "",
+          "relation": "none",
+          "rhs": "",
+          "variables": ""
+        },
+        "idea_family": "rational k-th power ratio forces a common cofactor",
+        "ingredients": [
+          {
+            "enabling_line": "Since $\\gcd(p^k,q^k)=1$, the number $q^k$ divides $a$. Write $a=dq^k$; then $b=dp^k$.",
+            "name": "k-th power structure of the pair",
+            "role": "turns the hypothesis into the parametrisation a = d q^k, b = d p^k",
+            "source_card": "k-3d56e37991"
+          },
+          {
+            "enabling_line": "Now $p$ and $q$ are integers with $p>q$, hence $p-q\\ge 1$.",
+            "name": "unit gap between integers",
+            "role": "gives p - q >= 1, which is the whole inequality once the parametrisation is in place",
+            "source_card": "k-be51b1c1ad"
+          }
+        ],
+        "inherited": "From the first card, the parametrisation of two integers with square product by a common factor and two integer parameters. From the second card, the step from a strict inequality between integers to a gap of at least one, and the habit of asking when the resulting bound is attained.",
+        "interaction": "The line 'Now $p$ and $q$ are integers with $p>q$, hence $p-q\\ge 1$' is where the ideas meet. Applied directly to $a<b$, the unit gap gives only $b\\ge a+1$, which bounds the difference of the $k$-th roots by something that tends to $0$ as $a$ grows. The parametrisation produces new integers $p,q$ whose gap of one is worth a full unit in $\\sqrt[k]{b}-\\sqrt[k]{a}$; without it the second idea has nothing useful to act on.",
+        "notes": [
+          "Experiment 1 found no violation of sqrt(b) - sqrt(a) >= 1 among the 5998 pairs up to 3000, with equality exactly at consecutive squares.",
+          "Experiment 2 showed the same behaviour for cubes when a^2*b is a perfect cube: the smallest gap between cube roots is 1, at consecutive cubes.",
+          "Generalised to k-th powers with the hypothesis that a^(k-1)*b is a perfect k-th power; the proof is uniform in k.",
+          "Dropped the size constraint of the unit-gap card: here the equality classification is the natural question."
+        ],
+        "proof_pattern": "structure lemma then discreteness of the parameters",
+        "self_assessed_band": "regional",
+        "solution": "Let $a^{k-1}b=m^k$ with $m$ a positive integer. Then $\\left(\\frac{m}{a}\\right)^k=\\frac{a^{k-1}b}{a^k}=\\frac{b}{a}>1$, so $m>a$. Write $\\frac{m}{a}=\\frac{p}{q}$ in lowest terms, where $p>q\\ge 1$ are coprime positive integers. Then $\\frac{b}{a}=\\frac{p^k}{q^k}$, that is, $bq^k=ap^k$. Since $\\gcd(p^k,q^k)=1$, the number $q^k$ divides $a$. Write $a=dq^k$ with $d$ a positive integer; then $b=dp^k$.\n\nNow $p$ and $q$ are integers with $p>q$, hence $p-q\\ge 1$. Therefore\n$$\\sqrt[k]{b}-\\sqrt[k]{a}=\\sqrt[k]{d}\\,(p-q)\\ \\ge\\ \\sqrt[k]{d}\\ \\ge\\ 1,$$\nbecause $d\\ge 1$.\n\nEquality requires both $p-q=1$ and $d=1$, that is, $a=q^k$ and $b=(q+1)^k$. Conversely, if $a=n^k$ and $b=(n+1)^k$ for a positive integer $n$, then $a<b$, the number $a^{k-1}b=\\left(n^{k-1}(n+1)\\right)^k$ is a perfect $k$-th power, and $\\sqrt[k]{b}-\\sqrt[k]{a}=(n+1)-n=1$. Hence equality holds exactly for the pairs $(a,b)=(n^k,(n+1)^k)$ with $n$ a positive integer.",
+        "statement": "Let $k\\ge 2$ be an integer, and let $a<b$ be positive integers such that $a^{k-1}b$ is a perfect $k$-th power. Prove that $$\\sqrt[k]{b}-\\sqrt[k]{a}\\ \\ge\\ 1,$$ and determine all pairs $(a,b)$ for which equality holds.",
+        "statement_form": "sharp inequality with equality classification"
+      },
+      "round": 2,
+      "round_notes": [
+        "Experiment 0 refutes b >= 4a: for a = 4 the smallest partner is b = 9.",
+        "For square a the smallest partner is the next square (4 -> 9, 9 -> 16, 16 -> 25, 25 -> 36), which suggests comparing square roots instead of the numbers themselves.",
+        "New guess: sqrt(b) - sqrt(a) >= 1 with equality for consecutive squares; a cube analogue is tested as well."
+      ]
+    },
+    "difficulty": {
+      "reports": [
+        {
+          "anchor_comparisons": [
+            {
+              "anchor": "IMO 1959 Problem 1",
+              "reason": "One standard step followed by a one-line conclusion.",
+              "relation": "comparable"
+            },
+            {
+              "anchor": "IMO 1972 Problem 1",
+              "reason": "No idea comparable to setting up the pigeonhole on subset sums is needed.",
+              "relation": "easier"
+            }
+          ],
+          "answers_agree": "yes",
+          "assessed_band": "regional",
+          "confidence": 0.75,
+          "decisive_observation": "The ratio $b/a$ is the $k$-th power of a reduced fraction $p/q$, so $a=dq^k$ and $b=dp^k$; the inequality is then just $p-q\\ge 1$.",
+          "easiest_route_kind": "known_trick",
+          "easiest_sound_route": "Parametrise a = d q^k, b = d p^k and use p - q >= 1.",
+          "elegance": 3,
+          "how_a_contestant_finds_it": "Trying k = 2 with small numbers (4 and 9, 8 and 18, 12 and 27) shows that the pairs are a common factor times two squares. Writing the pair that way makes the difference of the square roots equal to sqrt(d)(y - x), and the bound is immediate; the same computation works for every k.",
+          "no_credit_factors": [],
+          "select_recommendation": "borderline",
+          "solver_solution_sound": "yes",
+          "strongest_objection": "The first step is a standard lemma and the second is one line, so strong contestants finish in minutes; for k = 2 the content is close to a folklore exercise about products of integers between consecutive squares."
+        },
+        {
+          "anchor_comparisons": [
+            {
+              "anchor": "IMO 1959 Problem 1",
+              "reason": "One standard step followed by a one-line conclusion.",
+              "relation": "comparable"
+            },
+            {
+              "anchor": "IMO 1972 Problem 1",
+              "reason": "No idea comparable to setting up the pigeonhole on subset sums is needed.",
+              "relation": "easier"
+            }
+          ],
+          "answers_agree": "yes",
+          "assessed_band": "regional",
+          "confidence": 0.7,
+          "decisive_observation": "The ratio $b/a$ is the $k$-th power of a reduced fraction $p/q$, so $a=dq^k$ and $b=dp^k$; the inequality is then just $p-q\\ge 1$.",
+          "easiest_route_kind": "known_trick",
+          "easiest_sound_route": "Parametrise a = d q^k, b = d p^k and use p - q >= 1.",
+          "elegance": 3,
+          "how_a_contestant_finds_it": "A perfect-power hypothesis on a product invites looking at prime exponents or dividing out the gcd. Either way the pair becomes d q^k and d p^k, and once the k-th roots are written as d^(1/k) q and d^(1/k) p the claim reads p - q >= 1.",
+          "no_credit_factors": [],
+          "select_recommendation": "select",
+          "solver_solution_sound": "yes",
+          "strongest_objection": "It is a one-idea problem at the easy end of the band, and the general k adds no difficulty beyond k = 2."
+        }
+      ],
+      "requests": [
+        "rq-ca0cb6bc0c43afaefd56",
+        "rq-6cdc49b2314f835fba44"
+      ]
+    },
+    "originality": {
+      "neighbors_with_text": [
+        "p-db36ca53e746",
+        "p-c844c5a73f22",
+        "p-0e2474ae161d"
+      ],
+      "report": {
+        "comparisons": [
+          {
+            "independent_step": "Apply the unit gap to the parameters p > q and read it as a gap of one between the k-th roots; classify equality.",
+            "neighbor_id": "p-c844c5a73f22",
+            "relation": "shares_technique",
+            "translatable": false,
+            "what_differs": "The neighbour only asks for the parametrisation when ab is a square. The new problem needs it for k-th powers and then a further step."
+          },
+          {
+            "independent_step": "Find the parametrisation a = d q^k, b = d p^k before any gap argument can work.",
+            "neighbor_id": "p-db36ca53e746",
+            "relation": "shares_technique",
+            "translatable": false,
+            "what_differs": "The neighbour applies the unit gap directly to a < b under a size bound. Here the gap applied to a < b is useless; it has to be applied to hidden parameters."
+          },
+          {
+            "independent_step": "",
+            "neighbor_id": "p-0e2474ae161d",
+            "relation": "unrelated",
+            "translatable": false,
+            "what_differs": "A pigeonhole statement about residues."
+          }
+        ],
+        "confidence": 0.7,
+        "recalled_relatives": [
+          {
+            "confidence": 0.5,
+            "name": "Folklore exercise: two distinct integers strictly between consecutive perfect squares never have a perfect-square product (source not pinned down)",
+            "relation": "Equivalent in content to the case k = 2 without the equality classification.",
+            "translatable": false
+          }
+        ],
+        "same_discovery": false,
+        "sibling_of_output": "",
+        "summary": "Uses the square-product lemma of one neighbour as a first step and the unit gap of another as the second; neither neighbour contains the inequality between roots or its equality case. The k = 2 case is close in content to a folklore exercise.",
+        "verdict": "no_close_match"
+      },
+      "request": "rq-c6191a619d987e83f5e9"
+    },
+    "solve": {
+      "report": {
+        "answer": "Equality exactly for $a=n^k$, $b=(n+1)^k$.",
+        "band_estimate": "regional",
+        "confidence": 0.8,
+        "effort_note": "Direct expansion and size estimates on a, b give nothing; the parametrisation is the first structural thing to try and finishes at once.",
+        "key_step": "$a=dq^k$, $b=dp^k$ with integers $p>q$.",
+        "recognized_source": "",
+        "route": "known_trick",
+        "route_description": "Parametrise the pair as a common factor times two coprime k-th powers, then use that distinct integers differ by at least one.",
+        "solution": "Since $a^{k-1}b$ is a $k$-th power, so is $a^k\\cdot\\frac{b}{a}$, hence $\\frac ba=\\left(\\frac pq\\right)^k$ for coprime positive integers $p>q$. From $bq^k=ap^k$ and $\\gcd(p,q)=1$ we get $q^k\\mid a$, say $a=dq^k$, and then $b=dp^k$. Thus $\\sqrt[k]{b}-\\sqrt[k]{a}=\\sqrt[k]{d}(p-q)\\ge 1$, with equality iff $d=1$ and $p=q+1$, i.e. $a=q^k$, $b=(q+1)^k$; these pairs do satisfy the hypothesis.",
+        "solved": true,
+        "suspected_error_in_statement": ""
+      },
+      "request": "rq-c16cd06c90b1f5208eec"
+    },
+    "static": {
+      "assessment": {
+        "counterexamples": [],
+        "difficulty_caps": [],
+        "notes": []
+      },
+      "earlier_duplicates": [],
+      "neighbors": [
+        {
+          "fixture": true,
+          "kind": "corpus",
+          "name": "Fixture Olympiad 2001 Problem 1",
+          "neighbor_id": "p-db36ca53e746",
+          "proof_score": 0.2306,
+          "score": 0.4615,
+          "statement": {
+            "enough_math": true,
+            "math_loose": 0.4615,
+            "math_strict": 0.4615,
+            "prose": 0.4091,
+            "score": 0.4615
+          },
+          "text_available": true,
+          "urls": [
+            "fixture://olympiad/2001/1"
+          ]
+        },
+        {
+          "fixture": true,
+          "kind": "corpus",
+          "name": "Fixture Olympiad 2001 Problem 2",
+          "neighbor_id": "p-c844c5a73f22",
+          "proof_score": 0.1768,
+          "score": 0.28,
+          "statement": {
+            "enough_math": true,
+            "math_loose": 0.1846,
+            "math_strict": 0.1846,
+            "prose": 0.28,
+            "score": 0.28
+          },
+          "text_available": true,
+          "urls": [
+            "fixture://olympiad/2001/2"
+          ]
+        },
+        {
+          "fixture": true,
+          "kind": "corpus",
+          "name": "Fixture Olympiad 2001 Problem 3",
+          "neighbor_id": "p-0e2474ae161d",
+          "proof_score": 0.051,
+          "score": 0.0294,
+          "statement": {
+            "enough_math": false,
+            "math_loose": 0.0,
+            "math_strict": 0.0,
+            "prose": 0.0294,
+            "score": 0.0294
+          },
+          "text_available": true,
+          "urls": [
+            "fixture://olympiad/2001/3"
+          ]
+        }
+      ],
+      "proof_fp": {
+        "math": [
+          [
+            "v1",
+            "^",
+            "v2",
+            "-",
+            "1",
+            "v3",
+            "=",
+            "v4",
+            "^",
+            "v2"
+          ],
+          [
+            "v4"
+          ],
+          [
+            "(",
+            "v4",
+            "/",
+            "v1",
+            ")",
+            "^",
+            "v2",
+            "=",
+            "(",
+            "v1",
+            "^",
+            "v2",
+            "-",
+            "1",
+            "v3",
+            ")",
+            "/",
+            "(",
+            "v1",
+            "^",
+            "v2",
+            ")",
+            "=",
+            "v3",
+            "/",
+            "v1",
+            ">",
+            "1"
+          ],
+          [
+            "v4",
+            ">",
+            "v1"
+          ],
+          [
+            "v4",
+            "/",
+            "v1",
+            "=",
+            "v5",
+            "/",
+            "v6"
+          ],
+          [
+            "v5",
+            ">",
+            "v6",
+            "\\ge",
+            "1"
+          ],
+          [
+            "v3",
+            "/",
+            "v1",
+            "=",
+            "(",
+            "v5",
+            "^",
+            "v2",
+            ")",
+            "/",
+            "(",
+            "v6",
+            "^",
+            "v2",
+            ")"
+          ],
+          [
+            "v3",
+            "v6",
+            "^",
+            "v2",
+            "=",
+            "v1",
+            "v5",
+            "^",
+            "v2"
+          ],
+          [
+            "\\gcd",
+            "(",
+            "v5",
+            "^",
+            "v2",
+            ",",
+            "v6",
+            "^",
+            "v2",
+            ")",
+            "=",
+            "1"
+          ],
+          [
+            "v6",
+            "^",
+            "v2"
+          ],
+          [
+            "v1"
+          ],
+          [
+            "v1",
+            "=",
+            "v7",
+            "v6",
+            "^",
+            "v2"
+          ],
+          [
+            "v7"
+          ],
+          [
+            "v3",
+            "=",
+            "v7",
+            "v5",
+            "^",
+            "v2"
+          ],
+          [
+            "v5"
+          ],
+          [
+            "v6"
+          ],
+          [
+            "v5",
+            ">",
+            "v6"
+          ],
+          [
+            "v5",
+            "-",
+            "v6",
+            "\\ge",
+            "1"
+          ],
+          [
+            "\\sqrt",
+            "[",
+            "v2",
+            "]",
+            "v3",
+            "-",
+            "\\sqrt",
+            "[",
+            "v2",
+            "]",
+            "v1",
+            "=",
+            "\\sqrt",
+            "[",
+            "v2",
+            "]",
+            "v7",
+            "(",
+            "v5",
+            "-",
+            "v6",
+            ")",
+            "\\ge",
+            "\\sqrt",
+            "[",
+            "v2",
+            "]",
+            "v7",
+            "\\ge",
+            "1",
+            ","
+          ],
+          [
+            "v7",
+            "\\ge",
+            "1"
+          ],
+          [
+            "v5",
+            "-",
+            "v6",
+            "=",
+            "1"
+          ],
+          [
+            "v7",
+            "=",
+            "1"
+          ],
+          [
+            "v1",
+            "=",
+            "v6",
+            "^",
+            "v2"
+          ],
+          [
+            "v3",
+            "=",
+            "(",
+            "v6",
+            "+",
+            "1",
+            ")",
+            "^",
+            "v2"
+          ],
+          [
+            "v1",
+            "=",
+            "v8",
+            "^",
+            "v2"
+          ],
+          [
+            "v3",
+            "=",
+            "(",
+            "v8",
+            "+",
+            "1",
+            ")",
+            "^",
+            "v2"
+          ],
+          [
+            "v8"
+          ],
+          [
+            "v1",
+            "<",
+            "v3"
+          ],
+          [
+            "v1",
+            "^",
+            "v2",
+            "-",
+            "1",
+            "v3",
+            "=",
+            "(",
+            "v8",
+            "^",
+            "v2",
+            "-",
+            "1",
+            "(",
+            "v8",
+            "+",
+            "1",
+            ")",
+            ")",
+            "^",
+            "v2"
+          ],
+          [
+            "v2"
+          ],
+          [
+            "\\sqrt",
+            "[",
+            "v2",
+            "]",
+            "v3",
+            "-",
+            "\\sqrt",
+            "[",
+            "v2",
+            "]",
+            "v1",
+            "=",
+            "(",
+            "v8",
+            "+",
+            "1",
+            ")",
+            "-",
+            "v8",
+            "=",
+            "1"
+          ],
+          [
+            "(",
+            "v1",
+            ",",
+            "v3",
+            ")",
+            "=",
+            "(",
+            "v8",
+            "^",
+            "v2",
+            ",",
+            "(",
+            "v8",
+            "+",
+            "1",
+            ")",
+            "^",
+            "v2",
+            ")"
+          ],
+          [
+            "v8"
+          ]
+        ],
+        "math_loose": [
+          [
+            "v1",
+            "^",
+            "v2",
+            "-",
+            "#",
+            "v3",
+            "=",
+            "v4",
+            "^",
+            "v2"
+          ],
+          [
+            "v4"
+          ],
+          [
+            "(",
+            "v4",
+            "/",
+            "v1",
+            ")",
+            "^",
+            "v2",
+            "=",
+            "(",
+            "v1",
+            "^",
+            "v2",
+            "-",
+            "#",
+            "v3",
+            ")",
+            "/",
+            "(",
+            "v1",
+            "^",
+            "v2",
+            ")",
+            "=",
+            "v3",
+            "/",
+            "v1",
+            ">",
+            "#"
+          ],
+          [
+            "v4",
+            ">",
+            "v1"
+          ],
+          [
+            "v4",
+            "/",
+            "v1",
+            "=",
+            "v5",
+            "/",
+            "v6"
+          ],
+          [
+            "v5",
+            ">",
+            "v6",
+            "\\ge",
+            "#"
+          ],
+          [
+            "v3",
+            "/",
+            "v1",
+            "=",
+            "(",
+            "v5",
+            "^",
+            "v2",
+            ")",
+            "/",
+            "(",
+            "v6",
+            "^",
+            "v2",
+            ")"
+          ],
+          [
+            "v3",
+            "v6",
+            "^",
+            "v2",
+            "=",
+            "v1",
+            "v5",
+            "^",
+            "v2"
+          ],
+          [
+            "\\gcd",
+            "(",
+            "v5",
+            "^",
+            "v2",
+            ",",
+            "v6",
+            "^",
+            "v2",
+            ")",
+            "=",
+            "#"
+          ],
+          [
+            "v6",
+            "^",
+            "v2"
+          ],
+          [
+            "v1"
+          ],
+          [
+            "v1",
+            "=",
+            "v7",
+            "v6",
+            "^",
+            "v2"
+          ],
+          [
+            "v7"
+          ],
+          [
+            "v3",
+            "=",
+            "v7",
+            "v5",
+            "^",
+            "v2"
+          ],
+          [
+            "v5"
+          ],
+          [
+            "v6"
+          ],
+          [
+            "v5",
+            ">",
+            "v6"
+          ],
+          [
+            "v5",
+            "-",
+            "v6",
+            "\\ge",
+            "#"
+          ],
+          [
+            "\\sqrt",
+            "[",
+            "v2",
+            "]",
+            "v3",
+            "-",
+            "\\sqrt",
+            "[",
+            "v2",
+            "]",
+            "v1",
+            "=",
+            "\\sqrt",
+            "[",
+            "v2",
+            "]",
+            "v7",
+            "(",
+            "v5",
+            "-",
+            "v6",
+            ")",
+            "\\ge",
+            "\\sqrt",
+            "[",
+            "v2",
+            "]",
+            "v7",
+            "\\ge",
+            "#",
+            ","
+          ],
+          [
+            "v7",
+            "\\ge",
+            "#"
+          ],
+          [
+            "v5",
+            "-",
+            "v6",
+            "=",
+            "#"
+          ],
+          [
+            "v7",
+            "=",
+            "#"
+          ],
+          [
+            "v1",
+            "=",
+            "v6",
+            "^",
+            "v2"
+          ],
+          [
+            "v3",
+            "=",
+            "(",
+            "v6",
+            "+",
+            "#",
+            ")",
+            "^",
+            "v2"
+          ],
+          [
+            "v1",
+            "=",
+            "v8",
+            "^",
+            "v2"
+          ],
+          [
+            "v3",
+            "=",
+            "(",
+            "v8",
+            "+",
+            "#",
+            ")",
+            "^",
+            "v2"
+          ],
+          [
+            "v8"
+          ],
+          [
+            "v1",
+            "<",
+            "v3"
+          ],
+          [
+            "v1",
+            "^",
+            "v2",
+            "-",
+            "#",
+            "v3",
+            "=",
+            "(",
+            "v8",
+            "^",
+            "v2",
+            "-",
+            "#",
+            "(",
+            "v8",
+            "+",
+            "#",
+            ")",
+            ")",
+            "^",
+            "v2"
+          ],
+          [
+            "v2"
+          ],
+          [
+            "\\sqrt",
+            "[",
+            "v2",
+            "]",
+            "v3",
+            "-",
+            "\\sqrt",
+            "[",
+            "v2",
+            "]",
+            "v1",
+            "=",
+            "(",
+            "v8",
+            "+",
+            "#",
+            ")",
+            "-",
+            "v8",
+            "=",
+            "#"
+          ],
+          [
+            "(",
+            "v1",
+            ",",
+            "v3",
+            ")",
+            "=",
+            "(",
+            "v8",
+            "^",
+            "v2",
+            ",",
+            "(",
+            "v8",
+            "+",
+            "#",
+            ")",
+            "^",
+            "v2",
+            ")"
+          ],
+          [
+            "v8"
+          ]
+        ],
+        "n_math_tokens": 254,
+        "n_words": 68,
+        "prose": [
+          628945349926,
+          4833883384182,
+          10069761893025,
+          11024438392704,
+          14699924445770,
+          15278773811385,
+          21249891858320,
+          28191604379088,
+          28484626290843,
+          29583951294328,
+          33264082721950,
+          33382086052822,
+          34117315936838,
+          36224193455428,
+          40784719867648,
+          49192559226796,
+          53212371329643,
+          62102810796648,
+          66766184873296,
+          67048353159832,
+          71162658889653,
+          77654898486752,
+          80310499391136,
+          81139196845703,
+          85284457726959,
+          90000933643913,
+          90905126498409,
+          94067799055385,
+          98578691760810,
+          100665226809200,
+          102271826860825,
+          104992770848378,
+          118219681932512,
+          124147694413234,
+          124937221707056,
+          125648868176102,
+          127541797906736,
+          130266610012608,
+          148949558406342,
+          158337694739016,
+          159214085729160,
+          163345412052301,
+          167243985348954,
+          168258086935841,
+          168484752121052,
+          179020982999392,
+          179212108678187,
+          182405992163957,
+          190403570476215,
+          204309249610064,
+          208101444480808,
+          211414819943756,
+          211802855155134,
+          218727888778171,
+          219580532469262,
+          224108651787842,
+          229852454240424,
+          231321917076958,
+          236830868896171,
+          237911577969364,
+          246556301372227,
+          270998104548460,
+          280046013270579
+        ]
+      },
+      "scripts": [
+        {
+          "cases_checked": 2779,
+          "counterexample": null,
+          "exhaustive": false,
+          "origin": "setter",
+          "ran": true,
+          "seconds": 0.348,
+          "stdout_tail": "{\"counterexample\": null, \"cases_checked\": 2779, \"exhaustive\": false}\n"
+        }
+      ],
+      "search_scope": {
+        "collection_problems": 0,
+        "corpus": {
+          "by_source": {
+            "fixture-corpus": 3
+          },
+          "problems": 3
+        },
+        "earlier_candidates": 1
+      },
+      "sibling_suspects": [],
+      "statement_fp": {
+        "math": [
+          [
+            "v1",
+            "\\ge",
+            "2"
+          ],
+          [
+            "v2",
+            "<",
+            "v3"
+          ],
+          [
+            "v2",
+            "^",
+            "v1",
+            "-",
+            "1",
+            "v3"
+          ],
+          [
+            "v1"
+          ],
+          [
+            "\\sqrt",
+            "[",
+            "v1",
+            "]",
+            "v3",
+            "-",
+            "\\sqrt",
+            "[",
+            "v1",
+            "]",
+            "v2",
+            "\\ge",
+            "1",
+            ","
+          ],
+          [
+            "(",
+            "v2",
+            ",",
+            "v3",
+            ")"
+          ]
+        ],
+        "math_loose": [
+          [
+            "v1",
+            "\\ge",
+            "#"
+          ],
+          [
+            "v2",
+            "<",
+            "v3"
+          ],
+          [
+            "v2",
+            "^",
+            "v1",
+            "-",
+            "#",
+            "v3"
+          ],
+          [
+            "v1"
+          ],
+          [
+            "\\sqrt",
+            "[",
+            "v1",
+            "]",
+            "v3",
+            "-",
+            "\\sqrt",
+            "[",
+            "v1",
+            "]",
+            "v2",
+            "\\ge",
+            "#",
+            ","
+          ],
+          [
+            "(",
+            "v2",
+            ",",
+            "v3",
+            ")"
+          ]
+        ],
+        "n_math_tokens": 32,
+        "n_words": 15,
+        "prose": [
+          14699924445770,
+          15278773811385,
+          21249891858320,
+          28484626290843,
+          40784719867648,
+          53212371329643,
+          71162658889653,
+          85284457726959,
+          90000933643913,
+          100665226809200,
+          104992770848378,
+          125648868176102,
+          163345412052301,
+          167243985348954,
+          168258086935841,
+          179020982999392,
+          219580532469262,
+          229852454240424,
+          236830868896171,
+          242991715775969,
+          280046013270579
+        ]
+      },
+      "statement_leaks": [],
+      "symbolic": {
+        "ran": false,
+        "skipped": "no symbolic claim"
+      }
+    },
+    "verify": {
+      "report": {
+        "adversarial": {
+          "boundary_and_degenerate": "a = 1 is allowed and gives b = p^k, gap p - 1 >= 1. The case a = b is excluded by hypothesis. k = 2 is the smallest exponent and behaves like the general case.",
+          "converse_or_completeness": "The 'determine all pairs' part is proved in both directions.",
+          "counterexample_search": "Tried small pairs by hand for k = 2, 3 (e.g. (2,8), (8,18), (2,16), (4,32)); all satisfy the bound with room to spare unless they are consecutive powers.",
+          "equality_cases": "Equality needs d = 1 and p = q + 1; (1, 2^k) is included with n = 1.",
+          "extrema_attained": "The bound 1 is attained for every k at (n^k, (n+1)^k)."
+        },
+        "check_script": "\nimport json\nfrom decimal import Decimal, getcontext\ngetcontext().prec = 60\n\ndef iroot(n, k):\n    r = round(n ** (1.0 / k))\n    while r ** k > n:\n        r -= 1\n    while (r + 1) ** k <= n:\n        r += 1\n    return r\n\ntol = Decimal(10) ** -40\ncounterexample = None\ncases = 0\nfor k, bound in ((2, 700), (3, 250), (4, 150)):\n    exp = Decimal(1) / Decimal(k)\n    roots = {n: Decimal(n) ** exp for n in range(1, bound + 1)}\n    for a in range(1, bound + 1):\n        for b in range(a + 1, bound + 1):\n            v = a ** (k - 1) * b\n            if iroot(v, k) ** k != v:\n                continue\n            cases += 1\n            gap = roots[b] - roots[a]\n            n = iroot(a, k)\n            consecutive = n ** k == a and (n + 1) ** k == b\n            if gap < 1 - tol or ((abs(gap - 1) <= tol) != consecutive):\n                counterexample = {\"k\": k, \"a\": a, \"b\": b, \"gap\": str(gap)}\n                break\n        if counterexample:\n            break\n    if counterexample:\n        break\nprint(json.dumps({\"counterexample\": counterexample, \"cases_checked\": cases, \"exhaustive\": False}))\n",
+        "confidence": 0.93,
+        "formalization_faithful": "not_applicable",
+        "issues": [],
+        "line_checks": [
+          {
+            "comment": "Direct from $a^{k-1}b=m^k$ and $a<b$.",
+            "status": "ok",
+            "step": "$(m/a)^k=b/a>1$, so $m>a$"
+          },
+          {
+            "comment": "A positive rational greater than 1.",
+            "status": "ok",
+            "step": "$m/a=p/q$ in lowest terms with $p>q\\ge1$"
+          },
+          {
+            "comment": "Coprimality of $p,q$ passes to their powers; Euclid's lemma.",
+            "status": "ok",
+            "step": "$bq^k=ap^k$ and $\\gcd(p^k,q^k)=1$ give $q^k\\mid a$"
+          },
+          {
+            "comment": "Substitute back: $b=ap^k/q^k$.",
+            "status": "ok",
+            "step": "$a=dq^k$, $b=dp^k$"
+          },
+          {
+            "comment": "$p-q\\ge1$ for integers $p>q$, and $d\\ge1$.",
+            "status": "ok",
+            "step": "$\\sqrt[k]{b}-\\sqrt[k]{a}=\\sqrt[k]{d}(p-q)\\ge\\sqrt[k]{d}\\ge1$"
+          },
+          {
+            "comment": "Both inequalities are tight only for $d=1$, $p=q+1$; the converse is checked explicitly, including that the hypothesis holds.",
+            "status": "ok",
+            "step": "Equality case and its converse"
+          }
+        ],
+        "summary": "The parametrisation step and the equality analysis are complete; no gap found.",
+        "verdict": "verified"
+      },
+      "request": "rq-5aba46740d132c165967",
+      "script_result": {
+        "cases_checked": 1167,
+        "counterexample": null,
+        "exhaustive": false,
+        "origin": "verifier",
+        "ran": true,
+        "seconds": 0.2,
+        "stdout_tail": "{\"counterexample\": null, \"cases_checked\": 1167, \"exhaustive\": false}\n"
+      }
+    }
+  },
+  "band_target": "regional",
+  "batch_id": "",
+  "closed": "2026-11-10T16:49:43Z",
+  "created": "2026-11-10T16:49:42Z",
+  "decision": {
+    "band_published": "regional",
+    "elegance_recorded_not_used": [
+      3,
+      3
+    ],
+    "fills_requested_slot": true,
+    "gates": {
+      "correctness": {
+        "notes": [
+          "proof verified line by line by a separate verifier; searches found no counterexample (a search is not a proof)"
+        ],
+        "reasons": [],
+        "status": "pass"
+      },
+      "difficulty": {
+        "assessed_band": "regional",
+        "confidence": 0.7,
+        "disagreement_bands": 0,
+        "evidence": [
+          {
+            "band": "regional",
+            "confidence": 0.75,
+            "detail": "Parametrise a = d q^k, b = d p^k and use p - q >= 1.",
+            "source": "calibrator 1"
+          },
+          {
+            "band": "regional",
+            "detail": "known_trick: Parametrise the pair as a common factor times two coprime k-th powers, then use that distinct integers differ by at least one.",
+            "source": "independent solver (judged sound)"
+          },
+          {
+            "band": "regional",
+            "confidence": 0.7,
+            "detail": "Parametrise a = d q^k, b = d p^k and use p - q >= 1.",
+            "source": "calibrator 2"
+          }
+        ],
+        "meets_target": true,
+        "no_credit_factors": [],
+        "notes": [],
+        "reasons": [],
+        "status": "pass"
+      },
+      "editorial": {
+        "dropped_ingredient_claims": [],
+        "notes": [],
+        "reasons": [],
+        "status": "pass"
+      },
+      "originality": {
+        "notes": [
+          "no close match found in the searched corpus"
+        ],
+        "reasons": [],
+        "status": "pass"
+      }
+    },
+    "outcome": "accepted",
+    "reasons": []
+  },
+  "fixture": true,
+  "history": [
+    {
+      "at": "2026-11-10T16:49:43Z",
+      "outcome": "proposed",
+      "requests": [
+        "rq-6b2ae87ec8aeea27e860",
+        "rq-090ceb58e762785535fe",
+        "rq-5db65196ede2a8ba6bb7"
+      ],
+      "stage": "develop"
+    },
+    {
+      "at": "2026-11-10T16:49:43Z",
+      "outcome": "clear",
+      "requests": [],
+      "stage": "static"
+    },
+    {
+      "at": "2026-11-10T16:49:43Z",
+      "outcome": "verified",
+      "requests": [
+        "rq-5aba46740d132c165967"
+      ],
+      "stage": "verify"
+    },
+    {
+      "at": "2026-11-10T16:49:43Z",
+      "outcome": "known_trick",
+      "requests": [
+        "rq-c16cd06c90b1f5208eec"
+      ],
+      "stage": "solve"
+    },
+    {
+      "at": "2026-11-10T16:49:43Z",
+      "outcome": "no_close_match",
+      "requests": [
+        "rq-c6191a619d987e83f5e9"
+      ],
+      "stage": "originality"
+    },
+    {
+      "at": "2026-11-10T16:49:43Z",
+      "outcome": "clean",
+      "requests": [
+        "rq-1e90be3c1c714bdd6e20"
+      ],
+      "stage": "ablation"
+    },
+    {
+      "at": "2026-11-10T16:49:43Z",
+      "outcome": "regional, regional",
+      "requests": [
+        "rq-ca0cb6bc0c43afaefd56",
+        "rq-6cdc49b2314f835fba44"
+      ],
+      "stage": "difficulty"
+    },
+    {
+      "at": "2026-11-10T16:49:43Z",
+      "outcome": "accepted",
+      "requests": [],
+      "stage": "decide"
+    },
+    {
+      "at": "2026-11-10T16:49:43Z",
+      "outcome": "written",
+      "requests": [],
+      "stage": "publish"
+    }
+  ],
+  "id": "c-7472786f12",
+  "parent": "",
+  "published": {
+    "band": "regional",
+    "created": true,
+    "index_entry_added": true,
+    "path": "problems/regional/c-7472786f12"
+  },
+  "route": "combination",
+  "run_id": "run-20261110T164942Z-a365",
+  "seed": {
+    "avoid": {},
+    "card_ids": [
+      "k-3d56e37991",
+      "k-be51b1c1ad"
+    ]
+  },
+  "stage": "done",
+  "status": "accepted",
+  "subject": "number_theory",
+  "transcript": "fixtures/transcripts/dev-combo",
+  "updated": "2026-11-10T16:49:43Z"
+}

@@ -1,0 +1,28 @@
+{
+  "output": {
+    "decisive_observation": "The ratio $b/a$ is the $k$-th power of a reduced fraction $p/q$, so $a=dq^k$ and $b=dp^k$; the inequality is then just $p-q\\ge 1$.",
+    "how_a_contestant_finds_it": "Trying k = 2 with small numbers (4 and 9, 8 and 18, 12 and 27) shows that the pairs are a common factor times two squares. Writing the pair that way makes the difference of the square roots equal to sqrt(d)(y - x), and the bound is immediate; the same computation works for every k.",
+    "strongest_objection": "The first step is a standard lemma and the second is one line, so strong contestants finish in minutes; for k = 2 the content is close to a folklore exercise about products of integers between consecutive squares.",
+    "solver_solution_sound": "yes",
+    "answers_agree": "yes",
+    "easiest_sound_route": "Parametrise a = d q^k, b = d p^k and use p - q >= 1.",
+    "easiest_route_kind": "known_trick",
+    "anchor_comparisons": [
+      {
+        "anchor": "IMO 1959 Problem 1",
+        "relation": "comparable",
+        "reason": "One standard step followed by a one-line conclusion."
+      },
+      {
+        "anchor": "IMO 1972 Problem 1",
+        "relation": "easier",
+        "reason": "No idea comparable to setting up the pigeonhole on subset sums is needed."
+      }
+    ],
+    "assessed_band": "regional",
+    "confidence": 0.75,
+    "no_credit_factors": [],
+    "elegance": 3,
+    "select_recommendation": "borderline"
+  }
+}

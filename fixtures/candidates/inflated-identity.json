@@ -1,0 +1,36 @@
+{
+  "note": "Negative control: a polynomial identity dressed with a large constant and labelled national-hard. It falls to direct expansion.",
+  "band": "national-hard",
+  "subject": "algebra",
+  "route": "exploration",
+  "proposal": {
+    "decision": "propose",
+    "abandon_reason": "",
+    "experiments": [],
+    "notes": [],
+    "failed_conjectures": [],
+    "statement": "Prove that for all real numbers $a$, $b$, $c$, $$2027(a+b+c)^3-2027\\left(a^3+b^3+c^3\\right)=6081\\,(a+b)(b+c)(c+a).$$",
+    "answer": "",
+    "solution": "Put $s=a+b+c$. Consider $P(a,b,c)=(a+b+c)^3-a^3-b^3-c^3$. Substituting $a=-b$ gives $P=c^3-c^3=0$, so $a+b$ divides $P$; by symmetry so do $b+c$ and $c+a$. Since $P$ is cubic, $P=\\lambda(a+b)(b+c)(c+a)$ for a constant $\\lambda$, and $a=b=c=1$ gives $24=8\\lambda$, so $\\lambda=3$. Multiplying by $2027$ gives the claim, as $3\\cdot 2027=6081$.",
+    "alternative_solution": "",
+    "decisive_observation": "The cubic vanishes when a = -b, so it is divisible by (a+b)(b+c)(c+a).",
+    "ingredients": [],
+    "interaction": "",
+    "inherited": "",
+    "changed": "",
+    "idea_family": "factor theorem for symmetric polynomials",
+    "proof_pattern": "vanishing then degree count",
+    "statement_form": "polynomial identity",
+    "extremal_example": "none",
+    "formal": {
+      "claim_type": "identity",
+      "variables": "a b c",
+      "domain": "real",
+      "lhs": "2027*(a+b+c)^3 - 2027*(a^3+b^3+c^3)",
+      "relation": "==",
+      "rhs": "6081*(a+b)*(b+c)*(c+a)",
+      "check_script": ""
+    },
+    "self_assessed_band": "regional"
+  }
+}

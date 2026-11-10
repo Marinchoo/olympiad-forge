@@ -1,0 +1,40 @@
+{
+  "output": {
+    "comparisons": [
+      {
+        "neighbor_id": "p-c844c5a73f22",
+        "relation": "shares_technique",
+        "translatable": false,
+        "what_differs": "The neighbour only asks for the parametrisation when ab is a square. The new problem needs it for k-th powers and then a further step.",
+        "independent_step": "Apply the unit gap to the parameters p > q and read it as a gap of one between the k-th roots; classify equality."
+      },
+      {
+        "neighbor_id": "p-db36ca53e746",
+        "relation": "shares_technique",
+        "translatable": false,
+        "what_differs": "The neighbour applies the unit gap directly to a < b under a size bound. Here the gap applied to a < b is useless; it has to be applied to hidden parameters.",
+        "independent_step": "Find the parametrisation a = d q^k, b = d p^k before any gap argument can work."
+      },
+      {
+        "neighbor_id": "p-0e2474ae161d",
+        "relation": "unrelated",
+        "translatable": false,
+        "what_differs": "A pigeonhole statement about residues.",
+        "independent_step": ""
+      }
+    ],
+    "recalled_relatives": [
+      {
+        "name": "Folklore exercise: two distinct integers strictly between consecutive perfect squares never have a perfect-square product (source not pinned down)",
+        "relation": "Equivalent in content to the case k = 2 without the equality classification.",
+        "translatable": false,
+        "confidence": 0.5
+      }
+    ],
+    "sibling_of_output": "",
+    "same_discovery": false,
+    "verdict": "no_close_match",
+    "summary": "Uses the square-product lemma of one neighbour as a first step and the unit gap of another as the second; neither neighbour contains the inequality between roots or its equality case. The k = 2 case is close in content to a folklore exercise.",
+    "confidence": 0.7
+  }
+}

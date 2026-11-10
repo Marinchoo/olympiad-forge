@@ -1,0 +1,36 @@
+{
+  "note": "Negative control: the fixture source problem 'Fixture Olympiad 2001 Problem 1' with names, story and letters changed.",
+  "band": "regional",
+  "subject": "number_theory",
+  "route": "single_idea",
+  "proposal": {
+    "decision": "propose",
+    "abandon_reason": "",
+    "experiments": [],
+    "notes": [],
+    "failed_conjectures": [],
+    "statement": "Xenia and Yuri collect stamps. Xenia owns $x$ stamps and Yuri owns $y$ stamps, where $x<y$, and Xenia owns at most $K$ stamps, that is, $x\\le K$. Show that Xenia's share of all the stamps satisfies $\\frac{x}{x+y}\\le\\frac{K}{2K+1}$. When is her share exactly this large?",
+    "answer": "Equality holds exactly when $x=K$ and $y=K+1$.",
+    "solution": "The numbers of stamps are integers and $x<y$, so $y\\ge x+1$. Therefore $\\frac{x}{x+y}\\le\\frac{x}{2x+1}=\\frac12-\\frac{1}{2(2x+1)}$, which increases with $x$, so by $x\\le K$ it is at most $\\frac{K}{2K+1}$. Equality needs $y=x+1$ and $x=K$.",
+    "alternative_solution": "",
+    "decisive_observation": "A strict inequality between integers gives a gap of at least one.",
+    "ingredients": [],
+    "interaction": "",
+    "inherited": "",
+    "changed": "",
+    "idea_family": "strict integer inequality gives a unit gap",
+    "proof_pattern": "extreme case then monotonicity",
+    "statement_form": "sharp inequality with equality case",
+    "extremal_example": "consecutive integers at the size bound",
+    "formal": {
+      "claim_type": "none",
+      "variables": "",
+      "domain": "none",
+      "lhs": "",
+      "relation": "none",
+      "rhs": "",
+      "check_script": ""
+    },
+    "self_assessed_band": "regional"
+  }
+}

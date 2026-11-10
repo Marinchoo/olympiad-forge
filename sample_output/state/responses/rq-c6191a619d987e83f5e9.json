@@ -1,0 +1,59 @@
+{
+  "at": "2026-11-10T16:49:43Z",
+  "candidate_id": "c-7472786f12",
+  "cost_usd": 0.022208,
+  "effort": "high",
+  "input_sha256": "e00db80cfc1deee8cea6c0c69fb41c7e62f510857aa2daa71498b7a1fcd798be",
+  "model": "claude-opus-5-5",
+  "model_served": "replay:claude-opus-5-5",
+  "output": {
+    "comparisons": [
+      {
+        "independent_step": "Apply the unit gap to the parameters p > q and read it as a gap of one between the k-th roots; classify equality.",
+        "neighbor_id": "p-c844c5a73f22",
+        "relation": "shares_technique",
+        "translatable": false,
+        "what_differs": "The neighbour only asks for the parametrisation when ab is a square. The new problem needs it for k-th powers and then a further step."
+      },
+      {
+        "independent_step": "Find the parametrisation a = d q^k, b = d p^k before any gap argument can work.",
+        "neighbor_id": "p-db36ca53e746",
+        "relation": "shares_technique",
+        "translatable": false,
+        "what_differs": "The neighbour applies the unit gap directly to a < b under a size bound. Here the gap applied to a < b is useless; it has to be applied to hidden parameters."
+      },
+      {
+        "independent_step": "",
+        "neighbor_id": "p-0e2474ae161d",
+        "relation": "unrelated",
+        "translatable": false,
+        "what_differs": "A pigeonhole statement about residues."
+      }
+    ],
+    "confidence": 0.7,
+    "recalled_relatives": [
+      {
+        "confidence": 0.5,
+        "name": "Folklore exercise: two distinct integers strictly between consecutive perfect squares never have a perfect-square product (source not pinned down)",
+        "relation": "Equivalent in content to the case k = 2 without the equality classification.",
+        "translatable": false
+      }
+    ],
+    "same_discovery": false,
+    "sibling_of_output": "",
+    "summary": "Uses the square-product lemma of one neighbour as a first step and the unit gap of another as the second; neither neighbour contains the inequality between roots or its equality case. The k = 2 case is close in content to a folklore exercise.",
+    "verdict": "no_close_match"
+  },
+  "prompt_version": "originality/1",
+  "provider": "replay",
+  "provider_request_id": "replay-rq-c6191a619d987e83f5e9",
+  "request_id": "rq-c6191a619d987e83f5e9",
+  "role": "originality",
+  "stage": "originality",
+  "status": "completed",
+  "step": "originality",
+  "usage": {
+    "input_tokens": 2262,
+    "output_tokens": 658
+  }
+}

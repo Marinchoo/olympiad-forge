@@ -1,0 +1,57 @@
+{
+  "output": {
+    "decision": "propose",
+    "abandon_reason": "",
+    "experiments": [],
+    "notes": [
+      "Experiment 1 found no violation of sqrt(b) - sqrt(a) >= 1 among the 5998 pairs up to 3000, with equality exactly at consecutive squares.",
+      "Experiment 2 showed the same behaviour for cubes when a^2*b is a perfect cube: the smallest gap between cube roots is 1, at consecutive cubes.",
+      "Generalised to k-th powers with the hypothesis that a^(k-1)*b is a perfect k-th power; the proof is uniform in k.",
+      "Dropped the size constraint of the unit-gap card: here the equality classification is the natural question."
+    ],
+    "failed_conjectures": [
+      {
+        "claim": "If $a<b$ and $ab$ is a perfect square, then $b\\ge 4a$.",
+        "refuted_by": "experiment",
+        "experiment_index": 0,
+        "counterexample": "a = 4 has smallest partner b = 9, ratio 2.25"
+      }
+    ],
+    "statement": "Let $k\\ge 2$ be an integer, and let $a<b$ be positive integers such that $a^{k-1}b$ is a perfect $k$-th power. Prove that $$\\sqrt[k]{b}-\\sqrt[k]{a}\\ \\ge\\ 1,$$ and determine all pairs $(a,b)$ for which equality holds.",
+    "answer": "Equality holds exactly when $a=n^k$ and $b=(n+1)^k$ for some positive integer $n$.",
+    "solution": "Let $a^{k-1}b=m^k$ with $m$ a positive integer. Then $\\left(\\frac{m}{a}\\right)^k=\\frac{a^{k-1}b}{a^k}=\\frac{b}{a}>1$, so $m>a$. Write $\\frac{m}{a}=\\frac{p}{q}$ in lowest terms, where $p>q\\ge 1$ are coprime positive integers. Then $\\frac{b}{a}=\\frac{p^k}{q^k}$, that is, $bq^k=ap^k$. Since $\\gcd(p^k,q^k)=1$, the number $q^k$ divides $a$. Write $a=dq^k$ with $d$ a positive integer; then $b=dp^k$.\n\nNow $p$ and $q$ are integers with $p>q$, hence $p-q\\ge 1$. Therefore\n$$\\sqrt[k]{b}-\\sqrt[k]{a}=\\sqrt[k]{d}\\,(p-q)\\ \\ge\\ \\sqrt[k]{d}\\ \\ge\\ 1,$$\nbecause $d\\ge 1$.\n\nEquality requires both $p-q=1$ and $d=1$, that is, $a=q^k$ and $b=(q+1)^k$. Conversely, if $a=n^k$ and $b=(n+1)^k$ for a positive integer $n$, then $a<b$, the number $a^{k-1}b=\\left(n^{k-1}(n+1)\\right)^k$ is a perfect $k$-th power, and $\\sqrt[k]{b}-\\sqrt[k]{a}=(n+1)-n=1$. Hence equality holds exactly for the pairs $(a,b)=(n^k,(n+1)^k)$ with $n$ a positive integer.",
+    "alternative_solution": "",
+    "decisive_observation": "The hypothesis makes $b/a$ the $k$-th power of a rational number $p/q$ in lowest terms, which forces $a=dq^k$ and $b=dp^k$; the unit gap then applies to the integers $p>q$ rather than to $a<b$.",
+    "ingredients": [
+      {
+        "name": "k-th power structure of the pair",
+        "role": "turns the hypothesis into the parametrisation a = d q^k, b = d p^k",
+        "source_card": "k-3d56e37991",
+        "enabling_line": "Since $\\gcd(p^k,q^k)=1$, the number $q^k$ divides $a$. Write $a=dq^k$; then $b=dp^k$."
+      },
+      {
+        "name": "unit gap between integers",
+        "role": "gives p - q >= 1, which is the whole inequality once the parametrisation is in place",
+        "source_card": "k-be51b1c1ad",
+        "enabling_line": "Now $p$ and $q$ are integers with $p>q$, hence $p-q\\ge 1$."
+      }
+    ],
+    "interaction": "The line 'Now $p$ and $q$ are integers with $p>q$, hence $p-q\\ge 1$' is where the ideas meet. Applied directly to $a<b$, the unit gap gives only $b\\ge a+1$, which bounds the difference of the $k$-th roots by something that tends to $0$ as $a$ grows. The parametrisation produces new integers $p,q$ whose gap of one is worth a full unit in $\\sqrt[k]{b}-\\sqrt[k]{a}$; without it the second idea has nothing useful to act on.",
+    "inherited": "From the first card, the parametrisation of two integers with square product by a common factor and two integer parameters. From the second card, the step from a strict inequality between integers to a gap of at least one, and the habit of asking when the resulting bound is attained.",
+    "changed": "The gap is measured between $k$-th roots instead of between the integers; the hypothesis is generalised from a square product to $a^{k-1}b$ being a $k$-th power (equivalently, $b/a$ is the $k$-th power of a rational number); and the size constraint of the unit-gap card is replaced by a classification of equality.",
+    "idea_family": "rational k-th power ratio forces a common cofactor",
+    "proof_pattern": "structure lemma then discreteness of the parameters",
+    "statement_form": "sharp inequality with equality classification",
+    "extremal_example": "consecutive perfect k-th powers",
+    "formal": {
+      "claim_type": "none",
+      "variables": "",
+      "domain": "none",
+      "lhs": "",
+      "relation": "none",
+      "rhs": "",
+      "check_script": "\nimport json\n\ndef iroot(n, k):\n    r = round(n ** (1.0 / k))\n    while r ** k > n:\n        r -= 1\n    while (r + 1) ** k <= n:\n        r += 1\n    return r\n\ndef is_kth_power(n, k):\n    return iroot(n, k) ** k == n\n\ncounterexample = None\ncases = 0\nfor k, bound in ((2, 1500), (3, 300), (4, 160), (5, 100)):\n    for a in range(1, bound + 1):\n        for b in range(a + 1, bound + 1):\n            m = iroot(a ** (k - 1) * b, k)\n            if m ** k != a ** (k - 1) * b:\n                continue\n            cases += 1\n            # (m/a)^k = b/a, so b^(1/k) - a^(1/k) = a^(1/k) (m - a)/a.  This is >= 1 exactly when\n            # (m - a)^k >= a^(k-1), with equality in one exactly when equality in the other.\n            holds = (m - a) ** k >= a ** (k - 1)\n            equality = (m - a) ** k == a ** (k - 1)\n            n = iroot(a, k)\n            consecutive = n ** k == a and (n + 1) ** k == b\n            if not holds or equality != consecutive:\n                counterexample = {\"k\": k, \"a\": a, \"b\": b}\n                break\n        if counterexample:\n            break\n    if counterexample:\n        break\nprint(json.dumps({\"counterexample\": counterexample, \"cases_checked\": cases, \"exhaustive\": False}))\n"
+    },
+    "self_assessed_band": "regional"
+  }
+}

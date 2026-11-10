@@ -1,0 +1,55 @@
+{
+  "note": "Synthetic source corpus written for olympiad-forge tests and demos. Not real contest material.",
+  "problems": [
+    {
+      "contest": "Fixture Olympiad",
+      "year": 2001,
+      "label": "Problem 1",
+      "statement": "Let $M$ be a positive integer and let $a<b$ be positive integers with $a\\le M$. Prove that $\\frac{a}{a+b}\\le\\frac{M}{2M+1}$, and determine when equality holds.",
+      "url": "fixture://olympiad/2001/1",
+      "subject_hint": "number_theory",
+      "solutions": [
+        {
+          "kind": "official",
+          "author": "fixture jury",
+          "text": "Since $a$ and $b$ are integers with $a<b$, we have $b\\ge a+1$. Hence $\\frac{a}{a+b}\\le\\frac{a}{2a+1}=\\frac12-\\frac{1}{2(2a+1)}$, which is increasing in $a$. As $a\\le M$, this is at most $\\frac{M}{2M+1}$. Equality forces $b=a+1$ and $a=M$, so it holds exactly for $(a,b)=(M,M+1)$."
+        },
+        {
+          "kind": "alternative",
+          "author": "fixture reader",
+          "text": "Clearing denominators, the claim is equivalent to $a(2M+1)\\le M(a+b)$, that is, to $a\\le M(b-a)$. This is true because $b-a$ is a positive integer, so $M(b-a)\\ge M\\ge a$. Both inequalities are equalities only when $b-a=1$ and $a=M$."
+        }
+      ]
+    },
+    {
+      "contest": "Fixture Olympiad",
+      "year": 2001,
+      "label": "Problem 2",
+      "statement": "Let $a$ and $b$ be positive integers such that $ab$ is a perfect square. Prove that there exist positive integers $d$, $x$, $y$ with $a=dx^2$ and $b=dy^2$.",
+      "url": "fixture://olympiad/2001/2",
+      "subject_hint": "number_theory",
+      "solutions": [
+        {
+          "kind": "official",
+          "author": "fixture jury",
+          "text": "Let $d=\\gcd(a,b)$ and write $a=da_1$, $b=db_1$ with $\\gcd(a_1,b_1)=1$. Then $ab=d^2a_1b_1$ is a perfect square, so $a_1b_1$ is a perfect square. Since $a_1$ and $b_1$ are coprime, each of them is a perfect square: $a_1=x^2$ and $b_1=y^2$. Hence $a=dx^2$ and $b=dy^2$."
+        }
+      ]
+    },
+    {
+      "contest": "Fixture Olympiad",
+      "year": 2001,
+      "label": "Problem 3",
+      "statement": "Prove that among any five integers one can choose three whose sum is divisible by $3$.",
+      "url": "fixture://olympiad/2001/3",
+      "subject_hint": "combinatorics",
+      "solutions": [
+        {
+          "kind": "official",
+          "author": "fixture jury",
+          "text": "Look at the residues of the five integers modulo $3$. If all three residues $0,1,2$ occur, take one integer from each class: their sum is congruent to $0+1+2\\equiv 0\\pmod 3$. Otherwise at most two residues occur, so by the pigeonhole principle some residue $r$ occurs at least three times, and three integers with that residue have sum congruent to $3r\\equiv 0\\pmod 3$."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+# Starting objects for the exploration route. Broad on purpose: the setter explores from here.
+algebra = [
+  "a sequence defined by a recurrence that mixes addition and a floor or rounding step",
+  "polynomials with integer coefficients evaluated at consecutive integers",
+  "a functional equation on the positive integers involving f(f(n))",
+  "symmetric expressions in three real variables under a constraint on their sum and sum of squares",
+  "a real sequence where each term is the average of some earlier terms",
+  "the set of values taken by x + 1/x-type expressions over the rationals",
+  "pairs of real polynomials P, Q with P(Q(x)) = Q(P(x))",
+  "inequalities relating sums over the edges of a cycle of real numbers",
+]
+combinatorics = [
+  "tilings of a small strip or staircase region by two kinds of tiles",
+  "a token game on a path or cycle with a reversible move",
+  "families of subsets of an n-set with a restriction on pairwise intersections",
+  "colourings of a grid where each row and column sees a constraint",
+  "permutations in which every prefix satisfies a divisibility or ordering condition",
+  "a process that repeatedly merges or splits piles of stones",
+  "lattice paths that avoid a moving or shrinking obstacle",
+  "tournaments or directed graphs with a local regularity condition",
+  "an operation on binary strings and the question of which strings are reachable",
+]
+geometry = [
+  "a triangle together with the reflections of one vertex in the two angle bisectors",
+  "a cyclic quadrilateral and the incentres of the four triangles its diagonals cut off",
+  "a point moving on a circle and the locus of an associated centre",
+  "two circles tangent to a common line and to each other, and a third object built from them",
+  "the midpoints of segments joining a fixed point to points on a triangle's circumcircle",
+  "a convex polygon with all vertices on lattice points and a condition on its side lengths",
+  "equal-area or equal-perimeter dissections of a triangle by cevians",
+  "an isosceles trapezoid and the circles through three of its vertices",
+]
+number_theory = [
+  "pairs of positive integers whose product is close to a perfect power",
+  "the residues of a simple recurrence modulo a prime",
+  "integers n for which n divides a sum of powers",
+  "the largest and smallest prime factors of consecutive integers",
+  "digit sums or digit reversals under multiplication by a small constant",
+  "representations of integers as a difference or quotient of two numbers of a special shape",
+  "greatest common divisors of terms of two interleaved sequences",
+  "the multiplicative order of a small base modulo products of two primes",
+  "integers expressible as (a^2 + b^2)/(ab + c) for small fixed c",
+]

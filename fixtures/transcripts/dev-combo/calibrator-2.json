@@ -1,0 +1,28 @@
+{
+  "output": {
+    "decisive_observation": "The ratio $b/a$ is the $k$-th power of a reduced fraction $p/q$, so $a=dq^k$ and $b=dp^k$; the inequality is then just $p-q\\ge 1$.",
+    "how_a_contestant_finds_it": "A perfect-power hypothesis on a product invites looking at prime exponents or dividing out the gcd. Either way the pair becomes d q^k and d p^k, and once the k-th roots are written as d^(1/k) q and d^(1/k) p the claim reads p - q >= 1.",
+    "strongest_objection": "It is a one-idea problem at the easy end of the band, and the general k adds no difficulty beyond k = 2.",
+    "solver_solution_sound": "yes",
+    "answers_agree": "yes",
+    "easiest_sound_route": "Parametrise a = d q^k, b = d p^k and use p - q >= 1.",
+    "easiest_route_kind": "known_trick",
+    "anchor_comparisons": [
+      {
+        "anchor": "IMO 1959 Problem 1",
+        "relation": "comparable",
+        "reason": "One standard step followed by a one-line conclusion."
+      },
+      {
+        "anchor": "IMO 1972 Problem 1",
+        "relation": "easier",
+        "reason": "No idea comparable to setting up the pigeonhole on subset sums is needed."
+      }
+    ],
+    "assessed_band": "regional",
+    "confidence": 0.7,
+    "no_credit_factors": [],
+    "elegance": 3,
+    "select_recommendation": "select"
+  }
+}

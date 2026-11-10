@@ -1,0 +1,47 @@
+{
+  "output": {
+    "decision": "more_experiments",
+    "abandon_reason": "",
+    "experiments": [
+      {
+        "purpose": "Minimum over triples that are not geometric progressions (b^2 != ac), N = 3..14, compared with 1/((N-1)(N-2)), with all minimisers.",
+        "code": "from fractions import Fraction\nprint(\"N  min over non-geometric triples  1/((N-1)(N-2))  all minimisers\")\nfor N in range(3, 15):\n    best, where = None, []\n    for a in range(1, N + 1):\n        for b in range(a + 1, N + 1):\n            for c in range(b + 1, N + 1):\n                if b * b == a * c:\n                    continue\n                v = abs(Fraction(b, a) - Fraction(c, b))\n                if best is None or v < best:\n                    best, where = v, [(a, b, c)]\n                elif v == best:\n                    where.append((a, b, c))\n    print(N, best, Fraction(1, (N - 1) * (N - 2)), where)\n"
+      }
+    ],
+    "notes": [
+      "Experiment 0: the minimum is 0 for every N >= 4, because geometric progressions such as (1, 2, 4) fit.",
+      "The question is degenerate as posed; excluding geometric progressions (b^2 != ac) is the natural repair, since that is exactly when the integer b^2 - ac is nonzero."
+    ],
+    "failed_conjectures": [
+      {
+        "claim": "For every $N\\ge 3$ the minimum of $|b/a-c/b|$ over $1\\le a<b<c\\le N$ is positive and attained at $(N-2,N-1,N)$.",
+        "refuted_by": "experiment",
+        "experiment_index": 0,
+        "counterexample": "N = 4: the triple (1, 2, 4) gives 0"
+      }
+    ],
+    "statement": "",
+    "answer": "",
+    "solution": "",
+    "alternative_solution": "",
+    "decisive_observation": "",
+    "ingredients": [],
+    "interaction": "",
+    "inherited": "",
+    "changed": "",
+    "idea_family": "",
+    "proof_pattern": "",
+    "statement_form": "",
+    "extremal_example": "",
+    "formal": {
+      "claim_type": "none",
+      "variables": "",
+      "domain": "none",
+      "lhs": "",
+      "relation": "none",
+      "rhs": "",
+      "check_script": ""
+    },
+    "self_assessed_band": "regional"
+  }
+}

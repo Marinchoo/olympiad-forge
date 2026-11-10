@@ -1,0 +1,23 @@
+{
+  "output": {
+    "usable": true,
+    "skip_reason": "",
+    "cards": [
+      {
+        "enabling_feature": "Both quantities are integers, the hypothesis relating them is the strict inequality $a<b$, and one of them is bounded above by a parameter $M$.",
+        "move": "For integers, the strict inequality $a<b$ upgrades to $b\\ge a+1$. Substituting the extreme case $b=a+1$ turns $\\frac{a}{a+b}$ into the one-variable expression $\\frac{a}{2a+1}$, which increases with $a$, so the size bound $a\\le M$ finishes with the sharp constant $\\frac{M}{2M+1}$.",
+        "obstacle": "Over the reals the supremum of $a/(a+b)$ subject to $a<b$ is $1/2$ and is not attained, so no bound depending on $M$ is visible until integrality is used.",
+        "failure_condition": "If $a,b$ are only real numbers, or the inequality is the weak $a\\le b$, the unit gap disappears and the bound degenerates to $1/2$; without a size constraint on $a$ the bound cannot improve on $1/2$ either.",
+        "source_step_quote": "we have $b\\ge a+1$",
+        "example_or_obstruction": "For $M=3$ the largest value is $3/7$, attained at $(a,b)=(3,4)$.",
+        "search_tags": [
+          "integrality",
+          "strict inequality",
+          "extremal"
+        ],
+        "idea_family": "strict integer inequality gives a unit gap",
+        "subject": "number_theory"
+      }
+    ]
+  }
+}

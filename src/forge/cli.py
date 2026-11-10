@@ -1,0 +1,386 @@
+"""Command line interface. `forge --help` lists the commands."""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import random
+import re
+import sys
+from collections import Counter
+from pathlib import Path
+
+from .budget import month_totals
+from .config import ROUTES, SUBJECTS, load_config
+from .util import month_key, read_json
+
+
+def _checkpointer(cfg, run_id_holder: dict, mode: str):
+    if mode in ("", "off", "0"):
+        return None
+    from .gitsync import GitCheckpointer
+    paths = [cfg.data["paths"]["state"], cfg.data["paths"]["collection"]]
+    cp = GitCheckpointer(cfg.root, paths, run_id_holder.get("id", "run"), push=mode != "local")
+    return cp
+
+
+def _make_run(cfg, kind: str, max_cost: float | None, args: dict):
+    from .runner import Run
+    mode = os.environ.get("FORGE_GIT_CHECKPOINT", "off")
+    holder: dict = {}
+    cp = _checkpointer(cfg, holder, mode)
+    run = Run(cfg, kind=kind, max_cost_usd=max_cost, checkpoint=cp, strict_checkpoint=mode == "strict", args=args)
+    if cp is not None:
+        cp.run_id = run.run_id
+        cp.message = f"forge {run.run_id}: state checkpoint"
+    return run
+
+
+def _report(rec: dict) -> int:
+    print(f"\nrun {rec['id']} ended: {rec['outcome']} - {rec['detail']}")
+    print(f"  spent ${rec.get('spent_usd', 0):.4f} of ${rec['limit_usd']:.2f} (month to date ${rec.get('month_spent_usd', 0):.4f})")
+    if rec.get("batch"):
+        b = rec["batch"]
+        print(f"  batch {b['id']} [{b['band']}]: {b['accepted']}/{b['requested']} accepted"
+              + (f", shortfall {b['shortfall']}" if b["shortfall"] else ""))
+    for cid in rec["accepted"]:
+        print(f"  accepted {cid}")
+    for cid in rec["accepted_other_band"]:
+        print(f"  accepted in a lower band (does not fill the request): {cid}")
+    if rec.get("rejection_summary"):
+        print("  not accepted: " + ", ".join(f"{k} x{v}" for k, v in rec["rejection_summary"].items()))
+    if rec.get("pending_left"):
+        print(f"  pending for `forge resume`: {', '.join(rec['pending_left'])}")
+    for e in rec.get("errors", [])[:3]:
+        print(f"  error: {e.get('error')}")
+    return 0 if rec["outcome"] in ("completed", "nothing_to_do", "goal_reached", "budget_exhausted",
+                                   "monthly_ceiling_reached", "shortfall", "paused") else 1
+
+
+# --- commands ----------------------------------------------------------------------------------
+def cmd_generate(a) -> int:
+    from .runner import execute, generate_body
+    cfg = load_config()
+    cfg.band_rank(a.difficulty)
+    run = _make_run(cfg, "generate", a.max_cost_usd, {"difficulty": a.difficulty, "count": a.count})
+    return _report(execute(run, generate_body(a.difficulty, a.count, subject=a.subject, route=a.route)))
+
+
+def cmd_resume(a) -> int:
+    from .runner import execute, resume_body
+    cfg = load_config()
+    run = _make_run(cfg, "resume", a.max_cost_usd, {})
+    return _report(execute(run, resume_body()))
+
+
+def cmd_scheduled(a) -> int:
+    from .runner import execute, is_paused, scheduled_body
+    cfg = load_config()
+    prof = cfg.data["scheduled"]
+    if is_paused(cfg):
+        print("scheduled runs are paused (forge.toml [scheduled] paused = true, or FORGE_PAUSED=1)")
+        return 0
+    run = _make_run(cfg, "scheduled", float(prof["max_cost_usd"]), {"profile": prof})
+    return _report(execute(run, scheduled_body()))
+
+
+def cmd_mine(a) -> int:
+    from .runner import execute
+    cfg = load_config()
+    run = _make_run(cfg, "mine", a.max_cost_usd, {"limit": a.limit})
+
+    def body(r):
+        mined = r.mine(a.limit)
+        r.record["mined"] = mined
+        return "completed", f"mined {mined['solutions']} solutions: {mined['cards']} cards kept, {mined['refused']} refused", None
+    return _report(execute(run, body))
+
+
+def cmd_review(a) -> int:
+    from .demo import new_review_only
+    from .runner import execute
+    cfg = load_config()
+    run = _make_run(cfg, "review", a.max_cost_usd, {"file": a.file})
+
+    def body(r):
+        cand = new_review_only(r, Path(a.file), fixture=False, band=a.difficulty)
+        if cand["status"] == "pending":
+            r.process(cand)
+        print(f"candidate {cand['id']}: {cand['status']}")
+        for reason in (cand.get("decision") or {}).get("reasons", []):
+            print(f"  - {reason}")
+        return "completed", f"reviewed {cand['id']}: {cand['status']}", None
+    return _report(execute(run, body))
+
+
+def cmd_status(a) -> int:
+    from .collection import Collection
+    from .corpus import Corpus
+    from .ideas import CardStore
+    from .store import Store
+    cfg = load_config()
+    store = Store(cfg)
+    coll = Collection(cfg.state_dir / "collection.json", cfg.collection_dir)
+    cands = store.candidates()
+    by_status = Counter(c["status"] for c in cands)
+    months = month_totals(store.ledger_dir)
+    cur = months.get(month_key(), {"total_usd": 0.0, "uncertain_usd": 0.0})
+    runs = [r for r in store.runs() if r][-(a.runs):]
+    data = {
+        "collection": {"total": len(coll.entries), "by_band": dict(Counter(e["band"] for e in coll.entries))},
+        "candidates": dict(by_status),
+        "pending": [{"id": c["id"], "stage": c["stage"], "band": c["band_target"], "failures": len(c.get("stage_failures", []))}
+                    for c in cands if c["status"] == "pending"],
+        "open_batch": store.open_batch(),
+        "month": {"key": month_key(), **cur, "ceiling_usd": cfg.data["budget"]["monthly_ceiling_usd"]},
+        "corpus": Corpus(cfg).scope(),
+        "idea_cards": len(CardStore(cfg.state_dir / "ideas" / "cards.jsonl")),
+        "scheduled": {**cfg.data["scheduled"], "paused_env": os.environ.get("FORGE_PAUSED", "")},
+        "recent_runs": [{k: r.get(k) for k in ("id", "kind", "status", "outcome", "detail", "spent_usd", "started",
+                                               "ended", "batch", "rejection_summary")} for r in runs],
+    }
+    if a.json:
+        print(json.dumps(data, indent=2, ensure_ascii=False))
+        return 0
+    print(f"collection: {data['collection']['total']} accepted " + json.dumps(data["collection"]["by_band"]))
+    print(f"candidates: {dict(by_status) or 'none yet'}")
+    for p in data["pending"]:
+        print(f"  pending {p['id']} [{p['band']}] at stage {p['stage']}" + (f" ({p['failures']} failed attempt(s))" if p["failures"] else ""))
+    ob = data["open_batch"]
+    if ob:
+        print(f"open batch {ob['id']} [{ob['band']}]: {len(ob['accepted'])}/{ob['count']} accepted, {ob['candidates_started']} candidates started")
+    m = data["month"]
+    print(f"spend {m['key']}: ${m.get('total_usd', 0):.4f} of ${m['ceiling_usd']:.2f} monthly ceiling"
+          + (f" (includes ${m.get('uncertain_usd', 0):.4f} reserved for requests with unknown outcome)" if m.get("uncertain_usd") else ""))
+    print(f"corpus: {data['corpus']['problems']} problems {data['corpus']['by_source']}; idea cards: {data['idea_cards']}")
+    sch = data["scheduled"]
+    print(f"scheduled profile: {sch['count']} x {sch['difficulty']} per run, ${sch['max_cost_usd']} per run, cron '{sch['cron']}'"
+          + (" [PAUSED]" if sch.get("paused") or sch["paused_env"] in ("1", "true", "yes") else ""))
+    print("recent runs:")
+    for r in data["recent_runs"]:
+        why = r["outcome"] or "still open (running, or killed without a close record)"
+        print(f"  {r['id']} {r['kind']}: {why}" + (f" - {r['detail']}" if r.get("detail") else "")
+              + (f" [${r['spent_usd']:.4f}]" if r.get("spent_usd") is not None else ""))
+        if r.get("rejection_summary"):
+            print("      not accepted: " + ", ".join(f"{k} x{v}" for k, v in r["rejection_summary"].items()))
+    if not data["recent_runs"]:
+        print("  none")
+    return 0
+
+
+def cmd_ingest(a) -> int:
+    from .corpus import Corpus
+    from .sources.registry import ingest
+    cfg = load_config()
+    corpus = Corpus(cfg)
+    years = [int(y) for y in re.split(r"[,\s]+", a.years) if y] if a.years else None
+    counts = ingest(cfg, corpus, a.source, years=years, limit=a.limit, refresh=a.refresh)
+    print(json.dumps(counts, indent=2))
+    return 0
+
+
+def cmd_import(a) -> int:
+    from .corpus import Corpus
+    from .sources.local import import_file
+    cfg = load_config()
+    corpus = Corpus(cfg)
+    total = Counter()
+    for path in a.paths:
+        total.update(import_file(corpus, Path(path), source=a.source))
+    print(json.dumps(dict(total)))
+    return 0
+
+
+def cmd_import_aops(a) -> int:
+    from .corpus import Corpus
+    from .sources.aops import import_saved
+    cfg = load_config()
+    corpus = Corpus(cfg)
+    total = Counter()
+    for path in a.paths:
+        total.update(import_saved(corpus, Path(path), contest=a.contest, year=a.year, label=a.label, url=a.url or ""))
+    corpus.save()
+    print(json.dumps(dict(total)))
+    return 0
+
+
+def cmd_demo(a) -> int:
+    from .config import find_root
+    from .demo import FIXTURE_DEVS, run_demo
+    root = find_root()
+    names = [a.name] if a.name else list(FIXTURE_DEVS)
+    out = Path(a.out) if a.out else root / "sample_output"
+    res = run_demo(root, out, names, fresh=not a.keep)
+    for name, cand in res["candidates"].items():
+        where = (cand.get("published") or {}).get("path", "")
+        print(f"{name}: {cand['id']} -> {cand['status']}" + (f" at {out.name}/{where}" if where else ""))
+        for reason in (cand.get("decision") or {}).get("reasons", [])[:4]:
+            print(f"    {reason}")
+    print("(fixture run: replayed transcripts, sample output only; not part of the real collection)")
+    return 0 if res["run"]["outcome"] == "completed" else 1
+
+
+def cmd_controls(a) -> int:
+    from .config import find_root
+    from .demo import run_controls
+    results = run_controls(find_root(), Path(a.workdir) if a.workdir else None)
+    if a.json:
+        print(json.dumps(results, indent=2))
+    return 0 if all(r["passed"] for r in results) else 1
+
+
+def cmd_index(a) -> int:
+    from .collection import Collection
+    cfg = load_config()
+    coll = Collection(cfg.state_dir / "collection.json", cfg.collection_dir)
+    coll.write_browsable()
+    print(f"wrote {cfg.collection_dir / 'INDEX.md'} ({len(coll.entries)} problems)")
+    return 0
+
+
+def cmd_audit(a) -> int:
+    """Pattern statistics, sibling clusters, and a random sample of accepted work and near misses."""
+    from .collection import Collection, _norm
+    from .store import Store
+    cfg = load_config()
+    coll = Collection(cfg.state_dir / "collection.json", cfg.collection_dir)
+    store = Store(cfg)
+    pat = coll.patterns()
+    print(json.dumps(pat, indent=2, ensure_ascii=False))
+    clusters: dict[tuple, list[str]] = {}
+    for e in coll.entries:
+        clusters.setdefault((_norm(e.get("idea_family")), _norm(e.get("proof_pattern"))), []).append(e["id"])
+    print("\nsibling clusters (same idea family and proof pattern):")
+    shown = False
+    for key, ids in clusters.items():
+        if len(ids) > 1:
+            shown = True
+            print(f"  {key[0]} / {key[1]}: {', '.join(ids)}")
+    if not shown:
+        print("  none")
+    rng = random.Random(a.seed)
+    accepted = rng.sample(coll.entries, min(a.sample, len(coll.entries)))
+    misses = [c for c in store.candidates() if c["status"] in ("rejected", "quarantined") and c["artifacts"].get("verify")]
+    misses = rng.sample(misses, min(a.sample, len(misses)))
+    print(f"\nrandom sample of {len(accepted)} accepted problem(s) to read:")
+    for e in accepted:
+        print(f"  {cfg.data['paths']['collection']}/{e['path']}  ({e.get('idea_family', '')})")
+    print(f"\nrandom sample of {len(misses)} near miss(es) (reviewed, not accepted):")
+    for c in misses:
+        why = "; ".join((c.get("decision") or {}).get("reasons", [])[:2])
+        print(f"  {cfg.data['paths']['state']}/candidates/{c['id']}.json  [{c['status']}] {why[:160]}")
+    return 0
+
+
+def cmd_schedule_sync(a) -> int:
+    cfg = load_config()
+    wf = cfg.root / ".github" / "workflows" / "forge.yml"
+    cron = cfg.data["scheduled"]["cron"]
+    text = wf.read_text(encoding="utf-8")
+    new, n = re.subn(r"(-\s*cron:\s*)(['\"]).*?\2", lambda m: f"{m.group(1)}'{cron}'", text, count=1)
+    if n != 1:
+        print("could not find the cron line in .github/workflows/forge.yml", file=sys.stderr)
+        return 1
+    wf.write_text(new, encoding="utf-8")
+    print(f"workflow schedule set to '{cron}'")
+    return 0
+
+
+def build_parser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(prog="forge", description="Compose and review original olympiad problems.")
+    sub = p.add_subparsers(dest="cmd", required=True)
+
+    g = sub.add_parser("generate", help="resume pending work, then generate a batch in one difficulty band")
+    g.add_argument("--difficulty", required=True)
+    g.add_argument("--count", type=int, default=1)
+    g.add_argument("--max-cost-usd", type=float, default=None)
+    g.add_argument("--subject", choices=SUBJECTS, default=None)
+    g.add_argument("--route", choices=ROUTES, default=None)
+    g.set_defaults(fn=cmd_generate)
+
+    r = sub.add_parser("resume", help="finish pending candidates and any open batch")
+    r.add_argument("--max-cost-usd", type=float, default=None)
+    r.set_defaults(fn=cmd_resume)
+
+    s = sub.add_parser("status", help="collection, pending work, spend, and why recent runs ended")
+    s.add_argument("--json", action="store_true")
+    s.add_argument("--runs", type=int, default=8)
+    s.set_defaults(fn=cmd_status)
+
+    sc = sub.add_parser("scheduled", help="one scheduled run using the [scheduled] profile in forge.toml")
+    sc.set_defaults(fn=cmd_scheduled)
+
+    m = sub.add_parser("mine", help="mine idea cards from ingested solutions")
+    m.add_argument("--limit", type=int, default=5)
+    m.add_argument("--max-cost-usd", type=float, default=None)
+    m.set_defaults(fn=cmd_mine)
+
+    rv = sub.add_parser("review", help="submit a ready-made problem (JSON) to the review gates")
+    rv.add_argument("file")
+    rv.add_argument("--difficulty", default=None)
+    rv.add_argument("--max-cost-usd", type=float, default=None)
+    rv.set_defaults(fn=cmd_review)
+
+    i = sub.add_parser("ingest", help="fetch and parse a configured source (polite, cached, incremental)")
+    i.add_argument("--source", required=True)
+    i.add_argument("--years", default="")
+    i.add_argument("--limit", type=int, default=None)
+    i.add_argument("--refresh", action="store_true", help="revalidate cached pages with the server")
+    i.set_defaults(fn=cmd_ingest)
+
+    im = sub.add_parser("import", help="import a local JSON export (see forge/sources/local.py for the format)")
+    im.add_argument("paths", nargs="+")
+    im.add_argument("--source", default="local-import")
+    im.set_defaults(fn=cmd_import)
+
+    ia = sub.add_parser("import-aops", help="import saved AoPS threads (HTML or JSON export)")
+    ia.add_argument("paths", nargs="+")
+    ia.add_argument("--contest", default="")
+    ia.add_argument("--year", type=int, default=None)
+    ia.add_argument("--label", default="")
+    ia.add_argument("--url", default="")
+    ia.set_defaults(fn=cmd_import_aops)
+
+    d = sub.add_parser("demo", help="offline fixture run into sample_output/ (replayed transcripts)")
+    d.add_argument("--name", default="")
+    d.add_argument("--out", default="")
+    d.add_argument("--keep", action="store_true", help="keep existing output and resume it")
+    d.set_defaults(fn=cmd_demo)
+
+    c = sub.add_parser("controls", help="run the negative, recovery and positive controls")
+    c.add_argument("--workdir", default="")
+    c.add_argument("--json", action="store_true")
+    c.set_defaults(fn=cmd_controls)
+
+    ix = sub.add_parser("index", help="rebuild problems/INDEX.md from state")
+    ix.set_defaults(fn=cmd_index)
+
+    au = sub.add_parser("audit", help="pattern statistics, sibling clusters, random sample for human reading")
+    au.add_argument("--sample", type=int, default=3)
+    au.add_argument("--seed", type=int, default=None)
+    au.set_defaults(fn=cmd_audit)
+
+    ss = sub.add_parser("schedule-sync", help="copy [scheduled] cron from forge.toml into the workflow file")
+    ss.set_defaults(fn=cmd_schedule_sync)
+    return p
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = build_parser().parse_args(argv)
+    from .budget import BudgetExhausted
+    from .store import LockHeld
+    try:
+        return args.fn(args)
+    except LockHeld as e:
+        print(f"another writer is active: {e}", file=sys.stderr)
+        return 3
+    except BudgetExhausted as e:
+        print(f"cannot start: {e}", file=sys.stderr)
+        return 0
+    except KeyError as e:
+        print(f"configuration error: {e}", file=sys.stderr)
+        return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

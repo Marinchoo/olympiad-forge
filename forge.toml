@@ -1,0 +1,117 @@
+# olympiad-forge configuration. Everything an operator normally changes lives in this file.
+
+[paths]
+collection = "problems"      # accepted problems: problems/<difficulty>/<stable-id>/
+state = "state"              # durable, committed: candidates, ledger, runs, corpus index, idea cards
+cache = ".cache"             # fetched source text; never committed (see docs/SOURCES.md)
+
+[model]
+provider = "anthropic"       # "anthropic" (live) or "replay" (offline transcripts, tests and demos)
+default = "claude-opus-5-5"
+effort = "high"              # low | medium | high | xhigh | max
+max_output_tokens = 32000
+refusal_fallbacks = true     # server-side fallback when a safety classifier declines a request
+
+# Optional per-role overrides. Roles: miner, setter, verifier, solver, originality, ablation, calibrator.
+# The setter, the statement-only solver and the proof verifier always run in separate contexts.
+[model.roles]
+miner = { effort = "medium", max_output_tokens = 12000 }
+
+# USD per million tokens. Keep in step with the provider's price list; the budget uses these numbers.
+[model.pricing."claude-opus-5-5"]
+input = 4.0
+output = 20.0
+[model.pricing."claude-fable-5-2"]
+input = 8.0
+output = 40.0
+[model.pricing."claude-sonnet-5-5"]
+input = 2.0
+output = 10.0
+[model.pricing."claude-haiku-5-5"]
+input = 0.5
+output = 2.5
+
+[budget]
+default_run_usd = 5.0
+monthly_ceiling_usd = 60.0   # hard stop across all runs in a calendar month (UTC)
+max_attempts_per_request = 3 # bound on re-issuing a request whose outcome is unknown
+parallel_candidates = 1
+
+# Relative sampling weights.
+[subjects]
+algebra = 1.0
+combinatorics = 1.0
+geometry = 1.0
+number_theory = 1.0
+
+[routes]
+single_idea = 0.45           # develop one idea deeply
+combination = 0.25           # two compatible ideas, with a stated interaction
+exploration = 0.30           # explore an object or small examples until a conjecture emerges
+
+[workshop]
+max_experiment_rounds = 2
+experiment_timeout_s = 20
+max_revisions = 1            # one simplification pass when review finds a more natural statement
+
+[review]
+hard_similarity = 0.80       # normalized statement or formula-skeleton similarity at or above: reject
+close_similarity = 0.50      # at or above: explicit comparison by the originality reviewer is mandatory
+neighbors = 5
+calibrators = 2              # independent difficulty reviews; disagreement is recorded
+allow_lower_band_accept = true  # a sound, original problem that is easier than requested may be
+                                # published in its assessed band; it never counts toward the request
+sibling_similarity = 0.75
+max_family_share = 0.25      # an idea family above this share of the collection is down-weighted
+
+# Difficulty bands, easiest first. Anchors (config/anchors.toml) are shown only to calibrators.
+[[bands]]
+name = "regional"
+description = "Regional or first-round national level: one clear idea, a short proof."
+[[bands]]
+name = "national-easy"
+description = "Easier problems of a national final: one real idea plus careful execution."
+[[bands]]
+name = "national-hard"
+description = "Hard national final or IMO problem 1/4 level."
+[[bands]]
+name = "imo-medium"
+description = "IMO problem 2/5 level."
+[[bands]]
+name = "imo-hard"
+description = "IMO problem 3/6 level."
+
+# Default profile for scheduled runs (.github/workflows/forge.yml runs `forge scheduled`).
+# After editing `cron`, run `forge schedule-sync` so the workflow file matches.
+[scheduled]
+paused = false               # pause switch (the repository variable FORGE_PAUSED=1 also pauses)
+difficulty = "national-hard"
+count = 2
+max_cost_usd = 4.0
+mine_cards = 4               # idea cards to mine per run before generating
+cron = "17 5 * * *"
+# collection_goal = 1000     # optional: stop scheduling new batches once this many are accepted
+
+[sources.putnam-archive]
+enabled = true
+kind = "putnam"
+base_url = "https://kskedlaya.org/putnam-archive/"
+min_interval_s = 3.0
+store_text_in_repo = false   # the archive asks for links rather than reproduction
+
+[sources.imo-shortlist]
+enabled = true
+kind = "imo_shortlist"
+base_url = "https://www.imo-official.org/problems/"
+min_interval_s = 5.0
+store_text_in_repo = false
+
+[sources.aops]
+enabled = true
+kind = "aops"
+# AoPS allows general crawling in robots.txt but disallows AI crawlers and reserves AI-training use.
+# Direct fetching stays off until you have confirmed your use is permitted; the local importer
+# (`forge import-aops <saved-thread.html|export.json>`) works either way.
+direct_fetch = false
+min_interval_s = 10.0
+store_text_in_repo = false

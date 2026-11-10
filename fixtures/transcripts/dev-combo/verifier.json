@@ -1,0 +1,49 @@
+{
+  "output": {
+    "verdict": "verified",
+    "line_checks": [
+      {
+        "step": "$(m/a)^k=b/a>1$, so $m>a$",
+        "status": "ok",
+        "comment": "Direct from $a^{k-1}b=m^k$ and $a<b$."
+      },
+      {
+        "step": "$m/a=p/q$ in lowest terms with $p>q\\ge1$",
+        "status": "ok",
+        "comment": "A positive rational greater than 1."
+      },
+      {
+        "step": "$bq^k=ap^k$ and $\\gcd(p^k,q^k)=1$ give $q^k\\mid a$",
+        "status": "ok",
+        "comment": "Coprimality of $p,q$ passes to their powers; Euclid's lemma."
+      },
+      {
+        "step": "$a=dq^k$, $b=dp^k$",
+        "status": "ok",
+        "comment": "Substitute back: $b=ap^k/q^k$."
+      },
+      {
+        "step": "$\\sqrt[k]{b}-\\sqrt[k]{a}=\\sqrt[k]{d}(p-q)\\ge\\sqrt[k]{d}\\ge1$",
+        "status": "ok",
+        "comment": "$p-q\\ge1$ for integers $p>q$, and $d\\ge1$."
+      },
+      {
+        "step": "Equality case and its converse",
+        "status": "ok",
+        "comment": "Both inequalities are tight only for $d=1$, $p=q+1$; the converse is checked explicitly, including that the hypothesis holds."
+      }
+    ],
+    "issues": [],
+    "adversarial": {
+      "counterexample_search": "Tried small pairs by hand for k = 2, 3 (e.g. (2,8), (8,18), (2,16), (4,32)); all satisfy the bound with room to spare unless they are consecutive powers.",
+      "equality_cases": "Equality needs d = 1 and p = q + 1; (1, 2^k) is included with n = 1.",
+      "boundary_and_degenerate": "a = 1 is allowed and gives b = p^k, gap p - 1 >= 1. The case a = b is excluded by hypothesis. k = 2 is the smallest exponent and behaves like the general case.",
+      "extrema_attained": "The bound 1 is attained for every k at (n^k, (n+1)^k).",
+      "converse_or_completeness": "The 'determine all pairs' part is proved in both directions."
+    },
+    "check_script": "\nimport json\nfrom decimal import Decimal, getcontext\ngetcontext().prec = 60\n\ndef iroot(n, k):\n    r = round(n ** (1.0 / k))\n    while r ** k > n:\n        r -= 1\n    while (r + 1) ** k <= n:\n        r += 1\n    return r\n\ntol = Decimal(10) ** -40\ncounterexample = None\ncases = 0\nfor k, bound in ((2, 700), (3, 250), (4, 150)):\n    exp = Decimal(1) / Decimal(k)\n    roots = {n: Decimal(n) ** exp for n in range(1, bound + 1)}\n    for a in range(1, bound + 1):\n        for b in range(a + 1, bound + 1):\n            v = a ** (k - 1) * b\n            if iroot(v, k) ** k != v:\n                continue\n            cases += 1\n            gap = roots[b] - roots[a]\n            n = iroot(a, k)\n            consecutive = n ** k == a and (n + 1) ** k == b\n            if gap < 1 - tol or ((abs(gap - 1) <= tol) != consecutive):\n                counterexample = {\"k\": k, \"a\": a, \"b\": b, \"gap\": str(gap)}\n                break\n        if counterexample:\n            break\n    if counterexample:\n        break\nprint(json.dumps({\"counterexample\": counterexample, \"cases_checked\": cases, \"exhaustive\": False}))\n",
+    "formalization_faithful": "not_applicable",
+    "summary": "The parametrisation step and the equality analysis are complete; no gap found.",
+    "confidence": 0.93
+  }
+}
