@@ -28,16 +28,16 @@ Requirements live in `PROJECT_BRIEF.md` (verbatim owner prompt).
 | 1 | Repository and vertical slice | `forge demo` sends the offline fixture through every stage into `sample_output/`; `pytest tests/test_slice.py` | **done** (2 tests pass; `forge controls` 5/5) |
 | 2 | Source ingestion | `pytest tests/test_ingest.py` (multi-solution thread, mirrored contest problem, incremental refresh); `forge ingest --source putnam-archive --years 2023` live | **done** (8 tests; live: Putnam 2023 = 12 problems, IMO Shortlist 2022 = 33 problems) |
 | 3 | Idea mining and development | `pytest tests/test_ideas.py tests/test_workshop.py`; `forge demo --name dev-single` and `--name dev-combo` | **done** (fixture-only: both developments run end to end on replayed transcripts with real experiments; no live model yet) |
-| 4 | Proof and editorial review | `pytest tests/test_review.py tests/test_gates.py` (rejection fixtures per failure mode) | pending |
+| 4 | Proof and editorial review | `pytest tests/test_review.py tests/test_gates.py` (rejection fixtures per failure mode) | **done** (36 tests; deterministic checks are real, reviewer judgments are fixture artefacts) |
 | 5 | Persistent generation and publishing | `pytest tests/test_resume.py tests/test_budget.py tests/test_publish.py` (kill and restart) | pending |
 | 6 | Continuous operation | `.github/workflows/forge.yml` valid; `forge controls` passes; live pilot recorded below | pending |
 
 ## Next action
 
-Milestone 4: `tests/test_review.py` (normaliser and similarity, symbolic and script checks, sandbox)
-and `tests/test_gates.py` with one rejection fixture per failure mode in PROJECT_BRIEF section 4
-(disguised copy, forced combination, artificial difficulty, contrived statement, false or unproved
-claim, empty praise, sibling trick), plus the simplification/revision path.
+Milestone 5: `tests/test_budget.py` (run and monthly limits, retries and parallel reservations,
+uncertain requests), `tests/test_resume.py` (kill at every fault point and resume, SIGTERM, lock,
+fresh-clone resume through git checkpoints), `tests/test_publish.py` (idempotent folders and index,
+shortfall reporting). Also make a fresh machine re-materialise source text when `.cache/` is empty.
 
 ## Log
 
@@ -51,3 +51,5 @@ claim, empty praise, sibling trick), plus the simplification/revision path.
   AoPS HTML/JSON layouts are implemented from the documented structure and not yet checked on a real saved thread.
 - 2026-11-10: milestone 3 done (fixture-only). Idea-card validation, mining, three development routes,
   sandboxed experiments, honest failed-conjecture record; `sample_output/` holds two fixture problems.
+- 2026-11-10: milestone 4 done. Gates for correctness, originality, difficulty and editorial failures, with a
+  rejection fixture per failure mode and the simplification (revise) path.
