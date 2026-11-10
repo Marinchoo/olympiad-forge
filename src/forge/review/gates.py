@@ -113,13 +113,18 @@ def originality_gate(art: dict, review_cfg: dict) -> dict:
     for n in neighbors:
         if n["score"] >= close and n.get("text_available") and n["neighbor_id"] not in compared:
             _raise(g, QUARANTINE, f"close neighbour {n['neighbor_id']} was not compared explicitly")
+    strict = bool(review_cfg.get("strict_originality", True))
     for c in rep.get("comparisons", []):
         if c["translatable"] or c["relation"] == "disguised_copy":
             _raise(g, REJECT, f"a solver who knows {c['neighbor_id']} could translate its proof: {c['what_differs'][:160]}")
+        elif c["relation"] == "close_variant" and strict:
+            _raise(g, REJECT, f"close variant of {c['neighbor_id']} (originals only): {c['what_differs'][:160]}")
         elif c["relation"] == "close_variant" and _nwords(c.get("independent_step", "")) < 4:
             _raise(g, REJECT, f"close variant of {c['neighbor_id']} with no independently discoverable step named")
     if rep["verdict"] == "disguised_copy":
         _raise(g, REJECT, "originality reviewer: disguised copy. " + rep.get("summary", "")[:200])
+    elif rep["verdict"] == "close_match" and strict:
+        _raise(g, REJECT, "originality reviewer: close match with a known problem (originals only). " + rep.get("summary", "")[:200])
     for r in rep.get("recalled_relatives", []):
         if r["translatable"] and r["confidence"] >= 0.6:
             _raise(g, REJECT, f"reviewer recalls a known problem whose proof translates: {r['name']}")
@@ -128,9 +133,57 @@ def originality_gate(art: dict, review_cfg: dict) -> dict:
     solve = art.get("solve")
     if solve and solve["report"].get("recognized_source", "").strip():
         _raise(g, QUARANTINE, "independent solver recognised the problem: " + solve["report"]["recognized_source"][:160])
+    online_gate(art, review_cfg, g, strict)
     if g["status"] == PASS:
         g["notes"].append("no close match found in the searched corpus")
     return g
+
+
+def online_gate(art: dict, review_cfg: dict, g: dict, strict: bool) -> None:
+    """Prior art found on the public web. Adds to the originality gate `g`."""
+    cfg = review_cfg.get("online", {})
+    if not cfg.get("enabled", True):
+        g["notes"].append("online prior-art search is disabled; originality was checked against the local corpus only")
+        return
+    pa = art.get("prior_art")
+    if not pa or not pa.get("enabled", True):
+        _raise(g, QUARANTINE, "online prior-art search has not been run")
+        return
+    a, j = pa["assessment"], pa["judgment"]
+    hard = review_cfg["hard_similarity"]
+    for page in a["page_similarity"]:
+        if page["similarity"] >= hard:
+            _raise(g, REJECT, f"a public page contains this problem after normalisation: {page['url']} "
+                              f"(similarity {page['similarity']})")
+    for m in a["matches"]:
+        where = f"{m['url']} ({m['title'][:80]})" if m.get("title") else m["url"]
+        close = m["relation"] in ("same_problem", "disguised_copy") or m["translatable"] \
+            or (m["relation"] == "close_variant" and strict)
+        if m["quote_similarity"] >= hard:
+            _raise(g, REJECT, f"the statement quoted from {where} matches after normalisation "
+                              f"(similarity {m['quote_similarity']})")
+        elif close and m["url_retrieved"]:
+            kind = "a close variant is" if m["relation"] == "close_variant" and not m["translatable"] else "the problem is"
+            _raise(g, REJECT, f"{kind} already public at {where}: {m['what_differs'][:160]}")
+        elif close:
+            # The judge names a source the tools never retrieved: possibly real, possibly invented.
+            _raise(g, QUARANTINE, f"reported public source could not be confirmed among the retrieved pages: {where}")
+        elif m["relation"] == "close_variant":
+            g["notes"].append(f"close public variant with an independent step (allowed, not strict): {where}")
+    if j["verdict"] == "already_public" and g["status"] != REJECT:
+        _raise(g, QUARANTINE, "online judge says the problem is already public but names no confirmed page")
+    elif j["verdict"] == "close_variant_exists" and strict and g["status"] == PASS:
+        _raise(g, QUARANTINE, "online judge reports a close public variant but names no confirmed page")
+    if a["searches_executed"] < int(cfg.get("min_searches", 3)):
+        _raise(g, QUARANTINE, f"online search incomplete: {a['searches_executed']} search(es) ran, "
+                              f"at least {cfg.get('min_searches', 3)} are required")
+    if not j["searched_adequately"]:
+        _raise(g, QUARANTINE, "online search judged inadequate: " + (j.get("search_gaps") or "no detail given")[:200])
+    if a.get("tool_errors"):
+        g["notes"].append("web tool errors during the search: " + ", ".join(sorted(set(a["tool_errors"])))[:200])
+    if g["status"] == PASS:
+        g["notes"].append(f"no close match found in {a['searches_executed']} web searches on {a['checked_on']} "
+                          f"({a['pages_read']} pages read)")
 
 
 def difficulty_gate(art: dict, band_names: list[str], target: str) -> dict:

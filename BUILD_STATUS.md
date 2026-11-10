@@ -32,7 +32,7 @@ Requirements live in `PROJECT_BRIEF.md` (verbatim owner prompt). Usage is in `RE
 | 5 | Persistent generation and publishing | `pytest tests/test_budget.py tests/test_resume.py tests/test_publish.py` | done |
 | 6 | Continuous operation | `pytest tests/test_workflow.py tests/test_scheduled.py`; `forge controls` | workflows pushed; **`forge.yml` has not completed a run and the live pilot has not run** (no API key secret yet) |
 
-Last full run on the build machine: `pytest` 93 passed; `forge controls` 5/5.
+Last full run on the build machine: `pytest` 110 passed; `forge controls` 6/6.
 
 ## Controls (`forge controls`)
 
@@ -41,6 +41,7 @@ Last full run on the build machine: `pytest` 93 passed; `forge controls` 5/5.
 | Disguised known problem is rejected | pass | deterministic: normalised statement similarity 1.0 with the fixture source problem |
 | False conjecture cannot reach the collection | pass | deterministic: exact counterexample found by the system's own search |
 | Routine shortcut defeats an inflated label | pass | deterministic: the identity expands to 0 = 0, so it cannot fill a national-hard slot |
+| Problem already public online is rejected | pass | deterministic comparison of fetched page text and quoted statement, overruling a lenient scripted judge; **the search evidence is scripted** (no live web search) |
 | Interrupted run resumes, nothing published twice | pass | deterministic plumbing: three kills at different points, one folder, one index entry |
 | Sound candidate passes the same gates | pass | deterministic checks real; **reviewer judgments scripted** (fixture transcripts) |
 
@@ -54,6 +55,15 @@ or candidate identifiers.
   so structured-output schemas, token limits, and the `fallbacks="default"` beta are untested. If
   the first live run ends with `error: three consecutive request failures`, read the message; if
   it names the fallback beta, set `refusal_fallbacks = false` in `forge.toml`.
+- **Online prior-art search** (`src/forge/review/online.py`, stage `prior_art`). Built against the
+  documented web search and fetch tools and tested with synthetic response blocks and a stand-in
+  client; never run live. To check on the first live run: that `evidence` in the saved searcher
+  response lists queries, result URLs and fetched pages (with the `20260209` tool versions results
+  may be filtered before they reach the response; if evidence comes back empty set
+  `tool_version = "20250305"`), that `searches_billed` is populated, and that the per-search price
+  in `forge.toml` matches the provider's price list. A candidate whose search ran fewer than
+  `min_searches` searches is quarantined, so a broken tool setup shows up as quarantines with the
+  reason "online search incomplete", not as silent acceptance.
 - **Model judgment quality** (proof verification, originality comparison, ablation, calibration)
   has not been measured. The prompts are first drafts.
 - **GitHub Actions.** The workflows are on GitHub but their results have not been inspected from the
@@ -78,7 +88,7 @@ export ANTHROPIC_API_KEY=...                      # in your own shell
 
 Then read the accepted problem's `statement.md`, `solution.md` and `motivation.md` critically,
 record the outcome and the Actions run link here, and tune prompts where the reviews were weak.
-Expect roughly ten model calls per candidate that reaches the last stage.
+Expect roughly twelve model calls per candidate that reaches the last stage, one of them with web searches.
 
 ## Next action
 
@@ -108,3 +118,6 @@ schemas in `src/forge/roles.py`), triggers the workflow once with
 - 2026-11-10: owner created the private repo (one commit, MIT `LICENSE`). Local history was rebased onto
   that commit and pushed without a force-push; commit author set to the owner's GitHub noreply address.
   The workflow now checks the pause switch before it insists on credentials (`forge paused`).
+- 2026-11-10: online prior-art check added at the owner's request (originals only): searcher with web search
+  and fetch, second-reader judge, deterministic page and quote comparison, minimum executed searches,
+  `strict_originality` (close variants rejected), public relatives remembered in the corpus index.

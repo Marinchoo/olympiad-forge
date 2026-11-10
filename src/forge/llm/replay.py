@@ -42,10 +42,10 @@ class ReplayProvider:
             raise ProviderError(f"replay transcript missing: {path}", retryable=False)
         data = json.loads(path.read_text(encoding="utf-8"))
         output = data.get("output", data)
-        text = json.dumps(output, ensure_ascii=False)
+        text = output["text"] if req.schema is None else json.dumps(output, ensure_ascii=False)
         usage = data.get("usage") or {
             "input_tokens": estimate_tokens(req.system + req.user),
             "output_tokens": estimate_tokens(text),
         }
         return LLMResponse(text=text, usage=usage, provider_request_id=f"replay-{req.request_id}",
-                           model_served=f"replay:{req.model}")
+                           model_served=f"replay:{req.model}", evidence=data.get("evidence", {}))

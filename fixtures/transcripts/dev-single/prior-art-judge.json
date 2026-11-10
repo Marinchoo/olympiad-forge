@@ -1,0 +1,20 @@
+{
+  "note": "Scripted fixture. The 'search results' below are synthetic (fixture:// addresses); no web search was run.",
+  "output": {
+    "matches": [
+      {
+        "url": "fixture://search/fractions-gap",
+        "title": "Distinct fractions are far apart",
+        "quoted_statement": "If $p/q$ and $r/s$ are distinct fractions with positive denominators, then $|p/q-r/s|\\ge 1/(qs)$.",
+        "relation": "shares_technique",
+        "translatable": false,
+        "what_differs": "A general lower bound; the new problem asks for the exact minimum over a constrained family and its unique minimiser.",
+        "confidence": 0.8
+      }
+    ],
+    "searched_adequately": true,
+    "search_gaps": "",
+    "verdict": "related_work_only",
+    "summary": "The searches covered the condition, the extremal triple and the underlying fact. Only the general fact was found."
+  }
+}

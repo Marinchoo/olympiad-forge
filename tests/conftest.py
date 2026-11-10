@@ -21,3 +21,15 @@ def workdir(tmp_path, monkeypatch) -> Path:
     monkeypatch.setenv("FORGE_ROOT", str(tmp_path))
     monkeypatch.delenv("FORGE_FAULT", raising=False)
     return tmp_path
+
+
+def replay_response(transcript_dir: Path, req, override=None):
+    """Build a provider response from a transcript file the way the replay provider does,
+    optionally with a modified output (tests that script one step and replay the rest)."""
+    import json
+
+    from forge.llm.base import LLMResponse
+    data = json.loads((Path(transcript_dir) / f"{req.meta['step']}.json").read_text())
+    output = override if override is not None else data["output"]
+    text = output["text"] if req.schema is None else json.dumps(output)
+    return LLMResponse(text=text, usage={"input_tokens": 300, "output_tokens": 300}, evidence=data.get("evidence", {}))

@@ -49,10 +49,10 @@ seventeen; the batch stays open and `forge resume` or the next scheduled run kee
 ## What happens to a candidate
 
 ```
-develop -> static -> verify -> solve -> originality -> ablation -> difficulty -> decide -> publish
- setter     free      fresh     statement  neighbours   remove       anchors      gates
- + real     checks    verifier  only       compared     ingredients  (held out)
- experiments
+develop -> static -> verify -> solve -> originality -> prior_art -> ablation -> difficulty -> decide -> publish
+ setter     free      fresh     statement  local         web search   remove       anchors      gates
+ + real     checks    verifier  only       neighbours    for public   ingredients  (held out)
+ experiments                               compared      relatives
 ```
 
 - **develop.** The setter gets a band, a subject, a route (one idea, a combination, or exploration
@@ -70,6 +70,14 @@ develop -> static -> verify -> solve -> originality -> ablation -> difficulty ->
 - **solve.** A solver sees only the statement and looks for the *easiest* proof.
 - **originality.** The nearest neighbours are compared explicitly: could someone who knows the
   neighbour translate its proof? Recalled known problems are recorded as unverified.
+- **prior_art (online).** A searcher with web search and page fetch looks for the same problem
+  or a close relative that is already public, from several angles (the condition, the answer or
+  extremal example, the key lemma, leads from earlier reviewers). A second reader turns its
+  report into a verdict. Independently of both, every fetched page and every quoted statement is
+  compared with the candidate by the same normalised similarity as the local corpus, and the
+  number of searches actually executed must reach a minimum or the check counts as not done.
+  Public relatives that are found are remembered (fingerprint and link), so later candidates
+  resembling them are refused for free.
 - **ablation.** Each advertised ingredient and each hypothesis is removed in turn. A simpler
   natural statement sends the problem back as a child candidate that is reviewed from scratch.
 - **difficulty.** Independent calibrators compare the easiest sound solution with held-out anchor
@@ -84,7 +92,23 @@ An accepted problem becomes `problems/<difficulty>/<stable-id>/` with `statement
 retrospective explanation) and `metadata.json` (bands, provenance links, nearest relatives, the
 originality comparison and its search scope, verification status). `problems/INDEX.md` is the
 browsable index. Originality is only ever claimed as "no close match found in the searched
-corpus", and every problem is marked as awaiting human review.
+corpus or in N web searches on DATE" (the queries are recorded in `metadata.json`), and every
+problem is marked as awaiting human review.
+
+### Originals only
+
+`strict_originality = true` (the default) rejects a candidate when any known problem, in the
+local corpus or found online, is the same problem, a disguised copy, **or a close variant**, even
+if the new problem adds a small step. Sharing a technique with a known problem is allowed. A
+reported source that the search tools never actually retrieved is not trusted in either
+direction: the candidate is quarantined for a human to check. The online check is configured
+under `[review.online]`; it can be turned off, in which case the published claim says that no
+online search was run.
+
+Two things to know. A search that finds nothing is not proof that nothing exists: coverage of
+non-English sources, books and paywalled journals is poor. And searching means that fragments of
+the unpublished statement are sent to the search provider as queries; if a problem must stay
+confidential until a contest, review it with `enabled = false` and search by hand.
 
 ## Budgets and resuming
 

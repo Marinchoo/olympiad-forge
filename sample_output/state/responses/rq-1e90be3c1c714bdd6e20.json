@@ -1,8 +1,9 @@
 {
-  "at": "2026-11-10T17:16:07Z",
+  "at": "2026-11-10T17:33:42Z",
   "candidate_id": "c-7472786f12",
   "cost_usd": 0.018504,
   "effort": "high",
+  "evidence": {},
   "input_sha256": "0e1359e2cebb396ce8f6de6caeba71474ce88295ff3c470f86d446e24082faec",
   "model": "claude-opus-5-5",
   "model_served": "replay:claude-opus-5-5",

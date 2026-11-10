@@ -1,0 +1,39 @@
+{
+  "at": "2026-11-10T17:33:42Z",
+  "candidate_id": "c-7472786f12",
+  "cost_usd": 0.013032,
+  "effort": "high",
+  "evidence": {},
+  "input_sha256": "48efd75a177d68c8cd96575c8896549fe92d582a277ff13baece443060dff08e",
+  "model": "claude-opus-5-5",
+  "model_served": "replay:claude-opus-5-5",
+  "output": {
+    "matches": [
+      {
+        "confidence": 0.85,
+        "quoted_statement": "Let $a$ and $b$ be positive integers such that $ab$ is a perfect square. Prove that $a=dx^2$ and $b=dy^2$ for some positive integers $d,x,y$.",
+        "relation": "shares_technique",
+        "title": "Square products: a = d x^2, b = d y^2",
+        "translatable": false,
+        "url": "fixture://search/square-product-lemma",
+        "what_differs": "The page proves only the parametrisation for squares. The new problem is an inequality between k-th roots with an equality classification."
+      }
+    ],
+    "search_gaps": "",
+    "searched_adequately": true,
+    "summary": "Four searches from different angles (condition, root gap, equality case, the reviewer's lead). Only the standard structure lemma turned up.",
+    "verdict": "related_work_only"
+  },
+  "prompt_version": "prior-art-judge/1",
+  "provider": "replay",
+  "provider_request_id": "replay-rq-96873341f6bdbca92d2e",
+  "request_id": "rq-96873341f6bdbca92d2e",
+  "role": "online_judge",
+  "stage": "prior_art",
+  "status": "completed",
+  "step": "prior-art-judge",
+  "usage": {
+    "input_tokens": 1688,
+    "output_tokens": 314
+  }
+}

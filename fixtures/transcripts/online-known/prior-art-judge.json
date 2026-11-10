@@ -1,0 +1,20 @@
+{
+  "note": "Scripted fixture. The 'search results' below are synthetic (fixture:// addresses); no web search was run. The judge is deliberately too lenient: the deterministic comparison must overrule it.",
+  "output": {
+    "matches": [
+      {
+        "url": "fixture://forum/weekly-archive-14",
+        "title": "Weekly problem archive, set 14",
+        "quoted_statement": "Let $n\\ge 3$ be an integer. Among all integers $1\\le x<y<z\\le n$ with $y^2\\ne xz$, find the least possible value of $|y/x-z/y|$ and determine when it is attained.",
+        "relation": "shares_technique",
+        "translatable": false,
+        "what_differs": "Different letters and wording.",
+        "confidence": 0.6
+      }
+    ],
+    "searched_adequately": true,
+    "search_gaps": "",
+    "verdict": "related_work_only",
+    "summary": "A related problem exists; the new one seems fine."
+  }
+}

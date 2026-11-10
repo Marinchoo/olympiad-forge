@@ -151,15 +151,20 @@ def run_controls(root: Path, workdir: Path | None = None, log=print) -> list[dic
     ]
     done: dict[str, dict] = {}
 
+    counts: dict[str, int] = {}
+
     def body(r: Run):
         prepare(r)
         for name, _, _ in expectations:
             cand = new_review_only(r, root / "fixtures" / "candidates" / f"{name}.json")
             done[name] = r.process(cand)
+        counts["free"] = len([c for c in r.provider.calls if c.role != "miner"])
+        # A sound problem that the (scripted) web search finds on a public page under other letters,
+        # while the (scripted) judge waves it through: the deterministic comparison must overrule.
+        done["online-known"] = r.process(new_review_only(r, root / "fixtures" / "candidates" / "online-known.json"))
         return "completed", "negative controls", None
 
     execute(run, body)
-    model_calls = [c for c in run.provider.calls if c.role != "miner"]
     for name, claim, gate in expectations:
         cand = done[name]
         g = (cand["decision"] or {}).get("gates", {}).get(gate, {})
@@ -167,7 +172,18 @@ def run_controls(root: Path, workdir: Path | None = None, log=print) -> list[dic
         results.append({"control": claim, "passed": bool(ok), "kind": "deterministic check (no model judgment involved)",
                         "detail": "; ".join(g.get("reasons", []))[:300] or f"status {cand['status']}",
                         "candidate": cand["id"]})
-    results[-1]["note"] = f"model calls made for the three negative candidates: {len(model_calls)}"
+    results[-1]["note"] = f"model calls made for the three negative candidates: {counts.get('free')}"
+    cand = done["online-known"]
+    g = (cand["decision"] or {}).get("gates", {}).get("originality", {})
+    lenient = (cand["artifacts"].get("prior_art") or {}).get("judgment", {}).get("verdict") == "related_work_only"
+    ok = cand["status"] == "rejected" and g.get("status") == "reject" and lenient and not _published(out) \
+        and any("public page contains this problem" in r for r in g.get("reasons", []))
+    results.append({"control": "a problem already public online is rejected, even past a lenient judge",
+                    "passed": bool(ok),
+                    "kind": "deterministic comparison with fetched page text; the search results themselves are "
+                            "scripted fixture evidence (no live web search)",
+                    "detail": "; ".join(g.get("reasons", []))[:300] or f"status {cand['status']}",
+                    "candidate": cand["id"]})
 
     # 4: recovery. Kill the worker at three different points, resume each time.
     out = tmp / "recovery"

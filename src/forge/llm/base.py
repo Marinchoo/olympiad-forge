@@ -14,8 +14,9 @@ class LLMRequest:
     max_tokens: int
     system: str
     user: str
-    schema: dict
+    schema: dict | None                         # None: free-text answer (used with server tools)
     meta: dict = field(default_factory=dict)   # candidate_id, stage, step, transcript (replay only)
+    tools: list = field(default_factory=list)  # provider-side tools, e.g. web search
 
 
 @dataclass
@@ -25,6 +26,8 @@ class LLMResponse:
     stop_reason: str = "end_turn"
     provider_request_id: str = ""
     model_served: str = ""
+    # What provider-side tools actually did: searches run, result URLs, pages fetched.
+    evidence: dict = field(default_factory=dict)
 
 
 class ProviderError(Exception):
@@ -57,7 +60,8 @@ class Provider(Protocol):
 def cost_usd(usage: dict, price: dict) -> float:
     inp = usage.get("input_tokens", 0) + usage.get("cache_creation_input_tokens", 0) \
         + usage.get("cache_read_input_tokens", 0)
-    return (inp * price["input"] + usage.get("output_tokens", 0) * price["output"]) / 1_000_000
+    tokens = (inp * price["input"] + usage.get("output_tokens", 0) * price["output"]) / 1_000_000
+    return tokens + usage.get("web_search_requests", 0) * price.get("web_search", 0.0)
 
 
 def estimate_tokens(text: str) -> int:

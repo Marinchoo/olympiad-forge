@@ -19,7 +19,8 @@ def test_fixture_travels_through_pipeline(workdir):
     meta = json.loads((folder / "metadata.json").read_text())
     assert meta["fixture"] is True
     assert meta["difficulty"]["target"] == "regional" and meta["difficulty"]["assessed"] == "regional"
-    assert meta["originality"]["claim"] == "no close match found in the searched corpus"
+    assert meta["originality"]["claim"].startswith("no close match found in the searched corpus or in 4 web searches")
+    assert meta["originality"]["online_search"]["performed"] and len(meta["originality"]["online_search"]["queries"]) == 4
     assert meta["verification"]["human_review"] == "pending"
 
     # The contestant-facing statement carries no hints and no trace of where it came from.

@@ -1,0 +1,15 @@
+{
+  "output": {
+    "solved": true,
+    "answer": "Minimum $\\frac{1}{(N-1)(N-2)}$, only at $(N-2,N-1,N)$.",
+    "solution": "Write $\\left|\\frac ba-\\frac cb\\right|=\\frac{|b^2-ac|}{ab}\\ge\\frac1{ab}\\ge\\frac{1}{(N-1)(N-2)}$, using that $b^2-ac$ is a nonzero integer and $a\\le N-2$, $b\\le N-1$. For equality we need $a=N-2$, $b=N-1$ and $(N-1)^2-(N-2)c=\\pm1$; $+1$ gives $c=N$, while $-1$ gives $(N-2)c=N^2-2N+2$, i.e. $c=N+\\frac{2}{N-2}>N$. So the minimum is attained exactly at $(N-2,N-1,N)$.",
+    "route": "known_trick",
+    "route_description": "Put the two ratios over a common denominator and use that a nonzero integer is at least 1 in absolute value.",
+    "key_step": "$|b^2-ac|\\ge 1$.",
+    "effort_note": "The common denominator is the first thing to try and it finishes the bound; the uniqueness is a two-case check.",
+    "suspected_error_in_statement": "",
+    "recognized_source": "",
+    "band_estimate": "regional",
+    "confidence": 0.85
+  }
+}

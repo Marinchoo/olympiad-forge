@@ -1,7 +1,8 @@
 """The candidate pipeline: one function per stage, each resumable.
 
 Stage order (cheap, decisive checks first):
-  develop -> static -> verify -> solve -> originality -> ablation -> difficulty -> decide -> publish
+  develop -> static -> verify -> solve -> originality -> prior_art -> ablation -> difficulty -> decide
+  -> publish
 
 A candidate file records the next pending stage and every artifact produced so far. A stage
 function reads artifacts, does its work, writes its artifact and names the next stage; the caller
@@ -21,12 +22,14 @@ from .corpus import Corpus
 from .ideas import CardStore, public_view
 from .llm.calls import ModelClient
 from .review import compute, gates
+from .review import online as online_review
 from .review.normalize import fingerprint, similarity
 from .sandbox import run_script
 from .store import Store
 from .util import fault_point, now_iso
 
-STAGES = ["develop", "static", "verify", "solve", "originality", "ablation", "difficulty", "decide", "publish"]
+STAGES = ["develop", "static", "verify", "solve", "originality", "prior_art", "ablation", "difficulty", "decide",
+          "publish"]
 LEAK_PATTERNS = [
     (r"\bhint\b", "the word 'hint'"),
     (r"https?://", "a URL"),
@@ -340,6 +343,59 @@ def stage_originality(ctx: Context, cand: dict) -> str:
     if gates.originality_gate(art, ctx.cfg.data["review"])["status"] == gates.REJECT \
             or res["output"].get("same_discovery"):
         return "decide"
+    return "prior_art"
+
+
+# --- prior art online -------------------------------------------------------------------------
+def stage_prior_art(ctx: Context, cand: dict) -> str:
+    """Search the web for the same or a closely related public problem (see review/online.py)."""
+    review = ctx.cfg.data["review"]
+    online = review["online"]
+    if not online.get("enabled", True):
+        cand["artifacts"]["prior_art"] = {"enabled": False}
+        _record(cand, "prior_art", "disabled in configuration")
+        return "ablation"
+    prop = proposal_of(cand)
+    art = cand["artifacts"]
+    statement_fp = art["static"]["statement_fp"]
+    leads = [f"{r['name']} ({r['relation']})" for r in art.get("originality", {}).get("report", {}).get("recalled_relatives", [])]
+    recognised = art.get("solve", {}).get("report", {}).get("recognized_source", "").strip()
+    if recognised:
+        leads.append(recognised)
+
+    v, system = roles.prompt("prior-art-search")
+    user = "\n\n".join(x for x in [
+        "New problem\n-----------\n" + prop["statement"],
+        ("Answer: " + prop["answer"]) if prop.get("answer", "").strip() else "",
+        "Decisive observation: " + prop.get("decisive_observation", ""),
+        "Solution\n--------\n" + prop["solution"],
+        ("Leads to check (problems a reviewer thought this resembled):\n" + "\n".join(f"- {x}" for x in leads)) if leads else "",
+    ] if x)
+    search = ctx.client.call(role="searcher", prompt_version=v, system=system, user=user, schema=None,
+                             meta=_meta(cand, "prior_art", "prior-art-search"),
+                             tools=online_review.tools(online), tool_reserve=online_review.reserve(online),
+                             sanitize_evidence=online_review.evidence_sanitizer(statement_fp))
+    evidence = online_review.evidence_sanitizer(statement_fp)(search["evidence"])
+    report = search["output"]["text"]
+
+    pages = {x["url"]: x.get("title", "") for key in ("results", "fetched", "cited") for x in evidence.get(key, [])}
+    jv, jsystem = roles.prompt("prior-art-judge")
+    juser = "\n\n".join([
+        "New problem\n-----------\n" + prop["statement"],
+        "Its solution\n------------\n" + prop["solution"],
+        "Searcher's report\n-----------------\n" + (report.strip() or "(the searcher returned no report)"),
+        f"Searches executed by the tools: {online_review.searches_executed(evidence)}",
+        "Pages actually retrieved by the tools:\n" + ("\n".join(f"- {u} | {t}" for u, t in pages.items()) or "(none)"),
+    ])
+    judge = ctx.client.call(role="online_judge", prompt_version=jv, system=jsystem, user=juser,
+                            schema=roles.ONLINE_JUDGE, meta=_meta(cand, "prior_art", "prior-art-judge"))
+    assessment = online_review.assess(statement_fp, evidence, judge["output"])
+    registered = online_review.register_relatives(ctx.corpus, assessment, review["hard_similarity"])
+    art["prior_art"] = {"enabled": True, "report": report, "judgment": judge["output"], "assessment": assessment,
+                        "registered_relatives": registered, "requests": [search["request_id"], judge["request_id"]]}
+    _record(cand, "prior_art", judge["output"]["verdict"], art["prior_art"]["requests"])
+    if gates.originality_gate(art, review)["status"] == gates.REJECT:
+        return "decide"
     return "ablation"
 
 
@@ -494,7 +550,8 @@ def stage_publish(ctx: Context, cand: dict) -> str:
 
 STAGE_FUNCS = {
     "develop": stage_develop, "static": stage_static, "verify": stage_verify, "solve": stage_solve,
-    "originality": stage_originality, "ablation": stage_ablation, "revise": stage_revise,
+    "originality": stage_originality, "prior_art": stage_prior_art, "ablation": stage_ablation,
+    "revise": stage_revise,
     "difficulty": stage_difficulty, "decide": stage_decide, "publish": stage_publish,
 }
 

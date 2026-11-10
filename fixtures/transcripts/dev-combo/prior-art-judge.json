@@ -1,0 +1,20 @@
+{
+  "note": "Scripted fixture. The 'search results' below are synthetic (fixture:// addresses); no web search was run.",
+  "output": {
+    "matches": [
+      {
+        "url": "fixture://search/square-product-lemma",
+        "title": "Square products: a = d x^2, b = d y^2",
+        "quoted_statement": "Let $a$ and $b$ be positive integers such that $ab$ is a perfect square. Prove that $a=dx^2$ and $b=dy^2$ for some positive integers $d,x,y$.",
+        "relation": "shares_technique",
+        "translatable": false,
+        "what_differs": "The page proves only the parametrisation for squares. The new problem is an inequality between k-th roots with an equality classification.",
+        "confidence": 0.85
+      }
+    ],
+    "searched_adequately": true,
+    "search_gaps": "",
+    "verdict": "related_work_only",
+    "summary": "Four searches from different angles (condition, root gap, equality case, the reviewer's lead). Only the standard structure lemma turned up."
+  }
+}

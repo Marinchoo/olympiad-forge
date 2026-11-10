@@ -11,12 +11,16 @@ default = "claude-opus-5-5"
 effort = "high"              # low | medium | high | xhigh | max
 max_output_tokens = 40000    # includes thinking; each call reserves this much output against the budget
 refusal_fallbacks = true     # server-side fallback when a safety classifier declines a request
+web_search_usd_per_search = 0.01   # price of one provider-side web search, used by the budget
 
-# Optional per-role overrides. Roles: miner, setter, verifier, solver, originality, ablation, calibrator.
+# Optional per-role overrides. Roles: miner, setter, verifier, solver, originality, searcher,
+# online_judge, ablation, calibrator.
 # The setter, the statement-only solver and the proof verifier always run in separate contexts.
 [model.roles]
 miner = { effort = "medium", max_output_tokens = 12000 }
 originality = { max_output_tokens = 20000 }
+searcher = { max_output_tokens = 16000 }
+online_judge = { max_output_tokens = 12000 }
 ablation = { max_output_tokens = 20000 }
 calibrator = { max_output_tokens = 20000 }
 
@@ -67,6 +71,19 @@ allow_lower_band_accept = true  # a sound, original problem that is easier than 
                                 # published in its assessed band; it never counts toward the request
 sibling_similarity = 0.75
 max_family_share = 0.25      # an idea family above this share of the collection is down-weighted
+strict_originality = true    # originals only: a close variant of any known problem is rejected,
+                             # even when the new problem adds a small independent step
+
+# Online prior-art check: after a candidate is verified, search the web for the same or a closely
+# related problem. Uses the model provider's web search and fetch tools (same API key).
+# Note: fragments of the unpublished statement necessarily reach the search provider as queries.
+[review.online]
+enabled = true
+min_searches = 3             # fewer executed searches than this: the check is incomplete (quarantine)
+max_searches = 8
+max_fetches = 6
+tool_version = "20260209"    # "20250305" selects the basic search tool (no fetch-side filtering)
+blocked_domains = []         # sites the search must not use
 
 # Difficulty bands, easiest first. Anchors (config/anchors.toml) are shown only to calibrators.
 [[bands]]

@@ -66,7 +66,12 @@ def test_close_variant_needs_a_named_independent_step(cand, cfg):
     cmp0.update({"relation": "close_variant", "independent_step": ""})
     assert outcome(cand, cfg)[0] == "rejected"
     cmp0["independent_step"] = "apply the gap to the hidden parameters p and q"
-    assert outcome(cand, cfg)[0] == "accepted"            # a familiar lemma plus a real step is fine
+    out, _, why = outcome(cand, cfg)
+    assert out == "rejected" and "originals only" in why  # default policy: a close variant is not original
+    relaxed = load_config(cfg.root, overrides={"review": {"strict_originality": False}})
+    assert gates.evaluate(cand, relaxed)["outcome"] == "accepted"      # opt-in: a familiar lemma plus a real step
+    cmp0["relation"] = "shares_technique"
+    assert outcome(cand, cfg)[0] == "accepted"            # a shared technique is always fine
 
 
 def test_close_neighbours_must_be_compared_explicitly(cand, cfg):
@@ -287,7 +292,8 @@ def test_simplification_creates_a_child_that_is_reviewed_from_scratch(workdir):
             return reply({"statement": final["statement"], "answer": final["answer"], "solution": final["solution"],
                           "what_changed": "Removed the unused bound k <= 2027.", "formal": final["formal"]})
         if revised:                                       # the child is reviewed with the ordinary transcripts
-            return reply(load(step))
+            from conftest import replay_response
+            return replay_response(tdir, req)
         return None
 
     cfg = fixture_config(workdir, workdir / "out")
@@ -303,8 +309,8 @@ def test_simplification_creates_a_child_that_is_reviewed_from_scratch(workdir):
     statement = (workdir / "out" / "problems" / "regional" / child_id / "statement.md").read_text()
     assert "2027" not in statement
     # The child went through every review stage again; nothing was inherited from the parent's review.
-    assert [h["stage"] for h in child["history"]] == ["static", "verify", "solve", "originality", "ablation",
-                                                      "difficulty", "decide", "publish"]
+    assert [h["stage"] for h in child["history"]] == ["static", "verify", "solve", "originality", "prior_art",
+                                                      "ablation", "difficulty", "decide", "publish"]
     motivation = (workdir / "out" / "problems" / "regional" / child_id / "motivation.md").read_text()
     assert "Statement simplified after editorial review" in motivation
     assert not (workdir / "out" / "problems" / "regional" / parent["id"]).exists()

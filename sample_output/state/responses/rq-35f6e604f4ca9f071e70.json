@@ -1,0 +1,53 @@
+{
+  "at": "2026-11-10T17:33:43Z",
+  "candidate_id": "c-0cdecde438",
+  "cost_usd": 0.01156,
+  "effort": "high",
+  "evidence": {
+    "cited": [],
+    "errors": [],
+    "fetched": [
+      {
+        "similarity": {
+          "math_strict": 0.4643,
+          "prose": 0.0417,
+          "score": 0.4643
+        },
+        "text_chars": 183,
+        "title": "Distinct fractions are far apart",
+        "url": "fixture://search/fractions-gap"
+      }
+    ],
+    "queries": [
+      "minimum of |b/a - c/b| over integers a<b<c at most N not in geometric progression",
+      "\"b^2 - ac\" nonzero integer three integers ratios closest minimum 1/((N-1)(N-2))",
+      "consecutive integers N-2, N-1, N minimise difference of consecutive ratios",
+      "distinct fractions differ by at least reciprocal of product of denominators olympiad problem"
+    ],
+    "results": [
+      {
+        "title": "Distinct fractions are far apart",
+        "url": "fixture://search/fractions-gap"
+      }
+    ],
+    "searches_billed": 4
+  },
+  "input_sha256": "d5277e02262996f3e115992bd57d3ba36015acd756e5fd160ca378a45cebcea9",
+  "model": "claude-opus-5-5",
+  "model_served": "replay:claude-opus-5-5",
+  "output": {
+    "text": "1. Searches\n- minimum of |b/a - c/b| over integers a<b<c at most N not in geometric progression\n- \"b^2 - ac\" nonzero integer three integers ratios closest minimum 1/((N-1)(N-2))\n- consecutive integers N-2, N-1, N minimise difference of consecutive ratios\n- distinct fractions differ by at least reciprocal of product of denominators olympiad problem\n\n2. Findings\n- fixture://search/fractions-gap (Distinct fractions are far apart). Statement on the page: \"If $p/q$ and $r/s$ are distinct fractions with positive denominators, then $|p/q-r/s|\\ge 1/(qs)$.\" Relation: shares a technique. It is the general fact behind the lower bound; the page asks for no minimum over triples.\n\n3. Gaps\n- None."
+  },
+  "prompt_version": "prior-art-search/1",
+  "provider": "replay",
+  "provider_request_id": "replay-rq-35f6e604f4ca9f071e70",
+  "request_id": "rq-35f6e604f4ca9f071e70",
+  "role": "searcher",
+  "stage": "prior_art",
+  "status": "completed",
+  "step": "prior-art-search",
+  "usage": {
+    "input_tokens": 1430,
+    "output_tokens": 292
+  }
+}

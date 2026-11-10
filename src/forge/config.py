@@ -8,7 +8,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-ROLES = ("miner", "setter", "verifier", "solver", "originality", "ablation", "calibrator")
+ROLES = ("miner", "setter", "verifier", "solver", "originality", "searcher", "online_judge", "ablation",
+         "calibrator")
 SUBJECTS = ("algebra", "combinatorics", "geometry", "number_theory")
 ROUTES = ("single_idea", "combination", "exploration")
 
@@ -20,6 +21,7 @@ DEFAULTS: dict[str, Any] = {
         "effort": "high",
         "max_output_tokens": 32000,
         "refusal_fallbacks": True,
+        "web_search_usd_per_search": 0.01,
         "roles": {},
         "pricing": {"claude-opus-5-5": {"input": 4.0, "output": 20.0}},
     },
@@ -41,6 +43,9 @@ DEFAULTS: dict[str, Any] = {
         "allow_lower_band_accept": True,
         "sibling_similarity": 0.75,
         "max_family_share": 0.25,
+        "strict_originality": True,
+        "online": {"enabled": True, "min_searches": 3, "max_searches": 8, "max_fetches": 6,
+                   "tool_version": "20260209", "blocked_domains": []},
     },
     "bands": [
         {"name": "regional", "description": "Regional level."},

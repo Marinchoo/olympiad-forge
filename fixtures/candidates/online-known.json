@@ -1,0 +1,54 @@
+{
+  "note": "Negative control for the online prior-art check: a sound, correctly proved problem that (in the scripted search evidence) is already public under other letters.",
+  "band": "regional",
+  "subject": "number_theory",
+  "route": "single_idea",
+  "transcript": "fixtures/transcripts/online-known",
+  "proposal": {
+    "decision": "propose",
+    "abandon_reason": "",
+    "experiments": [],
+    "notes": [
+      "Experiment 1: over non-geometric triples the minimum equals 1/((N-1)(N-2)) for every N from 3 to 14, with (N-2, N-1, N) the only minimiser.",
+      "The proof is the unit gap on b^2 - ac plus the size bound ab <= (N-1)(N-2); uniqueness needs the second sign case to be excluded."
+    ],
+    "failed_conjectures": [
+      {
+        "claim": "For every $N\\ge 3$ the minimum of $|b/a-c/b|$ over $1\\le a<b<c\\le N$ is positive and attained at $(N-2,N-1,N)$.",
+        "refuted_by": "experiment",
+        "experiment_index": 0,
+        "counterexample": "N = 4: the triple (1, 2, 4) gives 0"
+      }
+    ],
+    "statement": "Let $N\\ge 3$ be an integer. Over all triples of integers $1\\le a<b<c\\le N$ with $b^2\\ne ac$, determine the minimum value of $\\left|\\frac{b}{a}-\\frac{c}{b}\\right|$ and all triples for which it is attained.",
+    "answer": "The minimum is $\\frac{1}{(N-1)(N-2)}$, attained only for $(a,b,c)=(N-2,N-1,N)$.",
+    "solution": "We have $\\left|\\frac ba-\\frac cb\\right|=\\frac{|b^2-ac|}{ab}$. The numerator is a nonzero integer, so it is at least $1$. Since $a<b<c\\le N$ are integers, $b\\le N-1$ and $a\\le N-2$, so $ab\\le (N-1)(N-2)$. Hence the expression is at least $\\frac{1}{(N-1)(N-2)}$.\n\nEquality requires $a=N-2$, $b=N-1$ and $|b^2-ac|=1$, that is, $(N-2)c=(N-1)^2\\mp 1$. With the minus sign, $(N-2)c=N(N-2)$ gives $c=N$, which is allowed. With the plus sign, $c=\\frac{(N-1)^2+1}{N-2}=N+\\frac{2}{N-2}>N$, which is not allowed. For $(a,b,c)=(N-2,N-1,N)$ we have $b^2-ac=1\\ne 0$, so the triple is admissible. Therefore the minimum is $\\frac{1}{(N-1)(N-2)}$, attained only at $(N-2,N-1,N)$.",
+    "alternative_solution": "",
+    "decisive_observation": "The difference of the two ratios is $(b^2-ac)/(ab)$ with a nonzero integer numerator, so it is at least $1/(ab)$.",
+    "ingredients": [
+      {
+        "name": "unit gap for a nonzero integer",
+        "role": "bounds the numerator b^2 - ac below by 1 in absolute value",
+        "source_card": "k-be51b1c1ad",
+        "enabling_line": "The numerator is a nonzero integer, so it is at least 1."
+      }
+    ],
+    "interaction": "",
+    "inherited": "The unit gap between integers together with a size constraint, and the question of when the bound is attained.",
+    "changed": "The gap is applied to the derived integer $b^2-ac$ rather than to a given strict inequality, the excluded case (geometric progressions) is exactly where that integer vanishes, and uniqueness requires ruling out $b^2-ac=-1$.",
+    "idea_family": "strict integer inequality gives a unit gap",
+    "proof_pattern": "common denominator then nonzero integer numerator",
+    "statement_form": "exact minimum with all minimisers",
+    "extremal_example": "three consecutive largest integers",
+    "formal": {
+      "claim_type": "none",
+      "variables": "",
+      "domain": "none",
+      "lhs": "",
+      "relation": "none",
+      "rhs": "",
+      "check_script": "\nimport json\nfrom fractions import Fraction\ncounterexample = None\ncases = 0\nfor N in range(3, 41):\n    best, where = None, []\n    for a in range(1, N + 1):\n        for b in range(a + 1, N + 1):\n            for c in range(b + 1, N + 1):\n                if b * b == a * c:\n                    continue\n                cases += 1\n                v = abs(Fraction(b, a) - Fraction(c, b))\n                if best is None or v < best:\n                    best, where = v, [(a, b, c)]\n                elif v == best:\n                    where.append((a, b, c))\n    if best != Fraction(1, (N - 1) * (N - 2)) or where != [(N - 2, N - 1, N)]:\n        counterexample = {\"N\": N, \"minimum\": str(best), \"minimisers\": where}\n        break\nprint(json.dumps({\"counterexample\": counterexample, \"cases_checked\": cases, \"exhaustive\": False}))\n"
+    },
+    "self_assessed_band": "regional"
+  }
+}

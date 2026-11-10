@@ -1,5 +1,5 @@
 {
-  "accepted": "2026-11-10T17:16:07Z",
+  "accepted": "2026-11-10T17:33:42Z",
   "batch_id": "",
   "difficulty": {
     "assessed": "regional",
@@ -43,7 +43,9 @@
     "roles": {
       "ablation": "claude-opus-5-5",
       "calibrator": "claude-opus-5-5",
+      "online_judge": "claude-opus-5-5",
       "originality": "claude-opus-5-5",
+      "searcher": "claude-opus-5-5",
       "setter": "claude-opus-5-5",
       "solver": "claude-opus-5-5",
       "verifier": "claude-opus-5-5"
@@ -82,7 +84,7 @@
     }
   ],
   "originality": {
-    "claim": "no close match found in the searched corpus",
+    "claim": "no close match found in the searched corpus or in 4 web searches on 2026-11-10",
     "comparisons": [
       {
         "independent_step": "Apply the unit gap to the parameters p > q and read it as a gap of one between the k-th roots; classify equality.",
@@ -107,8 +109,32 @@
       }
     ],
     "notes": [
+      "no close match found in 4 web searches on 2026-11-10 (1 pages read)",
       "no close match found in the searched corpus"
     ],
+    "online_search": {
+      "checked_on": "2026-11-10",
+      "pages_read": 1,
+      "performed": true,
+      "queries": [
+        "\"a^(k-1) b perfect k-th power\" \"k-th root of b\" minus \"k-th root of a\" at least 1",
+        "product of two positive integers is a perfect square, difference of square roots at least 1",
+        "consecutive perfect k-th powers equality case inequality roots integers",
+        "two distinct integers strictly between consecutive squares product never a perfect square"
+      ],
+      "related_public_problems": [
+        {
+          "relation": "shares_technique",
+          "title": "Square products: a = d x^2, b = d y^2",
+          "url": "fixture://search/square-product-lemma",
+          "url_retrieved": true,
+          "what_differs": "The page proves only the parametrisation for squares. The new problem is an inequality between k-th roots with an equality classification."
+        }
+      ],
+      "results_seen": 2,
+      "searches_executed": 4,
+      "verdict": "related_work_only"
+    },
     "recalled_relatives_unverified": [
       {
         "confidence": 0.5,
@@ -163,12 +189,14 @@
     "rq-5aba46740d132c165967",
     "rq-c16cd06c90b1f5208eec",
     "rq-c6191a619d987e83f5e9",
+    "rq-b31bd6f4a864956ff3da",
+    "rq-96873341f6bdbca92d2e",
     "rq-1e90be3c1c714bdd6e20",
     "rq-ca0cb6bc0c43afaefd56",
     "rq-6cdc49b2314f835fba44"
   ],
   "route": "combination",
-  "run_id": "run-20261110T171606000640Z-82b7",
+  "run_id": "run-20261110T173341718750Z-15da",
   "seed_object": "",
   "subject": "number_theory",
   "verification": {

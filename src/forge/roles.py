@@ -170,3 +170,17 @@ def calibrator(bands: list[str]) -> dict:
 
 
 REVISER = _obj({"statement": S, "answer": S, "solution": S, "what_changed": S, "formal": FORMAL})
+
+
+ONLINE_RELATIONS = ["same_problem", "disguised_copy", "close_variant", "shares_technique", "unrelated"]
+
+ONLINE_JUDGE = _obj({
+    "matches": _arr(_obj({
+        "url": S, "title": S, "quoted_statement": S, "relation": _enum(ONLINE_RELATIONS),
+        "translatable": B, "what_differs": S, "confidence": N,
+    })),
+    "searched_adequately": B,
+    "search_gaps": S,
+    "verdict": _enum(["no_match_found", "related_work_only", "close_variant_exists", "already_public"]),
+    "summary": S,
+})

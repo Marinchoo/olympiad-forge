@@ -54,7 +54,7 @@ def test_killed_worker_resumes_without_duplicates(workdir, fault, expect_uncerta
     assert len(index) == 1
     ev = ledger(out)
     done = [e["request_id"] for e in ev if e["event"] == "completed"]
-    assert len(done) == len(set(done)) == 11                     # every request settled exactly once
+    assert len(done) == len(set(done)) == 13                     # every request settled exactly once
     uncertain = [e for e in ev if e["event"] == "uncertain"]
     assert bool(uncertain) == expect_uncertain
     for u in uncertain:
@@ -97,7 +97,8 @@ def test_interrupt_closes_the_run_cleanly_and_work_resumes(workdir):
     provider = ReplayProvider(workdir)
     rec2 = execute(Run(cfg, kind="test", max_cost_usd=25.0, provider=provider, log=lambda s: None), resume_body())
     assert rec2["outcome"] == "completed" and rec2["accepted"] == [cid]
-    assert [c.role for c in provider.calls] == ["solver", "originality", "ablation", "calibrator", "calibrator"]
+    assert [c.role for c in provider.calls] == ["solver", "originality", "searcher", "online_judge", "ablation",
+                                                 "calibrator", "calibrator"]
 
 
 def test_single_writer_lock(workdir):
@@ -159,7 +160,7 @@ def test_checkpoints_let_a_fresh_machine_resume(workdir, tmp_path_factory):
     assert len(published(out)) == 1
     ev = ledger(out)
     done = [e["request_id"] for e in ev if e["event"] == "completed"]
-    assert len(done) == len(set(done)) == 11
+    assert len(done) == len(set(done)) == 13
     assert [e["event"] for e in ev].count("uncertain") == 1
 
     # The remote now holds the finished work, in two checkpoint commits (one per run).

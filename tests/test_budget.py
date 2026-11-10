@@ -179,10 +179,12 @@ def test_truncated_or_malformed_output_is_billed_and_reported(tmp_path):
 def test_runs_stop_at_their_budget_and_later_runs_finish_the_candidate(workdir):
     cfg = fixture_config(workdir, workdir / "out")
     cfg.data["model"].update({"max_output_tokens": 32000, "roles": {}})
+    cfg.data["review"]["online"].update({"max_searches": 3, "max_fetches": 0})
     provider = ReplayProvider(workdir)
-    # One call reserves about $0.65 (32k output tokens at $20/M plus input), so a $0.70 run can
-    # hold a single reservation at a time and dies as soon as its real spend eats the headroom.
-    limit = 0.70
+    # One call reserves about $0.65 (32k output tokens at $20/M plus input; the web search call
+    # about $0.75), so a $0.80 run can hold a single reservation at a time and dies as soon as its
+    # real spend eats the headroom.
+    limit = 0.80
     run = Run(cfg, kind="test", max_cost_usd=limit, provider=provider, log=lambda s: None)
     holder = {}
 
@@ -214,7 +216,7 @@ def test_runs_stop_at_their_budget_and_later_runs_finish_the_candidate(workdir):
     assert "difficulty" in stages_at_stop
     # No request was bought twice across all the runs.
     done = [e["request_id"] for e in events(workdir / "out" / "state" / "ledger") if e["event"] == "completed"]
-    assert len(done) == len(set(done)) == 11 and len(provider.calls) == 11
+    assert len(done) == len(set(done)) == 13 and len(provider.calls) == 13
 
 
 def test_shortfall_is_reported_and_the_bar_is_not_lowered(workdir):
@@ -225,8 +227,8 @@ def test_shortfall_is_reported_and_the_bar_is_not_lowered(workdir):
         step = req.meta.get("step", "")
         if req.role == "miner":
             return None
-        data = json.loads((tdir / f"{step}.json").read_text())
-        return LLMResponse(text=json.dumps(data["output"]), usage={"input_tokens": 500, "output_tokens": 500})
+        from conftest import replay_response
+        return replay_response(tdir, req)
 
     cfg = fixture_config(workdir, workdir / "out")
     cfg.data["budget"]["max_candidates_per_slot"] = 2

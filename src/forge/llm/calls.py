@@ -75,30 +75,43 @@ class ModelClient:
         self.max_attempts = int(cfg.data["budget"]["max_attempts_per_request"])
 
     def request_id(self, role: str, settings: dict, prompt_version: str, system: str, user: str,
-                   schema: dict) -> str:
-        return "rq-" + short_hash(role, settings["model"], settings["effort"], prompt_version,
-                                  sha256_text(system), sha256_text(user), schema, n=20)
+                   schema: dict | None, tools: list | None = None) -> str:
+        parts = [role, settings["model"], settings["effort"], prompt_version, sha256_text(system),
+                 sha256_text(user), schema]
+        if tools:                         # appended only when present, so older request ids stay valid
+            parts.append(tools)
+        return "rq-" + short_hash(*parts, n=20)
 
     def saved(self, request_id: str) -> dict | None:
         rec = read_json(self.dir / f"{request_id}.json")
         return rec if rec and rec.get("status") == "completed" else None
 
-    def call(self, *, role: str, prompt_version: str, system: str, user: str, schema: dict,
-             meta: dict | None = None, sanitize: Callable[[dict], dict] | None = None) -> dict:
-        """Return {"output": parsed JSON, "request_id": ..., "reused": bool, "cost_usd": float}."""
+    def call(self, *, role: str, prompt_version: str, system: str, user: str, schema: dict | None,
+             meta: dict | None = None, sanitize: Callable[[dict], dict] | None = None,
+             tools: list | None = None, tool_reserve: dict | None = None,
+             sanitize_evidence: Callable[[dict], dict] | None = None) -> dict:
+        """Return {"output": parsed JSON (or {"text": ...} when schema is None), "evidence": {...},
+        "request_id": ..., "reused": bool, "cost_usd": float}.
+
+        `tool_reserve` = {"input_tokens": n, "searches": k}: the most the provider-side tools may add
+        to this request, reserved up front like everything else."""
         meta = dict(meta or {})
         settings = self.cfg.role_settings(role)
-        rid = self.request_id(role, settings, prompt_version, system, user, schema)
+        rid = self.request_id(role, settings, prompt_version, system, user, schema, tools)
         hit = self.saved(rid)
         if hit is not None:
-            return {"output": hit["output"], "request_id": rid, "reused": True, "cost_usd": 0.0}
+            return {"output": hit["output"], "evidence": hit.get("evidence", {}), "request_id": rid,
+                    "reused": True, "cost_usd": 0.0}
 
-        price = self.cfg.price(settings["model"])
-        worst = (estimate_tokens(system + user) * price["input"]
-                 + settings["max_output_tokens"] * price["output"]) / 1_000_000
+        price = {**self.cfg.price(settings["model"]),
+                 "web_search": float(self.cfg.data["model"].get("web_search_usd_per_search", 0.01))}
+        reserve = tool_reserve or {}
+        worst = ((estimate_tokens(system + user) + reserve.get("input_tokens", 0)) * price["input"]
+                 + settings["max_output_tokens"] * price["output"]) / 1_000_000 \
+            + reserve.get("searches", 0) * price["web_search"]
         req = LLMRequest(request_id=rid, role=role, model=settings["model"], effort=settings["effort"],
                          max_tokens=settings["max_output_tokens"], system=system, user=user, schema=schema,
-                         meta=meta)
+                         meta=meta, tools=list(tools or []))
         ledger_meta = {"role": role, "model": settings["model"], "prompt_version": prompt_version,
                        "candidate_id": meta.get("candidate_id", ""), "stage": meta.get("stage", "")}
         backoff = 2.0
@@ -135,21 +148,25 @@ class ModelClient:
 
             fault_point("after_provider_before_save")
             # If a refusal fallback served the request, bill at that model's configured price.
-            served_price = self.cfg.data["model"]["pricing"].get(resp.model_served, price)
+            served_price = {**price, **self.cfg.data["model"]["pricing"].get(resp.model_served, {})}
             spent = cost_usd(resp.usage, served_price)
             if resp.stop_reason == "max_tokens":
                 self.ledger.fail(rid, "output truncated at max_tokens", cost_usd=spent)
                 raise RequestFailed(f"{role} output truncated at max_tokens ({settings['max_output_tokens']})")
-            try:
-                output = json.loads(resp.text)
-            except json.JSONDecodeError as e:
-                self.ledger.fail(rid, f"invalid JSON: {e}", cost_usd=spent)
-                raise RequestFailed(f"{role} returned invalid JSON: {e}") from e
-            problems = validate(output, schema)
-            if problems:
-                self.ledger.fail(rid, "schema mismatch: " + "; ".join(problems[:5]), cost_usd=spent)
-                raise RequestFailed(f"{role} output does not match its schema: {problems[:5]}")
+            if schema is None:
+                output = {"text": resp.text}
+            else:
+                try:
+                    output = json.loads(resp.text)
+                except json.JSONDecodeError as e:
+                    self.ledger.fail(rid, f"invalid JSON: {e}", cost_usd=spent)
+                    raise RequestFailed(f"{role} returned invalid JSON: {e}") from e
+                problems = validate(output, schema)
+                if problems:
+                    self.ledger.fail(rid, "schema mismatch: " + "; ".join(problems[:5]), cost_usd=spent)
+                    raise RequestFailed(f"{role} output does not match its schema: {problems[:5]}")
             stored = sanitize(output) if sanitize else output
+            evidence = sanitize_evidence(resp.evidence) if sanitize_evidence else resp.evidence
             write_json(self.dir / f"{rid}.json", {
                 "status": "completed", "request_id": rid, "role": role, "prompt_version": prompt_version,
                 "model": settings["model"], "model_served": resp.model_served, "effort": settings["effort"],
@@ -157,8 +174,8 @@ class ModelClient:
                 "usage": resp.usage, "cost_usd": round(spent, 6), "at": now_iso(),
                 "candidate_id": meta.get("candidate_id", ""), "stage": meta.get("stage", ""),
                 "step": meta.get("step", ""), "input_sha256": sha256_text(system + "\n" + user),
-                "output": stored,
+                "output": stored, "evidence": evidence,
             })
             fault_point("after_save_before_settle")
             self.ledger.settle(rid, spent, resp.usage)
-            return {"output": output, "request_id": rid, "reused": False, "cost_usd": spent}
+            return {"output": output, "evidence": evidence, "request_id": rid, "reused": False, "cost_usd": spent}

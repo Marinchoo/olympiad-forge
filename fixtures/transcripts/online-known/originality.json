@@ -1,0 +1,40 @@
+{
+  "output": {
+    "comparisons": [
+      {
+        "neighbor_id": "p-db36ca53e746",
+        "relation": "shares_technique",
+        "translatable": false,
+        "what_differs": "The neighbour applies the unit gap to a given strict inequality a < b. Here the integer whose size matters, b^2 - ac, has to be produced first, and the excluded case is where it vanishes.",
+        "independent_step": "Recognise the difference of the ratios as a nonzero integer over ab, then settle uniqueness by the sign cases."
+      },
+      {
+        "neighbor_id": "p-c844c5a73f22",
+        "relation": "unrelated",
+        "translatable": false,
+        "what_differs": "A structure lemma for square products; no extremal question.",
+        "independent_step": ""
+      },
+      {
+        "neighbor_id": "c-7472786f12",
+        "relation": "shares_technique",
+        "translatable": false,
+        "what_differs": "The collection problem needs a parametrisation before discreteness can be used; this one needs no structure, only the right integer.",
+        "independent_step": "The integer b^2 - ac and the size bound on ab."
+      }
+    ],
+    "recalled_relatives": [
+      {
+        "name": "Standard fact: two distinct fractions with denominators q and s differ by at least 1/(qs)",
+        "relation": "The lower bound is this fact applied to b/a and c/b; the exact minimum and the unique minimiser are extra.",
+        "translatable": false,
+        "confidence": 0.8
+      }
+    ],
+    "sibling_of_output": "",
+    "same_discovery": false,
+    "verdict": "no_close_match",
+    "summary": "An instance of a standard discreteness fact, turned into an exact extremal question with a uniqueness check. Nothing in the searched corpus is close.",
+    "confidence": 0.7
+  }
+}

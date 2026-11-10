@@ -129,8 +129,9 @@ def build_metadata(ctx, cand: dict, decision: dict) -> dict:
                                "links": n.get("urls", []), "statement_similarity": n["score"],
                                "proof_similarity": n["proof_score"]} for n in static["neighbors"][:6]],
         "originality": {
-            "claim": "no close match found in the searched corpus",
+            "claim": _originality_claim(art),
             "search_scope": static["search_scope"],
+            "online_search": _online_summary(art),
             "verdict": orig.get("verdict"),
             "comparisons": orig.get("comparisons", []),
             "recalled_relatives_unverified": orig.get("recalled_relatives", []),
@@ -154,13 +155,39 @@ def build_metadata(ctx, cand: dict, decision: dict) -> dict:
         "patterns": {k: prop.get(k, "") for k in ("idea_family", "proof_pattern", "statement_form", "extremal_example")},
         "elegance_recorded_not_used": decision.get("elegance_recorded_not_used", []),
         "models": {"provider": ctx.client.provider.name,
-                   "roles": {r: ctx.cfg.role_settings(r)["model"] for r in ("setter", "verifier", "solver", "originality", "ablation", "calibrator")}},
+                   "roles": {r: ctx.cfg.role_settings(r)["model"] for r in ("setter", "verifier", "solver", "originality", "searcher",
+                                                                            "online_judge", "ablation", "calibrator")}},
         "requests": [rid for h in cand["history"] for rid in h.get("requests", [])],
         "parent": cand.get("parent", ""),
         "run_id": cand.get("run_id", ""),
         "batch_id": cand.get("batch_id", ""),
         "accepted": cand.get("accepted_at") or now_iso(),
     }
+
+
+def _online_summary(art: dict) -> dict:
+    pa = art.get("prior_art") or {}
+    if not pa.get("enabled"):
+        return {"performed": False}
+    a = pa["assessment"]
+    return {
+        "performed": True, "checked_on": a["checked_on"], "searches_executed": a["searches_executed"],
+        "queries": a["queries"], "results_seen": a["results_seen"], "pages_read": a["pages_read"],
+        "verdict": pa["judgment"]["verdict"],
+        # Links and relations only: text quoted from other sites is not published.
+        "related_public_problems": [{"url": m["url"], "title": m["title"], "relation": m["relation"],
+                                     "what_differs": m["what_differs"], "url_retrieved": m["url_retrieved"]}
+                                    for m in a["matches"]],
+    }
+
+
+def _originality_claim(art: dict) -> str:
+    pa = art.get("prior_art") or {}
+    if pa.get("enabled"):
+        a = pa["assessment"]
+        return (f"no close match found in the searched corpus or in {a['searches_executed']} web searches "
+                f"on {a['checked_on']}")
+    return "no close match found in the searched corpus (no online search was run)"
 
 
 def publish(ctx, cand: dict) -> dict:

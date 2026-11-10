@@ -1,5 +1,5 @@
 {
-  "accepted": "2026-11-10T17:16:07Z",
+  "accepted": "2026-11-10T17:33:43Z",
   "batch_id": "",
   "difficulty": {
     "assessed": "regional",
@@ -43,7 +43,9 @@
     "roles": {
       "ablation": "claude-opus-5-5",
       "calibrator": "claude-opus-5-5",
+      "online_judge": "claude-opus-5-5",
       "originality": "claude-opus-5-5",
+      "searcher": "claude-opus-5-5",
       "setter": "claude-opus-5-5",
       "solver": "claude-opus-5-5",
       "verifier": "claude-opus-5-5"
@@ -90,7 +92,7 @@
     }
   ],
   "originality": {
-    "claim": "no close match found in the searched corpus",
+    "claim": "no close match found in the searched corpus or in 4 web searches on 2026-11-10",
     "comparisons": [
       {
         "independent_step": "Recognise the difference of the ratios as a nonzero integer over ab, then settle uniqueness by the sign cases.",
@@ -116,8 +118,32 @@
     ],
     "notes": [
       "possible relative recalled by the reviewer (unverified): Standard fact: two distinct fractions with denominators q and s differ by at least 1/(qs) - The lower bound is this fact applied to b/a and c/b; the exact minimum and the unique minimiser are extra.",
+      "no close match found in 4 web searches on 2026-11-10 (1 pages read)",
       "no close match found in the searched corpus"
     ],
+    "online_search": {
+      "checked_on": "2026-11-10",
+      "pages_read": 1,
+      "performed": true,
+      "queries": [
+        "minimum of |b/a - c/b| over integers a<b<c at most N not in geometric progression",
+        "\"b^2 - ac\" nonzero integer three integers ratios closest minimum 1/((N-1)(N-2))",
+        "consecutive integers N-2, N-1, N minimise difference of consecutive ratios",
+        "distinct fractions differ by at least reciprocal of product of denominators olympiad problem"
+      ],
+      "related_public_problems": [
+        {
+          "relation": "shares_technique",
+          "title": "Distinct fractions are far apart",
+          "url": "fixture://search/fractions-gap",
+          "url_retrieved": true,
+          "what_differs": "A general lower bound; the new problem asks for the exact minimum over a constrained family and its unique minimiser."
+        }
+      ],
+      "results_seen": 1,
+      "searches_executed": 4,
+      "verdict": "related_work_only"
+    },
     "recalled_relatives_unverified": [
       {
         "confidence": 0.8,
@@ -163,12 +189,14 @@
     "rq-001e448cc943829630e7",
     "rq-a599e48604ebc50e9022",
     "rq-42db906d8a84ef6cbac0",
+    "rq-35f6e604f4ca9f071e70",
+    "rq-d93cbba88c6cf8d144b9",
     "rq-f891662cd0f72c8a4c71",
     "rq-45bc1032adee14b6e7be",
     "rq-9142d9898a326f8aa86d"
   ],
   "route": "single_idea",
-  "run_id": "run-20261110T171606000640Z-82b7",
+  "run_id": "run-20261110T173341718750Z-15da",
   "seed_object": "",
   "subject": "number_theory",
   "verification": {

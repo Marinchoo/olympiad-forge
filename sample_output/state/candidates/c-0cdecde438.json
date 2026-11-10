@@ -1,5 +1,5 @@
 {
-  "accepted_at": "2026-11-10T17:16:07Z",
+  "accepted_at": "2026-11-10T17:33:43Z",
   "artifacts": {
     "ablation": {
       "report": {
@@ -53,11 +53,11 @@
         {
           "code": "from fractions import Fraction\nprint(\"N  min |b/a - c/b| over 1<=a<b<c<=N   a minimiser\")\nfor N in range(3, 13):\n    best = None\n    for a in range(1, N + 1):\n        for b in range(a + 1, N + 1):\n            for c in range(b + 1, N + 1):\n                v = abs(Fraction(b, a) - Fraction(c, b))\n                if best is None or v < best[0]:\n                    best = (v, (a, b, c))\n    print(N, best[0], best[1])\n",
           "purpose": "Minimum of |b/a - c/b| over all triples 1 <= a < b < c <= N for N = 3..12, with a minimiser.",
-          "ran_at": "2026-11-10T17:16:07Z",
+          "ran_at": "2026-11-10T17:33:42Z",
           "result": {
             "ok": true,
             "rejected": "",
-            "seconds": 0.017,
+            "seconds": 0.023,
             "stderr": "",
             "stdout": "N  min |b/a - c/b| over 1<=a<b<c<=N   a minimiser\n3 1/2 (1, 2, 3)\n4 0 (1, 2, 4)\n5 0 (1, 2, 4)\n6 0 (1, 2, 4)\n7 0 (1, 2, 4)\n8 0 (1, 2, 4)\n9 0 (1, 2, 4)\n10 0 (1, 2, 4)\n11 0 (1, 2, 4)\n12 0 (1, 2, 4)\n",
             "timed_out": false
@@ -67,11 +67,11 @@
         {
           "code": "from fractions import Fraction\nprint(\"N  min over non-geometric triples  1/((N-1)(N-2))  all minimisers\")\nfor N in range(3, 15):\n    best, where = None, []\n    for a in range(1, N + 1):\n        for b in range(a + 1, N + 1):\n            for c in range(b + 1, N + 1):\n                if b * b == a * c:\n                    continue\n                v = abs(Fraction(b, a) - Fraction(c, b))\n                if best is None or v < best:\n                    best, where = v, [(a, b, c)]\n                elif v == best:\n                    where.append((a, b, c))\n    print(N, best, Fraction(1, (N - 1) * (N - 2)), where)\n",
           "purpose": "Minimum over triples that are not geometric progressions (b^2 != ac), N = 3..14, compared with 1/((N-1)(N-2)), with all minimisers.",
-          "ran_at": "2026-11-10T17:16:07Z",
+          "ran_at": "2026-11-10T17:33:42Z",
           "result": {
             "ok": true,
             "rejected": "",
-            "seconds": 0.024,
+            "seconds": 0.017,
             "stderr": "",
             "stdout": "N  min over non-geometric triples  1/((N-1)(N-2))  all minimisers\n3 1/2 1/2 [(1, 2, 3)]\n4 1/6 1/6 [(2, 3, 4)]\n5 1/12 1/12 [(3, 4, 5)]\n6 1/20 1/20 [(4, 5, 6)]\n7 1/30 1/30 [(5, 6, 7)]\n8 1/42 1/42 [(6, 7, 8)]\n9 1/56 1/56 [(7, 8, 9)]\n10 1/72 1/72 [(8, 9, 10)]\n11 1/90 1/90 [(9, 10, 11)]\n12 1/110 1/110 [(10, 11, 12)]\n13 1/132 1/132 [(11, 12, 13)]\n14 1/156 1/156 [(12, 13, 14)]\n",
             "timed_out": false
@@ -264,6 +264,65 @@
         "verdict": "no_close_match"
       },
       "request": "rq-42db906d8a84ef6cbac0"
+    },
+    "prior_art": {
+      "assessment": {
+        "checked_on": "2026-11-10",
+        "matches": [
+          {
+            "confidence": 0.8,
+            "quote_similarity": 0.4643,
+            "quoted_statement": "If $p/q$ and $r/s$ are distinct fractions with positive denominators, then $|p/q-r/s|\\ge 1/(qs)$.",
+            "relation": "shares_technique",
+            "title": "Distinct fractions are far apart",
+            "translatable": false,
+            "url": "fixture://search/fractions-gap",
+            "url_retrieved": true,
+            "what_differs": "A general lower bound; the new problem asks for the exact minimum over a constrained family and its unique minimiser."
+          }
+        ],
+        "page_similarity": [
+          {
+            "similarity": 0.4643,
+            "title": "Distinct fractions are far apart",
+            "url": "fixture://search/fractions-gap"
+          }
+        ],
+        "pages_read": 1,
+        "queries": [
+          "minimum of |b/a - c/b| over integers a<b<c at most N not in geometric progression",
+          "\"b^2 - ac\" nonzero integer three integers ratios closest minimum 1/((N-1)(N-2))",
+          "consecutive integers N-2, N-1, N minimise difference of consecutive ratios",
+          "distinct fractions differ by at least reciprocal of product of denominators olympiad problem"
+        ],
+        "results_seen": 1,
+        "searches_executed": 4,
+        "tool_errors": []
+      },
+      "enabled": true,
+      "judgment": {
+        "matches": [
+          {
+            "confidence": 0.8,
+            "quoted_statement": "If $p/q$ and $r/s$ are distinct fractions with positive denominators, then $|p/q-r/s|\\ge 1/(qs)$.",
+            "relation": "shares_technique",
+            "title": "Distinct fractions are far apart",
+            "translatable": false,
+            "url": "fixture://search/fractions-gap",
+            "what_differs": "A general lower bound; the new problem asks for the exact minimum over a constrained family and its unique minimiser."
+          }
+        ],
+        "search_gaps": "",
+        "searched_adequately": true,
+        "summary": "The searches covered the condition, the extremal triple and the underlying fact. Only the general fact was found.",
+        "verdict": "related_work_only"
+      },
+      "registered_relatives": [],
+      "report": "1. Searches\n- minimum of |b/a - c/b| over integers a<b<c at most N not in geometric progression\n- \"b^2 - ac\" nonzero integer three integers ratios closest minimum 1/((N-1)(N-2))\n- consecutive integers N-2, N-1, N minimise difference of consecutive ratios\n- distinct fractions differ by at least reciprocal of product of denominators olympiad problem\n\n2. Findings\n- fixture://search/fractions-gap (Distinct fractions are far apart). Statement on the page: \"If $p/q$ and $r/s$ are distinct fractions with positive denominators, then $|p/q-r/s|\\ge 1/(qs)$.\" Relation: shares a technique. It is the general fact behind the lower bound; the page asks for no minimum over triples.\n\n3. Gaps\n- None.",
+      "requests": [
+        "rq-35f6e604f4ca9f071e70",
+        "rq-d93cbba88c6cf8d144b9"
+      ]
     },
     "solve": {
       "report": {
@@ -914,7 +973,7 @@
           "exhaustive": false,
           "origin": "setter",
           "ran": true,
-          "seconds": 0.156,
+          "seconds": 0.152,
           "stdout_tail": "{\"counterexample\": null, \"cases_checked\": 100790, \"exhaustive\": false}\n"
         }
       ],
@@ -1085,15 +1144,15 @@
         "exhaustive": false,
         "origin": "verifier",
         "ran": true,
-        "seconds": 0.046,
+        "seconds": 0.043,
         "stdout_tail": "{\"counterexample\": null, \"cases_checked\": 31228, \"exhaustive\": false}\n"
       }
     }
   },
   "band_target": "regional",
   "batch_id": "",
-  "closed": "2026-11-10T17:16:07Z",
-  "created": "2026-11-10T17:16:07Z",
+  "closed": "2026-11-10T17:33:43Z",
+  "created": "2026-11-10T17:33:42Z",
   "decision": {
     "band_published": "regional",
     "elegance_recorded_not_used": [
@@ -1147,6 +1206,7 @@
       "originality": {
         "notes": [
           "possible relative recalled by the reviewer (unverified): Standard fact: two distinct fractions with denominators q and s differ by at least 1/(qs) - The lower bound is this fact applied to b/a and c/b; the exact minimum and the unique minimiser are extra.",
+          "no close match found in 4 web searches on 2026-11-10 (1 pages read)",
           "no close match found in the searched corpus"
         ],
         "reasons": [],
@@ -1159,7 +1219,7 @@
   "fixture": true,
   "history": [
     {
-      "at": "2026-11-10T17:16:07Z",
+      "at": "2026-11-10T17:33:42Z",
       "outcome": "proposed",
       "requests": [
         "rq-cbb9f9aa7c5082de32c9",
@@ -1169,13 +1229,13 @@
       "stage": "develop"
     },
     {
-      "at": "2026-11-10T17:16:07Z",
+      "at": "2026-11-10T17:33:43Z",
       "outcome": "clear",
       "requests": [],
       "stage": "static"
     },
     {
-      "at": "2026-11-10T17:16:07Z",
+      "at": "2026-11-10T17:33:43Z",
       "outcome": "verified",
       "requests": [
         "rq-001e448cc943829630e7"
@@ -1183,7 +1243,7 @@
       "stage": "verify"
     },
     {
-      "at": "2026-11-10T17:16:07Z",
+      "at": "2026-11-10T17:33:43Z",
       "outcome": "known_trick",
       "requests": [
         "rq-a599e48604ebc50e9022"
@@ -1191,7 +1251,7 @@
       "stage": "solve"
     },
     {
-      "at": "2026-11-10T17:16:07Z",
+      "at": "2026-11-10T17:33:43Z",
       "outcome": "no_close_match",
       "requests": [
         "rq-42db906d8a84ef6cbac0"
@@ -1199,7 +1259,16 @@
       "stage": "originality"
     },
     {
-      "at": "2026-11-10T17:16:07Z",
+      "at": "2026-11-10T17:33:43Z",
+      "outcome": "related_work_only",
+      "requests": [
+        "rq-35f6e604f4ca9f071e70",
+        "rq-d93cbba88c6cf8d144b9"
+      ],
+      "stage": "prior_art"
+    },
+    {
+      "at": "2026-11-10T17:33:43Z",
       "outcome": "clean",
       "requests": [
         "rq-f891662cd0f72c8a4c71"
@@ -1207,7 +1276,7 @@
       "stage": "ablation"
     },
     {
-      "at": "2026-11-10T17:16:07Z",
+      "at": "2026-11-10T17:33:43Z",
       "outcome": "regional, regional",
       "requests": [
         "rq-45bc1032adee14b6e7be",
@@ -1216,13 +1285,13 @@
       "stage": "difficulty"
     },
     {
-      "at": "2026-11-10T17:16:07Z",
+      "at": "2026-11-10T17:33:43Z",
       "outcome": "accepted",
       "requests": [],
       "stage": "decide"
     },
     {
-      "at": "2026-11-10T17:16:07Z",
+      "at": "2026-11-10T17:33:43Z",
       "outcome": "written",
       "requests": [],
       "stage": "publish"
@@ -1237,7 +1306,7 @@
     "path": "problems/regional/c-0cdecde438"
   },
   "route": "single_idea",
-  "run_id": "run-20261110T171606000640Z-82b7",
+  "run_id": "run-20261110T173341718750Z-15da",
   "seed": {
     "avoid": {},
     "card_ids": [
@@ -1248,5 +1317,5 @@
   "status": "accepted",
   "subject": "number_theory",
   "transcript": "fixtures/transcripts/dev-single",
-  "updated": "2026-11-10T17:16:07Z"
+  "updated": "2026-11-10T17:33:43Z"
 }

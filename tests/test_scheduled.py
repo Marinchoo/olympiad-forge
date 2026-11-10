@@ -24,9 +24,9 @@ def make(workdir, **scheduled):
         if req.role == "miner":
             path = mine_dir / req.meta["candidate_id"] / "miner.json"
             out = json.loads(path.read_text())["output"] if path.exists() else {"usable": False, "skip_reason": "routine", "cards": []}
-        else:
-            out = json.loads((combo / f"{req.meta['step']}.json").read_text())["output"]
-        return LLMResponse(text=json.dumps(out), usage={"input_tokens": 300, "output_tokens": 300})
+            return LLMResponse(text=json.dumps(out), usage={"input_tokens": 300, "output_tokens": 300})
+        from conftest import replay_response
+        return replay_response(combo, req)
 
     provider = ReplayProvider(workdir, script=script)
     run = Run(cfg, kind="scheduled", max_cost_usd=cfg.data["scheduled"]["max_cost_usd"], provider=provider, log=lambda s: None)
