@@ -1,0 +1,154 @@
+# olympiad-forge
+
+A resumable system for composing original olympiad problems: it ingests solved problems, mines
+the specific ideas in their solutions, runs a setter's workshop (questions, small experiments,
+failed conjectures, proofs), and passes every candidate through independent review gates before
+anything enters the collection.
+
+`PROJECT_BRIEF.md` holds the requirements verbatim. `BUILD_STATUS.md` says what is built, what has
+only been verified on fixtures, and the next action. **Read `BUILD_STATUS.md` first.**
+
+## Setup
+
+```bash
+python3 -m venv .venv && .venv/bin/pip install -e ".[dev]"
+.venv/bin/python -m pytest          # deterministic tests, no network, no model
+.venv/bin/forge controls            # negative, recovery and positive controls (offline)
+```
+
+For live runs set the model credential in your own shell (`export ANTHROPIC_API_KEY=...`) and, for
+scheduled runs, as the repository secret `ANTHROPIC_API_KEY`.
+
+## Everyday commands
+
+```bash
+forge ingest --source putnam-archive --years 2022,2023     # fetch and parse a source (polite, cached)
+forge ingest --source imo-shortlist --years 2022
+forge import-aops saved-thread.html                        # threads you saved yourself
+forge mine --limit 10 --max-cost-usd 2                     # idea cards from ingested solutions
+
+forge generate --difficulty national-hard --count 20 --max-cost-usd 5
+forge resume                                               # finish pending candidates and the open batch
+forge status                                               # collection, pending work, spend, why runs ended
+
+forge review my-problem.json --difficulty national-easy    # send your own problem through the gates
+forge audit --sample 5                                     # pattern statistics, siblings, random reading list
+forge retire <id> --reason "weaker sibling of <id>"        # withdraw an accepted problem
+forge demo                                                 # offline fixture run into sample_output/
+```
+
+Difficulty bands, subject and route weights, models, budgets and the schedule are all in
+`forge.toml`. Calibration anchors are in `config/anchors.toml`, exploration objects in
+`config/objects.toml`, prompts in `src/forge/prompts/` (each carries a version that is recorded
+with every model call).
+
+`generate` chooses the difficulty band before any candidate exists. If a run finds three
+acceptable problems out of a requested twenty, it publishes three and reports a shortfall of
+seventeen; the batch stays open and `forge resume` or the next scheduled run keeps filling it.
+
+## What happens to a candidate
+
+```
+develop -> static -> verify -> solve -> originality -> ablation -> difficulty -> decide -> publish
+ setter     free      fresh     statement  neighbours   remove       anchors      gates
+ + real     checks    verifier  only       compared     ingredients  (held out)
+ experiments
+```
+
+- **develop.** The setter gets a band, a subject, a route (one idea, a combination, or exploration
+  of an object) and idea cards in our own words. It never sees source statements or anchors. It
+  plans experiments as Python scripts; they are executed in a restricted subprocess and their real
+  output is fed back. A failed conjecture that cites an experiment is kept only if that experiment
+  actually ran.
+- **static (free).** Statement and proof are fingerprinted (names, story, large constants and
+  notation normalised away) and compared with the source corpus, the collection and earlier
+  rejected candidates. A symbolic claim is attacked by exact search over a grid with boundary and
+  equal values; check scripts are run. A counterexample, a normalised match, or a shortcut such as
+  "expands to 0 = 0" ends the candidate here, before any reviewer is paid.
+- **verify.** A fresh verifier checks the proof line by line and attacks the claim; it may write
+  its own check script, which is run.
+- **solve.** A solver sees only the statement and looks for the *easiest* proof.
+- **originality.** The nearest neighbours are compared explicitly: could someone who knows the
+  neighbour translate its proof? Recalled known problems are recorded as unverified.
+- **ablation.** Each advertised ingredient and each hypothesis is removed in turn. A simpler
+  natural statement sends the problem back as a child candidate that is reviewed from scratch.
+- **difficulty.** Independent calibrators compare the easiest sound solution with held-out anchor
+  problems and must name the decisive observation, how a contestant finds it, and their strongest
+  objection.
+- **decide.** Correctness, originality and difficulty are separate gates, plus an editorial gate
+  (forced combinations, contrived statements, siblings, leaks). Each returns pass, reject or
+  quarantine. One failed gate decides; the recorded elegance score is never consulted.
+
+An accepted problem becomes `problems/<difficulty>/<stable-id>/` with `statement.md`,
+`solution.md`, `motivation.md` (development history as recorded, kept apart from the reviewers'
+retrospective explanation) and `metadata.json` (bands, provenance links, nearest relatives, the
+originality comparison and its search scope, verification status). `problems/INDEX.md` is the
+browsable index. Originality is only ever claimed as "no close match found in the searched
+corpus", and every problem is marked as awaiting human review.
+
+## Budgets and resuming
+
+- Every model call gets a stable request id derived from its content. The id and a worst-case
+  cost reservation are written to `state/ledger/` **before** the request is sent; the result is
+  saved to `state/responses/` as soon as it returns and reused ever after.
+- `--max-cost-usd` bounds a run and `[budget] monthly_ceiling_usd` bounds a calendar month, across
+  retries and parallel calls. A run that cannot afford the next reservation stops with outcome
+  `budget_exhausted` and leaves the candidate at its current stage.
+- The Messages API has no idempotency key. A request that was issued but has no saved result
+  (killed worker, timeout, dropped stream) is recorded as `uncertain`: its reservation stays
+  charged and it may be re-issued at most `max_attempts_per_request` times in total.
+- `forge resume` or the next run continues every pending candidate from its recorded stage.
+  Publishing is keyed by the stable id and is idempotent.
+
+## Scheduled operation
+
+`.github/workflows/forge.yml` runs `forge scheduled` on a cron schedule and on manual dispatch.
+The run resumes pending work, mines a few idea cards, then fills a batch from the `[scheduled]`
+profile (band, count, per-run limit), committing state after every step so that a fresh runner
+can pick up where a killed one stopped.
+
+Setup, once:
+
+```bash
+gh secret set ANTHROPIC_API_KEY --repo Marinchoo/olympiad-forge
+```
+
+- **Change what it does:** edit `[scheduled]` and `[budget]` in `forge.toml`; after changing
+  `cron` run `forge schedule-sync`.
+- **Pause:** `gh variable set FORGE_PAUSED --body 1 --repo Marinchoo/olympiad-forge` (remove the
+  variable or set it to 0 to continue), or set `paused = true` under `[scheduled]`.
+- **Run now:** `gh workflow run forge.yml -f command=generate -f difficulty=imo-medium -f count=2 -f max_cost_usd=6`
+- **Why was a run quiet?** The run page summary shows `forge status`. Each run record in
+  `state/runs/` has an `outcome`: `completed`, `shortfall` (candidates were started and none or
+  too few passed; `rejection_summary` counts the reasons), `budget_exhausted`,
+  `monthly_ceiling_reached`, `provider_unavailable` (credentials or credit), `interrupted`,
+  `killed`, `error`, or `paused`.
+- Overlapping writers are prevented by the workflow's concurrency group and by a lock in the state
+  directory; a checkpoint push that finds the remote changed stops the run.
+
+## Sources
+
+See `docs/SOURCES.md`. In short: the Putnam archive (TeX) and the IMO Shortlist booklets (PDF
+text, flagged as approximate notation) are fetched politely and cached locally; AoPS is imported
+from threads you saved yourself, and direct fetching is off by default because the site disallows
+AI crawlers. Source text is never committed and never published: the repository keeps
+fingerprints, links and idea cards written in our own words.
+
+## What is and is not verified
+
+`BUILD_STATUS.md` keeps the current list. The deterministic parts (ledger, resume, publishing,
+normalisation, counterexample search, shortcut attacks, gates) are covered by tests. Judgments
+made by a model (is this proof complete, is this a disguised copy, how hard is this) are only as
+good as the model and the prompts; the fixtures replay scripted transcripts and therefore say
+nothing about live judgment quality. Treat every accepted problem as a draft for human review.
+
+## Layout
+
+```
+src/forge/            package (cli, pipeline, review/, sources/, llm/, prompts/)
+forge.toml            configuration          config/   anchors and exploration objects
+state/                durable state (committed): candidates, responses, ledger, runs, corpus index, idea cards
+problems/             the collection         sample_output/  fixture demo output (not the collection)
+fixtures/             synthetic corpus, transcripts and control candidates for tests
+tests/                pytest suite           docs/     sources and operations notes
+```

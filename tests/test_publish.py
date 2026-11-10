@@ -95,3 +95,24 @@ def test_index_is_browsable_and_rebuilt_from_state(workdir):
                         "idea_family": "rational k-th power ratio forces a common cofactor",
                         "statement_form": "sharp inequality with equality classification",
                         "accepted": listing[0]["accepted"], "path": f"regional/{cand['id']}", "fixture": True}]
+
+
+def test_retire_withdraws_a_problem_but_still_blocks_repeats(workdir, monkeypatch):
+    from forge import cli
+    from forge.demo import run_demo
+    # Work on the default paths of the scratch project so the CLI sees the collection.
+    cfg_text = (workdir / "forge.toml").read_text().replace('provider = "anthropic"', 'provider = "replay"')
+    (workdir / "forge.toml").write_text(cfg_text)
+    run, cand = accepted_run(workdir)
+    run.close("completed")
+    import shutil
+    shutil.copytree(workdir / "out" / "state", workdir / "state")
+    shutil.copytree(workdir / "out" / "problems", workdir / "problems")
+    assert cli.main(["retire", cand["id"], "--reason", "weaker sibling of a later problem"]) == 0
+    assert not (workdir / "problems" / "regional" / cand["id"]).exists()
+    assert (workdir / "problems" / "_retired" / "regional" / cand["id"] / "statement.md").exists()
+    assert json.loads((workdir / "state" / "collection.json").read_text()) == []
+    assert cand["id"] not in (workdir / "problems" / "INDEX.md").read_text()
+    stored = json.loads((workdir / "state" / "candidates" / f"{cand['id']}.json").read_text())
+    assert stored["status"] == "rejected" and stored["decision"]["outcome"] == "retired"
+    assert "statement_fp" in stored["artifacts"]["static"]      # earlier-candidate check still sees it

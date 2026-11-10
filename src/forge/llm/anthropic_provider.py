@@ -21,7 +21,10 @@ class AnthropicProvider:
 
         self._anthropic = anthropic
         # Credentials are resolved by the SDK (ANTHROPIC_API_KEY, ANTHROPIC_AUTH_TOKEN, or a profile).
-        self.client = anthropic.Anthropic(max_retries=0, timeout=timeout_s)
+        try:
+            self.client = anthropic.Anthropic(max_retries=0, timeout=timeout_s)
+        except anthropic.AnthropicError as e:
+            raise ProviderError(f"no usable Anthropic credentials: {e}", fatal=True) from e
         self.refusal_fallbacks = refusal_fallbacks
 
     def complete(self, req: LLMRequest) -> LLMResponse:
@@ -41,20 +44,35 @@ class AnthropicProvider:
                 stream_cm = self.client.messages.stream(**kwargs)
             with stream_cm as stream:
                 msg = stream.get_final_message()
+        except TypeError as e:
+            # The SDK raises a plain TypeError before sending anything when no credentials resolve.
+            if "authentication" in str(e).lower():
+                raise ProviderError(f"no usable Anthropic credentials: {e}", fatal=True) from e
+            raise
         except a.APITimeoutError as e:
             raise ProviderUncertain(f"timeout: {e}") from e
         except a.APIConnectionError as e:
             # The connection may have dropped after the request was accepted.
             raise ProviderUncertain(f"connection error: {e}") from e
         except a.RateLimitError as e:
-            raise ProviderError(f"rate limited: {e}", retryable=True) from e
-        except (a.AuthenticationError, a.PermissionDeniedError, a.NotFoundError, a.BadRequestError) as e:
-            raise ProviderError(f"{type(e).__name__}: {e}", retryable=False) from e
+            retry_after = 0.0
+            try:
+                retry_after = float(e.response.headers.get("retry-after", "0") or 0)
+            except (ValueError, AttributeError):
+                pass
+            raise ProviderError(f"rate limited: {e}", retryable=True, retry_after=retry_after) from e
+        except (a.AuthenticationError, a.PermissionDeniedError, a.NotFoundError) as e:
+            raise ProviderError(f"{type(e).__name__}: {e}", fatal=True) from e
+        except a.BadRequestError as e:
+            text = str(e).lower()
+            out_of_credit = "credit balance" in text or "billing" in text
+            raise ProviderError(f"BadRequestError: {e}", fatal=out_of_credit) from e
         except a.APIStatusError as e:
-            if e.status_code >= 500:
-                # A 5xx can arrive after generation started; treat it as possibly billed.
-                raise ProviderUncertain(f"server error {e.status_code}: {e}") from e
-            raise ProviderError(f"API error {e.status_code}: {e}", retryable=False) from e
+            # An HTTP error status means no message was produced, so nothing was billed.
+            raise ProviderError(f"API error {e.status_code}: {e}", retryable=e.status_code >= 500) from e
+        except a.APIError as e:
+            # An error event in the middle of a stream: output may already have been generated.
+            raise ProviderUncertain(f"stream error: {e}") from e
 
         usage = msg.usage.to_dict() if hasattr(msg.usage, "to_dict") else dict(msg.usage)
         usage = {k: v for k, v in usage.items() if isinstance(v, int)}

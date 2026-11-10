@@ -54,7 +54,7 @@ def _report(rec: dict) -> int:
     for e in rec.get("errors", [])[:3]:
         print(f"  error: {e.get('error')}")
     return 0 if rec["outcome"] in ("completed", "nothing_to_do", "goal_reached", "budget_exhausted",
-                                   "monthly_ceiling_reached", "shortfall", "paused") else 1
+                                   "monthly_ceiling_reached", "shortfall", "paused", "no_seeds") else 1
 
 
 # --- commands ----------------------------------------------------------------------------------
@@ -272,6 +272,40 @@ def cmd_audit(a) -> int:
     return 0
 
 
+def cmd_retire(a) -> int:
+    """Withdraw an accepted problem (for example the weaker of two siblings) from the collection."""
+    import shutil
+    from .collection import Collection
+    from .store import Store
+    from .util import now_iso, write_json
+    cfg = load_config()
+    coll = Collection(cfg.state_dir / "collection.json", cfg.collection_dir)
+    entry = coll.get(a.id)
+    if entry is None:
+        print(f"{a.id} is not in the collection", file=sys.stderr)
+        return 1
+    src = cfg.collection_dir / entry["band"] / entry["id"]
+    dst = cfg.collection_dir / "_retired" / entry["band"] / entry["id"]
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    if src.exists():
+        shutil.move(str(src), str(dst))
+    coll.entries = [e for e in coll.entries if e["id"] != a.id]
+    write_json(coll.index_path, coll.entries)
+    coll.write_browsable()
+    retired = read_json(cfg.state_dir / "retired.json", default=[]) or []
+    retired.append({"id": a.id, "band": entry["band"], "reason": a.reason, "at": now_iso(),
+                    "statement_fp": entry["statement_fp"]})
+    write_json(cfg.state_dir / "retired.json", retired)
+    store = Store(cfg)
+    cand = store.load_candidate(a.id)
+    if cand:
+        cand["status"] = "rejected"
+        cand["decision"] = {**(cand.get("decision") or {}), "outcome": "retired", "reasons": [f"retired by a human: {a.reason}"]}
+        store.save_candidate(cand)
+    print(f"retired {a.id}: moved to {dst.relative_to(cfg.root)}; it still blocks exact repeats")
+    return 0
+
+
 def cmd_schedule_sync(a) -> int:
     cfg = load_config()
     wf = cfg.root / ".github" / "workflows" / "forge.yml"
@@ -360,6 +394,11 @@ def build_parser() -> argparse.ArgumentParser:
     au.add_argument("--seed", type=int, default=None)
     au.set_defaults(fn=cmd_audit)
 
+    rt = sub.add_parser("retire", help="withdraw an accepted problem, e.g. the weaker of two siblings")
+    rt.add_argument("id")
+    rt.add_argument("--reason", required=True)
+    rt.set_defaults(fn=cmd_retire)
+
     ss = sub.add_parser("schedule-sync", help="copy [scheduled] cron from forge.toml into the workflow file")
     ss.set_defaults(fn=cmd_schedule_sync)
     return p
@@ -368,6 +407,7 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     from .budget import BudgetExhausted
+    from .llm.base import ProviderError
     from .store import LockHeld
     try:
         return args.fn(args)
@@ -380,6 +420,11 @@ def main(argv: list[str] | None = None) -> int:
     except KeyError as e:
         print(f"configuration error: {e}", file=sys.stderr)
         return 2
+    except ProviderError as e:
+        print(f"model provider unavailable: {e}\n"
+              "Set ANTHROPIC_API_KEY (locally: export it in your shell; in GitHub: a repository secret).",
+              file=sys.stderr)
+        return 4
 
 
 if __name__ == "__main__":

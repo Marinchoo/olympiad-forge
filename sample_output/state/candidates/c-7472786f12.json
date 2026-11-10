@@ -1,5 +1,5 @@
 {
-  "accepted_at": "2026-11-10T16:56:24Z",
+  "accepted_at": "2026-11-10T17:16:07Z",
   "artifacts": {
     "ablation": {
       "report": {
@@ -52,11 +52,11 @@
         {
           "code": "from math import isqrt\ndef is_sq(n):\n    r = isqrt(n)\n    return r * r == n\nprint(\"a  smallest b>a with ab square  b/a\")\nfor a in range(1, 31):\n    b = next(b for b in range(a + 1, 100 * a + 2) if is_sq(a * b))\n    print(a, b, round(b / a, 3))\n",
           "purpose": "For each a up to 30, find the smallest b > a with ab a perfect square, and the ratio b/a.",
-          "ran_at": "2026-11-10T16:56:23Z",
+          "ran_at": "2026-11-10T17:16:06Z",
           "result": {
             "ok": true,
             "rejected": "",
-            "seconds": 0.01,
+            "seconds": 0.011,
             "stderr": "",
             "stdout": "a  smallest b>a with ab square  b/a\n1 4 4.0\n2 8 4.0\n3 12 4.0\n4 9 2.25\n5 20 4.0\n6 24 4.0\n7 28 4.0\n8 18 2.25\n9 16 1.778\n10 40 4.0\n11 44 4.0\n12 27 2.25\n13 52 4.0\n14 56 4.0\n15 60 4.0\n16 25 1.562\n17 68 4.0\n18 32 1.778\n19 76 4.0\n20 45 2.25\n21 84 4.0\n22 88 4.0\n23 92 4.0\n24 54 2.25\n25 36 1.44\n26 104 4.0\n27 48 1.778\n28 63 2.25\n29 116 4.0\n30 120 4.0\n",
             "timed_out": false
@@ -66,11 +66,11 @@
         {
           "code": "from math import isqrt\ndef is_sq(n):\n    r = isqrt(n)\n    return r * r == n\nviolation = None\nequality = []\ncount = 0\nfor a in range(1, 3001):\n    for b in range(a + 1, 3001):\n        if is_sq(a * b):\n            count += 1\n            # sqrt(b) - sqrt(a) >= 1  <=>  b - a - 1 >= 2 sqrt(a)  <=>  (b - a - 1)^2 >= 4a   (b > a)\n            lhs = (b - a - 1) ** 2\n            if lhs < 4 * a and violation is None:\n                violation = (a, b)\n            if lhs == 4 * a and a <= 40:\n                equality.append((a, b))\nprint(\"pairs a<b<=3000 with ab a perfect square:\", count)\nprint(\"first violation of sqrt(b)-sqrt(a) >= 1:\", violation)\nprint(\"equality cases with a <= 40:\", equality)\n",
           "purpose": "Test the refined guess sqrt(b) - sqrt(a) >= 1 over all pairs a < b <= 3000 with ab a perfect square, and list equality cases.",
-          "ran_at": "2026-11-10T16:56:23Z",
+          "ran_at": "2026-11-10T17:16:06Z",
           "result": {
             "ok": true,
             "rejected": "",
-            "seconds": 0.376,
+            "seconds": 0.361,
             "stderr": "",
             "stdout": "pairs a<b<=3000 with ab a perfect square: 5998\nfirst violation of sqrt(b)-sqrt(a) >= 1: None\nequality cases with a <= 40: [(1, 4), (4, 9), (9, 16), (16, 25), (25, 36), (36, 49)]\n",
             "timed_out": false
@@ -80,7 +80,7 @@
         {
           "code": "def icbrt(n):\n    r = round(n ** (1 / 3))\n    while r ** 3 > n:\n        r -= 1\n    while (r + 1) ** 3 <= n:\n        r += 1\n    return r\nsmallest = None\nequality = []\ncount = 0\nfor a in range(1, 401):\n    for b in range(a + 1, 401):\n        m = icbrt(a * a * b)\n        if m ** 3 == a * a * b:\n            count += 1\n            gap = b ** (1 / 3) - a ** (1 / 3)\n            if smallest is None or gap < smallest[0]:\n                smallest = (gap, a, b)\n            if abs(gap - 1) < 1e-9:\n                equality.append((a, b))\nprint(\"pairs a<b<=400 with a^2*b a perfect cube:\", count)\nprint(\"smallest value of cbrt(b)-cbrt(a):\", round(smallest[0], 9), \"at\", smallest[1:])\nprint(\"pairs with gap equal to 1:\", equality)\n",
           "purpose": "Same question for cubes: pairs with a^2*b a perfect cube, gap between cube roots.",
-          "ran_at": "2026-11-10T16:56:23Z",
+          "ran_at": "2026-11-10T17:16:06Z",
           "result": {
             "ok": true,
             "rejected": "",
@@ -1286,15 +1286,15 @@
         "exhaustive": false,
         "origin": "verifier",
         "ran": true,
-        "seconds": 0.208,
+        "seconds": 0.211,
         "stdout_tail": "{\"counterexample\": null, \"cases_checked\": 1167, \"exhaustive\": false}\n"
       }
     }
   },
   "band_target": "regional",
   "batch_id": "",
-  "closed": "2026-11-10T16:56:24Z",
-  "created": "2026-11-10T16:56:23Z",
+  "closed": "2026-11-10T17:16:07Z",
+  "created": "2026-11-10T17:16:06Z",
   "decision": {
     "band_published": "regional",
     "elegance_recorded_not_used": [
@@ -1359,7 +1359,7 @@
   "fixture": true,
   "history": [
     {
-      "at": "2026-11-10T16:56:23Z",
+      "at": "2026-11-10T17:16:06Z",
       "outcome": "proposed",
       "requests": [
         "rq-6b2ae87ec8aeea27e860",
@@ -1369,13 +1369,13 @@
       "stage": "develop"
     },
     {
-      "at": "2026-11-10T16:56:23Z",
+      "at": "2026-11-10T17:16:06Z",
       "outcome": "clear",
       "requests": [],
       "stage": "static"
     },
     {
-      "at": "2026-11-10T16:56:24Z",
+      "at": "2026-11-10T17:16:07Z",
       "outcome": "verified",
       "requests": [
         "rq-5aba46740d132c165967"
@@ -1383,7 +1383,7 @@
       "stage": "verify"
     },
     {
-      "at": "2026-11-10T16:56:24Z",
+      "at": "2026-11-10T17:16:07Z",
       "outcome": "known_trick",
       "requests": [
         "rq-c16cd06c90b1f5208eec"
@@ -1391,7 +1391,7 @@
       "stage": "solve"
     },
     {
-      "at": "2026-11-10T16:56:24Z",
+      "at": "2026-11-10T17:16:07Z",
       "outcome": "no_close_match",
       "requests": [
         "rq-c6191a619d987e83f5e9"
@@ -1399,7 +1399,7 @@
       "stage": "originality"
     },
     {
-      "at": "2026-11-10T16:56:24Z",
+      "at": "2026-11-10T17:16:07Z",
       "outcome": "clean",
       "requests": [
         "rq-1e90be3c1c714bdd6e20"
@@ -1407,7 +1407,7 @@
       "stage": "ablation"
     },
     {
-      "at": "2026-11-10T16:56:24Z",
+      "at": "2026-11-10T17:16:07Z",
       "outcome": "regional, regional",
       "requests": [
         "rq-ca0cb6bc0c43afaefd56",
@@ -1416,13 +1416,13 @@
       "stage": "difficulty"
     },
     {
-      "at": "2026-11-10T16:56:24Z",
+      "at": "2026-11-10T17:16:07Z",
       "outcome": "accepted",
       "requests": [],
       "stage": "decide"
     },
     {
-      "at": "2026-11-10T16:56:24Z",
+      "at": "2026-11-10T17:16:07Z",
       "outcome": "written",
       "requests": [],
       "stage": "publish"
@@ -1437,7 +1437,7 @@
     "path": "problems/regional/c-7472786f12"
   },
   "route": "combination",
-  "run_id": "run-20261110T165623Z-bb31",
+  "run_id": "run-20261110T171606000640Z-82b7",
   "seed": {
     "avoid": {},
     "card_ids": [
@@ -1449,5 +1449,5 @@
   "status": "accepted",
   "subject": "number_theory",
   "transcript": "fixtures/transcripts/dev-combo",
-  "updated": "2026-11-10T16:56:24Z"
+  "updated": "2026-11-10T17:16:07Z"
 }

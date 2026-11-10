@@ -24,6 +24,10 @@ class RequestFailed(Exception):
     """The call produced no usable result for a reason that will not go away by itself."""
 
 
+class ProviderUnavailable(Exception):
+    """Credentials, permissions or credit are missing: the run must stop; candidates are not at fault."""
+
+
 class RequestUnresolved(Exception):
     """The attempt limit for this request was reached with its outcome still unknown."""
 
@@ -116,14 +120,23 @@ class ModelClient:
                 raise RequestFailed(f"model declined the request: {e}") from e
             except ProviderError as e:
                 self.ledger.fail(rid, str(e))
+                if e.fatal:
+                    raise ProviderUnavailable(str(e)) from e
                 if e.retryable:
-                    self.sleep(backoff)
+                    self.sleep(min(max(backoff, e.retry_after), 120.0))
                     backoff *= 2
                     continue
                 raise RequestFailed(str(e)) from e
+            except Exception as e:
+                # Anything unforeseen: we cannot tell whether the request went out, so the
+                # reservation stays charged rather than silently in flight.
+                self.ledger.mark_uncertain(rid, f"unexpected {type(e).__name__}: {e}")
+                raise RequestFailed(f"unexpected provider failure: {type(e).__name__}: {e}") from e
 
             fault_point("after_provider_before_save")
-            spent = cost_usd(resp.usage, price)
+            # If a refusal fallback served the request, bill at that model's configured price.
+            served_price = self.cfg.data["model"]["pricing"].get(resp.model_served, price)
+            spent = cost_usd(resp.usage, served_price)
             if resp.stop_reason == "max_tokens":
                 self.ledger.fail(rid, "output truncated at max_tokens", cost_usd=spent)
                 raise RequestFailed(f"{role} output truncated at max_tokens ({settings['max_output_tokens']})")

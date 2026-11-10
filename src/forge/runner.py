@@ -19,15 +19,16 @@ from .budget import BudgetExhausted, Ledger
 from .collection import Collection
 from .corpus import Corpus
 from .ideas import CardStore, mine_solution
-from .llm import ModelClient, RequestFailed, RequestUnresolved, make_provider
+from .llm import ModelClient, ProviderUnavailable, RequestFailed, RequestUnresolved, make_provider
 from .pipeline import Context, advance
 from .store import TERMINAL, Store
 from .util import now_iso, read_json, short_hash
 from .workshop import NoSeeds, choose_seed, load_anchors
 
 
-class Interrupted(Exception):
-    pass
+class Interrupted(BaseException):
+    """SIGTERM. A BaseException, like KeyboardInterrupt, so that no stage or provider error
+    handler can swallow it: the run must stop and close its record."""
 
 
 def _saved_cost(responses_dir: Path) -> Callable[[str], float | None]:
@@ -52,7 +53,11 @@ class Run:
         self.ledger = Ledger(self.store.ledger_dir, self.run_id, limit, cfg.data["budget"]["monthly_ceiling_usd"],
                              on_issue=(lambda: self.checkpoint("issue")) if strict_checkpoint else None,
                              resolver=_saved_cost(self.store.responses_dir))
-        self.provider = provider or make_provider(cfg)
+        try:
+            self.provider = provider or make_provider(cfg)
+        except Exception:
+            self.store.release_lock()
+            raise
         self.client = ModelClient(cfg, self.ledger, self.provider, self.store.responses_dir)
         state = self.store.state
         self.record = {
@@ -69,6 +74,7 @@ class Run:
             run=self.record, checkpoint=self.checkpoint, log=log, anchors=load_anchors(cfg),
         )
         self.skip: set[str] = set()
+        self.consecutive_failures = 0
         for old in self.store.runs():
             if old and old.get("status") == "open" and old["id"] != self.run_id:
                 old.update({"status": "closed", "outcome": "killed", "ended": now_iso(),
@@ -89,13 +95,19 @@ class Run:
         """Advance one candidate; convert request-level failures into candidate outcomes."""
         try:
             advance(self.ctx, cand)
-        except (BudgetExhausted, Interrupted, KeyboardInterrupt):
+            self.consecutive_failures = 0
+        except (BudgetExhausted, Interrupted, KeyboardInterrupt, ProviderUnavailable):
             self.store.save_candidate(cand)
             raise
         except RequestUnresolved as e:
             self._quarantine(cand, f"request outcome unknown after bounded retries: {e}")
         except RequestFailed as e:
             self._stage_failure(cand, str(e))
+            self.consecutive_failures += 1
+            if self.consecutive_failures >= 3:
+                # Three different attempts in a row failed at the request level: the cause is the
+                # setup (schema, model name, provider), not the candidates. Stop before wasting more.
+                raise RepeatedFailures(str(e))
         except Exception as e:  # a bug in a stage must not take the whole run down unrecorded
             self.record["errors"].append({"candidate": cand["id"], "stage": cand.get("stage"),
                                           "error": f"{type(e).__name__}: {e}",
@@ -258,6 +270,10 @@ class CandidateLimit(Exception):
     pass
 
 
+class RepeatedFailures(Exception):
+    pass
+
+
 def execute(run: Run, body: Callable[[Run], tuple[str, str, dict | None]]) -> dict:
     """Run `body` and always close the run with a truthful outcome."""
     batch = None
@@ -269,6 +285,10 @@ def execute(run: Run, body: Callable[[Run], tuple[str, str, dict | None]]) -> di
         batch = getattr(run, "current_batch", None)
     except CandidateLimit as e:
         outcome, detail, batch = "shortfall", f"candidate limit reached without filling the batch: {e}", getattr(run, "current_batch", None)
+    except ProviderUnavailable as e:
+        outcome, detail, batch = "provider_unavailable", str(e), getattr(run, "current_batch", None)
+    except RepeatedFailures as e:
+        outcome, detail, batch = "error", f"three consecutive request failures, last: {e}", getattr(run, "current_batch", None)
     except NoSeeds as e:
         outcome, detail, batch = "no_seeds", str(e), getattr(run, "current_batch", None)
     except (Interrupted, KeyboardInterrupt) as e:

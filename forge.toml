@@ -9,13 +9,16 @@ cache = ".cache"             # fetched source text; never committed (see docs/SO
 provider = "anthropic"       # "anthropic" (live) or "replay" (offline transcripts, tests and demos)
 default = "claude-opus-5-5"
 effort = "high"              # low | medium | high | xhigh | max
-max_output_tokens = 32000
+max_output_tokens = 40000    # includes thinking; each call reserves this much output against the budget
 refusal_fallbacks = true     # server-side fallback when a safety classifier declines a request
 
 # Optional per-role overrides. Roles: miner, setter, verifier, solver, originality, ablation, calibrator.
 # The setter, the statement-only solver and the proof verifier always run in separate contexts.
 [model.roles]
 miner = { effort = "medium", max_output_tokens = 12000 }
+originality = { max_output_tokens = 20000 }
+ablation = { max_output_tokens = 20000 }
+calibrator = { max_output_tokens = 20000 }
 
 # USD per million tokens. Keep in step with the provider's price list; the budget uses these numbers.
 [model.pricing."claude-opus-5-5"]

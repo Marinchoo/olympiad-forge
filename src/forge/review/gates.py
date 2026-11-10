@@ -221,8 +221,14 @@ def evaluate(cand: dict, cfg) -> dict:
         "editorial": editorial_gate(art, cand.get("route", "")),
     }
     statuses = [gates[k]["status"] for k in ("correctness", "originality", "editorial")] + [gates["difficulty"]["status"]]
-    reasons = [f"{name}: {r}" for name, gate in gates.items() for r in gate["reasons"]]
     diff = gates["difficulty"]
+    # Report the reasons that decided the outcome: the rejecting gates if any gate rejected,
+    # otherwise the unresolved ones. (A candidate stopped early by a free check has reviews that
+    # simply never ran; listing those would bury the real reason.)
+    deciding = REJECT if REJECT in statuses else QUARANTINE if QUARANTINE in statuses else PASS
+    reasons = [f"{name}: {r}" for name, gate in gates.items() if gate["status"] == deciding for r in gate["reasons"]]
+    if deciding == PASS:
+        reasons = [f"difficulty: {r}" for r in diff["reasons"]]
     if REJECT in statuses:
         outcome, band = "rejected", None
     elif QUARANTINE in statuses:

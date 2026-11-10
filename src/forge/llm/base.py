@@ -30,9 +30,11 @@ class LLMResponse:
 class ProviderError(Exception):
     """The provider definitely did not produce a billable result (HTTP 4xx/5xx, rate limit)."""
 
-    def __init__(self, message: str, retryable: bool = False):
+    def __init__(self, message: str, retryable: bool = False, fatal: bool = False, retry_after: float = 0.0):
         super().__init__(message)
         self.retryable = retryable
+        self.fatal = fatal            # credentials, permissions, credit: no request can succeed right now
+        self.retry_after = retry_after
 
 
 class ProviderUncertain(Exception):

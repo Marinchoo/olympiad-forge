@@ -1,0 +1,118 @@
+name: forge
+
+# Scheduled problem generation. Each run resumes pending work first, then starts new candidates
+# within the budget of the [scheduled] profile in forge.toml, and pushes state after every step.
+# Pause: set the repository variable FORGE_PAUSED to 1 (Settings > Secrets and variables > Actions
+# > Variables), or set `paused = true` under [scheduled] in forge.toml, or disable this workflow.
+
+on:
+  schedule:
+    - cron: '17 5 * * *'   # keep in step with forge.toml via `forge schedule-sync`
+  workflow_dispatch:
+    inputs:
+      command:
+        description: What to run
+        type: choice
+        default: scheduled
+        options: [scheduled, generate, resume, mine, status]
+      difficulty:
+        description: Difficulty band (generate only)
+        default: national-hard
+      count:
+        description: Number of problems (generate only)
+        default: '1'
+      max_cost_usd:
+        description: Spending limit for this run in USD (generate, resume, mine)
+        default: '4'
+
+permissions:
+  contents: write
+
+# One writer at a time. A run that is already in progress is never cancelled by a newer one.
+concurrency:
+  group: forge-writer
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      FORGE_PAUSED: ${{ vars.FORGE_PAUSED }}
+      FORGE_GIT_CHECKPOINT: strict
+      INPUT_COMMAND: ${{ inputs.command || 'scheduled' }}
+      INPUT_DIFFICULTY: ${{ inputs.difficulty }}
+      INPUT_COUNT: ${{ inputs.count }}
+      INPUT_MAX_COST: ${{ inputs.max_cost_usd }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      # Fetched source text is not committed; this cache saves refetching it on every run.
+      - uses: actions/cache@v4
+        with:
+          path: .cache
+          key: forge-sources-${{ github.run_id }}
+          restore-keys: forge-sources-
+
+      - name: Install
+        run: pip install -e .
+
+      - name: Git identity for state commits
+        run: |
+          git config user.name "forge-bot"
+          git config user.email "forge-bot@users.noreply.github.com"
+
+      - name: Run
+        id: run
+        run: |
+          set -o pipefail
+          if [ "$INPUT_COMMAND" != "status" ] && [ -z "$ANTHROPIC_API_KEY" ]; then
+            echo "::error::ANTHROPIC_API_KEY secret is not set; nothing was run."
+            echo "### forge: not run" >> "$GITHUB_STEP_SUMMARY"
+            echo "The ANTHROPIC_API_KEY repository secret is missing." >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          case "$INPUT_COMMAND" in
+            scheduled) forge scheduled ;;
+            generate)  forge generate --difficulty "$INPUT_DIFFICULTY" --count "$INPUT_COUNT" --max-cost-usd "$INPUT_MAX_COST" ;;
+            resume)    forge resume --max-cost-usd "$INPUT_MAX_COST" ;;
+            mine)      forge mine --limit 5 --max-cost-usd "$INPUT_MAX_COST" ;;
+            status)    forge status ;;
+            *) echo "unknown command"; exit 2 ;;
+          esac 2>&1 | tee run.log
+
+      # Why did the run end? Budget, nothing acceptable, or an error: all visible on the run page.
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "### forge status"
+            echo '```'
+            forge status || true
+            echo '```'
+            echo "### end of run log"
+            echo '```'
+            tail -n 25 run.log 2>/dev/null || echo "(no log)"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      # In-run checkpoints already pushed almost everything; this catches whatever is left,
+      # including after a failure or a timeout.
+      - name: Final state commit
+        if: always()
+        run: |
+          rm -f run.log
+          for path in state problems; do
+            if [ -e "$path" ]; then git add -A "$path"; fi
+          done
+          if ! git diff --cached --quiet; then
+            git commit -q -m "forge: final state commit for workflow run ${GITHUB_RUN_ID}"
+            git pull -q --rebase origin "${GITHUB_REF_NAME}" || true
+            git push -q origin "HEAD:${GITHUB_REF_NAME}"
+          fi

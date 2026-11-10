@@ -23,7 +23,7 @@
     }
   },
   "detail": "fixture demo: dev-combo, dev-single",
-  "ended": "2026-11-10T16:56:24Z",
+  "ended": "2026-11-10T17:16:07Z",
   "errors": [],
   "fixture_mining": [
     {
@@ -46,7 +46,7 @@
       "solution": "s-6cd3d941d722"
     }
   ],
-  "id": "run-20261110T165623Z-bb31",
+  "id": "run-20261110T171606000640Z-82b7",
   "kind": "demo",
   "limit_usd": 25.0,
   "month_spent_usd": 0.4662,
@@ -55,7 +55,7 @@
   "provider": "replay",
   "rejection_summary": {},
   "spent_usd": 0.4662,
-  "started": "2026-11-10T16:56:23Z",
+  "started": "2026-11-10T17:16:06Z",
   "status": "closed",
   "uncertain_requests_found": 0
 }

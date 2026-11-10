@@ -47,22 +47,24 @@ class GitCheckpointer:
         head = self._git("rev-parse", "HEAD", check=False).stdout.strip()
         head_msg = self._git("log", "-1", "--format=%s", check=False).stdout.strip()
         amend = self.last_pushed is not None and head == self.last_pushed and head_msg == self.message
-        args = ["commit", "-q", "-m", self.message, "-m",
-                "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>"]
-        if amend:
-            args.insert(1, "--amend")
-        self._git(*args)
-        new_head = self._git("rev-parse", "HEAD").stdout.strip()
+        commit = ["commit", "-q", "-m", self.message, "-m", "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>"]
+        self._git(*(commit[:1] + ["--amend"] + commit[1:] if amend else commit))
         if not self.push:
-            self.last_pushed = new_head
+            self.last_pushed = self._git("rev-parse", "HEAD").stdout.strip()
             return
         branch = self._branch()
         if amend:
             r = self._git("push", "-q", f"--force-with-lease={branch}:{self.last_pushed}", self.remote, branch, check=False)
+            if r.returncode != 0:
+                # Rewriting is not possible (branch protection, or the remote moved): keep what was
+                # pushed and put the new changes in an ordinary commit on top of it.
+                self._git("reset", "-q", "--soft", self.last_pushed)
+                self._git(*commit)
+                r = self._git("push", "-q", self.remote, branch, check=False)
         else:
             r = self._git("push", "-q", self.remote, branch, check=False)
         if r.returncode != 0:
-            # The remote moved. Rebase our single checkpoint commit onto it and try once more.
+            # The remote has commits we do not have. Rebase our checkpoint onto them and try once more.
             pull = self._git("pull", "-q", "--rebase", self.remote, branch, check=False)
             if pull.returncode != 0:
                 self._git("rebase", "--abort", check=False)
@@ -70,5 +72,4 @@ class GitCheckpointer:
             r = self._git("push", "-q", self.remote, branch, check=False)
             if r.returncode != 0:
                 raise CheckpointFailed(f"cannot push checkpoint: {r.stderr.strip()[:300]}")
-            new_head = self._git("rev-parse", "HEAD").stdout.strip()
-        self.last_pushed = new_head
+        self.last_pushed = self._git("rev-parse", "HEAD").stdout.strip()

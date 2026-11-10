@@ -178,6 +178,7 @@ def test_truncated_or_malformed_output_is_billed_and_reported(tmp_path):
 
 def test_runs_stop_at_their_budget_and_later_runs_finish_the_candidate(workdir):
     cfg = fixture_config(workdir, workdir / "out")
+    cfg.data["model"].update({"max_output_tokens": 32000, "roles": {}})
     provider = ReplayProvider(workdir)
     # One call reserves about $0.65 (32k output tokens at $20/M plus input), so a $0.70 run can
     # hold a single reservation at a time and dies as soon as its real spend eats the headroom.
@@ -248,3 +249,35 @@ def test_shortfall_is_reported_and_the_bar_is_not_lowered(workdir):
     assert sum(1 for c in provider.calls if c.role == "verifier") == 1
     batch = run.store.batches()[0]
     assert batch["status"] == "open" and len(batch["accepted"]) == 1      # a later run can keep filling it
+
+
+def test_missing_credentials_stop_the_run_without_charging_or_blaming_candidates(workdir, monkeypatch):
+    """With no API key the SDK fails before sending. Nothing may stay reserved, no candidate may
+    collect a failure, and the run must say plainly why it stopped."""
+    for var in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_PROFILE"):
+        monkeypatch.delenv(var, raising=False)
+    monkeypatch.setenv("HOME", str(workdir))                       # no stored profile either
+    cfg = load_config(workdir, overrides={"paths": {"state": "live/state", "collection": "live/problems", "cache": "live/.cache"}})
+    assert cfg.data["model"]["provider"] == "anthropic"
+    run = Run(cfg, kind="generate", max_cost_usd=2.0, log=lambda s: None)
+    rec = execute(run, generate_body("national-hard", 1, route="exploration"))
+    assert rec["outcome"] == "provider_unavailable" and "credentials" in rec["detail"]
+    assert rec["spent_usd"] == 0 and len(rec["pending_left"]) == 1
+    ev = events(workdir / "live" / "state" / "ledger")
+    assert [e["event"] for e in ev] == ["issued", "failed"] and ev[1]["cost_usd"] == 0
+    cand = run.store.load_candidate(rec["pending_left"][0])
+    assert cand["status"] == "pending" and cand["stage"] == "develop" and not cand.get("stage_failures")
+    # A later run starts clean: nothing is treated as possibly billed.
+    again = Ledger(workdir / "live" / "state" / "ledger", "run-later", 2.0, 60.0)
+    assert again.month_spent() == 0 and not again.uncertain()
+
+
+def test_unforeseen_provider_exceptions_keep_the_reservation_charged(tmp_path):
+    def boom(req, n):
+        raise RuntimeError("socket closed in the middle of a response")
+
+    client, ledger, _ = client_with(tmp_path, boom)
+    with pytest.raises(RequestFailed, match="unexpected provider failure"):
+        ask(client)
+    ev = events(tmp_path / "ledger")
+    assert [e["event"] for e in ev] == ["issued", "uncertain"] and ledger.run_spent() == ev[0]["reserved_usd"]

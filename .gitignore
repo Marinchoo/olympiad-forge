@@ -7,4 +7,6 @@ __pycache__/
 .cache/
 # Local-only writer lock
 state/.lock
+**/state/.lock
+.fault-counter
 .env

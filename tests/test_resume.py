@@ -171,3 +171,43 @@ def test_checkpoints_let_a_fresh_machine_resume(workdir, tmp_path_factory):
     subjects = git(remote, "log", "--format=%s", "main").splitlines()
     assert sum("state checkpoint" in line for line in subjects) == 2
     assert git(fresh, "status", "--porcelain") == ""
+
+
+def test_checkpointer_survives_a_remote_that_refuses_rewrites_and_one_that_moved(workdir, tmp_path_factory):
+    from forge.gitsync import GitCheckpointer
+    remote = tmp_path_factory.mktemp("remote2") / "r.git"
+    git(workdir.parent, "init", "-q", "--bare", "-b", "main", str(remote))
+    git(remote, "config", "receive.denyNonFastForwards", "true")          # like a protected branch
+    (workdir / ".gitignore").write_text(".cache/\n")
+    git(workdir, "init", "-q", "-b", "main")
+    git(workdir, "config", "user.name", "forge-test")
+    git(workdir, "config", "user.email", "forge-test@example.invalid")
+    git(workdir, "add", "-A")
+    git(workdir, "commit", "-q", "-m", "project")
+    git(workdir, "remote", "add", "origin", str(remote))
+    git(workdir, "push", "-q", "-u", "origin", "main")
+
+    cp = GitCheckpointer(workdir, ["state", "problems"], "run-x")
+    (workdir / "state").mkdir()
+    for i in range(3):
+        (workdir / "state" / f"f{i}.json").write_text(str(i))
+        cp(f"step {i}")
+    cp("nothing changed")                                                  # no empty commits
+    files = git(remote, "ls-tree", "-r", "--name-only", "main").splitlines()
+    assert {"state/f0.json", "state/f1.json", "state/f2.json"} <= set(files)
+    assert git(workdir, "status", "--porcelain") == ""
+    assert git(remote, "log", "--format=%s", "main").splitlines().count("forge run-x: state checkpoint") == 3
+
+    # Someone else pushes an unrelated commit; the next checkpoint rebases onto it and still lands.
+    other = tmp_path_factory.mktemp("human") / "clone"
+    git(other.parent, "clone", "-q", str(remote), str(other))
+    git(other, "config", "user.name", "human")
+    git(other, "config", "user.email", "human@example.invalid")
+    (other / "NOTES.md").write_text("a note")
+    git(other, "add", "-A")
+    git(other, "commit", "-q", "-m", "human edit")
+    git(other, "push", "-q", "origin", "main")
+    (workdir / "state" / "f3.json").write_text("3")
+    cp("after human push")
+    files = git(remote, "ls-tree", "-r", "--name-only", "main").splitlines()
+    assert "NOTES.md" in files and "state/f3.json" in files
