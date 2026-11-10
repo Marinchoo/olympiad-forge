@@ -55,3 +55,8 @@ def test_pause_switch(workdir, monkeypatch, capsys):
     assert cli.main(["scheduled"]) == 0
     assert "paused" in capsys.readouterr().out
     assert not (workdir / "state" / "runs").exists()            # a paused run touches nothing
+    assert cli.main(["paused"]) == 0
+    monkeypatch.delenv("FORGE_PAUSED")
+    assert cli.main(["paused"]) == 1
+    # The workflow checks the pause switch before it insists on credentials.
+    assert WF.index("forge paused") < WF.index("ANTHROPIC_API_KEY secret is not set")

@@ -72,6 +72,11 @@ jobs:
         id: run
         run: |
           set -o pipefail
+          if [ "$INPUT_COMMAND" = "scheduled" ] && forge paused > /dev/null; then
+            echo "::notice::Scheduled runs are paused; nothing was run."
+            echo "### forge: paused" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
           if [ "$INPUT_COMMAND" != "status" ] && [ -z "$ANTHROPIC_API_KEY" ]; then
             echo "::error::ANTHROPIC_API_KEY secret is not set; nothing was run."
             echo "### forge: not run" >> "$GITHUB_STEP_SUMMARY"

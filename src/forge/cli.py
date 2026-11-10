@@ -84,6 +84,14 @@ def cmd_scheduled(a) -> int:
     return _report(execute(run, scheduled_body()))
 
 
+def cmd_paused(a) -> int:
+    """Exit 0 if scheduled runs are paused, 1 otherwise (used by the workflow before anything else)."""
+    from .runner import is_paused
+    paused = is_paused(load_config())
+    print("paused" if paused else "not paused")
+    return 0 if paused else 1
+
+
 def cmd_mine(a) -> int:
     from .runner import execute
     cfg = load_config()
@@ -343,6 +351,9 @@ def build_parser() -> argparse.ArgumentParser:
 
     sc = sub.add_parser("scheduled", help="one scheduled run using the [scheduled] profile in forge.toml")
     sc.set_defaults(fn=cmd_scheduled)
+
+    pz = sub.add_parser("paused", help="exit 0 if scheduled runs are paused")
+    pz.set_defaults(fn=cmd_paused)
 
     m = sub.add_parser("mine", help="mine idea cards from ingested solutions")
     m.add_argument("--limit", type=int, default=5)
