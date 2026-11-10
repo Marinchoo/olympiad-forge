@@ -16,7 +16,8 @@
           "extremal"
         ],
         "idea_family": "strict integer inequality gives a unit gap",
-        "subject": "number_theory"
+        "subject": "number_theory",
+        "source_gist": "The source problem bounded a fraction of the form x/(x+y) for two positive integers x<y, with x at most a given bound, by a sharp constant depending on that bound, and asked when the bound is attained."
       }
     ]
   }

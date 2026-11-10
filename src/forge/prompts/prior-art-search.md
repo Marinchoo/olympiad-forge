@@ -1,4 +1,4 @@
-<!-- version: prior-art-search/1 -->
+<!-- version: prior-art-search/2 -->
 You are checking whether a newly composed olympiad problem is already public. The collection it is meant for accepts only original problems, so the question is concrete: does this problem, or a problem that a solver could turn into it by renaming and a routine change of variables, already appear online?
 
 You have web search and can fetch pages. Search the way a suspicious problem committee member would, and vary the angle, because a rediscovered problem rarely shares its wording with the original:
@@ -8,6 +8,8 @@ You have web search and can fetch pages. Search the way a suspicious problem com
 - special cases (the smallest parameter values) and the natural generalisation;
 - the places such problems live: contest archives, shortlists, problem-solving forums, question-and-answer sites, journals with problem columns, and lecture notes.
 If you are given leads (problems a reviewer thought this resembled), check each one specifically.
+
+Your tool allowance is limited and is stated with the problem. Every search call counts against it, including a repeated one, so plan the angles before you start, never run the same query twice, and keep a couple of searches in reserve for following up the most promising lead. Search-engine result pages cannot be fetched; fetch only pages that appeared in your search results. If a page fails to load, note it and move on rather than retrying.
 
 When a result looks close, fetch the page and read the actual statement before judging it. A similar title or a shared technique is not a match; the same statement in different clothes is.
 

@@ -32,7 +32,7 @@ Requirements live in `PROJECT_BRIEF.md` (verbatim owner prompt). Usage is in `RE
 | 5 | Persistent generation and publishing | `pytest tests/test_budget.py tests/test_resume.py tests/test_publish.py` | done |
 | 6 | Continuous operation | `pytest tests/test_workflow.py tests/test_scheduled.py`; `forge controls` | workflows pushed; **`forge.yml` has not completed a run and the live pilot has not run** (no API key secret yet) |
 
-Last full run on the build machine: `pytest` 110 passed; `forge controls` 6/6.
+Last full run on the build machine: `pytest` 129 passed; `forge controls` 6/6.
 
 ## Controls (`forge controls`)
 
@@ -48,55 +48,82 @@ Last full run on the build machine: `pytest` 110 passed; `forge controls` 6/6.
 The three negative candidates never cost a model call. Nothing in the gate code looks at fixture
 or candidate identifiers.
 
+## First live run (2026-11-10, owner's API key)
+
+`forge mine --limit 6` then `forge generate --difficulty national-easy --count 1 --max-cost-usd 6`.
+State is committed (`6c3af48`). All 43 model calls succeeded: structured outputs, the fallback
+setting, sandboxed experiments, parallel calibrators, the ledger and the web tools all work live.
+Mining: 9 cards from 6 solutions, $0.19. Generation: 6 candidates, $5.49, **0 accepted**, stopped on
+its budget with `c-0149ec5331` pending at `prior_art`.
+
+| Candidate | Outcome | Why |
+|---|---|---|
+| `c-b66881638f` geometry, exploration | quarantined | web search inadequate (cap hit); rated regional, below the requested band |
+| `c-943eff16c8` algebra, card from Putnam 2023 B6 | rejected | disguised copy of Putnam 2023 B6 |
+| `c-d7d689a2b2` algebra, card from B6 | quarantined | verifier flagged a misstated example; it is in fact B6 with "positive" for "nonnegative" and was never originality-reviewed |
+| `c-4db7f1e9d7` algebra, same card as the second | rejected | same statement as the second (the saved plan was reused) |
+| `c-7a690a81a0` algebra, exploration | quarantined | web search inadequate; rated regional |
+
+Defects found and fixed the same day (regression tests in `tests/test_live_run_fixes.py`):
+
+1. Web search could not pass anything: allowance of 8 with the same query run three times by the
+   code-filtering search tool. Now the basic search tool, 12 searches, repeated queries count
+   once, the searcher is told its allowance, the judge has a fixed adequacy standard, and the
+   budget estimate reflects that tool loops cost more than linearly.
+2. Two candidates with the same seed shared a saved setter plan and became the same problem.
+   Setter calls are now keyed by candidate; a batch never reuses a card; a repeat at similarity
+   0.8 (was 0.95) is refused before review.
+3. The setter, blind to the source, rebuilt the source problem. It is now told the source of each
+   card, earlier attempts from the seed, and the committee's ratings; the source problem is always
+   compared explicitly; the corpus comparison runs before verification.
+4. A cosmetic proof defect was terminal. One repair pass, then a fresh referee.
+5. Quarantine was a dead end. `forge reopen`.
+6. Resume could re-buy a call: prompts built from reloaded state serialised keys in a different
+   order. All prompt JSON is now key-sorted; a test redoes every stage after a reload.
+
+**None of these fixes has been run live yet.** The quarantined candidates were left as they are:
+`forge reopen --inadequate-search` would send two of them back for a new search, but both were
+rated regional and "do not select" by the calibrators, so that is the owner's call.
+
 ## Verified only on fixtures, or not at all
 
-- **Live model calls.** The request shape was accepted by the SDK and reached the API (an
-  invalid key produced a clean `provider_unavailable` outcome). No successful call has been made,
-  so structured-output schemas, token limits, and the `fallbacks="default"` beta are untested. If
-  the first live run ends with `error: three consecutive request failures`, read the message; if
-  it names the fallback beta, set `refusal_fallbacks = false` in `forge.toml`.
-- **Online prior-art search** (`src/forge/review/online.py`, stage `prior_art`). Built against the
-  documented web search and fetch tools and tested with synthetic response blocks and a stand-in
-  client; never run live. To check on the first live run: that `evidence` in the saved searcher
-  response lists queries, result URLs and fetched pages (with the `20260209` tool versions results
-  may be filtered before they reach the response; if evidence comes back empty set
-  `tool_version = "20250305"`), that `searches_billed` is populated, and that the per-search price
-  in `forge.toml` matches the provider's price list. A candidate whose search ran fewer than
-  `min_searches` searches is quarantined, so a broken tool setup shows up as quarantines with the
-  reason "online search incomplete", not as silent acceptance.
-- **Model judgment quality** (proof verification, originality comparison, ablation, calibration)
-  has not been measured. The prompts are first drafts.
-- **GitHub Actions.** The workflows are on GitHub but their results have not been inspected from the
-  build machine (no API access). Until the `ANTHROPIC_API_KEY` secret exists, each scheduled run of
-  `forge.yml` (daily, 05:17 UTC) fails with a clear message unless paused. Checkpoint commits, the fresh-clone resume and a
-  remote that refuses rewrites are tested against local bare repositories only.
-- **AoPS layouts.** The saved-page and site-JSON parsers follow the documented structure and were
-  tested on a synthetic thread only. Direct fetching is off by default (see `docs/SOURCES.md`).
-- **Older source years.** Only Putnam 2023 and IMO Shortlist 2022 have been parsed.
-- **The real collection is empty.** `sample_output/` holds two fixture problems for illustration.
+- **The fixes above**, in particular the basic search tool (`web_search_20250305`) together with
+  the `20260209` fetch tool, the judge's adequacy standard, and the repair pass.
+- **Search cost.** One search call cost $0.86 (170k input tokens for 8 searches and 6 fetches).
+  The reservation is now about $1.8 for 12 searches; a search can still exceed it, because the
+  provider offers no hard token cap for a tool loop.
+- **Difficulty.** Both calibrated candidates came out one band below the request. The setter now
+  gets that feedback, but whether it raises the level is unknown.
+- **Model judgment quality** beyond this one run. The originality reviewer correctly caught two
+  copies of Putnam 2023 B6; that is two data points.
+- **GitHub Actions.** The workflows are on GitHub; `forge.yml` has not been observed to complete a
+  run. Checkpoint commits and the fresh-clone resume are tested against local bare repositories.
+- **AoPS layouts.** The saved-page and site-JSON parsers were tested on a synthetic thread only.
+  Direct fetching is off by default (see `docs/SOURCES.md`).
+- **Older source years.** Only Putnam 2023 and IMO Shortlist 2022 have been parsed, so the corpus
+  has 45 problems and the idea-card pool is small (9 cards, 3 of them from one problem).
+- **The real collection is empty.**
 
-## Live pilot (run once credentials exist)
+## Continuing (owner's shell, with the API key)
 
 ```bash
-export ANTHROPIC_API_KEY=...                      # in your own shell
-.venv/bin/forge ingest --source putnam-archive --years 2022,2023
-.venv/bin/forge ingest --source imo-shortlist --years 2022
-.venv/bin/forge mine --limit 6 --max-cost-usd 2
-.venv/bin/forge generate --difficulty national-easy --count 1 --max-cost-usd 6
+.venv/bin/forge ingest --source putnam-archive --years 2021,2022      # widen the corpus and the card pool
+.venv/bin/forge ingest --source imo-shortlist --years 2021
+.venv/bin/forge mine --limit 15 --max-cost-usd 2
+.venv/bin/forge resume --max-cost-usd 8                                # finishes c-0149ec5331, then the open batch
 .venv/bin/forge status
 ```
 
-Then read the accepted problem's `statement.md`, `solution.md` and `motivation.md` critically,
-record the outcome and the Actions run link here, and tune prompts where the reviews were weak.
-Expect roughly twelve model calls per candidate that reaches the last stage, one of them with web searches.
+Expect roughly $0.5 for a candidate rejected early and $2 to $3 for one that goes through the web
+search and every reviewer.
 
 ## Next action
 
-Owner: step 2 of "Outstanding setup" (the API key secret), and check that the `tests` workflow passed
-on GitHub. Then a coding agent runs the live pilot above, fixes
-whatever the first real calls expose (start with `src/forge/llm/anthropic_provider.py` and the
-schemas in `src/forge/roles.py`), triggers the workflow once with
-`gh workflow run forge.yml -f command=status`, and records the results in this file.
+Owner: run the block above. Then a coding agent reads the new run record and the searcher's saved
+response (`state/responses/`, role `searcher`): check that `evidence` lists distinct queries and
+fetched pages with the basic search tool, that the judge's `searched_adequately` follows the new
+standard, and compare the search call's cost with its reservation. If candidates are still rated a
+band below the request, the next lever is the setter prompt and the anchors, not the gates.
 
 ## Log
 
@@ -121,3 +148,7 @@ schemas in `src/forge/roles.py`), triggers the workflow once with
 - 2026-11-10: online prior-art check added at the owner's request (originals only): searcher with web search
   and fetch, second-reader judge, deterministic page and quote comparison, minimum executed searches,
   `strict_originality` (close variants rejected), public relatives remembered in the corpus index.
+- 2026-11-10: first live run by the owner (0 accepted of 6). Six pipeline defects diagnosed from the saved
+  state and fixed: search limits and tool, shared setter plans, source-blind setter, terminal cosmetic
+  defects, no way out of quarantine, non-reproducible prompts after reload. Stage order changed
+  (originality before verify). `forge reopen` added. Fixes are tested offline only.

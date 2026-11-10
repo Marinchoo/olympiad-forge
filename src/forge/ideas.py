@@ -151,6 +151,7 @@ def build_cards(raw_cards: list[dict], problem: dict, solution: dict, model: str
             continue
         card = {k: raw[k] for k in ("enabling_feature", "move", "obstacle", "failure_condition",
                                     "example_or_obstruction", "search_tags", "idea_family", "subject")}
+        card["source_gist"] = raw.get("source_gist", "")
         card.update({
             "card_id": "k-" + short_hash(problem["problem_id"], solution["solution_id"], raw["move"], n=10),
             "problem_id": problem["problem_id"], "solution_id": solution["solution_id"],

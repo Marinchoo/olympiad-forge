@@ -16,7 +16,8 @@
           "coprime factors"
         ],
         "idea_family": "square product forces a common squarefree-type cofactor",
-        "subject": "number_theory"
+        "subject": "number_theory",
+        "source_gist": "The source problem asked to show that two positive integers whose product is a perfect square are a common factor times two perfect squares."
       },
       {
         "enabling_feature": "The numbers are integers.",
@@ -29,7 +30,8 @@
           "gcd"
         ],
         "idea_family": "gcd",
-        "subject": "number_theory"
+        "subject": "number_theory",
+        "source_gist": "A problem about two integers."
       }
     ]
   }

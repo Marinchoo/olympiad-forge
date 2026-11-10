@@ -1,0 +1,59 @@
+{
+  "at": "2026-11-10T19:44:08Z",
+  "candidate_id": "c-7472786f12",
+  "cost_usd": 0.016372,
+  "effort": "medium",
+  "evidence": {
+    "cited": [],
+    "errors": [],
+    "fetched": [
+      {
+        "similarity": {
+          "math_strict": 0.2462,
+          "prose": 0.28,
+          "score": 0.28
+        },
+        "text_chars": 269,
+        "title": "Square products: a = d x^2, b = d y^2",
+        "url": "fixture://search/square-product-lemma"
+      }
+    ],
+    "queries": [
+      "\"a^(k-1) b perfect k-th power\" \"k-th root of b\" minus \"k-th root of a\" at least 1",
+      "product of two positive integers is a perfect square, difference of square roots at least 1",
+      "consecutive perfect k-th powers equality case inequality roots integers",
+      "two distinct integers strictly between consecutive squares product never a perfect square",
+      "perfect k-th power ratio b/a rational k-th power implies a = d q^k b = d p^k",
+      "difference of k-th roots of two integers at least one olympiad problem"
+    ],
+    "results": [
+      {
+        "title": "Square products: a = d x^2, b = d y^2",
+        "url": "fixture://search/square-product-lemma"
+      },
+      {
+        "title": "Notes on perfect powers",
+        "url": "fixture://search/perfect-powers-notes"
+      }
+    ],
+    "searches_billed": 6
+  },
+  "input_sha256": "1085e5f294e4f421be230d47471a100319b3a4c9dab40ebd110bdcf039cd9dfc",
+  "model": "claude-opus-5-5",
+  "model_served": "replay:claude-opus-5-5",
+  "output": {
+    "text": "1. Searches\n- \"a^(k-1) b perfect k-th power\" \"k-th root of b\" minus \"k-th root of a\" at least 1\n- product of two positive integers is a perfect square, difference of square roots at least 1\n- consecutive perfect k-th powers equality case inequality roots integers\n- two distinct integers strictly between consecutive squares product never a perfect square\n- perfect k-th power ratio b/a rational k-th power implies a = d q^k b = d p^k\n- difference of k-th roots of two integers at least one olympiad problem\n\n2. Findings\n- fixture://search/square-product-lemma (Square products: a = d x^2, b = d y^2). Statement on the page: \"Let $a$ and $b$ be positive integers such that $ab$ is a perfect square. Prove that $a=dx^2$ and $b=dy^2$ for some positive integers $d,x,y$.\" Relation: shares a technique. It is the structure lemma used in the first step; the page has no inequality between roots and no equality case.\n- The lead about integers between consecutive squares: no page stating it was retrieved by these searches.\n\n3. Gaps\n- None of the four searches failed. Non-English sources were not searched."
+  },
+  "prompt_version": "prior-art-search/2",
+  "provider": "replay",
+  "provider_request_id": "replay-rq-2594b991410d3e2f8583",
+  "request_id": "rq-2594b991410d3e2f8583",
+  "role": "searcher",
+  "stage": "prior_art",
+  "status": "completed",
+  "step": "prior-art-search",
+  "usage": {
+    "input_tokens": 1813,
+    "output_tokens": 456
+  }
+}

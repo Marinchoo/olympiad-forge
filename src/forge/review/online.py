@@ -26,16 +26,21 @@ CLOSE_RELATIONS = ("same_problem", "disguised_copy", "close_variant")
 
 
 def tools(online_cfg: dict) -> list[dict]:
-    version = str(online_cfg.get("tool_version", "20260209"))
+    # The basic search tool hands results straight to the model. The 20260209 version filters
+    # them through generated code first; in the first live runs that code failed and re-ran the
+    # same query three times, using up the search allowance.
+    version = str(online_cfg.get("tool_version", "20250305"))
     search: dict = {"type": f"web_search_{version}", "name": "web_search", "max_uses": int(online_cfg["max_searches"])}
     blocked = list(online_cfg.get("blocked_domains") or [])
     if blocked:
         search["blocked_domains"] = blocked
     out = [search]
     if int(online_cfg.get("max_fetches", 0)) > 0:
-        fetch_version = "20260209" if version == "20260209" else "20250910"
+        # The 20260209 fetch tool returned page text correctly in the first live runs; keep it.
+        fetch_version = str(online_cfg.get("fetch_tool_version", "20260209"))
         fetch: dict = {"type": f"web_fetch_{fetch_version}", "name": "web_fetch",
-                       "max_uses": int(online_cfg["max_fetches"]), "max_content_tokens": 12000}
+                       "max_uses": int(online_cfg["max_fetches"]),
+                       "max_content_tokens": int(online_cfg.get("fetch_max_tokens", 5000))}
         if blocked:
             fetch["blocked_domains"] = blocked
         out.append(fetch)
@@ -43,9 +48,19 @@ def tools(online_cfg: dict) -> list[dict]:
 
 
 def reserve(online_cfg: dict) -> dict:
-    """Upper estimate of what the tools add to the request: result and page tokens, search fees."""
-    return {"input_tokens": int(online_cfg["max_searches"]) * 6000 + int(online_cfg.get("max_fetches", 0)) * 13000,
-            "searches": int(online_cfg["max_searches"])}
+    """Estimate of what the tools add to the request.
+
+    Every search or fetch is one more pass of the server-side loop, and each pass re-reads
+    everything gathered so far, so input tokens grow roughly with the square of the number of
+    tool calls. The estimate is 60% of that triangle (observed runs sat well below it); set
+    `reserve_input_tokens` to override it. The provider cannot be given a hard token cap for a
+    tool loop, so a search can exceed its reservation; the ledger records the real cost."""
+    searches, fetches = int(online_cfg["max_searches"]), int(online_cfg.get("max_fetches", 0))
+    if online_cfg.get("reserve_input_tokens"):
+        return {"input_tokens": int(online_cfg["reserve_input_tokens"]), "searches": searches}
+    final_context = searches * 2500 + fetches * int(online_cfg.get("fetch_max_tokens", 5000))
+    passes = searches + fetches + 1
+    return {"input_tokens": int(0.6 * passes * final_context / 2), "searches": searches}
 
 
 def best_window_similarity(statement_fp: dict, page_text: str, max_chunks: int = 600) -> dict:
@@ -83,10 +98,24 @@ def evidence_sanitizer(statement_fp: dict):
     return sanitize
 
 
+def distinct_queries(evidence: dict) -> list[str]:
+    seen, out = set(), []
+    for q in evidence.get("queries", []):
+        key = re.sub(r"\s+", " ", q.strip().lower())
+        if key and key not in seen:
+            seen.add(key)
+            out.append(q)
+    return out
+
+
 def searches_executed(evidence: dict) -> int:
-    """The provider's billed count when present (authoritative), else the queries seen in the response."""
+    """Searches that count: the provider's billed number, but a repeated query counts once."""
     billed = evidence.get("searches_billed")
-    return int(billed) if isinstance(billed, int) and billed > 0 else len(evidence.get("queries", []))
+    billed = int(billed) if isinstance(billed, int) and billed > 0 else 0
+    distinct = len(distinct_queries(evidence))
+    if billed and distinct:
+        return min(billed, distinct)
+    return billed or distinct
 
 
 def assess(statement_fp: dict, evidence: dict, judgment: dict) -> dict:
@@ -102,7 +131,8 @@ def assess(statement_fp: dict, evidence: dict, judgment: dict) -> dict:
              for p in evidence.get("fetched", []) if p.get("similarity")]
     return {
         "searches_executed": searches_executed(evidence),
-        "queries": evidence.get("queries", []),
+        "searches_billed": evidence.get("searches_billed", 0),
+        "queries": distinct_queries(evidence),
         "results_seen": len(evidence.get("results", [])),
         "pages_read": len(evidence.get("fetched", [])),
         "tool_errors": evidence.get("errors", []),

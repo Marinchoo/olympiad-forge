@@ -53,6 +53,9 @@ def _report(rec: dict) -> int:
         print(f"  pending for `forge resume`: {', '.join(rec['pending_left'])}")
     for e in rec.get("errors", [])[:3]:
         print(f"  error: {e.get('error')}")
+    if os.environ.get("FORGE_GIT_CHECKPOINT", "off") in ("", "off", "0"):
+        print("  state is saved on disk but not committed: `git add state problems && git commit` (and push), "
+              "or run with FORGE_GIT_CHECKPOINT=stage to commit and push automatically")
     return 0 if rec["outcome"] in ("completed", "nothing_to_do", "goal_reached", "budget_exhausted",
                                    "monthly_ceiling_reached", "shortfall", "paused", "no_seeds") else 1
 
@@ -314,6 +317,34 @@ def cmd_retire(a) -> int:
     return 0
 
 
+def cmd_reopen(a) -> int:
+    """Put quarantined candidates back in the queue; `forge resume` then continues them."""
+    from .reopen import infer_stage, reopen
+    from .store import Store
+    cfg = load_config()
+    store = Store(cfg)
+    store.acquire_lock("reopen")
+    try:
+        if a.inadequate_search:
+            targets = [c for c in store.candidates("quarantined") if infer_stage(c) == "prior_art"]
+        else:
+            targets = [store.load_candidate(cid) for cid in a.ids]
+        if not targets or any(t is None for t in targets):
+            print("no matching candidate" + ("" if a.inadequate_search else f": {a.ids}"), file=sys.stderr)
+            return 1
+        for cand in targets:
+            try:
+                stage = reopen(store, cand, a.stage or None, note=a.note)
+            except ValueError as e:
+                print(str(e), file=sys.stderr)
+                return 1
+            print(f"{cand['id']}: pending again at stage {stage}")
+    finally:
+        store.release_lock()
+    print("run `forge resume --max-cost-usd N` to continue them")
+    return 0
+
+
 def cmd_schedule_sync(a) -> int:
     cfg = load_config()
     wf = cfg.root / ".github" / "workflows" / "forge.yml"
@@ -409,6 +440,14 @@ def build_parser() -> argparse.ArgumentParser:
     rt.add_argument("id")
     rt.add_argument("--reason", required=True)
     rt.set_defaults(fn=cmd_retire)
+
+    ro = sub.add_parser("reopen", help="send quarantined candidates back into the pipeline")
+    ro.add_argument("ids", nargs="*")
+    ro.add_argument("--stage", default="", help="stage to restart from (default: inferred from the quarantine reason)")
+    ro.add_argument("--inadequate-search", action="store_true",
+                    help="reopen every candidate quarantined only because its online search was incomplete")
+    ro.add_argument("--note", default="")
+    ro.set_defaults(fn=cmd_reopen)
 
     ss = sub.add_parser("schedule-sync", help="copy [scheduled] cron from forge.toml into the workflow file")
     ss.set_defaults(fn=cmd_schedule_sync)

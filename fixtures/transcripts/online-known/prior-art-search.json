@@ -1,13 +1,15 @@
 {
   "note": "Scripted fixture. The 'search results' below are synthetic (fixture:// addresses); no web search was run. Here the scripted search 'finds' the candidate on a public page, in other letters.",
   "output": {
-    "text": "1. Searches\n- minimum of |b/a - c/b| integers a<b<c at most N not geometric progression\n- least value |y/x - z/y| integers x<y<z y^2 not equal xz\n- 1/((N-1)(N-2)) minimum consecutive integers ratios\n\n2. Findings\n- fixture://forum/weekly-archive-14 (Weekly problem archive, set 14). Statement on the page: \"Let $n\\ge 3$ be an integer. Among all integers $1\\le x<y<z\\le n$ with $y^2\\ne xz$, find the least possible value of $|y/x-z/y|$ and determine when it is attained.\" Relation: it looks related; same kind of expression.\n\n3. Gaps\n- None."
+    "text": "1. Searches\n- minimum of |b/a - c/b| integers a<b<c at most N not geometric progression\n- least value |y/x - z/y| integers x<y<z y^2 not equal xz\n- 1/((N-1)(N-2)) minimum consecutive integers ratios\n- archive problem ratios y/x and z/y integers at most n least difference\n- weekly problem set integers x<y<z y^2 not xz minimum\n\n2. Findings\n- fixture://forum/weekly-archive-14 (Weekly problem archive, set 14). Statement on the page: \"Let $n\\ge 3$ be an integer. Among all integers $1\\le x<y<z\\le n$ with $y^2\\ne xz$, find the least possible value of $|y/x-z/y|$ and determine when it is attained.\" Relation: it looks related; same kind of expression.\n\n3. Gaps\n- None."
   },
   "evidence": {
     "queries": [
       "minimum of |b/a - c/b| integers a<b<c at most N not geometric progression",
       "least value |y/x - z/y| integers x<y<z y^2 not equal xz",
-      "1/((N-1)(N-2)) minimum consecutive integers ratios"
+      "1/((N-1)(N-2)) minimum consecutive integers ratios",
+      "archive problem ratios y/x and z/y integers at most n least difference",
+      "weekly problem set integers x<y<z y^2 not xz minimum"
     ],
     "results": [
       {
@@ -24,6 +26,6 @@
     ],
     "cited": [],
     "errors": [],
-    "searches_billed": 3
+    "searches_billed": 5
   }
 }

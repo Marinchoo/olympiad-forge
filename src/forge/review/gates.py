@@ -111,8 +111,10 @@ def originality_gate(art: dict, review_cfg: dict) -> dict:
     rep = orig["report"]
     compared = {c["neighbor_id"]: c for c in rep.get("comparisons", [])}
     for n in neighbors:
-        if n["score"] >= close and n.get("text_available") and n["neighbor_id"] not in compared:
-            _raise(g, QUARANTINE, f"close neighbour {n['neighbor_id']} was not compared explicitly")
+        must = n["score"] >= close or n.get("seed_source")
+        if must and n.get("text_available") and n["neighbor_id"] not in compared:
+            what = "the source problem of its idea card" if n.get("seed_source") else "close neighbour"
+            _raise(g, QUARANTINE, f"{what} {n['neighbor_id']} was not compared explicitly")
     strict = bool(review_cfg.get("strict_originality", True))
     for c in rep.get("comparisons", []):
         if c["translatable"] or c["relation"] == "disguised_copy":

@@ -47,18 +47,27 @@ def load_anchors(cfg) -> dict[str, list[dict]]:
 
 
 def choose_seed(cfg, cards, collection, store, rng: random.Random, subject: str | None = None,
-                route: str | None = None, include_fixture_cards: bool = False) -> dict:
+                route: str | None = None, include_fixture_cards: bool = False, batch_id: str = "") -> dict:
     subject = subject or _weighted(rng, cfg.data["subjects"])
     route = route or _weighted(rng, cfg.data["routes"])
     pool = [c for c in cards.by_subject(subject) if include_fixture_cards or not c.get("fixture")]
-    used = Counter(cid for c in store.candidates() for cid in c.get("seed", {}).get("card_ids", []))
+    everyone = store.candidates()
+    used = Counter(cid for c in everyone for cid in c.get("seed", {}).get("card_ids", []))
     families = Counter(_norm(e.get("idea_family")) for e in collection.entries)
+    # Within one batch a card is used at most once, and other cards from the same source problem
+    # are strongly disfavoured: in the first live run one problem's cards produced three
+    # candidates out of five, all relatives of that problem.
+    by_id = {c["card_id"]: c for c in pool}
+    batch_cards = {cid for c in everyone if batch_id and c.get("batch_id") == batch_id
+                   for cid in c.get("seed", {}).get("card_ids", [])}
+    batch_problems = {by_id[cid]["problem_id"] for cid in batch_cards if cid in by_id}
 
     def weight(card: dict) -> float:
-        return 1.0 / ((1 + used[card["card_id"]]) * (1 + families[_norm(card.get("idea_family"))]))
+        w = 1.0 / ((1 + used[card["card_id"]]) ** 2 * (1 + families[_norm(card.get("idea_family"))]))
+        return w * (0.2 if card["problem_id"] in batch_problems else 1.0)
 
     def draw(exclude_problem: str | None = None) -> dict | None:
-        cands = [c for c in pool if c["problem_id"] != exclude_problem]
+        cands = [c for c in pool if c["problem_id"] != exclude_problem and c["card_id"] not in batch_cards]
         if not cands:
             return None
         ws = [weight(c) for c in cands]

@@ -227,7 +227,8 @@ class Run:
                 raise CandidateLimit(f"{started} candidates started for {batch['count']} slots")
             rng = random.Random(short_hash(batch["id"], batch["candidates_started"]))
             pick = choose_seed(self.cfg, self.ctx.cards, self.ctx.collection, self.store, rng,
-                               subject=subject, route=route, include_fixture_cards=include_fixture_cards)
+                               subject=subject, route=route, include_fixture_cards=include_fixture_cards,
+                               batch_id=batch["id"])
             cand = self.store.new_candidate(band=batch["band"], subject=pick["subject"], route=pick["route"],
                                             seed=pick["seed"], run_id=self.run_id, batch_id=batch["id"],
                                             salt=f"{batch['id']}:{batch['candidates_started']}")

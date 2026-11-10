@@ -309,7 +309,7 @@ def test_simplification_creates_a_child_that_is_reviewed_from_scratch(workdir):
     statement = (workdir / "out" / "problems" / "regional" / child_id / "statement.md").read_text()
     assert "2027" not in statement
     # The child went through every review stage again; nothing was inherited from the parent's review.
-    assert [h["stage"] for h in child["history"]] == ["static", "verify", "solve", "originality", "prior_art",
+    assert [h["stage"] for h in child["history"]] == ["static", "originality", "verify", "solve", "prior_art",
                                                       "ablation", "difficulty", "decide", "publish"]
     motivation = (workdir / "out" / "problems" / "regional" / child_id / "motivation.md").read_text()
     assert "Statement simplified after editorial review" in motivation

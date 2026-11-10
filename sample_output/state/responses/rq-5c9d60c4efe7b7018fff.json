@@ -1,10 +1,10 @@
 {
-  "at": "2026-11-10T17:33:41Z",
+  "at": "2026-11-10T19:44:07Z",
   "candidate_id": "s-6cd3d941d722",
-  "cost_usd": 0.014056,
+  "cost_usd": 0.016392,
   "effort": "medium",
   "evidence": {},
-  "input_sha256": "295153003aa0185226f3387cd58b7b56cd4215476e7aadc3b25a7f8628127150",
+  "input_sha256": "5cbab2d0620fd1ed7dd211afac5361c73ea5824399fb9f98dc6ed445f2a62927",
   "model": "claude-opus-5-5",
   "model_served": "replay:claude-opus-5-5",
   "output": {
@@ -21,6 +21,7 @@
           "strict inequality",
           "extremal"
         ],
+        "source_gist": "The source problem bounded a fraction of the form x/(x+y) for two positive integers x<y, with x at most a given bound, by a sharp constant depending on that bound, and asked when the bound is attained.",
         "source_step_quote": "@located:{\"offset_nows\": 35, \"length_nows\": 15, \"sha256\": \"9c1270c7ebbc93274b60426453020793f1a747b09f784aabf86cc42003e5026f\"}",
         "subject": "number_theory"
       }
@@ -28,16 +29,16 @@
     "skip_reason": "",
     "usable": true
   },
-  "prompt_version": "miner/1",
+  "prompt_version": "miner/2",
   "provider": "replay",
-  "provider_request_id": "replay-rq-f5e19d5d747da67e1a2b",
-  "request_id": "rq-f5e19d5d747da67e1a2b",
+  "provider_request_id": "replay-rq-5c9d60c4efe7b7018fff",
+  "request_id": "rq-5c9d60c4efe7b7018fff",
   "role": "miner",
   "stage": "mine",
   "status": "completed",
   "step": "miner",
   "usage": {
-    "input_tokens": 1024,
-    "output_tokens": 498
+    "input_tokens": 1168,
+    "output_tokens": 586
   }
 }

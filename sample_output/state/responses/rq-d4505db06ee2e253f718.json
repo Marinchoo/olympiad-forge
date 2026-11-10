@@ -1,10 +1,10 @@
 {
-  "at": "2026-11-10T17:33:41Z",
+  "at": "2026-11-10T19:44:07Z",
   "candidate_id": "s-3b8dbac51d42",
-  "cost_usd": 0.016832,
+  "cost_usd": 0.019048,
   "effort": "medium",
   "evidence": {},
-  "input_sha256": "3503a30707be3b4e50241a4500a716b271286939a7a7f40ea348a3bc7bb2ab12",
+  "input_sha256": "57ae7a5cedb449c8ea4a505665f77a49aa3301793daa804b008399cca384db3b",
   "model": "claude-opus-5-5",
   "model_served": "replay:claude-opus-5-5",
   "output": {
@@ -21,6 +21,7 @@
           "gcd",
           "coprime factors"
         ],
+        "source_gist": "The source problem asked to show that two positive integers whose product is a perfect square are a common factor times two perfect squares.",
         "source_step_quote": "@located:{\"offset_nows\": 154, \"length_nows\": 26, \"sha256\": \"ebbadd4d8867767c9e68511549e5e2350ed17a13f7e04ee790d8dc7bc69b080d\"}",
         "subject": "number_theory"
       },
@@ -34,6 +35,7 @@
         "search_tags": [
           "gcd"
         ],
+        "source_gist": "A problem about two integers.",
         "source_step_quote": "@located:{\"offset_nows\": 0, \"length_nows\": 16, \"sha256\": \"3559113d9b66e4bc9cea20e1ba65a5757e53ae6a96410f3f0202cdd2483d6fac\"}",
         "subject": "number_theory"
       }
@@ -41,16 +43,16 @@
     "skip_reason": "",
     "usable": true
   },
-  "prompt_version": "miner/1",
+  "prompt_version": "miner/2",
   "provider": "replay",
-  "provider_request_id": "replay-rq-31b00a17a8dce74a6420",
-  "request_id": "rq-31b00a17a8dce74a6420",
+  "provider_request_id": "replay-rq-d4505db06ee2e253f718",
+  "request_id": "rq-d4505db06ee2e253f718",
   "role": "miner",
   "stage": "mine",
   "status": "completed",
   "step": "miner",
   "usage": {
-    "input_tokens": 1018,
-    "output_tokens": 638
+    "input_tokens": 1162,
+    "output_tokens": 720
   }
 }

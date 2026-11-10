@@ -1,14 +1,16 @@
 {
   "note": "Scripted fixture. The 'search results' below are synthetic (fixture:// addresses); no web search was run.",
   "output": {
-    "text": "1. Searches\n- \"a^(k-1) b perfect k-th power\" \"k-th root of b\" minus \"k-th root of a\" at least 1\n- product of two positive integers is a perfect square, difference of square roots at least 1\n- consecutive perfect k-th powers equality case inequality roots integers\n- two distinct integers strictly between consecutive squares product never a perfect square\n\n2. Findings\n- fixture://search/square-product-lemma (Square products: a = d x^2, b = d y^2). Statement on the page: \"Let $a$ and $b$ be positive integers such that $ab$ is a perfect square. Prove that $a=dx^2$ and $b=dy^2$ for some positive integers $d,x,y$.\" Relation: shares a technique. It is the structure lemma used in the first step; the page has no inequality between roots and no equality case.\n- The lead about integers between consecutive squares: no page stating it was retrieved by these searches.\n\n3. Gaps\n- None of the four searches failed. Non-English sources were not searched."
+    "text": "1. Searches\n- \"a^(k-1) b perfect k-th power\" \"k-th root of b\" minus \"k-th root of a\" at least 1\n- product of two positive integers is a perfect square, difference of square roots at least 1\n- consecutive perfect k-th powers equality case inequality roots integers\n- two distinct integers strictly between consecutive squares product never a perfect square\n- perfect k-th power ratio b/a rational k-th power implies a = d q^k b = d p^k\n- difference of k-th roots of two integers at least one olympiad problem\n\n2. Findings\n- fixture://search/square-product-lemma (Square products: a = d x^2, b = d y^2). Statement on the page: \"Let $a$ and $b$ be positive integers such that $ab$ is a perfect square. Prove that $a=dx^2$ and $b=dy^2$ for some positive integers $d,x,y$.\" Relation: shares a technique. It is the structure lemma used in the first step; the page has no inequality between roots and no equality case.\n- The lead about integers between consecutive squares: no page stating it was retrieved by these searches.\n\n3. Gaps\n- None of the four searches failed. Non-English sources were not searched."
   },
   "evidence": {
     "queries": [
       "\"a^(k-1) b perfect k-th power\" \"k-th root of b\" minus \"k-th root of a\" at least 1",
       "product of two positive integers is a perfect square, difference of square roots at least 1",
       "consecutive perfect k-th powers equality case inequality roots integers",
-      "two distinct integers strictly between consecutive squares product never a perfect square"
+      "two distinct integers strictly between consecutive squares product never a perfect square",
+      "perfect k-th power ratio b/a rational k-th power implies a = d q^k b = d p^k",
+      "difference of k-th roots of two integers at least one olympiad problem"
     ],
     "results": [
       {
@@ -29,6 +31,6 @@
     ],
     "cited": [],
     "errors": [],
-    "searches_billed": 4
+    "searches_billed": 6
   }
 }

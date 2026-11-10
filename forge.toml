@@ -19,7 +19,7 @@ web_search_usd_per_search = 0.01   # price of one provider-side web search, used
 [model.roles]
 miner = { effort = "medium", max_output_tokens = 12000 }
 originality = { max_output_tokens = 20000 }
-searcher = { max_output_tokens = 16000 }
+searcher = { effort = "medium", max_output_tokens = 16000 }
 online_judge = { max_output_tokens = 12000 }
 ablation = { max_output_tokens = 20000 }
 calibrator = { max_output_tokens = 20000 }
@@ -61,6 +61,7 @@ exploration = 0.30           # explore an object or small examples until a conje
 max_experiment_rounds = 2
 experiment_timeout_s = 20
 max_revisions = 1            # one simplification pass when review finds a more natural statement
+max_repairs = 1              # one proof-repair pass when the verifier flags fixable defects
 
 [review]
 hard_similarity = 0.80       # normalized statement or formula-skeleton similarity at or above: reject
@@ -79,11 +80,14 @@ strict_originality = true    # originals only: a close variant of any known prob
 # Note: fragments of the unpublished statement necessarily reach the search provider as queries.
 [review.online]
 enabled = true
-min_searches = 3             # fewer executed searches than this: the check is incomplete (quarantine)
-max_searches = 8
+min_searches = 5             # fewer distinct executed searches than this: the check is incomplete (quarantine)
+max_searches = 12            # cost grows faster than linearly with searches and fetches
 max_fetches = 6
-tool_version = "20260209"    # "20250305" selects the basic search tool (no fetch-side filtering)
+fetch_max_tokens = 5000      # how much of each fetched page the searcher reads
+tool_version = "20250305"    # basic search tool; "20260209" filters results through generated code
+fetch_tool_version = "20260209"
 blocked_domains = []         # sites the search must not use
+# reserve_input_tokens = 300000   # override the budget estimate for one search call
 
 # Difficulty bands, easiest first. Anchors (config/anchors.toml) are shown only to calibrators.
 [[bands]]

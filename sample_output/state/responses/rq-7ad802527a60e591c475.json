@@ -1,10 +1,10 @@
 {
-  "at": "2026-11-10T17:33:43Z",
+  "at": "2026-11-10T19:44:08Z",
   "candidate_id": "c-0cdecde438",
-  "cost_usd": 0.011212,
+  "cost_usd": 0.012648,
   "effort": "high",
   "evidence": {},
-  "input_sha256": "25bd19f03c49fcde94e594a51e0afb25f312e7baf30c5018c37b44ac3121fc13",
+  "input_sha256": "0212efa6926d2db6bc34217f769e0a0e18d160489b4f1b18d955605424f3c22b",
   "model": "claude-opus-5-5",
   "model_served": "replay:claude-opus-5-5",
   "output": {
@@ -24,16 +24,16 @@
     "summary": "The searches covered the condition, the extremal triple and the underlying fact. Only the general fact was found.",
     "verdict": "related_work_only"
   },
-  "prompt_version": "prior-art-judge/1",
+  "prompt_version": "prior-art-judge/2",
   "provider": "replay",
-  "provider_request_id": "replay-rq-d93cbba88c6cf8d144b9",
-  "request_id": "rq-d93cbba88c6cf8d144b9",
+  "provider_request_id": "replay-rq-7ad802527a60e591c475",
+  "request_id": "rq-7ad802527a60e591c475",
   "role": "online_judge",
   "stage": "prior_art",
   "status": "completed",
   "step": "prior-art-judge",
   "usage": {
-    "input_tokens": 1443,
+    "input_tokens": 1802,
     "output_tokens": 272
   }
 }

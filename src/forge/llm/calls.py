@@ -75,11 +75,13 @@ class ModelClient:
         self.max_attempts = int(cfg.data["budget"]["max_attempts_per_request"])
 
     def request_id(self, role: str, settings: dict, prompt_version: str, system: str, user: str,
-                   schema: dict | None, tools: list | None = None) -> str:
+                   schema: dict | None, tools: list | None = None, key_salt: str = "") -> str:
         parts = [role, settings["model"], settings["effort"], prompt_version, sha256_text(system),
                  sha256_text(user), schema]
         if tools:                         # appended only when present, so older request ids stay valid
             parts.append(tools)
+        if key_salt:
+            parts.append({"salt": key_salt})
         return "rq-" + short_hash(*parts, n=20)
 
     def saved(self, request_id: str) -> dict | None:
@@ -89,15 +91,21 @@ class ModelClient:
     def call(self, *, role: str, prompt_version: str, system: str, user: str, schema: dict | None,
              meta: dict | None = None, sanitize: Callable[[dict], dict] | None = None,
              tools: list | None = None, tool_reserve: dict | None = None,
-             sanitize_evidence: Callable[[dict], dict] | None = None) -> dict:
+             sanitize_evidence: Callable[[dict], dict] | None = None, key_salt: str = "") -> dict:
         """Return {"output": parsed JSON (or {"text": ...} when schema is None), "evidence": {...},
         "request_id": ..., "reused": bool, "cost_usd": float}.
+
+        Saved results are reused whenever the same request is made again. For reviews that is
+        right (the same proof deserves the same verdict). For creative calls it is wrong across
+        candidates: two candidates with the same seed would get the same saved plan and become the
+        same problem. `key_salt` (the candidate id) keeps such calls apart while still letting a
+        resumed candidate find its own results.
 
         `tool_reserve` = {"input_tokens": n, "searches": k}: the most the provider-side tools may add
         to this request, reserved up front like everything else."""
         meta = dict(meta or {})
         settings = self.cfg.role_settings(role)
-        rid = self.request_id(role, settings, prompt_version, system, user, schema, tools)
+        rid = self.request_id(role, settings, prompt_version, system, user, schema, tools, key_salt)
         hit = self.saved(rid)
         if hit is not None:
             return {"output": hit["output"], "evidence": hit.get("evidence", {}), "request_id": rid,

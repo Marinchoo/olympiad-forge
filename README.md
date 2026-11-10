@@ -32,6 +32,8 @@ forge resume                                               # finish pending cand
 forge status                                               # collection, pending work, spend, why runs ended
 
 forge review my-problem.json --difficulty national-easy    # send your own problem through the gates
+forge reopen <id> [--stage prior_art]                      # send a quarantined candidate back into review
+forge reopen --inadequate-search                           # ...all those held only for an incomplete web search
 forge audit --sample 5                                     # pattern statistics, siblings, random reading list
 forge retire <id> --reason "weaker sibling of <id>"        # withdraw an accepted problem
 forge demo                                                 # offline fixture run into sample_output/
@@ -49,27 +51,33 @@ seventeen; the batch stays open and `forge resume` or the next scheduled run kee
 ## What happens to a candidate
 
 ```
-develop -> static -> verify -> solve -> originality -> prior_art -> ablation -> difficulty -> decide -> publish
- setter     free      fresh     statement  local         web search   remove       anchors      gates
- + real     checks    verifier  only       neighbours    for public   ingredients  (held out)
- experiments                               compared      relatives
+develop -> static -> originality -> verify -> solve -> prior_art -> ablation -> difficulty -> decide -> publish
+ setter     free      local         fresh     statement  web search   remove       anchors      gates
+ + real     checks    neighbours    verifier  only       for public   ingredients  (held out)
+ experiments          compared      + repair             relatives
 ```
 
 - **develop.** The setter gets a band, a subject, a route (one idea, a combination, or exploration
-  of an object) and idea cards in our own words. It never sees source statements or anchors. It
-  plans experiments as Python scripts; they are executed in a restricted subprocess and their real
-  output is fed back. A failed conjecture that cites an experiment is kept only if that experiment
-  actually ran.
+  of an object) and idea cards in our own words. With each card it is told which known problem the
+  card was mined from, so that it can stay away from that problem; it is also shown earlier
+  attempts from the same seed and how the selection committee rated earlier proposals for the
+  band. It never sees anchors. It plans experiments as Python scripts; they are executed in a
+  restricted subprocess and their real output is fed back. A failed conjecture that cites an
+  experiment is kept only if that experiment actually ran.
 - **static (free).** Statement and proof are fingerprinted (names, story, large constants and
   notation normalised away) and compared with the source corpus, the collection and earlier
   rejected candidates. A symbolic claim is attacked by exact search over a grid with boundary and
   equal values; check scripts are run. A counterexample, a normalised match, or a shortcut such as
   "expands to 0 = 0" ends the candidate here, before any reviewer is paid.
+- **originality.** The nearest neighbours in the local corpus and the collection are compared
+  explicitly: could someone who knows the neighbour translate its proof? The problems the
+  candidate's own idea cards came from are always among them. This runs before the proof is
+  refereed because it is the commonest reason for rejection and the cheaper check.
 - **verify.** A fresh verifier checks the proof line by line and attacks the claim; it may write
-  its own check script, which is run.
+  its own check script, which is run. If it finds fixable defects (a gap, a misstated example),
+  the setter repairs the write-up once and the repaired proof is refereed again from scratch. A
+  claim judged false is never sent for repair.
 - **solve.** A solver sees only the statement and looks for the *easiest* proof.
-- **originality.** The nearest neighbours are compared explicitly: could someone who knows the
-  neighbour translate its proof? Recalled known problems are recorded as unverified.
 - **prior_art (online).** A searcher with web search and page fetch looks for the same problem
   or a close relative that is already public, from several angles (the condition, the answer or
   extremal example, the key lemma, leads from earlier reviewers). A second reader turns its

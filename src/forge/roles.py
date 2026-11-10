@@ -52,7 +52,7 @@ MINER = _obj({
     "cards": _arr(_obj({
         "enabling_feature": S, "move": S, "obstacle": S, "failure_condition": S,
         "source_step_quote": S, "example_or_obstruction": S, "search_tags": _arr(S),
-        "idea_family": S, "subject": _enum(SUBJECTS),
+        "idea_family": S, "subject": _enum(SUBJECTS), "source_gist": S,
     })),
 })
 
@@ -184,3 +184,6 @@ ONLINE_JUDGE = _obj({
     "verdict": _enum(["no_match_found", "related_work_only", "close_variant_exists", "already_public"]),
     "summary": S,
 })
+
+
+REPAIR = _obj({"cannot_repair": B, "reason": S, "solution": S, "alternative_solution": S, "what_changed": S})

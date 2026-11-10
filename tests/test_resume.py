@@ -97,8 +97,7 @@ def test_interrupt_closes_the_run_cleanly_and_work_resumes(workdir):
     provider = ReplayProvider(workdir)
     rec2 = execute(Run(cfg, kind="test", max_cost_usd=25.0, provider=provider, log=lambda s: None), resume_body())
     assert rec2["outcome"] == "completed" and rec2["accepted"] == [cid]
-    assert [c.role for c in provider.calls] == ["solver", "originality", "searcher", "online_judge", "ablation",
-                                                 "calibrator", "calibrator"]
+    assert [c.role for c in provider.calls] == ["solver", "searcher", "online_judge", "ablation", "calibrator", "calibrator"]
 
 
 def test_single_writer_lock(workdir):

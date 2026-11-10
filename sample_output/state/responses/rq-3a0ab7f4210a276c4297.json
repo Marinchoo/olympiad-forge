@@ -1,10 +1,10 @@
 {
-  "at": "2026-11-10T17:33:43Z",
+  "at": "2026-11-10T19:44:08Z",
   "candidate_id": "c-0cdecde438",
   "cost_usd": 0.017628,
   "effort": "high",
   "evidence": {},
-  "input_sha256": "682ea62d79179defa23ec74545850cff2864c5c32b450b234cfa8156f506eb6e",
+  "input_sha256": "517ef5f16e56a30400ceec48f1081084425fed5cf8a1519d5d5ecf41e50e4ce9",
   "model": "claude-opus-5-5",
   "model_served": "replay:claude-opus-5-5",
   "output": {
@@ -35,8 +35,8 @@
   },
   "prompt_version": "calibrator/1",
   "provider": "replay",
-  "provider_request_id": "replay-rq-9142d9898a326f8aa86d",
-  "request_id": "rq-9142d9898a326f8aa86d",
+  "provider_request_id": "replay-rq-3a0ab7f4210a276c4297",
+  "request_id": "rq-3a0ab7f4210a276c4297",
   "role": "calibrator",
   "stage": "difficulty",
   "status": "completed",

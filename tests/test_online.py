@@ -50,10 +50,29 @@ def test_tool_definitions_follow_configuration():
     cfg = {"max_searches": 5, "max_fetches": 2, "tool_version": "20260209", "blocked_domains": ["spam.example"]}
     search, fetch = online.tools(cfg)
     assert search == {"type": "web_search_20260209", "name": "web_search", "max_uses": 5, "blocked_domains": ["spam.example"]}
-    assert fetch["type"] == "web_fetch_20260209" and fetch["max_uses"] == 2
-    basic = online.tools({"max_searches": 3, "max_fetches": 0, "tool_version": "20250305"})
-    assert basic == [{"type": "web_search_20250305", "name": "web_search", "max_uses": 3}]
-    assert online.reserve(cfg) == {"input_tokens": 5 * 6000 + 2 * 13000, "searches": 5}
+    assert fetch["type"] == "web_fetch_20260209" and fetch["max_uses"] == 2 and fetch["max_content_tokens"] == 5000
+    basic = online.tools({"max_searches": 3, "max_fetches": 0})
+    assert basic == [{"type": "web_search_20250305", "name": "web_search", "max_uses": 3}]      # the default search tool
+    defaults = load_config(__import__("pathlib").Path(__file__).resolve().parents[1]).data["review"]["online"]
+    assert [t["type"] for t in online.tools(defaults)] == ["web_search_20250305", "web_fetch_20260209"]
+    assert defaults["max_searches"] >= 2 * defaults["min_searches"]            # room to reach the minimum comfortably
+
+
+def test_search_reservation_grows_faster_than_linearly_and_can_be_pinned():
+    small = online.reserve({"max_searches": 4, "max_fetches": 2, "fetch_max_tokens": 5000})
+    large = online.reserve({"max_searches": 12, "max_fetches": 6, "fetch_max_tokens": 5000})
+    assert large["searches"] == 12 and large["input_tokens"] > 6 * small["input_tokens"]
+    # The first live search used about 170k input tokens for 8 searches and 6 fetches.
+    assert online.reserve({"max_searches": 8, "max_fetches": 6, "fetch_max_tokens": 5000})["input_tokens"] >= 170_000
+    assert online.reserve({"max_searches": 12, "max_fetches": 6, "reserve_input_tokens": 99})["input_tokens"] == 99
+
+
+def test_repeated_queries_count_once():
+    ev = {"queries": ["a+b+c=0 power sums", "a+b+c=0  power sums", "A+B+C=0 power sums", "second angle"], "searches_billed": 4}
+    assert online.distinct_queries(ev) == ["a+b+c=0 power sums", "second angle"]
+    assert online.searches_executed(ev) == 2                    # three of the four billed searches were one query
+    assert online.searches_executed({"queries": [], "searches_billed": 7}) == 7     # queries hidden: trust the bill
+    assert online.searches_executed({"queries": ["x", "y"]}) == 2
 
 
 def test_page_text_is_compared_deterministically_and_never_kept():
@@ -95,10 +114,10 @@ def decide(cand, cfg):
 def test_clean_search_is_recorded_with_its_scope(cand, passing):
     out, _, gate = decide(cand, passing["cfg"])
     assert out == "accepted"
-    assert any("no close match found in 4 web searches" in n and "1 pages read" in n for n in gate["notes"])
+    assert any("no close match found in 6 web searches" in n and "1 pages read" in n for n in gate["notes"])
     meta = json.loads((passing["work"] / "out" / "problems" / "regional" / cand["id"] / "metadata.json").read_text())
     web = meta["originality"]["online_search"]
-    assert web["performed"] and web["searches_executed"] == 4 and len(web["queries"]) == 4 and web["verdict"] == "related_work_only"
+    assert web["performed"] and web["searches_executed"] == 6 and len(web["queries"]) == 6 and web["verdict"] == "related_work_only"
     assert web["related_public_problems"][0]["relation"] == "shares_technique"
     assert "quoted_statement" not in json.dumps(web)              # text from other sites is not published
 
@@ -195,7 +214,8 @@ def test_public_problem_is_rejected_remembered_and_blocks_later_repeats(workdir)
     assert [t["name"] for t in searcher.tools] == ["web_search", "web_fetch"] and searcher.schema is None
     assert "Leads to check" in searcher.user and "Standard fact: two distinct fractions" in searcher.user
     assert judge.tools == [] and "fixture://forum/weekly-archive-14 | Weekly problem archive, set 14" in judge.user
-    assert "Searches executed by the tools: 3" in judge.user
+    assert "Distinct searches executed by the tools: 5 (minimum required: 5; allowance: 12)" in judge.user
+    assert "Tool allowance: at most 12 searches and 6 page fetches" in searcher.user
 
     # Page text never reaches committed state; only its similarity does.
     committed = "".join(p.read_text() for p in (workdir / "out" / "state").rglob("*.json*"))

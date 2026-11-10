@@ -1,5 +1,5 @@
 {
-  "accepted": "2026-11-10T17:33:43Z",
+  "accepted": "2026-11-10T19:44:08Z",
   "batch_id": "",
   "difficulty": {
     "assessed": "regional",
@@ -92,7 +92,7 @@
     }
   ],
   "originality": {
-    "claim": "no close match found in the searched corpus or in 4 web searches on 2026-11-10",
+    "claim": "no close match found in the searched corpus or in 6 web searches on 2026-11-10",
     "comparisons": [
       {
         "independent_step": "Recognise the difference of the ratios as a nonzero integer over ab, then settle uniqueness by the sign cases.",
@@ -118,7 +118,7 @@
     ],
     "notes": [
       "possible relative recalled by the reviewer (unverified): Standard fact: two distinct fractions with denominators q and s differ by at least 1/(qs) - The lower bound is this fact applied to b/a and c/b; the exact minimum and the unique minimiser are extra.",
-      "no close match found in 4 web searches on 2026-11-10 (1 pages read)",
+      "no close match found in 6 web searches on 2026-11-10 (1 pages read)",
       "no close match found in the searched corpus"
     ],
     "online_search": {
@@ -129,7 +129,9 @@
         "minimum of |b/a - c/b| over integers a<b<c at most N not in geometric progression",
         "\"b^2 - ac\" nonzero integer three integers ratios closest minimum 1/((N-1)(N-2))",
         "consecutive integers N-2, N-1, N minimise difference of consecutive ratios",
-        "distinct fractions differ by at least reciprocal of product of denominators olympiad problem"
+        "distinct fractions differ by at least reciprocal of product of denominators olympiad problem",
+        "integers a<b<c b^2 - ac = 1 consecutive integers extremal ratio",
+        "three integers not in geometric progression closest to geometric olympiad"
       ],
       "related_public_problems": [
         {
@@ -141,7 +143,7 @@
         }
       ],
       "results_seen": 1,
-      "searches_executed": 4,
+      "searches_executed": 6,
       "verdict": "related_work_only"
     },
     "recalled_relatives_unverified": [
@@ -183,20 +185,20 @@
     }
   ],
   "requests": [
-    "rq-cbb9f9aa7c5082de32c9",
-    "rq-313d0f8fb4b532d89617",
-    "rq-122cf2d9fc3ac75be532",
+    "rq-92c6ba904c595775d1cd",
+    "rq-a3a18e3726a6fce05c5e",
+    "rq-5b4465c276e25d83d22d",
+    "rq-5af4e6e4f90011e4eb9a",
     "rq-001e448cc943829630e7",
     "rq-a599e48604ebc50e9022",
-    "rq-42db906d8a84ef6cbac0",
-    "rq-35f6e604f4ca9f071e70",
-    "rq-d93cbba88c6cf8d144b9",
+    "rq-5e012f19e995b46cc37d",
+    "rq-7ad802527a60e591c475",
     "rq-f891662cd0f72c8a4c71",
-    "rq-45bc1032adee14b6e7be",
-    "rq-9142d9898a326f8aa86d"
+    "rq-226d2a1720a077125d47",
+    "rq-3a0ab7f4210a276c4297"
   ],
   "route": "single_idea",
-  "run_id": "run-20261110T173341718750Z-15da",
+  "run_id": "run-20261110T194407070066Z-8a26",
   "seed_object": "",
   "subject": "number_theory",
   "verification": {

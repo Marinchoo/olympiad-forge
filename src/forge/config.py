@@ -34,7 +34,7 @@ DEFAULTS: dict[str, Any] = {
     },
     "subjects": {s: 1.0 for s in SUBJECTS},
     "routes": {"single_idea": 0.45, "combination": 0.25, "exploration": 0.30},
-    "workshop": {"max_experiment_rounds": 2, "experiment_timeout_s": 20, "max_revisions": 1},
+    "workshop": {"max_experiment_rounds": 2, "experiment_timeout_s": 20, "max_revisions": 1, "max_repairs": 1},
     "review": {
         "hard_similarity": 0.80,
         "close_similarity": 0.50,
@@ -44,8 +44,9 @@ DEFAULTS: dict[str, Any] = {
         "sibling_similarity": 0.75,
         "max_family_share": 0.25,
         "strict_originality": True,
-        "online": {"enabled": True, "min_searches": 3, "max_searches": 8, "max_fetches": 6,
-                   "tool_version": "20260209", "blocked_domains": []},
+        "online": {"enabled": True, "min_searches": 5, "max_searches": 12, "max_fetches": 6,
+                   "fetch_max_tokens": 5000, "tool_version": "20250305", "fetch_tool_version": "20260209",
+                   "blocked_domains": []},
     },
     "bands": [
         {"name": "regional", "description": "Regional level."},

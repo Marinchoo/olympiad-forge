@@ -1,5 +1,5 @@
 {
-  "accepted_at": "2026-11-10T17:33:43Z",
+  "accepted_at": "2026-11-10T19:44:08Z",
   "artifacts": {
     "ablation": {
       "report": {
@@ -49,11 +49,46 @@
       "request": "rq-f891662cd0f72c8a4c71"
     },
     "develop": {
+      "brief": {
+        "calibration": [
+          {
+            "committee_rated": "regional",
+            "easiest_route": "known_trick",
+            "objection": "The first step is a standard lemma and the second is one line, so strong contestants finish in minutes; for k = 2 the content is close to a folklore exercise about products of integers between consecutive squares.",
+            "problem": "Let $k\\ge 2$ be an integer, and let $a<b$ be positive integers such that $a^{k-1}b$ is a perfect $k$-th power. Prove that $$\\sqrt[k]{b}-\\sqrt[k]{a}\\ \\ge\\ 1,$$ and determine all pairs $(a,b)$ for ...",
+            "setter_rated": "regional"
+          }
+        ],
+        "cards": [
+          {
+            "card_id": "k-be51b1c1ad",
+            "enabling_feature": "Both quantities are integers, the hypothesis relating them is the strict inequality $a<b$, and one of them is bounded above by a parameter $M$.",
+            "example_or_obstruction": "For $M=3$ the largest value is $3/7$, attained at $(a,b)=(3,4)$.",
+            "failure_condition": "If $a,b$ are only real numbers, or the inequality is the weak $a\\le b$, the unit gap disappears and the bound degenerates to $1/2$; without a size constraint on $a$ the bound cannot improve on $1/2$ either.",
+            "idea_family": "strict integer inequality gives a unit gap",
+            "move": "For integers, the strict inequality $a<b$ upgrades to $b\\ge a+1$. Substituting the extreme case $b=a+1$ turns $\\frac{a}{a+b}$ into the one-variable expression $\\frac{a}{2a+1}$, which increases with $a$, so the size bound $a\\le M$ finishes with the sharp constant $\\frac{M}{2M+1}$.",
+            "obstacle": "Over the reals the supremum of $a/(a+b)$ subject to $a<b$ is $1/2$ and is not attained, so no bound depending on $M$ is visible until integrality is used.",
+            "search_tags": [
+              "integrality",
+              "strict inequality",
+              "extremal"
+            ],
+            "source_problem": "The source problem bounded a fraction of the form x/(x+y) for two positive integers x<y, with x at most a given bound, by a sharp constant depending on that bound, and asked when the bound is attained.",
+            "subject": "number_theory"
+          }
+        ],
+        "earlier_attempts": [
+          {
+            "outcome": "accepted",
+            "statement": "Let $k\\ge 2$ be an integer, and let $a<b$ be positive integers such that $a^{k-1}b$ is a perfect $k$-th power. Prove that $$\\sqrt[k]{b}-\\sqrt[k]{a}\\ \\ge\\ 1,$$ and determine all pairs $(a,b)$ for which equality holds."
+          }
+        ]
+      },
       "experiments": [
         {
           "code": "from fractions import Fraction\nprint(\"N  min |b/a - c/b| over 1<=a<b<c<=N   a minimiser\")\nfor N in range(3, 13):\n    best = None\n    for a in range(1, N + 1):\n        for b in range(a + 1, N + 1):\n            for c in range(b + 1, N + 1):\n                v = abs(Fraction(b, a) - Fraction(c, b))\n                if best is None or v < best[0]:\n                    best = (v, (a, b, c))\n    print(N, best[0], best[1])\n",
           "purpose": "Minimum of |b/a - c/b| over all triples 1 <= a < b < c <= N for N = 3..12, with a minimiser.",
-          "ran_at": "2026-11-10T17:33:42Z",
+          "ran_at": "2026-11-10T19:44:08Z",
           "result": {
             "ok": true,
             "rejected": "",
@@ -67,11 +102,11 @@
         {
           "code": "from fractions import Fraction\nprint(\"N  min over non-geometric triples  1/((N-1)(N-2))  all minimisers\")\nfor N in range(3, 15):\n    best, where = None, []\n    for a in range(1, N + 1):\n        for b in range(a + 1, N + 1):\n            for c in range(b + 1, N + 1):\n                if b * b == a * c:\n                    continue\n                v = abs(Fraction(b, a) - Fraction(c, b))\n                if best is None or v < best:\n                    best, where = v, [(a, b, c)]\n                elif v == best:\n                    where.append((a, b, c))\n    print(N, best, Fraction(1, (N - 1) * (N - 2)), where)\n",
           "purpose": "Minimum over triples that are not geometric progressions (b^2 != ac), N = 3..14, compared with 1/((N-1)(N-2)), with all minimisers.",
-          "ran_at": "2026-11-10T17:33:42Z",
+          "ran_at": "2026-11-10T19:44:08Z",
           "result": {
             "ok": true,
             "rejected": "",
-            "seconds": 0.017,
+            "seconds": 0.018,
             "stderr": "",
             "stdout": "N  min over non-geometric triples  1/((N-1)(N-2))  all minimisers\n3 1/2 1/2 [(1, 2, 3)]\n4 1/6 1/6 [(2, 3, 4)]\n5 1/12 1/12 [(3, 4, 5)]\n6 1/20 1/20 [(4, 5, 6)]\n7 1/30 1/30 [(5, 6, 7)]\n8 1/42 1/42 [(6, 7, 8)]\n9 1/56 1/56 [(7, 8, 9)]\n10 1/72 1/72 [(8, 9, 10)]\n11 1/90 1/90 [(9, 10, 11)]\n12 1/110 1/110 [(10, 11, 12)]\n13 1/132 1/132 [(11, 12, 13)]\n14 1/156 1/156 [(12, 13, 14)]\n",
             "timed_out": false
@@ -79,7 +114,7 @@
           "round": 1
         }
       ],
-      "final_request": "rq-122cf2d9fc3ac75be532",
+      "final_request": "rq-5b4465c276e25d83d22d",
       "notes": [
         "Chose to apply the unit gap to the integer b^2 - ac instead of to a difference of two given integers.",
         "Planned an exhaustive search for small N to see whether the three largest numbers are extremal.",
@@ -103,7 +138,7 @@
         "tempting_claim": "For every $N\\ge 3$ the minimum of $|b/a-c/b|$ over $1\\le a<b<c\\le N$ is positive and is attained at the three largest numbers $(N-2,N-1,N)$.",
         "why_worth_answering": "It moves the unit gap from a comparison of two integers to the integer b^2 - ac, where it is less visible, and asks for the exact minimum and its minimisers rather than a bound."
       },
-      "plan_request": "rq-cbb9f9aa7c5082de32c9",
+      "plan_request": "rq-92c6ba904c595775d1cd",
       "proposal": {
         "abandon_reason": "",
         "alternative_solution": "",
@@ -214,8 +249,8 @@
         }
       ],
       "requests": [
-        "rq-45bc1032adee14b6e7be",
-        "rq-9142d9898a326f8aa86d"
+        "rq-226d2a1720a077125d47",
+        "rq-3a0ab7f4210a276c4297"
       ]
     },
     "originality": {
@@ -263,7 +298,7 @@
         "summary": "An instance of a standard discreteness fact, turned into an exact extremal question with a uniqueness check. Nothing in the searched corpus is close.",
         "verdict": "no_close_match"
       },
-      "request": "rq-42db906d8a84ef6cbac0"
+      "request": "rq-5af4e6e4f90011e4eb9a"
     },
     "prior_art": {
       "assessment": {
@@ -293,10 +328,13 @@
           "minimum of |b/a - c/b| over integers a<b<c at most N not in geometric progression",
           "\"b^2 - ac\" nonzero integer three integers ratios closest minimum 1/((N-1)(N-2))",
           "consecutive integers N-2, N-1, N minimise difference of consecutive ratios",
-          "distinct fractions differ by at least reciprocal of product of denominators olympiad problem"
+          "distinct fractions differ by at least reciprocal of product of denominators olympiad problem",
+          "integers a<b<c b^2 - ac = 1 consecutive integers extremal ratio",
+          "three integers not in geometric progression closest to geometric olympiad"
         ],
         "results_seen": 1,
-        "searches_executed": 4,
+        "searches_billed": 6,
+        "searches_executed": 6,
         "tool_errors": []
       },
       "enabled": true,
@@ -318,10 +356,10 @@
         "verdict": "related_work_only"
       },
       "registered_relatives": [],
-      "report": "1. Searches\n- minimum of |b/a - c/b| over integers a<b<c at most N not in geometric progression\n- \"b^2 - ac\" nonzero integer three integers ratios closest minimum 1/((N-1)(N-2))\n- consecutive integers N-2, N-1, N minimise difference of consecutive ratios\n- distinct fractions differ by at least reciprocal of product of denominators olympiad problem\n\n2. Findings\n- fixture://search/fractions-gap (Distinct fractions are far apart). Statement on the page: \"If $p/q$ and $r/s$ are distinct fractions with positive denominators, then $|p/q-r/s|\\ge 1/(qs)$.\" Relation: shares a technique. It is the general fact behind the lower bound; the page asks for no minimum over triples.\n\n3. Gaps\n- None.",
+      "report": "1. Searches\n- minimum of |b/a - c/b| over integers a<b<c at most N not in geometric progression\n- \"b^2 - ac\" nonzero integer three integers ratios closest minimum 1/((N-1)(N-2))\n- consecutive integers N-2, N-1, N minimise difference of consecutive ratios\n- distinct fractions differ by at least reciprocal of product of denominators olympiad problem\n- integers a<b<c b^2 - ac = 1 consecutive integers extremal ratio\n- three integers not in geometric progression closest to geometric olympiad\n\n2. Findings\n- fixture://search/fractions-gap (Distinct fractions are far apart). Statement on the page: \"If $p/q$ and $r/s$ are distinct fractions with positive denominators, then $|p/q-r/s|\\ge 1/(qs)$.\" Relation: shares a technique. It is the general fact behind the lower bound; the page asks for no minimum over triples.\n\n3. Gaps\n- None.",
       "requests": [
-        "rq-35f6e604f4ca9f071e70",
-        "rq-d93cbba88c6cf8d144b9"
+        "rq-5e012f19e995b46cc37d",
+        "rq-7ad802527a60e591c475"
       ]
     },
     "solve": {
@@ -355,6 +393,7 @@
           "neighbor_id": "p-db36ca53e746",
           "proof_score": 0.2572,
           "score": 0.3793,
+          "seed_source": true,
           "statement": {
             "enough_math": true,
             "math_loose": 0.3793,
@@ -973,7 +1012,7 @@
           "exhaustive": false,
           "origin": "setter",
           "ran": true,
-          "seconds": 0.152,
+          "seconds": 0.154,
           "stdout_tail": "{\"counterexample\": null, \"cases_checked\": 100790, \"exhaustive\": false}\n"
         }
       ],
@@ -1144,15 +1183,15 @@
         "exhaustive": false,
         "origin": "verifier",
         "ran": true,
-        "seconds": 0.043,
+        "seconds": 0.045,
         "stdout_tail": "{\"counterexample\": null, \"cases_checked\": 31228, \"exhaustive\": false}\n"
       }
     }
   },
   "band_target": "regional",
   "batch_id": "",
-  "closed": "2026-11-10T17:33:43Z",
-  "created": "2026-11-10T17:33:42Z",
+  "closed": "2026-11-10T19:44:08Z",
+  "created": "2026-11-10T19:44:08Z",
   "decision": {
     "band_published": "regional",
     "elegance_recorded_not_used": [
@@ -1206,7 +1245,7 @@
       "originality": {
         "notes": [
           "possible relative recalled by the reviewer (unverified): Standard fact: two distinct fractions with denominators q and s differ by at least 1/(qs) - The lower bound is this fact applied to b/a and c/b; the exact minimum and the unique minimiser are extra.",
-          "no close match found in 4 web searches on 2026-11-10 (1 pages read)",
+          "no close match found in 6 web searches on 2026-11-10 (1 pages read)",
           "no close match found in the searched corpus"
         ],
         "reasons": [],
@@ -1219,23 +1258,31 @@
   "fixture": true,
   "history": [
     {
-      "at": "2026-11-10T17:33:42Z",
+      "at": "2026-11-10T19:44:08Z",
       "outcome": "proposed",
       "requests": [
-        "rq-cbb9f9aa7c5082de32c9",
-        "rq-313d0f8fb4b532d89617",
-        "rq-122cf2d9fc3ac75be532"
+        "rq-92c6ba904c595775d1cd",
+        "rq-a3a18e3726a6fce05c5e",
+        "rq-5b4465c276e25d83d22d"
       ],
       "stage": "develop"
     },
     {
-      "at": "2026-11-10T17:33:43Z",
+      "at": "2026-11-10T19:44:08Z",
       "outcome": "clear",
       "requests": [],
       "stage": "static"
     },
     {
-      "at": "2026-11-10T17:33:43Z",
+      "at": "2026-11-10T19:44:08Z",
+      "outcome": "no_close_match",
+      "requests": [
+        "rq-5af4e6e4f90011e4eb9a"
+      ],
+      "stage": "originality"
+    },
+    {
+      "at": "2026-11-10T19:44:08Z",
       "outcome": "verified",
       "requests": [
         "rq-001e448cc943829630e7"
@@ -1243,7 +1290,7 @@
       "stage": "verify"
     },
     {
-      "at": "2026-11-10T17:33:43Z",
+      "at": "2026-11-10T19:44:08Z",
       "outcome": "known_trick",
       "requests": [
         "rq-a599e48604ebc50e9022"
@@ -1251,24 +1298,16 @@
       "stage": "solve"
     },
     {
-      "at": "2026-11-10T17:33:43Z",
-      "outcome": "no_close_match",
-      "requests": [
-        "rq-42db906d8a84ef6cbac0"
-      ],
-      "stage": "originality"
-    },
-    {
-      "at": "2026-11-10T17:33:43Z",
+      "at": "2026-11-10T19:44:08Z",
       "outcome": "related_work_only",
       "requests": [
-        "rq-35f6e604f4ca9f071e70",
-        "rq-d93cbba88c6cf8d144b9"
+        "rq-5e012f19e995b46cc37d",
+        "rq-7ad802527a60e591c475"
       ],
       "stage": "prior_art"
     },
     {
-      "at": "2026-11-10T17:33:43Z",
+      "at": "2026-11-10T19:44:08Z",
       "outcome": "clean",
       "requests": [
         "rq-f891662cd0f72c8a4c71"
@@ -1276,22 +1315,22 @@
       "stage": "ablation"
     },
     {
-      "at": "2026-11-10T17:33:43Z",
+      "at": "2026-11-10T19:44:08Z",
       "outcome": "regional, regional",
       "requests": [
-        "rq-45bc1032adee14b6e7be",
-        "rq-9142d9898a326f8aa86d"
+        "rq-226d2a1720a077125d47",
+        "rq-3a0ab7f4210a276c4297"
       ],
       "stage": "difficulty"
     },
     {
-      "at": "2026-11-10T17:33:43Z",
+      "at": "2026-11-10T19:44:08Z",
       "outcome": "accepted",
       "requests": [],
       "stage": "decide"
     },
     {
-      "at": "2026-11-10T17:33:43Z",
+      "at": "2026-11-10T19:44:08Z",
       "outcome": "written",
       "requests": [],
       "stage": "publish"
@@ -1306,7 +1345,7 @@
     "path": "problems/regional/c-0cdecde438"
   },
   "route": "single_idea",
-  "run_id": "run-20261110T173341718750Z-15da",
+  "run_id": "run-20261110T194407070066Z-8a26",
   "seed": {
     "avoid": {},
     "card_ids": [
@@ -1317,5 +1356,5 @@
   "status": "accepted",
   "subject": "number_theory",
   "transcript": "fixtures/transcripts/dev-single",
-  "updated": "2026-11-10T17:33:43Z"
+  "updated": "2026-11-10T19:44:08Z"
 }

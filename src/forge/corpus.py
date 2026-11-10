@@ -54,24 +54,29 @@ class Corpus:
                 sources[p["source"]] = sources.get(p["source"], 0) + 1
         return {"problems": len(self.rows), "by_source": dict(sorted(sources.items()))}
 
+    def entry(self, problem_id: str, statement_fp: dict, proof_fp: dict | None) -> dict | None:
+        """Similarity record of one corpus problem against a candidate."""
+        r = self.rows.get(problem_id)
+        if r is None:
+            return None
+        s = similarity(statement_fp, r["fp"])
+        proof = 0.0
+        if proof_fp is not None:
+            for sol in r.get("solutions", []):
+                if sol.get("fp"):
+                    proof = max(proof, similarity(proof_fp, sol["fp"])["score"])
+        return {
+            "neighbor_id": r["problem_id"], "kind": "corpus",
+            "name": " ".join(str(x) for x in (r.get("contest"), r.get("year"), r.get("label")) if x),
+            "urls": [p["url"] for p in r.get("provenance", []) if p.get("url")],
+            "statement": s, "proof_score": round(proof, 4),
+            "score": max(s["score"], 0.0),
+            "fixture": bool(r.get("fixture")),
+        }
+
     def neighbors(self, statement_fp: dict, proof_fp: dict | None, k: int) -> list[dict]:
         """Nearest corpus problems by statement similarity and, separately, by proof structure."""
-        scored = []
-        for r in self.rows.values():
-            s = similarity(statement_fp, r["fp"])
-            proof = 0.0
-            if proof_fp is not None:
-                for sol in r.get("solutions", []):
-                    if sol.get("fp"):
-                        proof = max(proof, similarity(proof_fp, sol["fp"])["score"])
-            scored.append({
-                "neighbor_id": r["problem_id"], "kind": "corpus",
-                "name": " ".join(str(x) for x in (r.get("contest"), r.get("year"), r.get("label")) if x),
-                "urls": [p["url"] for p in r.get("provenance", []) if p.get("url")],
-                "statement": s, "proof_score": round(proof, 4),
-                "score": max(s["score"], 0.0),
-                "fixture": bool(r.get("fixture")),
-            })
+        scored = [self.entry(pid, statement_fp, proof_fp) for pid in self.rows]
         by_statement = sorted(scored, key=lambda n: -n["score"])[:k]
         by_proof = [n for n in sorted(scored, key=lambda n: -n["proof_score"])[:k] if n["proof_score"] >= 0.3]
         seen, out = set(), []

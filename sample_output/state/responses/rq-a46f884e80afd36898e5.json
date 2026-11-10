@@ -1,10 +1,10 @@
 {
-  "at": "2026-11-10T17:33:42Z",
+  "at": "2026-11-10T19:44:07Z",
   "candidate_id": "c-7472786f12",
-  "cost_usd": 0.022208,
+  "cost_usd": 0.022812,
   "effort": "high",
   "evidence": {},
-  "input_sha256": "e00db80cfc1deee8cea6c0c69fb41c7e62f510857aa2daa71498b7a1fcd798be",
+  "input_sha256": "1fd63bc84b410cdf1bb002629f8c332491550779db8aef7ae315ab1f9fc129d6",
   "model": "claude-opus-5-5",
   "model_served": "replay:claude-opus-5-5",
   "output": {
@@ -47,14 +47,14 @@
   },
   "prompt_version": "originality/1",
   "provider": "replay",
-  "provider_request_id": "replay-rq-c6191a619d987e83f5e9",
-  "request_id": "rq-c6191a619d987e83f5e9",
+  "provider_request_id": "replay-rq-a46f884e80afd36898e5",
+  "request_id": "rq-a46f884e80afd36898e5",
   "role": "originality",
   "stage": "originality",
   "status": "completed",
   "step": "originality",
   "usage": {
-    "input_tokens": 2262,
+    "input_tokens": 2413,
     "output_tokens": 658
   }
 }

@@ -1,5 +1,5 @@
 {
-  "accepted": "2026-11-10T17:33:42Z",
+  "accepted": "2026-11-10T19:44:08Z",
   "batch_id": "",
   "difficulty": {
     "assessed": "regional",
@@ -84,7 +84,7 @@
     }
   ],
   "originality": {
-    "claim": "no close match found in the searched corpus or in 4 web searches on 2026-11-10",
+    "claim": "no close match found in the searched corpus or in 6 web searches on 2026-11-10",
     "comparisons": [
       {
         "independent_step": "Apply the unit gap to the parameters p > q and read it as a gap of one between the k-th roots; classify equality.",
@@ -109,7 +109,7 @@
       }
     ],
     "notes": [
-      "no close match found in 4 web searches on 2026-11-10 (1 pages read)",
+      "no close match found in 6 web searches on 2026-11-10 (1 pages read)",
       "no close match found in the searched corpus"
     ],
     "online_search": {
@@ -120,7 +120,9 @@
         "\"a^(k-1) b perfect k-th power\" \"k-th root of b\" minus \"k-th root of a\" at least 1",
         "product of two positive integers is a perfect square, difference of square roots at least 1",
         "consecutive perfect k-th powers equality case inequality roots integers",
-        "two distinct integers strictly between consecutive squares product never a perfect square"
+        "two distinct integers strictly between consecutive squares product never a perfect square",
+        "perfect k-th power ratio b/a rational k-th power implies a = d q^k b = d p^k",
+        "difference of k-th roots of two integers at least one olympiad problem"
       ],
       "related_public_problems": [
         {
@@ -132,7 +134,7 @@
         }
       ],
       "results_seen": 2,
-      "searches_executed": 4,
+      "searches_executed": 6,
       "verdict": "related_work_only"
     },
     "recalled_relatives_unverified": [
@@ -183,20 +185,20 @@
     }
   ],
   "requests": [
-    "rq-6b2ae87ec8aeea27e860",
-    "rq-090ceb58e762785535fe",
-    "rq-5db65196ede2a8ba6bb7",
+    "rq-25e0a57ddb048ccb4b5a",
+    "rq-b79e3da128382a860b1c",
+    "rq-2b848d7fdf8677350c3e",
+    "rq-a46f884e80afd36898e5",
     "rq-5aba46740d132c165967",
     "rq-c16cd06c90b1f5208eec",
-    "rq-c6191a619d987e83f5e9",
-    "rq-b31bd6f4a864956ff3da",
-    "rq-96873341f6bdbca92d2e",
+    "rq-2594b991410d3e2f8583",
+    "rq-6c2cfd327d61308829d7",
     "rq-1e90be3c1c714bdd6e20",
-    "rq-ca0cb6bc0c43afaefd56",
-    "rq-6cdc49b2314f835fba44"
+    "rq-159604122f9b7fb1e9b6",
+    "rq-c251b9cec82a9f3cb425"
   ],
   "route": "combination",
-  "run_id": "run-20261110T173341718750Z-15da",
+  "run_id": "run-20261110T194407070066Z-8a26",
   "seed_object": "",
   "subject": "number_theory",
   "verification": {
