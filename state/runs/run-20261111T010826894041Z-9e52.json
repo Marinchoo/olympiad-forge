@@ -1,0 +1,47 @@
+{
+  "accepted": [
+    "c-0149ec5331"
+  ],
+  "accepted_other_band": [],
+  "args": {
+    "ids": [
+      "c-0149ec5331"
+    ],
+    "note": "editorial rule narrowed to hypotheses, constants and story; owner approved release"
+  },
+  "closed_candidates": {
+    "c-0149ec5331": {
+      "outcome": "accepted",
+      "reasons": [],
+      "status": "accepted"
+    }
+  },
+  "detail": "gates re-applied to 1 candidate(s)",
+  "ended": "2026-11-11T01:08:28Z",
+  "errors": [],
+  "failed_attempts": {
+    "attempts": 7,
+    "by_category": {
+      "already public online": 1,
+      "close variant of a known problem": 1,
+      "copy of a problem in the local corpus": 2,
+      "online search incomplete": 2,
+      "proof not established": 1
+    },
+    "path": "/Users/marinhristov/olympiad-forge/failed_attempts"
+  },
+  "id": "run-20261111T010826894041Z-9e52",
+  "kind": "redecide",
+  "limit_usd": 0.0,
+  "month_spent_usd": 13.5119,
+  "outcome": "completed",
+  "pending_left": [
+    "c-75f00a93d9"
+  ],
+  "provider": "anthropic",
+  "rejection_summary": {},
+  "spent_usd": 0.0,
+  "started": "2026-11-11T01:08:28Z",
+  "status": "closed",
+  "uncertain_requests_found": 0
+}

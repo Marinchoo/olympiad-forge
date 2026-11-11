@@ -35,6 +35,7 @@ forge review my-problem.json --difficulty national-easy    # send your own probl
 forge failures                                             # rebuild failed_attempts/ (also done after every run)
 forge reopen <id> [--stage prior_art]                      # send a quarantined candidate back into review
 forge reopen --inadequate-search                           # ...all those held only for an incomplete web search
+forge redecide <id>                                        # re-apply the gates to saved reviews (free), after a rule change
 forge audit --sample 5                                     # pattern statistics, siblings, random reading list
 forge retire <id> --reason "weaker sibling of <id>"        # withdraw an accepted problem
 forge demo                                                 # offline fixture run into sample_output/

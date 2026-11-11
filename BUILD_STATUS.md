@@ -32,7 +32,7 @@ Requirements live in `PROJECT_BRIEF.md` (verbatim owner prompt). Usage is in `RE
 | 5 | Persistent generation and publishing | `pytest tests/test_budget.py tests/test_resume.py tests/test_publish.py` | done |
 | 6 | Continuous operation | `pytest tests/test_workflow.py tests/test_scheduled.py`; `forge controls` | workflows pushed; **`forge.yml` has not completed a run and the live pilot has not run** (no API key secret yet) |
 
-Last full run on the build machine: `pytest` 132 passed; `forge controls` 6/6.
+Last full run on the build machine: `pytest` 133 passed; `forge controls` 6/6.
 
 ## Controls (`forge controls`)
 
@@ -100,19 +100,27 @@ What the fixes did live:
 - `c-deaf3f2357` was rejected at the (now early) originality stage as a close variant of its own
   source, IMO Shortlist 2022 A7, for $0.63. No card was reused and no statement was repeated.
 
-Open issues from this run, **not yet fixed**:
-1. `c-0149ec5331` (grid colourings with at most one colour change per line) passed correctness,
-   local and online originality (12 searches, adequate) and difficulty (national-easy and
-   national-hard, so it meets the requested band), and was quarantined only by the editorial rule
-   "ablation calls the statement clean but lists unneeded elements". The element is a clarifying
-   "in other words" restatement that the editor itself called useful. The rule treats every
-   unneeded item alike; it should apply to hypotheses and constants, not to clarifications.
-   This would have been the first accepted problem.
-2. Search cost. The 12-search call cost $2.92 (679k input tokens), about twice its reservation:
+Follow-up the same day:
+- **First accepted problem: `problems/national-easy/c-0149ec5331/`** (count the two-colourings of
+  an n x m board in which the colour changes at most once along every row and column). It had
+  passed correctness, local and online originality (12 searches, adequate) and difficulty
+  (national-easy and national-hard) and was held only by the editorial rule "clean but lists
+  unneeded elements", triggered by a clarifying "in other words" sentence. The rule now applies to
+  hypotheses, constants and story elements, not to definitions and restatements, and
+  `forge redecide c-0149ec5331` re-applied the gates to the saved reviews at zero cost, with the
+  owner's approval. The claimed count was checked independently by brute force for all
+  n, m <= 6 (36 boards, no mismatch). Caveats for the human reviewer: the proof is long and was
+  verified by the model verifier only; the originality reviewer had a low-confidence (0.2) memory
+  of a possibly related Russian or Tournament of Towns problem that the web search did not find,
+  and the search read only one page in full.
+
+Open issues, **not yet fixed**:
+1. Search cost. The 12-search call cost $2.92 (679k input tokens), about twice its reservation:
    with the basic tool every search result stays in context and is re-read on each later pass.
    Options: fewer searches, a cheaper model for the `searcher` role, or prompt caching if the
    provider applies it inside a tool loop (unverified).
-3. The pending and quarantined candidates from run 1 are unchanged.
+2. `c-75f00a93d9` is pending at `prior_art`; three candidates from run 1 remain quarantined
+   (see `failed_attempts/INDEX.md`).
 
 ## Verified only on fixtures, or not at all
 
@@ -131,7 +139,7 @@ Open issues from this run, **not yet fixed**:
   Direct fetching is off by default (see `docs/SOURCES.md`).
 - **Older source years.** Only Putnam 2023 and IMO Shortlist 2022 have been parsed, so the corpus
   has 45 problems and the idea-card pool is small (9 cards, 3 of them from one problem).
-- **The real collection is empty.**
+- **The collection has one problem**, not yet read by a human.
 
 ## Continuing (owner's shell, with the API key)
 
@@ -148,11 +156,9 @@ search and every reviewer.
 
 ## Next action
 
-Decide with the owner whether to narrow the editorial rule in `src/forge/review/gates.py`
-(`editorial_gate`, the "clean but lists unneeded elements" check) to hypotheses and constants and
-then `forge reopen c-0149ec5331 --stage difficulty` (free: its reviews are saved) so it can be
-published. Then bring the search cost down (issue 2 above) before running larger batches, and
-continue with `forge resume --max-cost-usd 8`.
+Owner: read `problems/national-easy/c-0149ec5331/` (statement, solution, motivation) critically.
+Coding agent: bring the search cost down (open issue 1) before larger batches, then continue with
+`forge resume --max-cost-usd 8`, which finishes `c-75f00a93d9` and opens a new batch.
 
 ## Log
 
@@ -184,3 +190,5 @@ continue with `forge resume --max-cost-usd 8`.
 - 2026-11-10: second live run (0 accepted of 3 more candidates; search and repair fixes confirmed live; a
   rediscovered ISL 1997 problem was caught online). `failed_attempts/` added: a rebuilt, readable record
   of every candidate not accepted, with reasons, reviews, types and costs (`forge failures`).
+- 2026-11-11: editorial rule narrowed; `forge redecide` added (re-applies the gates to saved reviews with a
+  zero budget). First accepted problem published: `problems/national-easy/c-0149ec5331/`.

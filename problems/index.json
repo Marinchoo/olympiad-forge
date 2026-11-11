@@ -1,1 +1,13 @@
-[]
+[
+  {
+    "accepted": "2026-11-11T01:08:28Z",
+    "band": "national-easy",
+    "band_target": "national-easy",
+    "fixture": false,
+    "id": "c-0149ec5331",
+    "idea_family": "grid colourings with monotone line constraints",
+    "path": "national-easy/c-0149ec5331",
+    "statement_form": "exact enumeration with closed form",
+    "subject": "combinatorics"
+  }
+]

@@ -1,6 +1,4 @@
-# Proposed solution of c-0149ec5331
-
-_This attempt was not accepted (quarantined: reviews inconsistent or incomplete). The proof below is the setter's write-up as it stood; see review.md for what the reviewers made of it._
+# Solution to c-0149ec5331
 
 **Answer.** $\displaystyle \frac{4\,(m+n-1)!}{(m-1)!\,(n-1)!}-2mn \;=\;4(m+n-1)\binom{m+n-2}{n-1}-2mn$. For a square $n\times n$ board this is $2n\left(\binom{2n}{n}-n\right)$.
 

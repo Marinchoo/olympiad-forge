@@ -1,5 +1,5 @@
 {
-  "accepted": "2026-11-10T22:28:49Z",
+  "accepted": "2026-11-11T01:18:28Z",
   "batch_id": "",
   "difficulty": {
     "assessed": "regional",
@@ -84,7 +84,7 @@
     }
   ],
   "originality": {
-    "claim": "no close match found in the searched corpus or in 6 web searches on 2026-11-10",
+    "claim": "no close match found in the searched corpus or in 6 web searches on 2026-11-11",
     "comparisons": [
       {
         "independent_step": "Apply the unit gap to the parameters p > q and read it as a gap of one between the k-th roots; classify equality.",
@@ -109,11 +109,11 @@
       }
     ],
     "notes": [
-      "no close match found in 6 web searches on 2026-11-10 (1 pages read)",
+      "no close match found in 6 web searches on 2026-11-11 (1 pages read)",
       "no close match found in the searched corpus"
     ],
     "online_search": {
-      "checked_on": "2026-11-10",
+      "checked_on": "2026-11-11",
       "pages_read": 1,
       "performed": true,
       "queries": [
@@ -198,7 +198,7 @@
     "rq-c251b9cec82a9f3cb425"
   ],
   "route": "combination",
-  "run_id": "run-20261110T222848330993Z-5bd0",
+  "run_id": "run-20261111T011827756623Z-f354",
   "seed_object": "",
   "subject": "number_theory",
   "verification": {

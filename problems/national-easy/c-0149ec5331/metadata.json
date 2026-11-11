@@ -1,0 +1,329 @@
+{
+  "accepted": "2026-11-11T01:08:28Z",
+  "batch_id": "b-6e957edd",
+  "difficulty": {
+    "assessed": "national-easy",
+    "calibrator_disagreement_bands": 1,
+    "confidence": 0.6,
+    "evidence": [
+      {
+        "band": "national-easy",
+        "confidence": 0.6,
+        "detail": "Encode the colouring by its interface up to complement. Show the interface consists of strip-disjoint monotone lattice paths between boundary points, classified as empty, one path, or an opposite-corn",
+        "source": "calibrator 1"
+      },
+      {
+        "band": "national-hard",
+        "confidence": 0.6,
+        "detail": "Interface decomposition as in both solutions: walls form monotone staircases using disjoint strips. Classify the families as empty, single path, or a TL+BR / TR+BL pair. Count single paths via Young d",
+        "source": "calibrator 2"
+      }
+    ],
+    "fills_requested_slot": true,
+    "no_credit_factors": [
+      "Constant bookkeeping (-mn, -(m-1)(n-1), +1 terms) that must cancel exactly",
+      "Double counting of straight lines between horizontal and vertical path classes",
+      "Heavy notation for path types and strip bookkeeping",
+      "Hidden edge cases: degree-4 vertex splitting, double counting of straight lines between H/V and corner types, and touching TL+BR corner pairs to exclude",
+      "Hidden edge cases: degree-4 vertices, crossing straight lines, touching L-shaped corner pairs",
+      "Long double binomial summations (hockey stick applied twice, a marked-vertex lattice-path identity)",
+      "Long double hockey-stick summations to reach the closed form"
+    ],
+    "target": "national-easy"
+  },
+  "editorial": {
+    "ablation_verdict": "clean",
+    "notes": [
+      "wording the editor found mathematically redundant but kept as clarification: restatement 'a block of one colour followed by a block of the other colour'"
+    ]
+  },
+  "elegance_recorded_not_used": [
+    3,
+    3
+  ],
+  "fixture": false,
+  "id": "c-0149ec5331",
+  "models": {
+    "provider": "anthropic",
+    "roles": {
+      "ablation": "claude-opus-5-5",
+      "calibrator": "claude-opus-5-5",
+      "online_judge": "claude-opus-5-5",
+      "originality": "claude-opus-5-5",
+      "searcher": "claude-opus-5-5",
+      "setter": "claude-opus-5-5",
+      "solver": "claude-opus-5-5",
+      "verifier": "claude-opus-5-5"
+    }
+  },
+  "nearest_relatives": [
+    {
+      "id": "p-0a50a89a7093",
+      "kind": "corpus",
+      "links": [
+        "https://kskedlaya.org/putnam-archive/2023.tex"
+      ],
+      "name": "Putnam 2023 B6",
+      "proof_similarity": 0.1557,
+      "statement_similarity": 0.0595
+    },
+    {
+      "id": "p-8e08fe145202",
+      "kind": "corpus",
+      "links": [
+        "https://kskedlaya.org/putnam-archive/2023.tex"
+      ],
+      "name": "Putnam 2023 B5",
+      "proof_similarity": 0.1147,
+      "statement_similarity": 0.058
+    },
+    {
+      "id": "p-2819eed6a9c9",
+      "kind": "corpus",
+      "links": [
+        "https://kskedlaya.org/putnam-archive/2023.tex"
+      ],
+      "name": "Putnam 2023 B2",
+      "proof_similarity": 0.1143,
+      "statement_similarity": 0.0556
+    },
+    {
+      "id": "p-0c53a204092b",
+      "kind": "corpus",
+      "links": [
+        "https://kskedlaya.org/putnam-archive/2023.tex"
+      ],
+      "name": "Putnam 2023 A2",
+      "proof_similarity": 0.1008,
+      "statement_similarity": 0.0641
+    },
+    {
+      "id": "p-b4b74ecfecd0",
+      "kind": "corpus",
+      "links": [
+        "https://kskedlaya.org/putnam-archive/2023.tex"
+      ],
+      "name": "Putnam 2023 A1",
+      "proof_similarity": 0.0693,
+      "statement_similarity": 0.05
+    }
+  ],
+  "originality": {
+    "claim": "no close match found in the searched corpus or in 12 web searches on 2026-11-10",
+    "comparisons": [
+      {
+        "independent_step": "The whole argument: wall paths are monotone staircases, at most two coexist, and the count follows via Young-diagram and hockey-stick sums.",
+        "neighbor_id": "p-0a50a89a7093",
+        "relation": "unrelated",
+        "translatable": false,
+        "what_differs": "Determinant of a divisor-counting matrix, solved by row and column reduction or Cauchy–Binet with Möbius inversion. It has nothing to do with board colourings or lattice paths."
+      },
+      {
+        "independent_step": "The staircase decomposition of the walls and the classification of path families.",
+        "neighbor_id": "p-8e08fe145202",
+        "relation": "unrelated",
+        "translatable": false,
+        "what_differs": "Number theory and permutation square roots via cycle structure. There is no combinatorial geometry."
+      },
+      {
+        "independent_step": "All of the counting argument.",
+        "neighbor_id": "p-2819eed6a9c9",
+        "relation": "unrelated",
+        "translatable": false,
+        "what_differs": "Binary digit sums of multiples of 2023, solved by CRT and orders mod 7 and 17^2."
+      },
+      {
+        "independent_step": "All of the counting argument.",
+        "neighbor_id": "p-0c53a204092b",
+        "relation": "unrelated",
+        "translatable": false,
+        "what_differs": "Polynomial interpolation and root factorisation."
+      },
+      {
+        "independent_step": "All of the counting argument.",
+        "neighbor_id": "p-b4b74ecfecd0",
+        "relation": "unrelated",
+        "translatable": false,
+        "what_differs": "Second derivative of a cosine product at 0."
+      }
+    ],
+    "notes": [
+      "possible relative recalled by the reviewer (unverified): Standard exercise: n×m 0-1 matrices whose rows and columns are all weakly increasing (monotone in a fixed direction) correspond to lattice paths / Young diagrams in a box, counted by C(n+m,n) - Shared technique. It covers only the single-staircase case (b) of the new problem. The new problem allows either direction per row and column, which needs the multi-path classification and the TL/BR and TR/BL corner-pair counting.",
+      "possible relative recalled by the reviewer (unverified): Possible olympiad problem (source uncertain, perhaps a Russian or Tournament of Towns problem) on colourings of an n×n board where each row and column changes colour at most once - Possibly the same question for square boards. I cannot pin down a source and am not confident it exists.",
+      "no close match found in 12 web searches on 2026-11-10 (1 pages read)",
+      "no close match found in the searched corpus"
+    ],
+    "online_search": {
+      "checked_on": "2026-11-10",
+      "pages_read": 1,
+      "performed": true,
+      "queries": [
+        "colouring board each row and each column changes colour at most once number of colourings",
+        "2, 16, 102, 528, 2470 sequence",
+        "\"16, 102, 528\" oeis",
+        "n×n table black white each row and each column at most one change of colour olympiad how many ways",
+        "binary matrices every row and every column is monotone (nonincreasing or nondecreasing) number",
+        "\"at most one\" colour change in every row and column grid colouring count 2n(binomial(2n,n)-n)",
+        "клетчатая доска раскраска в каждой строке и каждом столбце цвет меняется не более одного раза сколько раскрасок",
+        "aops grid colored black white each row and column consists of one black block and one white block number of colorings",
+        "number of binary n X n matrices with each row and column having at most one change 0 to 1 or 1 to 0 oeis",
+        "Tournament of Towns table cells black white every row and every column changes colour at most once",
+        "count 0-1 matrices where each row and each column is sorted either ascending or descending",
+        "\"each row and each column\" \"at most one pair of adjacent\" cells different colors grid count colorings"
+      ],
+      "related_public_problems": [
+        {
+          "relation": "unrelated",
+          "title": "A collection of binary grid counting problems",
+          "url": "https://ckrao.wordpress.com/2018/04/01/a-collection-of-binary-grid-counting-problems/",
+          "url_retrieved": true,
+          "what_differs": "The only page fetched and read. Per the report it collects m×n black/white grid counts under parity constraints (even number of 1s per row/column, 2×2 parity) and at-least-one-black-per-line constraints. Nothing on rows and columns changing colour at most once."
+        },
+        {
+          "relation": "shares_technique",
+          "title": "Count Zeros in a Row Wise and Column Wise Sorted Matrix - GeeksforGeeks",
+          "url": "https://www.geeksforgeeks.org/dsa/count-zeros-in-a-row-wise-and-column-wise-sorted-matrix/",
+          "url_retrieved": true,
+          "what_differs": "Seen only as a snippet. It concerns 0-1 matrices sorted in one direction in every row and column, which is the Young-diagram / staircase idea behind case (b) only. It is not a counting problem, and it does not cover the two-corner-staircase cases (c) and (d) or the total count."
+        },
+        {
+          "relation": "unrelated",
+          "title": "A197458 - OEIS",
+          "url": "https://oeis.org/A197458",
+          "url_retrieved": true,
+          "what_differs": "Seen as a snippet. It counts binary matrices with at most k 1's per row and column, which is a different constraint. The report groups A002720 and A247158 with it."
+        },
+        {
+          "relation": "unrelated",
+          "title": "A005341 - OEIS",
+          "url": "https://oeis.org/A005341",
+          "url_retrieved": true,
+          "what_differs": "The sequence contains 102 and 528 but not the full run 2, 16, 102, 528, 2470. The report judges this a numerical coincidence."
+        },
+        {
+          "relation": "unrelated",
+          "title": "43rd INTERNATIONAL MATHEMATICAL TOURNAMENT OF TOWNS",
+          "url": "https://www.turgor.ru/en/problems/43/spring-43-A-eng-auth.pdf",
+          "url_retrieved": true,
+          "what_differs": "Seen as a snippet. The report describes it as a 'middle black cell' problem, a different grid problem."
+        },
+        {
+          "relation": "unrelated",
+          "title": "ToT",
+          "url": "http://ashap.info/Zadachi/eng/ToT.html",
+          "url_retrieved": true,
+          "what_differs": "Seen as a snippet. Tournament of Towns Autumn 2000 problem about cells of the same versus the other colour in a cell's row and column; a different condition."
+        },
+        {
+          "relation": "unrelated",
+          "title": "2024 AIME II Problems/Problem 9 - AoPS Wiki",
+          "url": "https://artofproblemsolving.com/wiki/index.php/2024_AIME_II_Problems/Problem_9",
+          "url_retrieved": true,
+          "what_differs": "Chip placement where each row and column is monochromatic, with maximality. A different condition and count."
+        },
+        {
+          "relation": "unrelated",
+          "title": "2024 USAJMO Problems/Problem 4 - AoPS Wiki",
+          "url": "https://artofproblemsolving.com/wiki/index.php/2024_USAJMO_Problems/Problem_4",
+          "url_retrieved": true,
+          "what_differs": "A different grid problem; the report gives no overlap."
+        },
+        {
+          "relation": "unrelated",
+          "title": "Powers of 2 in Balanced Grid Colourings",
+          "url": "https://arxiv.org/pdf/2504.21451",
+          "url_retrieved": true,
+          "what_differs": "Beluhov's balanced grid colourings, a different notion from the at-most-one-colour-change condition."
+        }
+      ],
+      "results_seen": 96,
+      "searches_executed": 12,
+      "verdict": "related_work_only"
+    },
+    "recalled_relatives_unverified": [
+      {
+        "confidence": 0.8,
+        "name": "Standard exercise: n×m 0-1 matrices whose rows and columns are all weakly increasing (monotone in a fixed direction) correspond to lattice paths / Young diagrams in a box, counted by C(n+m,n)",
+        "relation": "Shared technique. It covers only the single-staircase case (b) of the new problem. The new problem allows either direction per row and column, which needs the multi-path classification and the TL/BR and TR/BL corner-pair counting.",
+        "translatable": false
+      },
+      {
+        "confidence": 0.2,
+        "name": "Possible olympiad problem (source uncertain, perhaps a Russian or Tournament of Towns problem) on colourings of an n×n board where each row and column changes colour at most once",
+        "relation": "Possibly the same question for square boards. I cannot pin down a source and am not confident it exists.",
+        "translatable": true
+      }
+    ],
+    "search_scope": {
+      "collection_problems": 0,
+      "corpus": {
+        "by_source": {
+          "imo-shortlist": 33,
+          "putnam-archive": 12
+        },
+        "problems": 45
+      },
+      "earlier_candidates": 6
+    },
+    "verdict": "no_close_match"
+  },
+  "parent": "",
+  "patterns": {
+    "extremal_example": "The 2x2 cross 10/01, which is both a TL+BR and a TR+BL configuration (the source of the -(n-1)(m-1) correction). Also 001/011/110 in 3x3: a TL path with r=c=2 plus a single BR cell.",
+    "idea_family": "grid colourings with monotone line constraints",
+    "proof_pattern": "structure lemma via dual boundary paths, then binomial summation",
+    "statement_form": "exact enumeration with closed form"
+  },
+  "provenance": [],
+  "requests": [
+    "rq-783306348edbed36ce6e",
+    "rq-b27e355e4ebb46555f08",
+    "rq-c1d5fbd7e2c9a3600f2b",
+    "rq-85cfea1bdd041e043ff9",
+    "rq-b53d0b252386f7b650ee",
+    "rq-8aecd64133fe2a135c1b",
+    "rq-cf1ca636210ee01af8aa",
+    "rq-c6a669178a20ef900d9d",
+    "rq-994723d990e5128959fd",
+    "rq-32f11750331a93541d48"
+  ],
+  "route": "exploration",
+  "run_id": "run-20261110T174350760855Z-ed4e",
+  "seed_object": "colourings of a grid where each row and column sees a constraint",
+  "subject": "combinatorics",
+  "verification": {
+    "computational_checks": {
+      "scripts": [
+        {
+          "cases_checked": 70,
+          "counterexample": null,
+          "exhaustive": false,
+          "origin": "setter",
+          "ran": true
+        },
+        {
+          "cases_checked": 49,
+          "counterexample": null,
+          "exhaustive": false,
+          "origin": "verifier",
+          "ran": true
+        }
+      ],
+      "symbolic": {
+        "counterexample": null,
+        "evaluated": null,
+        "ran": false,
+        "skipped": "no symbolic claim"
+      }
+    },
+    "human_review": "pending",
+    "independent_solver": {
+      "band_estimate": "national-hard",
+      "route": "genuine_insight",
+      "solved": true
+    },
+    "status": "proof verified by a separate model verifier; human review pending",
+    "verifier_confidence": 0.93,
+    "verifier_verdict": "verified"
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "accepted_at": "2026-11-10T22:28:49Z",
+  "accepted_at": "2026-11-11T01:18:29Z",
   "artifacts": {
     "ablation": {
       "report": {
@@ -88,7 +88,7 @@
         {
           "code": "from fractions import Fraction\nprint(\"N  min |b/a - c/b| over 1<=a<b<c<=N   a minimiser\")\nfor N in range(3, 13):\n    best = None\n    for a in range(1, N + 1):\n        for b in range(a + 1, N + 1):\n            for c in range(b + 1, N + 1):\n                v = abs(Fraction(b, a) - Fraction(c, b))\n                if best is None or v < best[0]:\n                    best = (v, (a, b, c))\n    print(N, best[0], best[1])\n",
           "purpose": "Minimum of |b/a - c/b| over all triples 1 <= a < b < c <= N for N = 3..12, with a minimiser.",
-          "ran_at": "2026-11-10T22:28:49Z",
+          "ran_at": "2026-11-11T01:18:28Z",
           "result": {
             "ok": true,
             "rejected": "",
@@ -102,11 +102,11 @@
         {
           "code": "from fractions import Fraction\nprint(\"N  min over non-geometric triples  1/((N-1)(N-2))  all minimisers\")\nfor N in range(3, 15):\n    best, where = None, []\n    for a in range(1, N + 1):\n        for b in range(a + 1, N + 1):\n            for c in range(b + 1, N + 1):\n                if b * b == a * c:\n                    continue\n                v = abs(Fraction(b, a) - Fraction(c, b))\n                if best is None or v < best:\n                    best, where = v, [(a, b, c)]\n                elif v == best:\n                    where.append((a, b, c))\n    print(N, best, Fraction(1, (N - 1) * (N - 2)), where)\n",
           "purpose": "Minimum over triples that are not geometric progressions (b^2 != ac), N = 3..14, compared with 1/((N-1)(N-2)), with all minimisers.",
-          "ran_at": "2026-11-10T22:28:49Z",
+          "ran_at": "2026-11-11T01:18:28Z",
           "result": {
             "ok": true,
             "rejected": "",
-            "seconds": 0.019,
+            "seconds": 0.017,
             "stderr": "",
             "stdout": "N  min over non-geometric triples  1/((N-1)(N-2))  all minimisers\n3 1/2 1/2 [(1, 2, 3)]\n4 1/6 1/6 [(2, 3, 4)]\n5 1/12 1/12 [(3, 4, 5)]\n6 1/20 1/20 [(4, 5, 6)]\n7 1/30 1/30 [(5, 6, 7)]\n8 1/42 1/42 [(6, 7, 8)]\n9 1/56 1/56 [(7, 8, 9)]\n10 1/72 1/72 [(8, 9, 10)]\n11 1/90 1/90 [(9, 10, 11)]\n12 1/110 1/110 [(10, 11, 12)]\n13 1/132 1/132 [(11, 12, 13)]\n14 1/156 1/156 [(12, 13, 14)]\n",
             "timed_out": false
@@ -302,7 +302,7 @@
     },
     "prior_art": {
       "assessment": {
-        "checked_on": "2026-11-10",
+        "checked_on": "2026-11-11",
         "matches": [
           {
             "confidence": 0.8,
@@ -1012,7 +1012,7 @@
           "exhaustive": false,
           "origin": "setter",
           "ran": true,
-          "seconds": 0.155,
+          "seconds": 0.154,
           "stdout_tail": "{\"counterexample\": null, \"cases_checked\": 100790, \"exhaustive\": false}\n"
         }
       ],
@@ -1183,15 +1183,15 @@
         "exhaustive": false,
         "origin": "verifier",
         "ran": true,
-        "seconds": 0.044,
+        "seconds": 0.045,
         "stdout_tail": "{\"counterexample\": null, \"cases_checked\": 31228, \"exhaustive\": false}\n"
       }
     }
   },
   "band_target": "regional",
   "batch_id": "",
-  "closed": "2026-11-10T22:28:49Z",
-  "created": "2026-11-10T22:28:49Z",
+  "closed": "2026-11-11T01:18:29Z",
+  "created": "2026-11-11T01:18:28Z",
   "decision": {
     "band_published": "regional",
     "elegance_recorded_not_used": [
@@ -1245,7 +1245,7 @@
       "originality": {
         "notes": [
           "possible relative recalled by the reviewer (unverified): Standard fact: two distinct fractions with denominators q and s differ by at least 1/(qs) - The lower bound is this fact applied to b/a and c/b; the exact minimum and the unique minimiser are extra.",
-          "no close match found in 6 web searches on 2026-11-10 (1 pages read)",
+          "no close match found in 6 web searches on 2026-11-11 (1 pages read)",
           "no close match found in the searched corpus"
         ],
         "reasons": [],
@@ -1258,7 +1258,7 @@
   "fixture": true,
   "history": [
     {
-      "at": "2026-11-10T22:28:49Z",
+      "at": "2026-11-11T01:18:28Z",
       "outcome": "proposed",
       "requests": [
         "rq-92c6ba904c595775d1cd",
@@ -1268,13 +1268,13 @@
       "stage": "develop"
     },
     {
-      "at": "2026-11-10T22:28:49Z",
+      "at": "2026-11-11T01:18:28Z",
       "outcome": "clear",
       "requests": [],
       "stage": "static"
     },
     {
-      "at": "2026-11-10T22:28:49Z",
+      "at": "2026-11-11T01:18:28Z",
       "outcome": "no_close_match",
       "requests": [
         "rq-5af4e6e4f90011e4eb9a"
@@ -1282,7 +1282,7 @@
       "stage": "originality"
     },
     {
-      "at": "2026-11-10T22:28:49Z",
+      "at": "2026-11-11T01:18:29Z",
       "outcome": "verified",
       "requests": [
         "rq-001e448cc943829630e7"
@@ -1290,7 +1290,7 @@
       "stage": "verify"
     },
     {
-      "at": "2026-11-10T22:28:49Z",
+      "at": "2026-11-11T01:18:29Z",
       "outcome": "known_trick",
       "requests": [
         "rq-a599e48604ebc50e9022"
@@ -1298,7 +1298,7 @@
       "stage": "solve"
     },
     {
-      "at": "2026-11-10T22:28:49Z",
+      "at": "2026-11-11T01:18:29Z",
       "outcome": "related_work_only",
       "requests": [
         "rq-5e012f19e995b46cc37d",
@@ -1307,7 +1307,7 @@
       "stage": "prior_art"
     },
     {
-      "at": "2026-11-10T22:28:49Z",
+      "at": "2026-11-11T01:18:29Z",
       "outcome": "clean",
       "requests": [
         "rq-f891662cd0f72c8a4c71"
@@ -1315,7 +1315,7 @@
       "stage": "ablation"
     },
     {
-      "at": "2026-11-10T22:28:49Z",
+      "at": "2026-11-11T01:18:29Z",
       "outcome": "regional, regional",
       "requests": [
         "rq-226d2a1720a077125d47",
@@ -1324,13 +1324,13 @@
       "stage": "difficulty"
     },
     {
-      "at": "2026-11-10T22:28:49Z",
+      "at": "2026-11-11T01:18:29Z",
       "outcome": "accepted",
       "requests": [],
       "stage": "decide"
     },
     {
-      "at": "2026-11-10T22:28:49Z",
+      "at": "2026-11-11T01:18:29Z",
       "outcome": "written",
       "requests": [],
       "stage": "publish"
@@ -1345,7 +1345,7 @@
     "path": "problems/regional/c-0cdecde438"
   },
   "route": "single_idea",
-  "run_id": "run-20261110T222848330993Z-5bd0",
+  "run_id": "run-20261111T011827756623Z-f354",
   "seed": {
     "avoid": {},
     "card_ids": [
@@ -1356,5 +1356,5 @@
   "status": "accepted",
   "subject": "number_theory",
   "transcript": "fixtures/transcripts/dev-single",
-  "updated": "2026-11-10T22:28:49Z"
+  "updated": "2026-11-11T01:18:29Z"
 }

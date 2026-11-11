@@ -257,9 +257,17 @@ def editorial_gate(art: dict, route: str) -> dict:
         _raise(g, REJECT, "contrived statement: " + abl.get("summary", "")[:200])
     elif abl["verdict"] == "simplify" or abl.get("simplification_available"):
         _raise(g, QUARANTINE, "a simpler, more natural statement exists and has not been adopted")
-    unneeded = [h["item"] for h in abl.get("hypothesis_tests", []) if not h["needed"]]
+    # "Clean" contradicts an unneeded hypothesis, constant or story element. It does not contradict a
+    # definition or restatement that changes nothing mathematically but helps the reader: in the
+    # second live run a clarifying "in other words" sentence held back an otherwise accepted problem.
+    tests = abl.get("hypothesis_tests", [])
+    unneeded = [h["item"] for h in tests if not h["needed"] and h["kind"] != "definition"]
+    clarifications = [h["item"] for h in tests if not h["needed"] and h["kind"] == "definition"]
     if unneeded and abl["verdict"] == "clean":
         _raise(g, QUARANTINE, "ablation calls the statement clean but lists unneeded elements: " + "; ".join(unneeded)[:200])
+    if clarifications:
+        g["notes"].append("wording the editor found mathematically redundant but kept as clarification: "
+                          + "; ".join(clarifications)[:300])
     if abl.get("artificial_difficulty"):
         g["notes"].append("artificial difficulty noted (no credit given): " + "; ".join(abl["artificial_difficulty"])[:300])
     return g

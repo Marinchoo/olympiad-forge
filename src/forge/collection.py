@@ -101,7 +101,8 @@ class Collection:
     # --- browsable index ---------------------------------------------------------------------
     def write_browsable(self, title: str = "Problem collection") -> None:
         lines = [f"# {title}", "",
-                 f"{len(self.entries)} accepted problems. Every problem still needs human review before contest use.",
+                 f"{len(self.entries)} accepted problem{'' if len(self.entries) == 1 else 's'}. "
+                 "Every problem still needs human review before contest use.",
                  ""]
         by_band: dict[str, list[dict]] = {}
         for e in self.entries:

@@ -309,3 +309,48 @@ def test_every_request_is_reproduced_exactly_after_a_reload(workdir, stage):
         assert [b for b in bought if b.startswith("setter")] == []
     else:
         assert bought == []                                         # everything came from saved results
+
+
+def test_redecide_applies_changed_gates_to_saved_reviews_for_free(workdir, capsys, monkeypatch):
+    """Second live run: a problem that passed every review was held by an over-broad editorial rule.
+    After the rule is narrowed, the saved reviews are judged again without buying anything."""
+    from forge import cli
+    tdir = workdir / "fixtures" / "transcripts" / "dev-combo"
+
+    def script(req, n):
+        if req.meta.get("step") == "ablation":
+            out = json.loads((tdir / "ablation.json").read_text())["output"]
+            out["hypothesis_tests"].append({"item": "restatement 'in other words ...'", "kind": "definition", "needed": False,
+                                            "what_happens_if_removed": "Nothing changes mathematically; it only helps the reader."})
+            return LLMResponse(text=json.dumps(out), usage={"input_tokens": 200, "output_tokens": 200})
+        return None
+
+    run, provider = fresh_run(workdir, script)
+    cand = run.process(new_fixture_dev(run, "dev-combo", prepare(run)))
+    assert cand["status"] == "accepted"                      # the narrowed rule lets a clarification through
+    # Recreate the state the live candidate was left in by the old rule.
+    stored = run.store.load_candidate(cand["id"])
+    stored.update({"status": "quarantined", "stage": "done", "published": None,
+                   "decision": {"outcome": "quarantined", "gates": {},
+                                "reasons": ["editorial: ablation calls the statement clean but lists unneeded elements: restatement"]}})
+    run.store.save_candidate(stored)
+    import shutil
+    shutil.rmtree(workdir / "out" / "problems")
+    (workdir / "out" / "state" / "collection.json").write_text("[]")
+    run.close("completed")
+    assert (workdir / "out" / "failed_attempts" / "quarantined" / cand["id"] / "review.md").exists()
+
+    toml = (workdir / "forge.toml").read_text().replace('provider = "anthropic"', 'provider = "replay"') \
+        .replace('state = "state"', 'state = "out/state"').replace('collection = "problems"', 'collection = "out/problems"') \
+        .replace('failed = "failed_attempts"', 'failed = "out/failed_attempts"').replace('cache = ".cache"', 'cache = "out/.cache"')
+    (workdir / "forge.toml").write_text(toml)
+    assert cli.main(["redecide", cand["id"], "--note", "editorial rule narrowed"]) == 0
+    out = capsys.readouterr().out
+    assert f"{cand['id']}: accepted" in out and "spent $0.0000 of $0.00" in out
+    assert (workdir / "out" / "problems" / "regional" / cand["id"] / "statement.md").exists()
+    assert not (workdir / "out" / "failed_attempts" / "quarantined").exists()          # it left the failure record
+    final = json.loads((workdir / "out" / "state" / "candidates" / f"{cand['id']}.json").read_text())
+    assert final["status"] == "accepted"
+    assert any(h["stage"] == "reopen" and "editorial rule narrowed" in h["outcome"] for h in final["history"])
+    meta = json.loads((workdir / "out" / "problems" / "regional" / cand["id"] / "metadata.json").read_text())
+    assert any("kept as clarification" in n for n in meta["editorial"]["notes"])

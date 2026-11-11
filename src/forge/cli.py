@@ -367,6 +367,32 @@ def cmd_reopen(a) -> int:
     return 0
 
 
+def cmd_redecide(a) -> int:
+    """Apply the current gates to the saved reviews of quarantined candidates, at no cost.
+
+    For use after a gate rule has changed. Nothing is re-reviewed: the run has a budget of zero,
+    so it cannot make a model call. A candidate that now passes is published; one that does not
+    returns to failed_attempts/ with its new reasons."""
+    from .reopen import reopen
+    from .runner import execute
+    cfg = load_config()
+    run = _make_run(cfg, "redecide", 0.0, {"ids": a.ids, "note": a.note})
+
+    def body(r):
+        for cid in a.ids:
+            cand = r.store.load_candidate(cid)
+            if cand is None:
+                raise KeyError(f"no candidate {cid}")
+            reopen(r.store, cand, "decide", note=a.note or "gates re-applied to the saved reviews")
+            r.process(cand)
+            where = (cand.get("published") or {}).get("path", "")
+            print(f"{cid}: {cand['status']}" + (f" -> {where}" if where else ""))
+            for reason in (cand.get("decision") or {}).get("reasons", [])[:4]:
+                print(f"  - {reason}")
+        return "completed", f"gates re-applied to {len(a.ids)} candidate(s)", None
+    return _report(execute(run, body))
+
+
 def cmd_schedule_sync(a) -> int:
     cfg = load_config()
     wf = cfg.root / ".github" / "workflows" / "forge.yml"
@@ -473,6 +499,11 @@ def build_parser() -> argparse.ArgumentParser:
                     help="reopen every candidate quarantined only because its online search was incomplete")
     ro.add_argument("--note", default="")
     ro.set_defaults(fn=cmd_reopen)
+
+    rd = sub.add_parser("redecide", help="re-apply the gates to saved reviews of quarantined candidates (free)")
+    rd.add_argument("ids", nargs="+")
+    rd.add_argument("--note", default="")
+    rd.set_defaults(fn=cmd_redecide)
 
     ss = sub.add_parser("schedule-sync", help="copy [scheduled] cron from forge.toml into the workflow file")
     ss.set_defaults(fn=cmd_schedule_sync)

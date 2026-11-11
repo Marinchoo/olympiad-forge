@@ -35,7 +35,7 @@ def reopen(store, cand: dict, stage: str | None = None, note: str = "") -> str:
     if cand["status"] != "quarantined":
         raise ValueError(f"{cand['id']} is {cand['status']}; only quarantined candidates can be reopened")
     stage = stage or infer_stage(cand)
-    if stage not in REVIEW_STAGES:
+    if stage not in REVIEW_STAGES + ["decide"]:      # "decide": keep every review, apply the gates again
         raise ValueError(f"cannot tell where to reopen {cand['id']}; pass --stage ({', '.join(REVIEW_STAGES)})")
     previous = (cand.get("decision") or {}).get("reasons") or []
     for later in STAGES[STAGES.index(stage):] + ["revise"]:

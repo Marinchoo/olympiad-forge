@@ -1,4 +1,5 @@
 {
+  "accepted_at": "2026-11-11T01:08:28Z",
   "artifacts": {
     "ablation": {
       "report": {
@@ -3457,15 +3458,15 @@
   },
   "band_target": "national-easy",
   "batch_id": "b-6e957edd",
-  "closed": "2026-11-10T19:56:40Z",
+  "closed": "2026-11-11T01:08:28Z",
   "created": "2026-11-10T18:01:51Z",
   "decision": {
-    "band_published": null,
+    "band_published": "national-easy",
     "elegance_recorded_not_used": [
       3,
       3
     ],
-    "fills_requested_slot": false,
+    "fills_requested_slot": true,
     "gates": {
       "correctness": {
         "notes": [
@@ -3508,11 +3509,11 @@
       },
       "editorial": {
         "dropped_ingredient_claims": [],
-        "notes": [],
-        "reasons": [
-          "ablation calls the statement clean but lists unneeded elements: restatement 'a block of one colour followed by a block of the other colour'"
+        "notes": [
+          "wording the editor found mathematically redundant but kept as clarification: restatement 'a block of one colour followed by a block of the other colour'"
         ],
-        "status": "quarantine"
+        "reasons": [],
+        "status": "pass"
       },
       "originality": {
         "notes": [
@@ -3525,10 +3526,8 @@
         "status": "pass"
       }
     },
-    "outcome": "quarantined",
-    "reasons": [
-      "editorial: ablation calls the statement clean but lists unneeded elements: restatement 'a block of one colour followed by a block of the other colour'"
-    ]
+    "outcome": "accepted",
+    "reasons": []
   },
   "fixture": false,
   "history": [
@@ -3602,10 +3601,34 @@
       "outcome": "quarantined",
       "requests": [],
       "stage": "decide"
+    },
+    {
+      "at": "2026-11-11T01:08:28Z",
+      "outcome": "reopened at decide: editorial rule narrowed to hypotheses, constants and story; owner approved release (was quarantined: editorial: ablation calls the statement clean but lists unneeded elements: restatement 'a block of one colour followed by a block of the other colour')",
+      "requests": [],
+      "stage": "reopen"
+    },
+    {
+      "at": "2026-11-11T01:08:28Z",
+      "outcome": "accepted",
+      "requests": [],
+      "stage": "decide"
+    },
+    {
+      "at": "2026-11-11T01:08:28Z",
+      "outcome": "written",
+      "requests": [],
+      "stage": "publish"
     }
   ],
   "id": "c-0149ec5331",
   "parent": "",
+  "published": {
+    "band": "national-easy",
+    "created": true,
+    "index_entry_added": true,
+    "path": "problems/national-easy/c-0149ec5331"
+  },
   "route": "exploration",
   "run_id": "run-20261110T174350760855Z-ed4e",
   "seed": {
@@ -3618,8 +3641,8 @@
     "object": "colourings of a grid where each row and column sees a constraint"
   },
   "stage": "done",
-  "status": "quarantined",
+  "status": "accepted",
   "subject": "combinatorics",
   "transcript": "",
-  "updated": "2026-11-10T19:56:40Z"
+  "updated": "2026-11-11T01:08:28Z"
 }

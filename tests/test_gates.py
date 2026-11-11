@@ -173,6 +173,14 @@ def test_contrived_statement_is_rejected_and_simplifiable_one_is_held(cand, cfg)
     abl.update({"verdict": "clean", "simplification_available": False})
     abl["hypothesis_tests"][0]["needed"] = False          # "clean" contradicts its own ablation table
     assert outcome(cand, cfg)[0] == "quarantined"
+    # ...but a clarifying definition or restatement that changes nothing mathematically is only noted.
+    abl["hypothesis_tests"][0]["kind"] = "definition"
+    d = gates.evaluate(cand, cfg)
+    assert d["outcome"] == "accepted"
+    assert any("kept as clarification" in n for n in d["gates"]["editorial"]["notes"])
+    for kind in ("constant", "story"):
+        abl["hypothesis_tests"][0]["kind"] = kind
+        assert outcome(cand, cfg)[0] == "quarantined"
 
 
 def test_statement_leaks_are_rejected(cand, cfg):
