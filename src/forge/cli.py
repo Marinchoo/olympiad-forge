@@ -394,16 +394,27 @@ def cmd_redecide(a) -> int:
 
 
 def cmd_schedule_sync(a) -> int:
+    """Make the workflow's schedule match forge.toml: the cron line when active, no schedule when paused."""
     cfg = load_config()
     wf = cfg.root / ".github" / "workflows" / "forge.yml"
-    cron = cfg.data["scheduled"]["cron"]
+    prof = cfg.data["scheduled"]
     text = wf.read_text(encoding="utf-8")
-    new, n = re.subn(r"(-\s*cron:\s*)(['\"]).*?\2", lambda m: f"{m.group(1)}'{cron}'", text, count=1)
-    if n != 1:
-        print("could not find the cron line in .github/workflows/forge.yml", file=sys.stderr)
-        return 1
+    block = re.compile(r"  schedule:\n    - cron: (['\"]).*?\1[^\n]*\n")
+    line = f"  schedule:\n    - cron: '{prof['cron']}'   # keep in step with forge.toml via `forge schedule-sync`\n"
+    if prof.get("paused"):
+        new = block.sub("", text)
+        msg = "schedule removed from the workflow (paused in forge.toml); manual runs still work"
+    elif block.search(text):
+        new = block.sub(line, text)
+        msg = f"workflow schedule set to '{prof['cron']}'"
+    else:
+        new, n = re.subn(r"^on:\n", "on:\n" + line, text, count=1, flags=re.M)
+        if n != 1:
+            print("could not find the `on:` block in .github/workflows/forge.yml", file=sys.stderr)
+            return 1
+        msg = f"workflow schedule restored: '{prof['cron']}'"
     wf.write_text(new, encoding="utf-8")
-    print(f"workflow schedule set to '{cron}'")
+    print(msg + "; commit and push the workflow file for it to take effect")
     return 0
 
 

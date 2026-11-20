@@ -5,9 +5,10 @@ name: forge
 # Pause: set the repository variable FORGE_PAUSED to 1 (Settings > Secrets and variables > Actions
 # > Variables), or set `paused = true` under [scheduled] in forge.toml, or disable this workflow.
 
+# The daily schedule is switched off (2026-11-19, at the owner's request). Only manual runs remain.
+# To switch it back on: set `paused = false` under [scheduled] in forge.toml and run
+# `forge schedule-sync`, which restores the schedule trigger below from the cron in forge.toml.
 on:
-  schedule:
-    - cron: '17 5 * * *'   # keep in step with forge.toml via `forge schedule-sync`
   workflow_dispatch:
     inputs:
       command:

@@ -110,7 +110,7 @@ description = "IMO problem 3/6 level."
 # Default profile for scheduled runs (.github/workflows/forge.yml runs `forge scheduled`).
 # After editing `cron`, run `forge schedule-sync` so the workflow file matches.
 [scheduled]
-paused = false               # pause switch (the repository variable FORGE_PAUSED=1 also pauses)
+paused = true                # pause switch (the repository variable FORGE_PAUSED=1 also pauses)
 difficulty = "national-hard"
 count = 2
 max_cost_usd = 4.0

@@ -147,6 +147,7 @@ confidential until a contest, review it with `enabled = false` and search by han
 ## Scheduled operation
 
 `.github/workflows/forge.yml` runs `forge scheduled` on a cron schedule and on manual dispatch.
+**The daily schedule is currently switched off** (`paused = true`); see "Pause" below to turn it back on.
 The run resumes pending work, mines a few idea cards, then fills a batch from the `[scheduled]`
 profile (band, count, per-run limit), committing state after every step so that a fresh runner
 can pick up where a killed one stopped.
@@ -159,8 +160,9 @@ gh secret set ANTHROPIC_API_KEY --repo Marinchoo/olympiad-forge
 
 - **Change what it does:** edit `[scheduled]` and `[budget]` in `forge.toml`; after changing
   `cron` run `forge schedule-sync`.
-- **Pause:** `gh variable set FORGE_PAUSED --body 1 --repo Marinchoo/olympiad-forge` (remove the
-  variable or set it to 0 to continue), or set `paused = true` under `[scheduled]`.
+- **Pause / resume the schedule:** set `paused` under `[scheduled]` in `forge.toml`, run
+  `forge schedule-sync` (it removes or restores the workflow's cron trigger), commit and push.
+  The repository variable `FORGE_PAUSED=1` also makes scheduled runs exit without doing anything.
 - **Run now:** `gh workflow run forge.yml -f command=generate -f difficulty=imo-medium -f count=2 -f max_cost_usd=6`
 - **Why was a run quiet?** The run page summary shows `forge status`. Each run record in
   `state/runs/` has an `outcome`: `completed`, `shortfall` (candidates were started and none or

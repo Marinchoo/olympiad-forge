@@ -192,3 +192,8 @@ Coding agent: bring the search cost down (open issue 1) before larger batches, t
   of every candidate not accepted, with reasons, reviews, types and costs (`forge failures`).
 - 2026-11-11: editorial rule narrowed; `forge redecide` added (re-applies the gates to saved reviews with a
   zero budget). First accepted problem published: `problems/national-easy/c-0149ec5331/`.
+- 2026-11-19: owner reported daily failure emails from `forge.yml`. No run had ever spent money: no state
+  commit from the workflow exists and the ledger's last entry is a local run on 2026-11-10, consistent with
+  every run stopping at the missing-`ANTHROPIC_API_KEY`-secret check. Daily schedule removed from the
+  workflow and `[scheduled] paused = true`; manual dispatch still works. To restore: `paused = false`,
+  `forge schedule-sync`, add the API key secret, commit and push.
