@@ -314,3 +314,26 @@ def test_provider_resumes_paused_turns_and_accumulates_evidence():
     resp = provider.complete(LLMRequest(request_id="rq2", role="verifier", model="claude-opus-5-5", effort="high",
                                         max_tokens=100, system="s", user="u", schema={"type": "object"}))
     assert "tools" not in sent[1] and sent[1]["output_config"]["format"]["type"] == "json_schema" and resp.text == '{"x": 1}'
+
+
+def test_judge_is_told_when_pages_cannot_be_opened(workdir):
+    """Through OpenRouter, search returns titles and excerpts only. The judge used to call every such
+    search inadequate (nothing was 'opened'), which quarantined every candidate."""
+    cfg = fixture_config(workdir, workdir / "out")
+    provider = ReplayProvider(workdir)
+    run = Run(cfg, kind="test", max_cost_usd=25.0, provider=provider, log=lambda s: None)
+    run.process(new_fixture_dev(run, "dev-combo", prepare(run)))
+    judge = next(c for c in provider.calls if c.role == "online_judge")
+    assert "cannot open pages" not in judge.user                            # a provider that can open pages
+    run.close("completed")
+
+    cfg2 = fixture_config(workdir, workdir / "out2")
+    provider2 = ReplayProvider(workdir)
+    provider2.can_open_pages = False
+    run2 = Run(cfg2, kind="test", max_cost_usd=25.0, provider=provider2, log=lambda s: None)
+    run2.process(new_fixture_dev(run2, "dev-combo", prepare(run2)))
+    run2.close("completed")
+    judge2 = next(c for c in provider2.calls if c.role == "online_judge")
+    assert "it cannot open pages. Judge adequacy on the breadth of the searches and on the excerpts" in judge2.user
+    from forge.llm.openrouter_provider import OpenRouterProvider
+    assert OpenRouterProvider.can_open_pages is False

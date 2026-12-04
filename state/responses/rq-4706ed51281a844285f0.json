@@ -1,0 +1,96 @@
+{
+  "at": "2026-12-04T15:51:12Z",
+  "candidate_id": "s-c063ca8537",
+  "cost_usd": 0.018882,
+  "effort": "medium",
+  "evidence": {},
+  "input_sha256": "39df588898b1dacd499d2cd90f14adb49a50da3fa7ce6e3e484eff950f3127e6",
+  "model": "claude-sonnet-5-5",
+  "model_served": "anthropic/claude-sonnet-5.5",
+  "output": {
+    "ratings": [
+      {
+        "band": "regional",
+        "interest": 4,
+        "objection": "It is too quick and is subsumed by the general sketch S06; the two-part statement feels like padding.",
+        "reason": "The obstruction that no prime has order 6 is a neat small observation, but the proof is short after the gcd parametrization.",
+        "recognized": "lcm(a,b)=a+b+c order problems; special case of the same family (sketch S06)",
+        "recognized_confidence": 0.3,
+        "sketch_id": "S01"
+      },
+      {
+        "band": "regional",
+        "interest": 5,
+        "objection": "It is a standard order-divides-gcd exercise that falls in three lines, so it is below national-final level.",
+        "reason": "The short statement and the order-divides-gcd(p-1,p+2)=3 step give a clean path to a unique answer (7,73).",
+        "recognized": "pq | 5^p+5^q and p | 2^{p+k}-1 style order exercises",
+        "recognized_confidence": 0.5,
+        "sketch_id": "S02"
+      },
+      {
+        "band": "imo-hard",
+        "interest": 3,
+        "objection": "It is an unproven conjecture with no solution route, so it cannot be developed into an exam problem.",
+        "reason": "The statement is clean, but no proof is known and the claim may even be false.",
+        "recognized": "",
+        "recognized_confidence": 0,
+        "sketch_id": "S03"
+      },
+      {
+        "band": "regional",
+        "interest": 3,
+        "objection": "It is padding of the same equation with arbitrary constants, and the solution is bookkeeping.",
+        "reason": "It is a finite check after a standard reduction, and the three constants make it a list of cases.",
+        "recognized": "lcm(a,b)=a+b+c reduction",
+        "recognized_confidence": 0.3,
+        "sketch_id": "S04"
+      },
+      {
+        "band": "national-easy",
+        "interest": 5,
+        "objection": "The ending is hand factoring of 2^12-1 and 2^18-1, and the constant 6 is arbitrary, so it feels like an exercise.",
+        "reason": "The reduction to two order patterns is neat, and the traps (31 has order 5, 73 has order 9) require care.",
+        "recognized": "lcm(a,b)=a+b+c trick for orders",
+        "recognized_confidence": 0.3,
+        "sketch_id": "S05"
+      },
+      {
+        "band": "national-hard",
+        "interest": 7,
+        "objection": "Existence for all other c needs Zsigmondy/Bang, which is heavy machinery, and the case analysis is long.",
+        "reason": "The asymmetric exceptional set {-6,-1,0,2} is surprising and has two different sources, including the 2^6-1 Zsigmondy exception. The full answer takes real thought.",
+        "recognized": "",
+        "recognized_confidence": 0,
+        "sketch_id": "S06"
+      },
+      {
+        "band": "regional",
+        "interest": 4,
+        "objection": "It is a routine finite check with an arbitrary constant, and the answer was not computer-verified.",
+        "reason": "The two obstructions, missing order 6 and a unique prime of order 4, are mildly nice, but the constant 12 is arbitrary.",
+        "recognized": "lcm-gcd trick for orders",
+        "recognized_confidence": 0.3,
+        "sketch_id": "S07"
+      }
+    ],
+    "top_picks": [
+      "S06",
+      "S05",
+      "S02"
+    ]
+  },
+  "prompt_version": "triage/1",
+  "provider": "openrouter",
+  "provider_request_id": "gen-1796399463-4Aydtp6EEIH7oqW9MVew",
+  "request_id": "rq-4706ed51281a844285f0",
+  "role": "triage",
+  "stage": "ideate",
+  "status": "completed",
+  "step": "triage-3",
+  "usage": {
+    "cost_usd_micros": 18882,
+    "input_tokens": 4296,
+    "output_tokens": 1029,
+    "reasoning_tokens": 0
+  }
+}

@@ -32,7 +32,7 @@ Requirements live in `PROJECT_BRIEF.md` (verbatim owner prompt). Usage is in `RE
 | 5 | Persistent generation and publishing | `pytest tests/test_budget.py tests/test_resume.py tests/test_publish.py` | done |
 | 6 | Continuous operation | `pytest tests/test_workflow.py tests/test_scheduled.py`; `forge controls` | workflows pushed; **`forge.yml` has not completed a run and the live pilot has not run** (no API key secret yet) |
 
-Last full run on the build machine: `pytest` 158 passed; `forge controls` 6/6.
+Last full run on the build machine: `pytest` 160 passed; `forge controls` 6/6.
 
 ## Controls (`forge controls`)
 
@@ -196,11 +196,23 @@ retry at 80,000 with a request for at most 6 short sketches; the prompt asks for
 a failed session now stops the run (`session_failed`) instead of opening another; OpenRouter calls
 wait up to 30 minutes. Both sessions are open at the sketch step with their experiments saved.
 
+## Second OpenRouter run (2026-12-04)
+
+Both sessions produced sketches (8 each) within the new limits. Session 1 kept one: "find all c with
+ord_pq(2) = ord_p(2) + ord_q(2) + c" (answer: all c except -6, -1, 0, 2), interest 7.0. It passed
+correctness, difficulty (national-easy), interest and editorial gates and was quarantined only because
+the search judge required pages to be opened, which OpenRouter search cannot do. Session 2 picked two
+statements of one problem (closed walks of a digraph mod 2 / traces of matrix powers mod 2). Run
+stopped by the owner at $3.89. Fixed: the search judge is told when pages cannot be opened and judges
+breadth and excerpts; a cheap same-problem check groups shortlisted sketches before selection. The
+number theory problem was reopened at prior_art (its search is reused; only the judge is re-run) and
+the duplicate pick `c-414a13a7f2` shelved.
+
 ## Next action
 
-Owner: `forge resume --max-cost-usd 8` (resumes both open sessions; expect $1-1.5 per sketch call,
-then triage, probe and full reviews of up to two picks per session). Coding agent: check the sketch
-calls' token use against the new limit and how many sketches survive triage.
+Owner: `forge resume --max-cost-usd 4`. Expected: about $0.05 to re-judge the number theory problem's
+search (everything else is reused), then a full review of the closed-walks problem (about $1.20-1.50).
+Then read `problems/` and rate what was accepted.
 
 ## Log
 
@@ -244,3 +256,4 @@ calls' token use against the new limit and how many sketches survive triage.
 - 2026-12-04: OpenRouter provider, pilot profile, estimate/check/shelve commands. The owner's first OpenRouter
   attempt stopped at the missing-key check ($0 spent).
 - 2026-12-04: first OpenRouter pilot stopped at a too-small sketch limit ($3.16); limit, retry and stop-on-failure fixed.
+- 2026-12-04: search adequacy judged on breadth when pages cannot be opened; same-problem check before selection.

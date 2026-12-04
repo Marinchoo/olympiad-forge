@@ -1,0 +1,96 @@
+{
+  "at": "2026-12-04T15:50:54Z",
+  "candidate_id": "s-c063ca8537",
+  "cost_usd": 0.019472,
+  "effort": "medium",
+  "evidence": {},
+  "input_sha256": "a37a485394ff0c705b4d64c543d0c26b596bd31753b7f5087712dd73f76e3abc",
+  "model": "claude-sonnet-5-5",
+  "model_served": "anthropic/claude-sonnet-5.5",
+  "output": {
+    "ratings": [
+      {
+        "band": "regional",
+        "interest": 6,
+        "objection": "Three-line solution via a standard lemma; too easy for national-easy and essentially a known exercise.",
+        "reason": "Short natural statement with a neat order-divides-gcd observation and a cute unique answer (7,73). It is a well-worn trick.",
+        "recognized": "Standard exercise: p | 2^{p+k}-1 type, close to pq | 5^p+5^q (IMO shortlist/China-style)",
+        "recognized_confidence": 0.6,
+        "sketch_id": "S01"
+      },
+      {
+        "band": "national-easy",
+        "interest": 4,
+        "objection": "Arbitrary constant, bookkeeping over small orders, and the answer is unverified (hand derivation).",
+        "reason": "Statement is somewhat artificial, with a '+12' constant. The two obstructions (no order 6, unique prime of order 4) give some flavour.",
+        "recognized": "Order lcm/gcd manipulations; no specific source",
+        "recognized_confidence": 0.2,
+        "sketch_id": "S02"
+      },
+      {
+        "band": "regional",
+        "interest": 5,
+        "objection": "Very quick once the lcm reduction is done, and it is a special case of the general family, so it feels like a fragment of a bigger problem.",
+        "reason": "The punchline that no prime has order 6 because 63=9*7 is a cute decisive observation, and the impossibility result is a nice surprise.",
+        "recognized": "",
+        "recognized_confidence": 0,
+        "sketch_id": "S03"
+      },
+      {
+        "band": "national-easy",
+        "interest": 5,
+        "objection": "The finish is routine hand factoring with arbitrary constant 6; the problem is an exercise wrapped in orders.",
+        "reason": "The reduction to (x-1)(y-1) is neat and the two solutions are not obvious, but the finish is factoring 2^10-1, 2^12-1, 2^18-1 and discarding primes of smaller order.",
+        "recognized": "lcm(a,b)=a+b+c trick; no specific contest",
+        "recognized_confidence": 0.2,
+        "sketch_id": "S04"
+      },
+      {
+        "band": "imo-hard",
+        "interest": 3,
+        "objection": "Possibly an open problem or false; no route to a solution, so it cannot be developed into an exam problem.",
+        "reason": "The statement is clean, but there is no known proof and it may be false, so it cannot be set.",
+        "recognized": "",
+        "recognized_confidence": 0,
+        "sketch_id": "S05"
+      },
+      {
+        "band": "national-easy",
+        "interest": 3,
+        "objection": "Padding: three constants of the same routine computation, with bookkeeping content.",
+        "reason": "Three unique answers from the same reduction. It is a list of cases with no single unifying surprise.",
+        "recognized": "",
+        "recognized_confidence": 0,
+        "sketch_id": "S06"
+      },
+      {
+        "band": "national-hard",
+        "interest": 7,
+        "objection": "Existence for all other c needs primes of exact order, a Zsigmondy/Bang citation, which is heavy machinery and may be unacceptable for an olympiad.",
+        "reason": "The find-all-c question has a surprising asymmetric exceptional set {-6,-1,0,2}, with two sources (Zsigmondy exception 63 and arithmetic), and the lcm reduction does real work.",
+        "recognized": "",
+        "recognized_confidence": 0.15,
+        "sketch_id": "S07"
+      }
+    ],
+    "top_picks": [
+      "S07",
+      "S04",
+      "S03"
+    ]
+  },
+  "prompt_version": "triage/1",
+  "provider": "openrouter",
+  "provider_request_id": "gen-1796399445-dY0HJ0jt3U6zZ7AAGQ6a",
+  "request_id": "rq-9e374fef429008198f60",
+  "role": "triage",
+  "stage": "ideate",
+  "status": "completed",
+  "step": "triage-1",
+  "usage": {
+    "cost_usd_micros": 19472,
+    "input_tokens": 4296,
+    "output_tokens": 1088,
+    "reasoning_tokens": 0
+  }
+}

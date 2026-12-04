@@ -1,0 +1,89 @@
+{
+  "at": "2026-12-04T16:01:43Z",
+  "candidate_id": "c-ea6001e342",
+  "cost_usd": 0.070864,
+  "effort": "high",
+  "evidence": {},
+  "input_sha256": "2c2fc942fea5a2d9500e43b2f065a491eed5ad820017bd9fec26b0c24af7339e",
+  "model": "claude-opus-5-5",
+  "model_served": "anthropic/claude-opus-5.5",
+  "output": {
+    "comparisons": [
+      {
+        "independent_step": "The whole number-theoretic argument: reducing to lcm(a,b), the gcd parametrisation, and applying Zsigmondy/Bang with the order-6 exception.",
+        "neighbor_id": "p-e4175484a65e",
+        "relation": "unrelated",
+        "translatable": false,
+        "what_differs": "This is a multivariable calculus problem about integrals of yh_x - xh_y over circles. It has no number theory content."
+      },
+      {
+        "independent_step": "Showing that ord_{pq}(2) = lcm, rewriting as c = g((x-1)(y-1)-1), and constructing examples with Bang's theorem.",
+        "neighbor_id": "p-b744bdcb0971",
+        "relation": "unrelated",
+        "translatable": false,
+        "what_differs": "This concerns roots of a polynomial built from base-3 digit weights via shift operators. It has nothing to do with multiplicative orders."
+      },
+      {
+        "independent_step": "All steps of the new solution.",
+        "neighbor_id": "p-02bec94ef2f6",
+        "relation": "unrelated",
+        "translatable": false,
+        "what_differs": "This counts reachable coin configurations by a bijection with lattice paths. It is combinatorics, not number theory."
+      },
+      {
+        "independent_step": "All steps of the new solution.",
+        "neighbor_id": "p-625dd2a90be4",
+        "relation": "unrelated",
+        "translatable": false,
+        "what_differs": "This is a game on fixed points of permutations with a pairing strategy."
+      },
+      {
+        "independent_step": "All steps of the new solution.",
+        "neighbor_id": "p-47a3430858fc",
+        "relation": "unrelated",
+        "translatable": false,
+        "what_differs": "This classifies finite sets in R^3 closed under the cross product. It is linear algebra and geometry."
+      },
+      {
+        "independent_step": "The observation that no prime has order 6 modulo 2, which rules out both negative c and c = 2, together with constructions from primitive prime divisors.",
+        "neighbor_id": "c-0149ec5331",
+        "relation": "unrelated",
+        "translatable": false,
+        "what_differs": "This is a collection problem counting monotone grid colourings via staircase wall paths. Its key discovery is unrelated to orders of 2 or lcm identities."
+      }
+    ],
+    "confidence": 0.8,
+    "recalled_relatives": [
+      {
+        "confidence": 0.9,
+        "name": "Bang's theorem / Zsigmondy's theorem (standard exercise: for every m≠1,6 there is a prime p with ord_p(2)=m)",
+        "relation": "Standard tool used in the existence part of the solution. It is not a problem with the same statement.",
+        "translatable": false
+      },
+      {
+        "confidence": 0.3,
+        "name": "Generic olympiad exercises on the Diophantine equation lcm(a,b) = a+b+c, solved via the gcd parametrisation a=gx, b=gy",
+        "relation": "Shares the reduction c = g(xy-x-y). The restriction that a and b be orders of 2 modulo primes, with the order-6 exception, is an extra independent layer. I cannot name a specific source.",
+        "translatable": false
+      }
+    ],
+    "same_discovery": false,
+    "sibling_of_output": "",
+    "summary": "All shown neighbours are unrelated: Putnam calculus, polynomial, combinatorics, game and linear algebra problems, plus a grid-colouring collection problem. The new problem combines a routine lcm reduction and gcd parametrisation with Bang/Zsigmondy. The decisive point is that no prime has order 6, which excludes c = -6 and c = 2. I recall no specific contest problem with this statement; the tools are standard but the combination needs independent work.",
+    "verdict": "no_close_match"
+  },
+  "prompt_version": "originality/1",
+  "provider": "openrouter",
+  "provider_request_id": "gen-1796400081-wf5MDVZuo1shF4KG3Mmn",
+  "request_id": "rq-6015b2adcc57fc8c46f7",
+  "role": "originality",
+  "stage": "originality",
+  "status": "completed",
+  "step": "originality",
+  "usage": {
+    "cost_usd_micros": 70864,
+    "input_tokens": 10091,
+    "output_tokens": 1525,
+    "reasoning_tokens": 338
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "at": "2026-12-04T15:51:19Z",
+  "candidate_id": "s-c063ca8537",
+  "cost_usd": 0.189008,
+  "effort": "medium",
+  "evidence": {
+    "cited": [],
+    "errors": [],
+    "fetched": [],
+    "queries": [],
+    "results": [],
+    "searches_billed": 3
+  },
+  "input_sha256": "eddfd68d387e8446c1c5d98cdb66d7e5149ec2c9aa48359712d0eac93fee6a36",
+  "model": "claude-sonnet-5-5",
+  "model_served": "anthropic/claude-sonnet-5.5",
+  "output": {
+    "text": "Report\n\nQueries run (3, no page fetches):\n1. \"ord_{pq}(2) = ord_p(2) + ord_q(2) + c distinct odd primes olympiad\"\n2. \"order of 2 modulo pq equals lcm of orders; find all c such that ord_pq(2) = ord_p(2)+ord_q(2)+c\"\n3. \"primes p q such that lcm of multiplicative orders of 2 mod p and mod q equals sum of orders, (x-1)(y-1)=1\"\n\nFindings: none of the results contained this problem, a special case, a generalisation, or a disguised copy.\n- The results only covered background facts. The identity ord_{pq}(a) = lcm(ord_p(a), ord_q(a)) appears in a Physics Forums homework thread (https://www.physicsforums.com/threads/pure-math-order-question.289406/). Dummit's notes and a Redalyc paper state it too.\n- The NZMO 2026 Round One solutions (https://www.mathsolympiad.org.nz/competitions/nzmo/files/problems.php?round=1&year=2026&type=solutions) involve ord_p(2) and ord_q(2) for prime factors of 2^k+1. The problem there is different and has no \"sum of orders plus c\" condition. It is not close.\n- Nothing turned up on the lcm = sum + c Diophantine reduction.\n\nI did not check your claimed answer. I only checked whether the problem is public, and I found no public source.\n\nVERDICT: none"
+  },
+  "prompt_version": "probe/1",
+  "provider": "openrouter",
+  "provider_request_id": "gen-1796399472-mJvfpXXYDO97RJ3KSbwB",
+  "request_id": "rq-b5f4d653e34133d392be",
+  "role": "prober",
+  "stage": "ideate",
+  "status": "completed",
+  "step": "probe-K01",
+  "usage": {
+    "cost_usd_micros": 189008,
+    "input_tokens": 75659,
+    "output_tokens": 769,
+    "reasoning_tokens": 0,
+    "web_search_requests": 3
+  }
+}

@@ -45,6 +45,9 @@ SKETCHES = [
 INTEREST = {"K02": 8.5, "K04": 2.0, "K05": 7.5, "K06": 8.0, "K07": 7.0}
 
 
+dedupe_groups: dict = {}
+
+
 def scripted(workdir, calls):
     tdir = workdir / "fixtures" / "transcripts" / "dev-combo"
     plan = json.loads((tdir / "setter-plan.json").read_text())["output"]
@@ -76,6 +79,8 @@ def scripted(workdir, calls):
                                 "reason": f"reason for {sid}", "objection": f"objection to {sid}"})
             best = sorted(aliases, key=lambda a: -INTEREST.get(f"K{aliases[a] + 1:02d}", 6.5))[:2]
             return reply({"ratings": ratings, "top_picks": best})
+        if step == "dedupe":
+            return reply(dedupe_groups.get("groups", {"groups": []}))
         if step.startswith("probe-"):
             if "2026" in req.user:
                 return reply("Searched three angles.\nVERDICT: known | https://example.org/divisor-pairs",
@@ -125,7 +130,7 @@ def test_session_keeps_few_and_records_why_the_rest_went(workdir):
     assert session["selected"] == ["K02", "K07"] and len(session["candidates"]) == 2
 
     # Judges are cheap-model calls that never see the setter's sketch ids, in a different order each.
-    triage = [c for c in calls if c[0] == "triage"]
+    triage = [c for c in calls if c[0] == "triage" and c[1].startswith("triage-")]
     assert len(triage) == 3 and all("K0" not in u for _, _, u in triage)
     assert len({u.split("Sketches:")[1][:200] for _, _, u in triage}) > 1
     assert run.cfg.role_settings("triage")["model"] == "claude-sonnet-5-5"
@@ -233,7 +238,7 @@ def test_owner_ratings_reach_the_judges(workdir, capsys):
     assert [e["rating"] for e in rating_examples(rows)] == [5, 2]
     session_run(workdir, calls)
     for role, step, user in calls:
-        if role in ("triage",) or step == "ideate-plan":
+        if (role == "triage" and step != "dedupe") or step == "ideate-plan":
             assert "[5/5] A problem about roots. Owner's note: loved the surprise" in user
             assert "[2/5] A dull identity. Owner's note: routine but clean" in user
 
@@ -319,3 +324,22 @@ def test_a_failed_session_stops_the_run_instead_of_opening_another(workdir):
     sessions = SessionStore(workdir / "live" / "state").all()
     assert len(sessions) == 1 and sessions[0]["status"] == "sketch"           # open, resumable, no second session
     assert len([c for c in calls if c[1] == "ideate-plan"]) == 1
+
+
+
+def test_same_problem_in_disguise_is_not_selected_twice(workdir):
+    """First OpenRouter pilot: 'closed walks of a digraph mod 2' and 'traces of matrix powers mod 2'
+    were both selected. A cheap check now groups shortlisted sketches that are the same problem."""
+    calls = []
+    dedupe_groups["groups"] = {"groups": [{"sketch_ids": ["K02", "K07"], "why": "the same statement in disguise"}]}
+    try:
+        run, rec = session_run(workdir, calls)
+    finally:
+        dedupe_groups.clear()
+    [session] = SessionStore(workdir / "live" / "state").all()
+    assert session["dupe_groups"] == [["K02", "K07"]]
+    why = {d["sketch_id"]: d["reason"] for d in session["dropped"]}
+    assert why["K07"].startswith("same problem as") and session["selected"] == ["K02"]
+    assert "probe-K07" not in [s for _, s, _ in calls]                        # not probed: no money spent on it
+    dedupe = [u for r, s, u in calls if s == "dedupe"]
+    assert len(dedupe) == 1 and "Sketch K02" in dedupe[0] and "Sketch K07" in dedupe[0]

@@ -1,0 +1,63 @@
+{
+  "at": "2026-12-04T16:04:45Z",
+  "candidate_id": "c-ea6001e342",
+  "cost_usd": 0.057192,
+  "effort": "high",
+  "evidence": {},
+  "input_sha256": "0e49246d2ea068b0d24b349b6ebf2d4d237e04bce9016fdcfd3ad8e6ee117da5",
+  "model": "claude-opus-5-5",
+  "model_served": "anthropic/claude-opus-5.5",
+  "output": {
+    "anchor_comparisons": [
+      {
+        "anchor": "IMO 1972 Problem 1",
+        "reason": "Both turn on one standard tool (pigeonhole there, Zsigmondy here) plus a modest amount of careful execution. Here the execution is a few cases and explicit constructions.",
+        "relation": "comparable"
+      },
+      {
+        "anchor": "Erdos divisibility folklore",
+        "reason": "Both need one structural decomposition (odd part there, gcd/coprime parts here) and then a standard principle. The present problem needs a heavier citation and slightly more casework.",
+        "relation": "comparable"
+      },
+      {
+        "anchor": "IMO 1964 Problem 1",
+        "reason": "That problem is a single period-3 check. Here one must reduce to lcm, parametrize, know Zsigmondy with its exception, and build constructions for all c.",
+        "relation": "harder"
+      },
+      {
+        "anchor": "IMO 2017 Problem 1",
+        "reason": "IMO 2017/1 demands a genuine invariant analysis of a dynamical process. Here, once Zsigmondy is invoked, everything is mechanical.",
+        "relation": "easier"
+      }
+    ],
+    "answers_agree": "yes",
+    "assessed_band": "national-easy",
+    "confidence": 0.75,
+    "decisive_observation": "ord_{pq}(2) = lcm(a,b). Writing a = gx and b = gy with gcd(x,y) = 1 turns the condition into c = g((x-1)(y-1) - 1). By Bang/Zsigmondy, the set of attainable orders is exactly {k ≥ 2 : k ≠ 6}. The four exceptions -6, -1, 0, 2 all come from three facts: an order is at least 2, the order 6 is missing, and the cofactors must be coprime.",
+    "easiest_route_kind": "standard_theorem",
+    "easiest_sound_route": "Use ord_{pq}(2) = lcm(a,b) and the gcd parametrization c = g((x-1)(y-1) - 1). Casework rules out c = 0, c = -1, c = -6 and c = 2 (the last via g | 2, using the missing order 6). Bang's theorem gives primes of orders 2c and 3c (for c = 1 or c ≥ 4) and of orders m and 2m (for c = -m with m ≠ 3, 6). Small cases: (2,5) gives c = 3, and (3,9) or (3,12) gives c = -3.",
+    "elegance": 3,
+    "how_a_contestant_finds_it": "The lcm identity follows immediately from the definition of order via CRT. The gcd parametrization is the reflex move for lcm(a,b) - a - b, and it shows at once that c < 0 forces one order to divide the other, giving c = -ord_p(2). The next question is which integers are orders of 2. A contestant who knows Zsigmondy recalls the 2^6 - 1 exception, and the exceptions then fall out by short casework. Constructions use the families (2d,3d) and (d,2d), plus a few small hand cases.",
+    "no_credit_factors": [
+      "Reliance on Zsigmondy/Bang as a black box citation",
+      "Small hand-checked special cases (c = 1, 3, -2, -3) that are just verification"
+    ],
+    "select_recommendation": "borderline",
+    "solver_solution_sound": "yes",
+    "strongest_objection": "All the depth sits in citing Zsigmondy/Bang as a black box. Without it the constructions for general c are out of reach. With it the problem is a routine parametrization plus casework, and the 'interesting' exceptional set is just an artifact of the single Zsigmondy exception k = 6. Contestants who don't know Zsigmondy are shut out rather than challenged, and those who do find it mechanical."
+  },
+  "prompt_version": "calibrator/1",
+  "provider": "openrouter",
+  "provider_request_id": "gen-1796400261-aTykiw6xAyDBpY2tduLD",
+  "request_id": "rq-3444bd65051d66e0cfaf",
+  "role": "calibrator",
+  "stage": "difficulty",
+  "status": "completed",
+  "step": "calibrator-1",
+  "usage": {
+    "cost_usd_micros": 57192,
+    "input_tokens": 5698,
+    "output_tokens": 1720,
+    "reasoning_tokens": 505
+  }
+}

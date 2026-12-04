@@ -1,0 +1,160 @@
+{
+  "at": "2026-12-04T15:50:44Z",
+  "candidate_id": "s-c063ca8537",
+  "cost_usd": 0.484644,
+  "effort": "high",
+  "evidence": {},
+  "input_sha256": "409f7f296bee75801075475813341c66a21897149ec10521c513780234b82d45",
+  "model": "claude-opus-5-5",
+  "model_served": "anthropic/claude-opus-5.5",
+  "output": {
+    "more_experiments": [],
+    "notes": [
+      "The finite, provable structure lives in lcm(a,b) = a+b+c with a = ord_p 2 and b = ord_q 2. Writing g = gcd(a,b), a = gx, b = gy gives (x-1)(y-1) = 1 + c/g with x, y coprime. The only remaining question is whether a prime of the required order exists. Base 2 has no prime of order 1 or of order 6 (2^6-1 = 3^2·7). Those two gaps create the exceptional values of c.",
+      "Exp 8 matches the analysis for c in [-3,10]: c = -1, 0, 2 have no solutions; c = 1 gives only (3,7); c = 3 gives only (3,31); c = 4 gives only (13,17); c = 6 gives (5,11) and (13,19); c = 8 gives only (241,257). c = -6 was not computed; its impossibility is proved by hand (one order would have to be 6).",
+      "Base-3 analogue, proved by hand and not computed: the exceptional set becomes {-2,-1,0,1}, because no odd prime has ord_p 3 equal to 1 or 2. This is the same question with a different base, so it is a variant of sketch 1.",
+      "Discarded: 2^{pq-p-q} ≢ 1 (trivial), since mod p-1 the exponent is -1. Also discarded: 2^{q-p} ≡ 1 ⇔ 2^{p+q-2} ≡ 1 (trivial reduction mod p-1, q-1). The equations ord = p+q, ord = p+q-3 and the swapped-order pairs have sporadic-looking data but no proof route. The 'same (ord_p 2, ord_p 3)' coincidences involve primes too large for a contest.",
+      "Existence for general c in sketch 1 needs primes of exact order 2c and 3c (Bang/Zsigmondy, or a cyclotomic argument). That pushes sketch 1 above national-easy unless Zsigmondy may be cited."
+    ],
+    "sketches": [
+      {
+        "answer": "All integers except $c\\in\\{-6,-1,0,2\\}$.",
+        "cheap_routes": "Brute force finds the small exceptions but cannot show that every other c works. Existence needs primes of exact order $2c$, $3c$, $|c|$, $2|c|$, which is a Zsigmondy/Bang citation.",
+        "evidence": "Exp 8 (pairs below 3000): c = -1, 0, 2 give 0 solutions; c = -3, -2, 1, 3, ..., 10 all have solutions. c = -6 is not computed; its impossibility is proved by hand.",
+        "evidence_experiments": [
+          8
+        ],
+        "idea_family": "multiplicative order, lcm structure, primitive prime divisors",
+        "key_idea": "With $a=gx$, $b=gy$ the equation becomes $(x-1)(y-1)=1+c/g$. For $c<0$ this forces $g=|c|$ and $x=1$, so one order equals $|c|$; that is impossible for $|c|\\in\\{1,6\\}$. For $c=2$ the only candidate pair of orders is $(4,6)$, and no prime has order $6$.",
+        "known_risk": "Relies on Zsigmondy for existence. The lcm(a,b)=a+b+c reduction is a standard trick.",
+        "self_band": "national-hard",
+        "statement": "For an odd integer $n>1$ let $\\operatorname{ord}_n(2)$ be the least $k\\ge1$ with $n\\mid 2^k-1$. Determine all integers $c$ for which there exist distinct odd primes $p,q$ with $$\\operatorname{ord}_{pq}(2)=\\operatorname{ord}_p(2)+\\operatorname{ord}_q(2)+c.$$",
+        "statement_form": "classification of a parameter",
+        "surprise": "The exceptional set is the asymmetric $\\{-6,-1,0,2\\}$; most solvers would guess 'only small nonnegative c fail'.",
+        "why_interesting": "The answer's exceptions come from two different sources. Some ($c=0$) are arithmetic; the others ($c=-6$, $c=2$) are the Zsigmondy exception $2^6-1=3^2\\cdot7$ showing up in disguise."
+      },
+      {
+        "answer": "$(p,q)=(5,11)$ and $(13,19)$.",
+        "cheap_routes": "After the reduction everything is finite hand factoring. Without the reduction, brute force cannot bound p and q.",
+        "evidence": "Exp 8, c = 6: exactly the two pairs (5,11) and (13,19) among primes below 3000.",
+        "evidence_experiments": [
+          8
+        ],
+        "idea_family": "multiplicative order, lcm structure",
+        "key_idea": "Use $\\operatorname{lcm}(a,b)=a+b+6$, i.e. $(x-1)(y-1)=1+6/g$ with $\\gcd(x,y)=1$. This leaves only the order pairs $(4,10)$ and $(12,18)$. Then factor $2^{10}-1$, $2^{12}-1$ and $2^{18}-1=511\\cdot513$ and discard primes of smaller order (31, 7, 73).",
+        "known_risk": "The lcm = a+b+c trick is standard; the problem may feel like an exercise wrapped in orders.",
+        "self_band": "national-easy",
+        "statement": "For an odd prime $r$ let $o(r)$ be the least $k\\ge1$ with $r\\mid 2^k-1$. Find all pairs of distinct odd primes $p<q$ such that the least $k\\ge1$ with $pq\\mid 2^k-1$ equals $o(p)+o(q)+6$.",
+        "statement_form": "find all pairs",
+        "surprise": "Two solutions, with unrelated sizes, appear from just two order patterns.",
+        "why_interesting": "The reduction is slick, and the finish needs care: 31 divides $2^{10}-1$ but has order 5, and 73 divides $2^{18}-1$ but has order 9."
+      },
+      {
+        "answer": "Impossibility; both cases force some prime to have order 6 modulo 2, i.e. $\\operatorname{ord}_r(2)=6$, which is impossible.",
+        "cheap_routes": "The proof is short once the gcd parametrization is set up; it may be too quick for national-easy.",
+        "evidence": "Exp 8: c = 2 has 0 solutions below 3000. c = -6 is proved by hand only.",
+        "evidence_experiments": [
+          8
+        ],
+        "idea_family": "multiplicative order, Zsigmondy exception",
+        "key_idea": "In both cases the lcm reduction forces one of the orders to be 6. No prime has order 6, because every prime factor of $2^6-1=63$ (namely 3 and 7) has smaller order.",
+        "known_risk": "Same equation as sketches 1 and 2; essentially a special case of sketch 1.",
+        "self_band": "regional",
+        "statement": "Prove that there are no distinct odd primes $p,q$ with $\\operatorname{ord}_{pq}(2)=\\operatorname{ord}_p(2)+\\operatorname{ord}_q(2)+2$. Also prove there are none with $\\operatorname{ord}_{pq}(2)=\\operatorname{ord}_p(2)+\\operatorname{ord}_q(2)-6$.",
+        "statement_form": "impossibility",
+        "surprise": "The obstruction is the single number $63=3^2\\cdot7$.",
+        "why_interesting": "A solver who assumes every order occurs for some prime gets the wrong answer. The obstruction is a concrete tiny factorization."
+      },
+      {
+        "answer": "$(p,q)=(7,73)$.",
+        "cheap_routes": "Falls to the standard 'order divides gcd' trick in three lines.",
+        "evidence": "Exp 1, relation (1,0,2): the only pair below 600 with $\\operatorname{ord}_{pq}(2)=p+2$ is (7,73). The divisibility version is proved by hand.",
+        "evidence_experiments": [
+          1
+        ],
+        "idea_family": "multiplicative order, gcd of exponents",
+        "key_idea": "$\\operatorname{ord}_p(2)$ divides both $p-1$ and $p+2$, hence divides 3, so $p=7$. Then $q\\mid 2^9-1=7\\cdot73$.",
+        "known_risk": "Close to known problems such as $pq\\mid 5^p+5^q$ and $p\\mid 2^{p+k}-1$-type exercises.",
+        "self_band": "regional",
+        "statement": "Find all pairs of distinct primes $p,q$ such that $pq\\mid 2^{p+2}-1$.",
+        "statement_form": "find all pairs",
+        "surprise": "The unique solution has the larger prime far from the smaller one.",
+        "why_interesting": "The exponent tied to p pins p down immediately, and the second prime then pops out of a tiny factorization."
+      },
+      {
+        "answer": "$\\{p,q\\}=\\{3,13\\}$ (hand derivation, not computed).",
+        "cheap_routes": "Finite once factored; quick.",
+        "evidence": "No computational evidence. By hand: $ab-\\operatorname{lcm}(a,b)=gxy(g-1)=12$ leaves the order pairs (2,12), (4,6), (3,6) and (4,4). Only (2,12) is realisable by distinct primes; (4,4) fails because 5 is the only prime of order 4.",
+        "evidence_experiments": [],
+        "idea_family": "multiplicative order, gcd-lcm identity",
+        "key_idea": "Rewrite as $\\operatorname{lcm}(a,b)(g-1)=12$ with $g=\\gcd(a,b)$. Then check which tiny orders occur, and which occur for two distinct primes.",
+        "known_risk": "Same lcm-gcd trick as sketch 2; possibly too routine.",
+        "self_band": "regional",
+        "statement": "For an odd prime $r$ let $o(r)=\\operatorname{ord}_r(2)$. Find all pairs of distinct odd primes $p,q$ with $o(p)\\,o(q)=\\operatorname{ord}_{pq}(2)+12$.",
+        "statement_form": "find all pairs",
+        "surprise": "Equal orders with distinct primes must also be ruled out, which is easy to forget.",
+        "why_interesting": "It has two different obstructions: the missing order 6, and the uniqueness of the prime of order 4."
+      },
+      {
+        "answer": "Conjectured true; no proof known to me.",
+        "cheap_routes": "None found; heuristically it may simply be rare rather than impossible.",
+        "evidence": "Exp 9: zero pairs with $5\\le p<q<1500$ satisfy the equation. By contrast 65 pairs satisfy the sum $=p+q-2$.",
+        "evidence_experiments": [
+          9
+        ],
+        "idea_family": "orders of two bases",
+        "key_idea": "Unknown. Generic elements can satisfy it (e.g. two elements of order 6 mod 35), so any proof must use the bases 2 and 3 specifically.",
+        "known_risk": "May be false for larger primes; no proof route. High risk.",
+        "self_band": "imo-hard",
+        "statement": "Let $p,q$ be distinct primes greater than 3. Prove that $\\operatorname{ord}_{pq}(2)+\\operatorname{ord}_{pq}(3)\\ne p+q$.",
+        "statement_form": "impossibility (conjectural)",
+        "surprise": "The neighbouring equation (sum $=p+q-2$) has many solutions.",
+        "why_interesting": "A clean nonexistence statement with a sharp contrast to the shift by 2."
+      },
+      {
+        "answer": "All integers except $c\\in\\{-2,-1,0,1\\}$ (hand derivation).",
+        "cheap_routes": "Same as sketch 1: Zsigmondy is needed for existence.",
+        "evidence": "No computational evidence for base 3. Derived by hand: no odd prime has order 1 or 2 modulo 3, since $3^2-1=8$. The pair (5,7) realises c = 2, and (7,757) realises c = 3.",
+        "evidence_experiments": [],
+        "idea_family": "multiplicative order, primitive prime divisors",
+        "key_idea": "Same reduction as for base 2. The answer set is controlled by which orders fail to occur among odd primes for base 3.",
+        "known_risk": "Variant of sketch 1.",
+        "self_band": "national-hard",
+        "statement": "For distinct odd primes $p,q$, both different from 3, let $\\operatorname{ord}_n(3)$ be the least $k\\ge1$ with $n\\mid 3^k-1$. Determine all integers $c$ for which some such pair satisfies $\\operatorname{ord}_{pq}(3)=\\operatorname{ord}_p(3)+\\operatorname{ord}_q(3)+c$.",
+        "statement_form": "classification of a parameter",
+        "surprise": "The exceptions shift from {-6,-1,0,2} to {-2,-1,0,1}.",
+        "why_interesting": "Comparing with base 2 shows the exceptional set is exactly a fingerprint of the Zsigmondy exceptions of the base."
+      },
+      {
+        "answer": "c = 1: (3,7); c = 3: (3,31); c = 4: (13,17).",
+        "cheap_routes": "Short finite check after the reduction.",
+        "evidence": "Exp 8: exactly these single pairs below 3000 for c = 1, 3, 4.",
+        "evidence_experiments": [
+          8
+        ],
+        "idea_family": "multiplicative order, lcm structure",
+        "key_idea": "The lcm reduction gives order pairs (2,3), (2,5) and (8,12) respectively. In each case exactly one prime has each order.",
+        "known_risk": "Same equation as sketch 2 with different constants; likely counted as padding.",
+        "self_band": "regional",
+        "statement": "Find all pairs of distinct odd primes $p,q$ such that $\\operatorname{ord}_{pq}(2)=\\operatorname{ord}_p(2)+\\operatorname{ord}_q(2)+c$ for some $c\\in\\{1,3,4\\}$, listing the pairs for each $c$.",
+        "statement_form": "find all pairs",
+        "surprise": "For c = 3 the pair (orders 6 and 9) that works for base 3 is unavailable here, so a different pattern (2,5) is forced.",
+        "why_interesting": "Each constant gives a unique answer."
+      }
+    ]
+  },
+  "prompt_version": "ideate-sketches/2",
+  "provider": "openrouter",
+  "provider_request_id": "gen-1796399179-Ha0gOI1GSMt28idgkqOc",
+  "request_id": "rq-9e35a360fe8881b6a392",
+  "role": "setter",
+  "stage": "ideate",
+  "status": "completed",
+  "step": "ideate-sketches-2",
+  "usage": {
+    "cost_usd_micros": 484644,
+    "input_tokens": 15246,
+    "output_tokens": 21183,
+    "reasoning_tokens": 16359
+  }
+}

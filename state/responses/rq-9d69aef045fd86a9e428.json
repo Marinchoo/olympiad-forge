@@ -1,0 +1,96 @@
+{
+  "at": "2026-12-04T15:51:03Z",
+  "candidate_id": "s-c063ca8537",
+  "cost_usd": 0.019662,
+  "effort": "medium",
+  "evidence": {},
+  "input_sha256": "ae87ded9b254e3a3c28a030b7698917633987176062046fb11f49ec3ce99e057",
+  "model": "claude-sonnet-5-5",
+  "model_served": "anthropic/claude-sonnet-5.5",
+  "output": {
+    "ratings": [
+      {
+        "band": "imo-hard",
+        "interest": 4,
+        "objection": "The claim is unproven and may be false; there is no known route, so it cannot be set as a problem.",
+        "reason": "A clean nonexistence statement, but no proof is known, and the contrast with the p+q-2 case is intriguing only if it were provable.",
+        "recognized": "",
+        "recognized_confidence": 0,
+        "sketch_id": "S01"
+      },
+      {
+        "band": "national-hard",
+        "interest": 7,
+        "objection": "Existence for all other c needs Zsigmondy or Bang, which is heavy machinery, and the case analysis is long.",
+        "reason": "The asymmetric exceptional set {-6,-1,0,2} is surprising, and the gcd reduction is a nice decisive idea. The two sources of exceptions (c=0 arithmetic, others via order 6) make the find-all content meaningful.",
+        "recognized": "Standard lcm=a+b+c reduction with gcd parametrization; Zsigmondy/Bang on 2^n-1",
+        "recognized_confidence": 0.4,
+        "sketch_id": "S02"
+      },
+      {
+        "band": "national-easy",
+        "interest": 5,
+        "objection": "It is the impossibility half of S02, so it is mostly redundant and the proof is short once the reduction is known.",
+        "reason": "The obstruction is a neat tiny fact (63=9*7, no prime of order 6) that traps those who assume every order occurs.",
+        "recognized": "Special case of S02; no prime has order 6 mod 2",
+        "recognized_confidence": 0.4,
+        "sketch_id": "S03"
+      },
+      {
+        "band": "national-easy",
+        "interest": 4,
+        "objection": "Routine factoring bookkeeping after the lcm-gcd trick; the answer is not surprising.",
+        "reason": "Product-versus-lcm gives a finite check, and the equal-order pitfall is a fair subtlety.",
+        "recognized": "",
+        "recognized_confidence": 0.1,
+        "sketch_id": "S04"
+      },
+      {
+        "band": "regional",
+        "interest": 3,
+        "objection": "Padding: three instances of the same equation, with the content being bookkeeping.",
+        "reason": "Each constant has a unique small answer, but it is a finite check after the reduction.",
+        "recognized": "",
+        "recognized_confidence": 0.1,
+        "sketch_id": "S05"
+      },
+      {
+        "band": "regional",
+        "interest": 5,
+        "objection": "A standard trick that finishes in three lines, so it is too easy for the requested band.",
+        "reason": "The statement is short and the order-divides-gcd observation is natural and decisive, with a pleasing 7, 73 finish.",
+        "recognized": "Olympiad exercises of type pq | 5^p+5^q and p | 2^{p+k}-1 (order divides gcd)",
+        "recognized_confidence": 0.5,
+        "sketch_id": "S06"
+      },
+      {
+        "band": "national-easy",
+        "interest": 5,
+        "objection": "After the reduction it is hand factoring of 2^10-1, 2^12-1 and 2^18-1, an exercise wrapped in orders.",
+        "reason": "The reduction leaves just two order pairs, and the finish requires care with primes of smaller order (31, 73). The two solutions are unrelated in size, which is mildly surprising.",
+        "recognized": "lcm(a,b)=a+b+c trick; Zsigmondy-style factoring of 2^n-1",
+        "recognized_confidence": 0.3,
+        "sketch_id": "S07"
+      }
+    ],
+    "top_picks": [
+      "S02",
+      "S07",
+      "S03"
+    ]
+  },
+  "prompt_version": "triage/1",
+  "provider": "openrouter",
+  "provider_request_id": "gen-1796399454-f3NLgdvEi4zMdflEBIIk",
+  "request_id": "rq-9d69aef045fd86a9e428",
+  "role": "triage",
+  "stage": "ideate",
+  "status": "completed",
+  "step": "triage-2",
+  "usage": {
+    "cost_usd_micros": 19662,
+    "input_tokens": 4296,
+    "output_tokens": 1107,
+    "reasoning_tokens": 0
+  }
+}

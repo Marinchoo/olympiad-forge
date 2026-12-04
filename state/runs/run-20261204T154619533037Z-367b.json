@@ -1,0 +1,77 @@
+{
+  "accepted": [],
+  "accepted_other_band": [],
+  "args": {},
+  "closed_candidates": {
+    "c-ea6001e342": {
+      "outcome": "quarantined",
+      "reasons": [
+        "originality: online search judged inadequate: No pages were fetched, so every judgement rests on snippets. The report says nothing looked close, but the Evan Chen handout and the Sato notes were never opened. Search 5 returned nothing, so the quo"
+      ],
+      "status": "quarantined"
+    }
+  },
+  "detail": "interrupted",
+  "ended": "2026-12-04T16:05:46Z",
+  "errors": [],
+  "failed_attempts": {
+    "attempts": 9,
+    "by_category": {
+      "already public online": 1,
+      "close variant of a known problem": 1,
+      "copy of a problem in the local corpus": 2,
+      "online search incomplete": 3,
+      "proof not established": 1,
+      "shelved by the owner": 1
+    },
+    "path": "/Users/marinhristov/olympiad-forge/failed_attempts"
+  },
+  "id": "run-20261204T154619533037Z-367b",
+  "kind": "resume",
+  "limit_usd": 8.0,
+  "month_spent_usd": 7.1074,
+  "outcome": "interrupted",
+  "pending_left": [
+    "c-4d5f0f8489",
+    "c-414a13a7f2"
+  ],
+  "provider": "openrouter",
+  "rejection_summary": {
+    "originality": 1
+  },
+  "sessions": [
+    {
+      "candidates": [
+        "c-ea6001e342"
+      ],
+      "dropped": 7,
+      "id": "s-c063ca8537",
+      "selected": [
+        "K01"
+      ],
+      "sketches": 8
+    },
+    {
+      "candidates": [
+        "c-4d5f0f8489",
+        "c-414a13a7f2"
+      ],
+      "dropped": 6,
+      "id": "s-585bc848de",
+      "selected": [
+        "K01",
+        "K03"
+      ],
+      "sketches": 8
+    }
+  ],
+  "sketches_dropped_by": {
+    "filter": 2,
+    "select": 1,
+    "triage": 10
+  },
+  "spent_usd": 3.8915,
+  "started": "2026-12-04T15:46:19Z",
+  "status": "closed",
+  "uncertain_requests_found": 1
+}

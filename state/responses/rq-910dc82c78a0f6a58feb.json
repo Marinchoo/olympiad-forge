@@ -1,0 +1,94 @@
+{
+  "at": "2026-12-04T16:04:21Z",
+  "candidate_id": "c-ea6001e342",
+  "cost_usd": 0.060816,
+  "effort": "high",
+  "evidence": {},
+  "input_sha256": "853339ae33198e5e0974b84ae01b1d060e79b399f2623a7292212a759c259569",
+  "model": "claude-sonnet-5-5",
+  "model_served": "anthropic/claude-sonnet-5.5",
+  "output": {
+    "artificial_difficulty": [
+      "The existence half depends on citing Bang's theorem as a black box. A contestant who does not know it has no easy substitute.",
+      "The answer is a small set of exceptions {-6,-1,0,2}, so part of the work is checking small cases such as c=-3 and c=3 by hand.",
+      "The case c=-3 needs a separate explicit example (7 and 13) because the generic pair (m,2m) hits the forbidden order 6.",
+      "The standard lcm and gcd bookkeeping is routine and not a hidden idea."
+    ],
+    "decorative_elements": [],
+    "hypothesis_tests": [
+      {
+        "item": "p and q odd",
+        "kind": "hypothesis",
+        "needed": true,
+        "what_happens_if_removed": "ord_n(2) is undefined for even n, so the statement has no meaning. The condition is part of the definition and not decoration."
+      },
+      {
+        "item": "p and q distinct",
+        "kind": "hypothesis",
+        "needed": true,
+        "what_happens_if_removed": "If p=q the modulus is p^2 and the lcm formula fails. The problem would change, and the construction of c=-m with equal orders would need separate handling."
+      },
+      {
+        "item": "base 2",
+        "kind": "constant",
+        "needed": true,
+        "what_happens_if_removed": "The exceptional order 6 (Zsigmondy's exception 2^6-1) comes from base 2. Another base gives a different exception set and a different answer. The constant is the source of the exceptions {-6,2}, not decoration."
+      },
+      {
+        "item": "definition of ord_n(2) for odd n>1",
+        "kind": "definition",
+        "needed": true,
+        "what_happens_if_removed": "The statement cannot be read. It is standard and not padding."
+      },
+      {
+        "item": "'integers c' with the equation ord_{pq}=ord_p+ord_q+c",
+        "kind": "hypothesis",
+        "needed": true,
+        "what_happens_if_removed": "This is the core question. Changing the shift to a fixed constant would trivialise the problem."
+      }
+    ],
+    "independent_exercises_joined": false,
+    "ingredient_tests": [
+      {
+        "explanation": "Without ord_{pq}(2)=lcm(a,b) the condition is not an equation in a and b. The step is short and standard, but everything else rests on it. It also uses that p and q are distinct, because for p=q the modulus is p^2, not a product of two coprime primes.",
+        "ingredient": "order modulo pq is the lcm of orders",
+        "proof_survives_without_it": false
+      },
+      {
+        "explanation": "The factorised form c=g((x-1)(y-1)-1) drives both impossibility arguments. It forces x=1 or y=1 when c<0, gives (x-1)(y-1)=1 for c=0, and gives the finite case check for c=2. An equivalent route uses L=lcm and the coprime quotients L/a, L/b, but that is the same idea in other notation, not a different proof.",
+        "ingredient": "gcd parametrisation a=gx, b=gy",
+        "proof_survives_without_it": false
+      },
+      {
+        "explanation": "If order 6 were allowed, c=-6 would be realised by orders 6 and 12, and c=2 by orders 4 and 6 (lcm 12 = 4+6+2). Both values would then be wrongly included, so the fact is needed. It is the non-existence half of the exceptional case in Bang's theorem, so it overlaps with that ingredient.",
+        "ingredient": "no prime has order 6 (63=3^2*7)",
+        "proof_survives_without_it": false
+      },
+      {
+        "explanation": "The constructions need primes of order c, 2c, 3c, m or 2m for arbitrary integers. The negative values -m are realisable exactly when m is an order, so the full list of possible orders is needed. Elementary substitutes such as prime exponents only give sporadic values of c, not all of them.",
+        "ingredient": "Bang's theorem (Zsigmondy for base 2)",
+        "proof_survives_without_it": false
+      }
+    ],
+    "interaction_line": "If g=2, then (x-1)(y-1)=2, so {x,y}={2,3} and {a,b}={4,6}. This is impossible because no prime has order 6.",
+    "natural_statement": "Determine all integers c such that lcm(a,b)-a-b=c for some orders a=ord_p(2), b=ord_q(2) of two distinct odd primes. Equivalently, determine all c for which there are distinct odd primes p,q with ord_{pq}(2)-ord_p(2)-ord_q(2)=c. This is the original statement, and the answer is every integer except -6, -1, 0, 2.",
+    "simplification_available": false,
+    "simplified_statement": "For an odd integer n>1 let ord_n(2) denote the least positive integer k with n | 2^k-1. Determine all integers c for which there exist two distinct odd primes p and q such that ord_{pq}(2)=ord_p(2)+ord_q(2)+c. (No simpler statement preserves the mathematics.)",
+    "summary": "The solution is correct. The set of exceptional c is exactly {-6,-1,0,2}, and I checked the constructions, including c=-3, c=3 and c=-4. The problem is not two independent exercises. The arithmetic reduction (*) shows that the answer depends on which integers are orders of 2 modulo a prime. The unique exception 6 then removes both c=-6 and c=2, and without it the answer would differ. Each hypothesis and constant is needed and nothing is decorative. The main blemish is the heavy black-box use of Bang's theorem for existence. That is inherent to the problem, not a flaw of the statement, so no simplification is warranted.",
+    "verdict": "clean"
+  },
+  "prompt_version": "ablation/1",
+  "provider": "openrouter",
+  "provider_request_id": "gen-1796400217-yi1FJwsY3sJWHWqY1DdE",
+  "request_id": "rq-910dc82c78a0f6a58feb",
+  "role": "ablation",
+  "stage": "ablation",
+  "status": "completed",
+  "step": "ablation",
+  "usage": {
+    "cost_usd_micros": 60816,
+    "input_tokens": 3648,
+    "output_tokens": 5352,
+    "reasoning_tokens": 3519
+  }
+}

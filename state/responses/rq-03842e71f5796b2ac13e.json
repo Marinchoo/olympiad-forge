@@ -1,0 +1,35 @@
+{
+  "at": "2026-12-04T16:03:23Z",
+  "candidate_id": "c-ea6001e342",
+  "cost_usd": 0.442978,
+  "effort": "medium",
+  "evidence": {
+    "cited": [],
+    "errors": [],
+    "fetched": [],
+    "queries": [],
+    "results": [],
+    "searches_billed": 5
+  },
+  "input_sha256": "e81fa17c3158a88ae9c7d4a41d2838ffbbbef926913455003d7e9f87024611d0",
+  "model": "claude-sonnet-5-5",
+  "model_served": "anthropic/claude-sonnet-5.5",
+  "output": {
+    "text": "Report\n\n**1. Searches** (5 of 6 used; no page fetches, because no result looked close enough to warrant one)\n1. order of 2 modulo pq equals ord_p(2)+ord_q(2)+c primes find all integers c\n2. olympiad primes p q ord_{pq}(2) = ord_p(2) + ord_q(2) lcm of orders\n3. no prime has multiplicative order 6 of 2, 2^6-1=63; lcm(a,b)=a+b+c orders of 2 modulo primes\n4. lcm(a,b) = a + b + c for which integers c solutions gcd parametrisation a=gx b=gy olympiad\n5. \"order of 2 modulo pq\" equals sum of orders modulo p and modulo q, distinct odd primes, determine all (the search returned no output)\n\n**2. Findings**\n\nI found no page that states this problem or a disguised copy of it. These are the pages that were at all close, judged from search snippets only.\n\n- https://www.physicsforums.com/threads/pure-math-order-question.289406/ (\"Pure math: Order question | Physics Forums\"). The statement, as retrieved: \"Prove that if p and q are distinct odd primes, and a is not divisible by either p or q, we have ordpq(a) = lcm(ordp(a); ordq(a))\". This is the standard lemma used in the first step of the solution. It is not the new problem. Classification: shares a technique (a lemma only).\n- https://www.scribd.com/document/666079413/IOQM-2029-Properties-of-GCD-LCM (\"GCD and LCM Properties in Olympiad Math | PDF | Arithmetic | Abstract Algebra\"). It states the standard fact that gcd(a,b)=d gives a=dx, b=dy with x, y coprime and lcm = dxy. It also has gcd/lcm exercises such as AMC 10 2018: \"a.b +63 = lcm(a,b) + gcd(a,b)\". Nothing in it concerns orders modulo primes, or the equation lcm = a+b+c with a, b restricted to orders of 2. Classification: shares a technique (the gcd parametrisation only).\n- https://web.evanchen.cc/handouts/ORPR/ORPR.pdf (\"Orders Modulo A Prime\"). This is a handout of problems about orders modulo a prime, including the problem \"Find all positive integers n such that n divides 2^n − 1\". I saw no problem there about ord_{pq}(2) or an lcm equation. Classification: unrelated apart from the topic.\n- https://artofproblemsolving.com/articles/files/SatoNT.pdf (\"Number Theory Naoki Sato\"). One worked solution shows that 2^6 ≡ 1 (mod p) forces p | 63, hence p = 7, and that the order of 2 mod 7 is 3. This is the same \"no prime has order 6\" observation, used inside a different problem (finding n with n | 2^n + 1). Classification: shares a technique (the order-6 fact only).\n- https://nyjm.albany.edu/j/2021/27-23p.pdf and https://arxiv.org/html/1912.02554v2. Both are research papers comparing orders ord_p(α) and ord_p(β) as p varies. They are unrelated to an additive relation between ord_{pq}, ord_p and ord_q.\n\nNothing turned up for the two other angles. I found no source for the answer set (all integers except −6, −1, 0, 2). I also found no source for the identity c = g((x−1)(y−1)−1) with the order restriction.\n\n**3. Gaps**\n- I fetched no pages. All judgements come from search snippets, so a full text I never saw might still contain something relevant, for example the exercise lists in the Evan Chen handout or the Stevens/Altizio notes.\n- Search 5 returned nothing, so the quoted-phrase angle was effectively untested.\n- I did not search the Zsigmondy/Bang lead specifically. It is a known tool and not a problem with the same statement.\n- I did not search Mathematics Stack Exchange, MathOverflow, AoPS contest collections, or journal problem columns directly. The queries were general, and none of them returned a hit from those sites on this topic.\n- I did not try the small-case or extremal-example angles, such as \"orders {4,6}\" or specific values like c = −6, as separate queries.\n\nOverall: nothing found in these searches that matches the problem or a routine renaming of it. The sources found supply only standard tools: the lcm lemma, the gcd parametrisation, and the order-6 fact."
+  },
+  "prompt_version": "prior-art-search/2",
+  "provider": "openrouter",
+  "provider_request_id": "gen-1796400184-4qDjRLFnXZ8XVUQGyGFY",
+  "request_id": "rq-03842e71f5796b2ac13e",
+  "role": "searcher",
+  "stage": "prior_art",
+  "status": "completed",
+  "step": "prior-art-search",
+  "usage": {
+    "cost_usd_micros": 442978,
+    "input_tokens": 186234,
+    "output_tokens": 2051,
+    "reasoning_tokens": 93,
+    "web_search_requests": 5
+  }
+}

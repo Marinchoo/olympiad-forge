@@ -1,0 +1,48 @@
+{
+  "band_committee": "",
+  "band_requested": "national-easy",
+  "band_setter": "",
+  "batch_id": "b-951fb8a6",
+  "category": "shelved by the owner",
+  "closed": "2026-12-04T16:08:42Z",
+  "cost_usd": 0.0,
+  "created": "2026-12-04T15:57:46Z",
+  "fixture": false,
+  "id": "c-414a13a7f2",
+  "idea_family": "",
+  "opening": "",
+  "outcome": "quarantined",
+  "parent": "",
+  "reasons": [
+    "shelved by the owner: same problem as K01 (c-4d5f0f8489): closed walks of length k in a digraph are counted by tr(A^k)"
+  ],
+  "reopen_stage": "develop",
+  "route": "combination",
+  "seed": {
+    "cards": [
+      {
+        "card_id": "k-46129a0c87",
+        "idea_family": "vanishing odd power sums iff vanishing odd elementary symmetric functions",
+        "links": [
+          "https://kskedlaya.org/putnam-archive/2022.tex"
+        ],
+        "source": "Putnam 2022 A6"
+      },
+      {
+        "card_id": "k-2fefd95e8e",
+        "idea_family": "all principal minors nonzero mod 2 iff the adjacency digraph is acyclic",
+        "links": [
+          "https://kskedlaya.org/putnam-archive/2021.tex"
+        ],
+        "source": "Putnam 2021 B5"
+      }
+    ],
+    "object": ""
+  },
+  "stages_run": [
+    "shelve"
+  ],
+  "statement_form": "",
+  "stopped_at": "shelve",
+  "subject": "algebra"
+}

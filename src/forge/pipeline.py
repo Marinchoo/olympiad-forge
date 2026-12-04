@@ -493,7 +493,11 @@ def stage_prior_art(ctx: Context, cand: dict) -> str:
         f"Distinct searches executed by the tools: {online_review.searches_executed(evidence)} "
         f"(minimum required: {online.get('min_searches', 5)}; allowance: {online['max_searches']})",
         "Pages actually retrieved by the tools:\n" + ("\n".join(f"- {u} | {t}" for u, t in pages.items()) or "(none)"),
-    ])
+    ] + ([] if getattr(ctx.client.provider, "can_open_pages", True) else [
+        "Search capability: the search tool used here returns result titles and short excerpts only; it cannot "
+        "open pages. Judge adequacy on the breadth of the searches and on the excerpts. An unopened page is not "
+        "a gap unless its title or excerpt suggests the same problem; record any such page as a gap for a "
+        "human reviewer."]))
     judge = ctx.client.call(role="online_judge", prompt_version=jv, system=jsystem, user=juser,
                             schema=roles.ONLINE_JUDGE, meta=_meta(cand, "prior_art", "prior-art-judge"))
     assessment = online_review.assess(statement_fp, evidence, judge["output"])

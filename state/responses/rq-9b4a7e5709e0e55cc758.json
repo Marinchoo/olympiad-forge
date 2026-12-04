@@ -1,0 +1,96 @@
+{
+  "at": "2026-12-04T15:57:30Z",
+  "candidate_id": "s-585bc848de",
+  "cost_usd": 0.022326,
+  "effort": "medium",
+  "evidence": {},
+  "input_sha256": "c542b0a1afc6b6abde235a6258d9d2c1d0c8f0b0c3dc17f4d7efc91ea9cd2ed3",
+  "model": "claude-sonnet-5-5",
+  "model_served": "anthropic/claude-sonnet-5.5",
+  "output": {
+    "ratings": [
+      {
+        "band": "national-hard",
+        "interest": 8,
+        "objection": "Sharpness needs a delicate construction (f·g = square + x) that may be heavy for an exam, and the statement is somewhat technical.",
+        "reason": "Reducing two graphs to a disjoint union of double size is a neat observation, and the answer 2n-1 rather than n is surprising. The cycle versus cycle-with-chord extremal pair is memorable.",
+        "recognized": "Newton identities mod 2 with tr(A^{2k})≡tr(A^k); no specific source recalled",
+        "recognized_confidence": 0.2,
+        "sketch_id": "S01"
+      },
+      {
+        "band": "national-hard",
+        "interest": 7,
+        "objection": "Statement is abstract and the sharpness construction for even n is hard to find without already knowing the roots-of-unity idea. It is close to S07 and S01 in machinery.",
+        "reason": "The jump by one for even n is surprising, and the augmentation trick turns it into the even-trace problem. The companion matrix of 1+x+...+x^n is an elegant sharp example.",
+        "recognized": "Newton identities mod 2 / power sums of roots; the add-a-[1]-block trick is a variant of standard moves",
+        "recognized_confidence": 0.2,
+        "sketch_id": "S02"
+      },
+      {
+        "band": "national-hard",
+        "interest": 6,
+        "objection": "The proof is mostly a recognition of known tools; it needs Newton and det≡perm, and there is no sharp threshold or surprising numeric answer.",
+        "reason": "Linking walks and disjoint cycle families through hidden algebra is appealing. The equivalence statement is short and natural.",
+        "recognized": "det≡perm mod 2 and sum of principal minors counting cycle covers; Newton identities",
+        "recognized_confidence": 0.3,
+        "sketch_id": "S03"
+      },
+      {
+        "band": "national-hard",
+        "interest": 7,
+        "objection": "The counterexample for general odd p needs field-theoretic ideas and a direct-sum trick for M/p copies, which is heavy for a national-easy exam. The statement is a bit contrived with 'for every n'.",
+        "reason": "The classification 'exactly powers of 2' is surprising and clean, with the obstruction that k=p is not invertible. The counterexample can be reasoned out via roots α+i.",
+        "recognized": "Newton identities mod prime powers; Artin–Schreier polynomial x^p-x-1",
+        "recognized_confidence": 0.2,
+        "sketch_id": "S04"
+      },
+      {
+        "band": "national-hard",
+        "interest": 5,
+        "objection": "Merely a generalisation of S01 with a messier statement and edge cases (when G and H can differ at all). It adds nothing conceptually.",
+        "reason": "The same core idea as S01, with the parity rounding of a+b as a small extra feature.",
+        "recognized": "Generalisation of S01",
+        "recognized_confidence": 0.5,
+        "sketch_id": "S05"
+      },
+      {
+        "band": "regional",
+        "interest": 4,
+        "objection": "Standard exercise with no surprise; the solution is routine.",
+        "reason": "Short and clean, and the identity matrix example for n<p is natural. But it is a direct application of known tools.",
+        "recognized": "Characteristic-p version of 'all power traces zero implies nilpotent' (standard Newton plus Cayley–Hamilton exercise)",
+        "recognized_confidence": 0.6,
+        "sketch_id": "S06"
+      },
+      {
+        "band": "national-easy",
+        "interest": 5,
+        "objection": "Once Newton is invoked it is fairly direct. The other sketches in this family are more surprising, and it is a weaker version of S01 and S02.",
+        "reason": "Combinatorial statement with a clean linear-algebra core, and the odd-index induction mod 2 is a pleasant trick. The sharpness example is a simple cycle.",
+        "recognized": "Standard Newton identity exercises mod 2; related to the closed-walk parity problem",
+        "recognized_confidence": 0.4,
+        "sketch_id": "S07"
+      }
+    ],
+    "top_picks": [
+      "S01",
+      "S04",
+      "S02"
+    ]
+  },
+  "prompt_version": "triage/1",
+  "provider": "openrouter",
+  "provider_request_id": "gen-1796399840-RwMMG9fUVeRihAKT7139",
+  "request_id": "rq-9b4a7e5709e0e55cc758",
+  "role": "triage",
+  "stage": "ideate",
+  "status": "completed",
+  "step": "triage-3",
+  "usage": {
+    "cost_usd_micros": 22326,
+    "input_tokens": 4653,
+    "output_tokens": 1302,
+    "reasoning_tokens": 0
+  }
+}

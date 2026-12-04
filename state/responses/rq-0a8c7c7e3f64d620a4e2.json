@@ -1,0 +1,35 @@
+{
+  "at": "2026-12-04T15:57:36Z",
+  "candidate_id": "s-585bc848de",
+  "cost_usd": 0.11926,
+  "effort": "medium",
+  "evidence": {
+    "cited": [],
+    "errors": [],
+    "fetched": [],
+    "queries": [],
+    "results": [],
+    "searches_billed": 2
+  },
+  "input_sha256": "dd5cf45e02127d2b61f48b554b50019feb2610dbdd1f4fa4a8c39730bc685c89",
+  "model": "claude-sonnet-5-5",
+  "model_served": "anthropic/claude-sonnet-5.5",
+  "output": {
+    "text": "Report\n\nQueries run (2 of 3 allowed; no pages fetched):\n1. \"closed walks of length k mod 2 directed graphs n vertices same for k up to m then all k, least m\"\n2. \"traces of powers of adjacency matrices congruent mod 2 for k=1..2n-1 implies all k, olympiad\"\n\nResults:\n- Neither query returned the same problem, a special case, a generalisation, or a disguised copy.\n- The nearest hit was arXiv 2511.08333 (https://arxiv.org/html/2511.08333). It studies characteristic polynomials of {±1}-matrices modulo powers of 2. It uses closed-walk counts, traces of adjacency-matrix powers and disjoint unions of digraphs. It does not appear to address the threshold m for matching w_k mod 2. It is only thematically related.\n- The other hits were general graph-theory material (cycle-length modularity, walk counting, Newton identities for spectra) and IMO shortlists. None matched.\n\nI did not search the \"square plus x\" extremal example or the Newton-identity argument on its own. A full literature check might still find this as a known fact about power sums mod 2.\n\nVERDICT: none"
+  },
+  "prompt_version": "probe/1",
+  "provider": "openrouter",
+  "provider_request_id": "gen-1796399850-HYbO7Oieg2TLg9LryPMC",
+  "request_id": "rq-0a8c7c7e3f64d620a4e2",
+  "role": "prober",
+  "stage": "ideate",
+  "status": "completed",
+  "step": "probe-K01",
+  "usage": {
+    "cost_usd_micros": 119260,
+    "input_tokens": 46855,
+    "output_tokens": 555,
+    "reasoning_tokens": 0,
+    "web_search_requests": 2
+  }
+}

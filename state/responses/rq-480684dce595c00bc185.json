@@ -1,0 +1,171 @@
+{
+  "at": "2026-12-04T15:56:56Z",
+  "candidate_id": "s-585bc848de",
+  "cost_usd": 0.599464,
+  "effort": "high",
+  "evidence": {},
+  "input_sha256": "38c774cbc8350b2ec3b9faa4929cf39124109ec2538fc4057bd643d18c245eb7",
+  "model": "claude-opus-5-5",
+  "model_served": "anthropic/claude-opus-5.5",
+  "output": {
+    "more_experiments": [],
+    "notes": [
+      "Core mechanism found: if every odd k is invertible modulo M, the odd-index Newton induction runs mod M. It does so mod 2^a (exp 5: M=4,8 never fail). It fails for every odd prime p because k=p is not invertible; the Artin–Schreier polynomial x^p-x-1 has s_1,...,s_p ≡ 0 but s_{2p-1} ≢ 0 (exp 5 output). The coprime-index analogue holds exactly for prime moduli: the characteristic polynomial becomes x^r h(x)^p mod p, which exp 3 confirms over F_3.",
+      "Over F_2, subtraction is addition. So 'same parities for A and B' is the same as 'all parities zero for A⊕B'. Likewise 'all traces odd' is 'all traces of A⊕[1] even', the add-a-root trick of card 1. This explains the thresholds in exp 4: largest odd ≤ a+b, and largest odd ≤ n+1.",
+      "Explicit sharp pair for the 2n-1 threshold (checked by hand for n=2,3): take H = the directed n-cycle plus the chord n→2, with char poly x^n+x+1 mod 2. Pair it with C_n (char poly x^n+1) when n is odd, or with C_{n-1} plus an isolated vertex (char poly x^n+x) when n is even. The product of the two characteristic polynomials is r(x^2)+x.",
+      "Tournament data (exp 6) gave no clean statement beyond the trivial w_3 = 3·c_3, so it was dropped. Counts for odd-order principal-minor parity (1,4,34,634 and 1,4,50,1778) showed no visible structure, so they were dropped too.",
+      "Sketches 2 and 7 are special or general cases of sketch 1's mechanism; the judges may merge them."
+    ],
+    "sketches": [
+      {
+        "answer": "m = 2n-1",
+        "cheap_routes": "Cayley–Hamilton on each graph separately gives only a bound of order 2n through a recursion of length 2n with unknown coefficients, and no sharpness. Brute force works only for tiny n. The construction cannot be found by small search alone.",
+        "evidence": "Exp 4: over all pairs of monic degree-n polynomials mod 2 (n≤8), the maximum first index where the parity sequences differ is exactly 2n-1. The pair (C_n or C_{n-1}+isolated vertex, C_n plus chord n→2) was checked by hand for n=2,3.",
+        "evidence_experiments": [
+          4,
+          1
+        ],
+        "idea_family": "odd Newton identities in characteristic 2",
+        "key_idea": "Mod 2, matching parities for G and H is the same as all walk parities of the disjoint union G⊔H being even. Odd-index Newton identities on 2n eigenvalues then show that odd k ≤ 2n-1 suffice. The sharp example needs a product of two degree-n characteristic polynomials equal to a square plus x.",
+        "known_risk": "Newton identities mod 2 and tr(A^{2k})≡tr(A^k) are standard. The 'two graphs' threshold question I don't know as a published problem.",
+        "self_band": "national-easy",
+        "statement": "Let $n\\ge1$. For a directed graph $G$ (loops allowed) let $w_k(G)$ be the number of closed walks of length $k$. Find the least $m$ such that, for any two directed graphs $G,H$ on $n$ vertices each, if $w_k(G)\\equiv w_k(H)\\pmod 2$ for $k=1,\\dots,m$, then this holds for every $k\\ge1$.",
+        "statement_form": "find the least threshold",
+        "surprise": "The threshold is 2n-1, not n. Two graphs that look almost the same, C_n and C_n with one chord, are told apart only at length 2n-1.",
+        "why_interesting": "Comparing two graphs reduces to a single graph of double size. The extremal pair is strikingly small: the n-cycle and the same cycle with one shortcut chord agree in parity up to length 2n-2."
+      },
+      {
+        "answer": "Threshold is the largest odd number ≤ n; sharp via the directed cycle of that length.",
+        "cheap_routes": "Fairly direct once traces and Newton are invoked; likely regional.",
+        "evidence": "Exp 1 (all digraphs, n≤4): the first odd k with an odd count is always ≤3. Exp 4(A): the maximal first odd index for monic degree-n polynomials mod 2 is the largest odd ≤ n, for n≤10.",
+        "evidence_experiments": [
+          1,
+          4
+        ],
+        "idea_family": "odd Newton identities in characteristic 2",
+        "key_idea": "Mod 2, (2k-1)e_{2k-1} = Σ ± e_{2k-1-i}s_i with one index odd in each term, so the odd e_k vanish. Then the recursion s_k = Σ e_i s_{k-i} for k>n kills all odd s_k. Even k follow from tr(B^2)≡tr B.",
+        "known_risk": "Close to card 1's induction and to standard Newton exercises; committee rated a similar Newton problem as regional.",
+        "self_band": "regional",
+        "statement": "In a directed graph on $n$ vertices (loops allowed), suppose the number of closed walks of length $k$ is even for every odd $k\\le n$. Prove that the number of closed walks of every length is even. Show that 'odd $k\\le n$' cannot be replaced by 'odd $k\\le n-2$'.",
+        "statement_form": "prove plus sharpness",
+        "surprise": "none",
+        "why_interesting": "Combinatorial statement with a clean linear-algebra core; card 1's odd-index induction survives in characteristic 2."
+      },
+      {
+        "answer": "m = n if n is odd, m = n+1 if n is even (the largest odd number ≤ n+1).",
+        "cheap_routes": "Cayley–Hamilton recursion mod 2 has length n, so naive reasoning suggests n conditions; that is wrong for even n. Small cases do not easily reveal the general construction.",
+        "evidence": "Exp 4(B): for n=1..10 the maximal first index where s_k is even, among all monic degree-n polynomials mod 2, is n for odd n and n+1 for even n. Example for n=2: the Fibonacci matrix, where Lucas numbers are odd until k=3.",
+        "evidence_experiments": [
+          4
+        ],
+        "idea_family": "add-a-root trick with Newton identities mod 2",
+        "key_idea": "Adjoin a 1×1 block [1]. Then 'all traces odd' becomes 'all traces of A⊕[1] even', a size-(n+1) problem, which is card 1's 'add a root' move. Sharpness for even n: the companion matrix of 1+x+⋯+x^n, whose eigenvalues are the nontrivial (n+1)-th roots of unity, with trace -1 off multiples of n+1 and trace n at multiples.",
+        "known_risk": "none I know of",
+        "self_band": "national-easy",
+        "statement": "Let $A$ be an $n\\times n$ integer matrix. Find the least $m=m(n)$ such that: if $\\operatorname{tr}(A^k)$ is odd for $k=1,\\dots,m$, then $\\operatorname{tr}(A^k)$ is odd for every $k\\ge1$.",
+        "statement_form": "find the least threshold",
+        "surprise": "For even n you need n+1 conditions, more than the size of the matrix.",
+        "why_interesting": "The answer jumps by one for even n, which a solver must explain. The augmentation trick is natural only after the problem is seen as one about power sums."
+      },
+      {
+        "answer": "Exactly the powers of 2 (including 1).",
+        "cheap_routes": "The positive direction is routine Newton. The negative direction requires constructing the counterexample; brute force mod 3 with n=3 finds one (e.g. x^3+x-1), so M=3 alone is cheap but general odd p is not.",
+        "evidence": "Exp 5: M=4 (n≤7) and M=8 (n≤5) have no failures, while M=3,5,6,9,15 all fail. For p=3,5,7,11 the companion of x^p-x-1 has s_1,…,s_p ≡ 0 mod p but s_{2p-1} ≢ 0.",
+        "evidence_experiments": [
+          5
+        ],
+        "idea_family": "Newton identities modulo M; invertibility of indices",
+        "key_idea": "Odd k are invertible mod 2^a, so the odd Newton induction works mod 2^a. For an odd prime p|M, the roots α+i (i∈F_p) of x^p-x-1 have vanishing power sums up to p but not at 2p-1. Taking M/p copies as a direct sum gives a counterexample mod M.",
+        "known_risk": "Artin–Schreier power sums are classical in algebra; I know no olympiad problem with this classification.",
+        "self_band": "national-easy",
+        "statement": "Call a positive integer $M$ good if for every $n$ and every $n\\times n$ integer matrix $A$ the following holds: if $M\\mid \\operatorname{tr}(A^k)$ for every odd $k\\le n$, then $M\\mid\\operatorname{tr}(A^k)$ for every odd $k$. Determine all good $M$.",
+        "statement_form": "classification of moduli",
+        "surprise": "Odd moduli, even M=3, fail, while arbitrarily large powers of 2 work.",
+        "why_interesting": "A clean classification where the obstruction is that k=p is not invertible. The counterexample is an Artin–Schreier polynomial, which a strong student can find by reasoning about roots α, α+1, …, α+p-1."
+      },
+      {
+        "answer": "M = 1 or M prime.",
+        "cheap_routes": "Newton plus Frobenius is short once seen. The negative part is immediate. Possibly national-easy, maybe regional to a well-prepared student.",
+        "evidence": "Exp 5 coprime version: no failures for M=3,5,7 (and M=2 by exps 1 and 4); failures for M=4,8,9,6,15. Exp 3: over F_3, matrices with traces 0 at k≢0 mod 3 have characteristic polynomial x^2 (n=2) or (x+c)^3 (n=3).",
+        "evidence_experiments": [
+          5,
+          3,
+          1
+        ],
+        "idea_family": "Newton identities mod p and Frobenius",
+        "key_idea": "For prime p, Newton gives e_k≡0 for all k coprime to p, so the characteristic polynomial is ≡ x^r h(x^p) = x^r h(x)^p mod p. Every nonzero eigenvalue then has multiplicity divisible by p, and all power sums vanish. For composite M, with p its smallest prime factor, the directed p-cycle is a counterexample, since tr(A^p)=p.",
+        "known_risk": "Related to the classical fact tr(A^p)≡tr(A) mod p and to characteristic-p nilpotency criteria; the exact classification is not something I know as a problem.",
+        "self_band": "national-easy",
+        "statement": "Call a positive integer $M$ good if for every $n$ and every $n\\times n$ integer matrix $A$: whenever $M\\mid\\operatorname{tr}(A^k)$ for all $k\\le n$ with $\\gcd(k,M)=1$, we have $M\\mid\\operatorname{tr}(A^k)$ for all $k\\ge1$. Determine all good $M$.",
+        "statement_form": "classification of moduli",
+        "surprise": "Even k divisible by p, which are never checked, come out divisible by p. Prime powers p^2 already fail.",
+        "why_interesting": "Frobenius turns h(x^p) into h(x)^p, giving a multiplicity statement. The composite counterexample is the simplest possible graph."
+      },
+      {
+        "answer": "(proof problem)",
+        "cheap_routes": "A direct combinatorial involution seems hard. The algebraic route is the natural one and is not a computation.",
+        "evidence": "Exp 0: 920 random checks showed no mismatch between 'odd traces even' and 'odd e_k even'. Exp 2: the counts of matrices with all odd e_k even (1,8,176,18944 for n=1..4) equal exp 1's counts of digraphs with all odd closed-walk counts even.",
+        "evidence_experiments": [
+          0,
+          1,
+          2
+        ],
+        "idea_family": "cycle covers as principal minors mod 2",
+        "key_idea": "Mod 2 a determinant equals a permanent, so the sum of k×k principal minors counts cycle families of size k mod 2, i.e. e_k. Closed walks give tr(A^k)=s_k, and odd Newton identities link the two.",
+        "known_risk": "Combines card 2's cycle/minor link with card 1's Newton move; the components are known, the equivalence as a problem is not known to me.",
+        "self_band": "national-easy",
+        "statement": "In a directed graph $G$ (loops allowed, a loop is a cycle of length 1), a cycle family of size $k$ is a set of pairwise vertex-disjoint directed cycles containing $k$ vertices in total. Prove that the following are equivalent: (a) for every odd $k$, the number of closed walks of length $k$ is even; (b) for every odd $k$, the number of cycle families of size $k$ is even.",
+        "statement_form": "prove equivalence",
+        "surprise": "Walks, which may revisit vertices, and disjoint cycle families have the same odd-length parity behaviour.",
+        "why_interesting": "Two purely combinatorial counts are linked only through hidden linear algebra. The solver must recognise both det≡perm and Newton."
+      },
+      {
+        "answer": "m = largest odd integer ≤ a+b (when G and H can differ at all).",
+        "cheap_routes": "Same as sketch 1; the construction for general (a,b) is the only real work.",
+        "evidence": "Exp 4, degree pairs (a,b) with a<b≤6: the maximal first differing index equals the largest odd ≤ a+b in every case listed.",
+        "evidence_experiments": [
+          4
+        ],
+        "idea_family": "odd Newton identities in characteristic 2",
+        "key_idea": "Use the same disjoint-union reduction as sketch 1, applied to a+b eigenvalues. The construction needs f·g ≡ (square)+x^{ε} with deg f=a and deg g=b.",
+        "known_risk": "Essentially a generalisation of sketch 1; may be merged.",
+        "self_band": "national-easy",
+        "statement": "Let $a,b\\ge1$. Find the least $m$ such that whenever $G$ is a directed graph on $a$ vertices and $H$ one on $b$ vertices (loops allowed) whose numbers of closed walks of length $k$ have equal parity for $k=1,\\dots,m$, the parities agree for every $k$.",
+        "statement_form": "find the least threshold, two parameters",
+        "surprise": "Unequal sizes cost nothing beyond a+b, rounded down to an odd number.",
+        "why_interesting": "Generalises sketch 1. The parity rounding of a+b is a visible feature of the answer."
+      },
+      {
+        "answer": "(proof problem); the p×p identity matrix, or the directed p-cycle, shows n<p is needed.",
+        "cheap_routes": "Direct Newton plus Cayley–Hamilton; regional.",
+        "evidence": "Exp 3: over F_3 with n=2, all 9 matrices with traces vanishing at k≢0 have characteristic polynomial x^2. Exp 5: the coprime version has no failures for primes.",
+        "evidence_experiments": [
+          3,
+          5
+        ],
+        "idea_family": "Newton identities mod p and Cayley–Hamilton",
+        "key_idea": "All k≤n are invertible mod p, so Newton gives e_k≡0 and the characteristic polynomial is ≡ x^n. Cayley–Hamilton then gives A^n≡0.",
+        "known_risk": "Characteristic-p version of the classical 'traces of all powers vanish implies nilpotent'; likely known.",
+        "self_band": "regional",
+        "statement": "Let $p$ be a prime and $A$ an $n\\times n$ integer matrix with $n<p$. Suppose $p\\mid\\operatorname{tr}(A^k)$ for $k=1,\\dots,n$. Prove that every entry of $A^n$ is divisible by $p$. Show that the hypothesis $n<p$ cannot be dropped.",
+        "statement_form": "prove plus sharpness",
+        "surprise": "none",
+        "why_interesting": "A short, clean use of Newton and Cayley–Hamilton mod p, with a natural limiting example."
+      }
+    ]
+  },
+  "prompt_version": "ideate-sketches/2",
+  "provider": "openrouter",
+  "provider_request_id": "gen-1796399479-ecl4bA50YW05LFkN1Zlh",
+  "request_id": "rq-480684dce595c00bc185",
+  "role": "setter",
+  "stage": "ideate",
+  "status": "completed",
+  "step": "ideate-sketches-2",
+  "usage": {
+    "cost_usd_micros": 599464,
+    "input_tokens": 17861,
+    "output_tokens": 26401,
+    "reasoning_tokens": 20870
+  }
+}

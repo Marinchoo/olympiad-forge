@@ -47,6 +47,7 @@ def _fence_free(text: str) -> str:
 
 class OpenRouterProvider:
     name = "openrouter"
+    can_open_pages = False   # the web plugin returns result titles and excerpts only
     supports_idempotency = False
 
     def __init__(self, settings: dict | None = None, api_key: str | None = None, session=None, timeout_s: float = 1800.0):

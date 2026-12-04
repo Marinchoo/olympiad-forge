@@ -1,0 +1,96 @@
+{
+  "at": "2026-12-04T15:57:09Z",
+  "candidate_id": "s-585bc848de",
+  "cost_usd": 0.020976,
+  "effort": "medium",
+  "evidence": {},
+  "input_sha256": "af1607c60e1bbc3f7b8b9014ee4ea336eb9b278d360a6fc08dae489e26bc77c0",
+  "model": "claude-sonnet-5-5",
+  "model_served": "anthropic/claude-sonnet-5.5",
+  "output": {
+    "ratings": [
+      {
+        "band": "regional",
+        "interest": 4,
+        "objection": "Routine Newton/Cayley-Hamilton induction; the setter itself says it is likely regional and close to an already rated Newton problem.",
+        "reason": "Clean statement with a neat mod 2 Newton argument, but the sharpness part is just a cycle example and the main idea is a standard exercise.",
+        "recognized": "Newton identities mod 2 with traces of powers (odd power sums determine odd elementary symmetric functions)",
+        "recognized_confidence": 0.4,
+        "sketch_id": "S01"
+      },
+      {
+        "band": "regional",
+        "interest": 4,
+        "objection": "Known textbook-style exercise; solved by directly applying Newton and Cayley-Hamilton.",
+        "reason": "Short and tidy, with a natural sharpness example, but nothing surprising.",
+        "recognized": "Traces of all powers zero implies nilpotent, characteristic p version (Newton plus Cayley-Hamilton)",
+        "recognized_confidence": 0.6,
+        "sketch_id": "S02"
+      },
+      {
+        "band": "national-hard",
+        "interest": 7,
+        "objection": "Statement is somewhat contrived with the 'good M' framing, and the odd p counterexample plus direct-sum step takes real algebra, which may be too heavy for a national final.",
+        "reason": "Surprising answer (exactly the powers of 2) where the odd-prime counterexample comes from roots alpha+i, which is findable by reasoning. The positive side is the Newton induction with odd k invertible.",
+        "recognized": "Artin-Schreier polynomial x^p-x-1 power sums; no specific contest",
+        "recognized_confidence": 0.2,
+        "sketch_id": "S03"
+      },
+      {
+        "band": "national-easy",
+        "interest": 7,
+        "objection": "Requires Newton identities mod 2 and trace facts; sharpness for even n could be found by searching for roots of unity, though that is not obvious.",
+        "reason": "Short natural statement, with the surprising answer n+1 for even n. Adding a [1] block is a nice decisive trick and the cyclotomic companion matrix example is elegant.",
+        "recognized": "",
+        "recognized_confidence": 0,
+        "sketch_id": "S04"
+      },
+      {
+        "band": "national-easy",
+        "interest": 5,
+        "objection": "Mostly assembles known ingredients and the combinatorial statement looks unmotivated, with no surprising answer.",
+        "reason": "Link between closed walks and disjoint cycle families is nice, but it is a proof-only statement with a purely algebraic route.",
+        "recognized": "det ≡ perm mod 2; sum of principal minors counts cycle covers; Newton identities",
+        "recognized_confidence": 0.3,
+        "sketch_id": "S05"
+      },
+      {
+        "band": "national-hard",
+        "interest": 4,
+        "objection": "Redundant generalisation of S07 and S01; the extra parameters add bookkeeping rather than ideas.",
+        "reason": "Generalises S07 with a parity-rounding answer, but the construction for general (a,b) is fiddly.",
+        "recognized": "",
+        "recognized_confidence": 0,
+        "sketch_id": "S06"
+      },
+      {
+        "band": "national-hard",
+        "interest": 8,
+        "objection": "Sharpness construction (a product of characteristic polynomials equal to a square plus x) is hard to find and may be too heavy.",
+        "reason": "Natural statement with the surprising threshold 2n-1 and a striking extremal pair (C_n and C_n with a chord). The disjoint union reduction is a decisive observation.",
+        "recognized": "",
+        "recognized_confidence": 0,
+        "sketch_id": "S07"
+      }
+    ],
+    "top_picks": [
+      "S07",
+      "S04",
+      "S03"
+    ]
+  },
+  "prompt_version": "triage/1",
+  "provider": "openrouter",
+  "provider_request_id": "gen-1796399816-beUjApeuciV06L5bSqXY",
+  "request_id": "rq-5b0b864490c65f2d07c0",
+  "role": "triage",
+  "stage": "ideate",
+  "status": "completed",
+  "step": "triage-1",
+  "usage": {
+    "cost_usd_micros": 20976,
+    "input_tokens": 4653,
+    "output_tokens": 1167,
+    "reasoning_tokens": 0
+  }
+}

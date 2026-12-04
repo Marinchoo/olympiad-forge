@@ -65,9 +65,78 @@
     ],
     "earlier_attempts": []
   },
-  "candidates": [],
+  "candidates": [
+    "c-4d5f0f8489",
+    "c-414a13a7f2"
+  ],
   "created": "2026-12-04T15:26:45Z",
-  "dropped": [],
+  "dropped": [
+    {
+      "idea_family": "Newton identities mod p and Frobenius",
+      "reason": "same question as K04 in this session",
+      "sketch_id": "K05",
+      "statement": "Call a positive integer $M$ good if for every $n$ and every $n\\times n$ integer matrix $A$: whenever $M\\mid\\operatorname{tr}(A^k)$ for all $k\\le n$ with $\\gcd(k,M)=1$, we have $M\\mid\\operatorname{tr}(A^k)$ for all $k\\ge1$. Determine all good $M$.",
+      "statement_form": "classification of moduli",
+      "step": "filter"
+    },
+    {
+      "idea_family": "odd Newton identities in characteristic 2",
+      "reason": "pooled interest 4.7 below 6.0",
+      "sketch_id": "K02",
+      "statement": "In a directed graph on $n$ vertices (loops allowed), suppose the number of closed walks of length $k$ is even for every odd $k\\le n$. Prove that the number of closed walks of every length is even. Show that 'odd $k\\le n$' cannot be replaced by 'odd $k\\le n-2$'.",
+      "statement_form": "prove plus sharpness",
+      "step": "triage"
+    },
+    {
+      "idea_family": "cycle covers as principal minors mod 2",
+      "reason": "pooled interest 5.7 below 6.0",
+      "sketch_id": "K06",
+      "statement": "In a directed graph $G$ (loops allowed, a loop is a cycle of length 1), a cycle family of size $k$ is a set of pairwise vertex-disjoint directed cycles containing $k$ vertices in total. Prove that the following are equivalent: (a) for every odd $k$, the number of closed walks of length $k$ is even; (b) for every odd $k$, the number of cycle families of size $k$ is even.",
+      "statement_form": "prove equivalence",
+      "step": "triage"
+    },
+    {
+      "idea_family": "odd Newton identities in characteristic 2",
+      "reason": "a judge recognised it: Generalisation of S01",
+      "sketch_id": "K07",
+      "statement": "Let $a,b\\ge1$. Find the least $m$ such that whenever $G$ is a directed graph on $a$ vertices and $H$ one on $b$ vertices (loops allowed) whose numbers of closed walks of length $k$ have equal parity for $k=1,\\dots,m$, the parities agree for every $k$.",
+      "statement_form": "find the least threshold, two parameters",
+      "step": "triage"
+    },
+    {
+      "idea_family": "Newton identities mod p and Cayley–Hamilton",
+      "reason": "a judge recognised it: Traces of all powers zero implies nilpotent, characteristic p version (Newton plus Cayley-Hamilton); Traces of all powers zero implies nilpotent, characteristic p version (n<p); Characteristic-p version of 'all power traces zero implies nilpotent' (standard Newton plus Cayley–Hamilton exercise)",
+      "sketch_id": "K08",
+      "statement": "Let $p$ be a prime and $A$ an $n\\times n$ integer matrix with $n<p$. Suppose $p\\mid\\operatorname{tr}(A^k)$ for $k=1,\\dots,n$. Prove that every entry of $A^n$ is divisible by $p$. Show that the hypothesis $n<p$ cannot be dropped.",
+      "statement_form": "prove plus sharpness",
+      "step": "triage"
+    },
+    {
+      "idea_family": "Newton identities modulo M; invertibility of indices",
+      "reason": "ranked below the selected sketches",
+      "sketch_id": "K04",
+      "statement": "Call a positive integer $M$ good if for every $n$ and every $n\\times n$ integer matrix $A$ the following holds: if $M\\mid \\operatorname{tr}(A^k)$ for every odd $k\\le n$, then $M\\mid\\operatorname{tr}(A^k)$ for every odd $k$. Determine all good $M$.",
+      "statement_form": "classification of moduli",
+      "step": "select"
+    },
+    {
+      "idea_family": "add-a-root trick with Newton identities mod 2",
+      "reason": "same problem as K01 (closed walks = tr(A^k)); set aside by hand",
+      "sketch_id": "K03",
+      "statement": "Let $A$ be an $n\\times n$ integer matrix. Find the least $m=m(n)$ such that: if $\\operatorname{tr}(A^k)$ is odd for $k=1,\\dots,m$, then $\\operatorname{tr}(A^k)$ is odd for every $k\\ge1$.",
+      "statement_form": "find the least threshold",
+      "step": "select"
+    }
+  ],
+  "dupe_groups": [
+    [
+      "K01",
+      "K03"
+    ]
+  ],
+  "dupe_reasons": [
+    "Closed walks of length k in a digraph are counted by tr(A^k) of its adjacency matrix (applied by hand after the first OpenRouter pilot)."
+  ],
   "experiments": [
     {
       "code": "import random\nfrom sympy import Matrix\nrandom.seed(1)\nbad=0;hits=0;tot=0\nfor trial in range(400):\n    n=random.randint(2,6)\n    A=Matrix(n,n,lambda i,j:random.randint(0,1) if trial%2 else random.randint(-3,3))\n    cp=A.charpoly().all_coeffs()\n    e=[(-1)**k*cp[k] for k in range(n+1)]\n    tr=[None]; P=A\n    for k in range(1,2*n+2):\n        tr.append(P.trace()); P=P*A\n    for m in range(1,(n+1)//2+1):\n        lhs=all(tr[2*i-1]%2==0 for i in range(1,m+1))\n        rhs=all(e[2*i-1]%2==0 for i in range(1,m+1) if 2*i-1<=n)\n        tot+=1; hits+=lhs\n        if lhs!=rhs: bad+=1\nprint('checks',tot,'lhs true',hits,'mismatches',bad)",
@@ -177,7 +246,12 @@
     "Proven so far, to be checked computationally: (i) mod p, if p | tr(A^k) for every k<=n with p∤k, then p | tr(A^k) for all k. The proof is a Newton induction that skips multiples of p, followed by Cayley–Hamilton (or the log-derivative f'≡0). Sharpness comes from the directed L-cycle, where L is the largest integer <=n coprime to p.",
     "New idea from card 1's 'add a root at 1' trick. With target 'all closed-walk counts odd', the threshold should be n+1 when n is even, which exceeds the number of vertices. The n=2 Fibonacci digraph (loop at 1, edges 1<->2) has w_1 and w_2 odd and w_3=4 even.",
     "Two-digraph version: if A and A' have equal walk parities for k<=m, then A⊕A' has all even walk parities, so m=2n-1 suffices. Sharpness needs a splitting of a degree-2n polynomial over F_2. Testing whether 2n-1 is always attained.",
-    "Classification idea: for which primes p does checking only odd k suffice? Conjecture: only p=2. The counterexample is the companion of x^p-x-1, whose root set is invariant under +1, so s_{2p-1} = -1 mod p. Also testing composite moduli such as 9 and 15."
+    "Classification idea: for which primes p does checking only odd k suffice? Conjecture: only p=2. The counterexample is the companion of x^p-x-1, whose root set is invariant under +1, so s_{2p-1} = -1 mod p. Also testing composite moduli such as 9 and 15.",
+    "Core mechanism found: if every odd k is invertible modulo M, the odd-index Newton induction runs mod M. It does so mod 2^a (exp 5: M=4,8 never fail). It fails for every odd prime p because k=p is not invertible; the Artin–Schreier polynomial x^p-x-1 has s_1,...,s_p ≡ 0 but s_{2p-1} ≢ 0 (exp 5 output). The coprime-index analogue holds exactly for prime moduli: the characteristic polynomial becomes x^r h(x)^p mod p, which exp 3 confirms over F_3.",
+    "Over F_2, subtraction is addition. So 'same parities for A and B' is the same as 'all parities zero for A⊕B'. Likewise 'all traces odd' is 'all traces of A⊕[1] even', the add-a-root trick of card 1. This explains the thresholds in exp 4: largest odd ≤ a+b, and largest odd ≤ n+1.",
+    "Explicit sharp pair for the 2n-1 threshold (checked by hand for n=2,3): take H = the directed n-cycle plus the chord n→2, with char poly x^n+x+1 mod 2. Pair it with C_n (char poly x^n+1) when n is odd, or with C_{n-1} plus an isolated vertex (char poly x^n+x) when n is even. The product of the two characteristic polynomials is r(x^2)+x.",
+    "Tournament data (exp 6) gave no clean statement beyond the trivial w_3 = 3·c_3, so it was dropped. Counts for odd-order principal-minor parity (1,4,34,634 and 1,4,50,1778) showed no visible structure, so they were dropped too.",
+    "Sketches 2 and 7 are special or general cases of sketch 1's mechanism; the judges may merge them."
   ],
   "plan": {
     "experiments": [
@@ -208,9 +282,38 @@
     "tempting_claim": "For a digraph on n vertices (loops allowed), the following hold. If the number of closed walks of length k is even for k=1,3,...,2⌈n/2⌉-1, it is even for all k. Fewer conditions do not suffice. Also, 'all odd-order principal minors odd' forces the same acyclic structure as 'all principal minors odd'.",
     "why_worth_answering": "The mod-2 survival of odd Newton identities is a genuine idea, not a computation. A digraph/closed-walk wording hides the linear algebra. The odd-order-only version of the principal-minor characterisation might give an unexpected structure: a strictly larger class than DAGs with a describable shape, or a surprising count. Either could carry a national-easy problem with one real idea."
   },
+  "probes": {
+    "K01": {
+      "note": "",
+      "report_tail": "nomials of {±1}-matrices modulo powers of 2. It uses closed-walk counts, traces of adjacency-matrix powers and disjoint unions of digraphs. It does not appear to address the threshold m for matching w_k mod 2. It is only thematically related.\n- The other hits were general graph-theory material (cycle-length modularity, walk counting, Newton identities for spectra) and IMO shortlists. None matched.\n\nI did not search the \"square plus x\" extremal example or the Newton-identity argument on its own. A full literature check might still find this as a known fact about power sums mod 2.\n\nVERDICT: none",
+      "request": "rq-0a8c7c7e3f64d620a4e2",
+      "searches": 2,
+      "url": "",
+      "verdict": "none"
+    },
+    "K03": {
+      "note": "",
+      "report_tail": "owers of integer matrices. It appeared only as a snippet in the Hacettepe/ResearchGate listing and was not fetched. It concerns Euler-type congruences, not this threshold statement. The nilpotent-trace converse (zero traces for all k implies nilpotent) is the char-0 analogue, but it is not this mod-2 problem.\n\nI found no source with the \"adjoin [1]\" reduction, the m(n) answer, or the companion-matrix example for 1+x+⋯+x^n. This is the expected outcome for an original problem. Three searches is a shallow check, so a search on a specific contest site could still turn something up.\n\nVERDICT: none",
+      "request": "rq-5e3b89543933c4c4c215",
+      "searches": 3,
+      "url": "",
+      "verdict": "none"
+    }
+  },
+  "ranking": [
+    "K01",
+    "K03",
+    "K04"
+  ],
   "requests": [
     "rq-3053244fa3a74cade22b",
-    "rq-6ce1d7b2c25d9c78d348"
+    "rq-6ce1d7b2c25d9c78d348",
+    "rq-480684dce595c00bc185",
+    "rq-5b0b864490c65f2d07c0",
+    "rq-f17b4e4ac8c641ab68f7",
+    "rq-9b4a7e5709e0e55cc758",
+    "rq-0a8c7c7e3f64d620a4e2",
+    "rq-5e3b89543933c4c4c215"
   ],
   "round": 2,
   "route": "combination",
@@ -226,9 +329,1556 @@
       "k-2fefd95e8e"
     ]
   },
-  "selected": [],
-  "sketches": [],
-  "status": "sketch",
+  "selected": [
+    "K01",
+    "K03"
+  ],
+  "sketches": [
+    {
+      "answer": "m = 2n-1",
+      "cheap_routes": "Cayley–Hamilton on each graph separately gives only a bound of order 2n through a recursion of length 2n with unknown coefficients, and no sharpness. Brute force works only for tiny n. The construction cannot be found by small search alone.",
+      "evidence": "Exp 4: over all pairs of monic degree-n polynomials mod 2 (n≤8), the maximum first index where the parity sequences differ is exactly 2n-1. The pair (C_n or C_{n-1}+isolated vertex, C_n plus chord n→2) was checked by hand for n=2,3.",
+      "evidence_checked": "ok",
+      "evidence_experiments": [
+        4,
+        1
+      ],
+      "fp": {
+        "math": [
+          [
+            "v1",
+            "\\ge",
+            "1"
+          ],
+          [
+            "v2"
+          ],
+          [
+            "v3",
+            "_",
+            "v4",
+            "v2"
+          ],
+          [
+            "v4"
+          ],
+          [
+            "v5"
+          ],
+          [
+            "v2",
+            ",",
+            "v6"
+          ],
+          [
+            "v1"
+          ],
+          [
+            "v3",
+            "_",
+            "v4",
+            "v2",
+            "\\equiv",
+            "v3",
+            "_",
+            "v4",
+            "v6",
+            "\\pmod",
+            "2"
+          ],
+          [
+            "v4",
+            "=",
+            "1",
+            ",",
+            "\\ldots",
+            ",",
+            "v5"
+          ],
+          [
+            "v4",
+            "\\ge",
+            "1"
+          ]
+        ],
+        "math_loose": [
+          [
+            "v1",
+            "\\ge",
+            "#"
+          ],
+          [
+            "v2"
+          ],
+          [
+            "v3",
+            "_",
+            "v4",
+            "v2"
+          ],
+          [
+            "v4"
+          ],
+          [
+            "v5"
+          ],
+          [
+            "v2",
+            ",",
+            "v6"
+          ],
+          [
+            "v1"
+          ],
+          [
+            "v3",
+            "_",
+            "v4",
+            "v2",
+            "\\equiv",
+            "v3",
+            "_",
+            "v4",
+            "v6",
+            "\\pmod",
+            "#"
+          ],
+          [
+            "v4",
+            "=",
+            "#",
+            ",",
+            "\\ldots",
+            ",",
+            "v5"
+          ],
+          [
+            "v4",
+            "\\ge",
+            "#"
+          ]
+        ],
+        "n_math_tokens": 35,
+        "n_words": 23,
+        "prose": [
+          32662034774818,
+          32816352803913,
+          34117315936838,
+          35498044926758,
+          36580906090910,
+          41328064715522,
+          61844558858969,
+          64534834018331,
+          79568615140586,
+          94494112041126,
+          95885613648262,
+          97078378237763,
+          100665226809200,
+          112162380832975,
+          129632245803615,
+          130291379611417,
+          140690736975775,
+          142594543408014,
+          158337694739016,
+          167478500755236,
+          182405992163957,
+          190410346372489,
+          206209429196240,
+          217590074300287,
+          235768314603639,
+          246633904125984,
+          248240169294650,
+          255139467573621,
+          256851924922501
+        ]
+      },
+      "idea_family": "odd Newton identities in characteristic 2",
+      "key_idea": "Mod 2, matching parities for G and H is the same as all walk parities of the disjoint union G⊔H being even. Odd-index Newton identities on 2n eigenvalues then show that odd k ≤ 2n-1 suffice. The sharp example needs a product of two degree-n characteristic polynomials equal to a square plus x.",
+      "known_risk": "Newton identities mod 2 and tr(A^{2k})≡tr(A^k) are standard. The 'two graphs' threshold question I don't know as a published problem.",
+      "overused_family": false,
+      "self_band": "national-easy",
+      "sketch_id": "K01",
+      "statement": "Let $n\\ge1$. For a directed graph $G$ (loops allowed) let $w_k(G)$ be the number of closed walks of length $k$. Find the least $m$ such that, for any two directed graphs $G,H$ on $n$ vertices each, if $w_k(G)\\equiv w_k(H)\\pmod 2$ for $k=1,\\dots,m$, then this holds for every $k\\ge1$.",
+      "statement_form": "find the least threshold",
+      "surprise": "The threshold is 2n-1, not n. Two graphs that look almost the same, C_n and C_n with one chord, are told apart only at length 2n-1.",
+      "triage": {
+        "band": "national-hard",
+        "interest": 7.67,
+        "interest_spread": 1.0,
+        "judges": 3,
+        "objections": [
+          "Sharpness construction (a product of characteristic polynomials equal to a square plus x) is hard to find and may be too heavy.",
+          "Sharpness construction needs a polynomial identity mod 2 that is hard to find, and the claimed answer has not been verified for general n.",
+          "Sharpness needs a delicate construction (f·g = square + x) that may be heavy for an exam, and the statement is somewhat technical."
+        ],
+        "picks": 3,
+        "reasons": [
+          "Natural statement with the surprising threshold 2n-1 and a striking extremal pair (C_n and C_n with a chord). The disjoint union reduction is a decisive observation.",
+          "Comparing two graphs by merging them into a union is a neat reduction. The threshold 2n-1 with the cycle versus the cycle plus a chord is a striking extremal pair.",
+          "Reducing two graphs to a disjoint union of double size is a neat observation, and the answer 2n-1 rather than n is surprising. The cycle versus cycle-with-chord extremal pair is memorable."
+        ],
+        "recognized": [
+          "Newton identities mod 2 with tr(A^{2k})≡tr(A^k); no specific source recalled (0.2)"
+        ]
+      },
+      "why_interesting": "Comparing two graphs reduces to a single graph of double size. The extremal pair is strikingly small: the n-cycle and the same cycle with one shortcut chord agree in parity up to length 2n-2."
+    },
+    {
+      "answer": "Threshold is the largest odd number ≤ n; sharp via the directed cycle of that length.",
+      "cheap_routes": "Fairly direct once traces and Newton are invoked; likely regional.",
+      "evidence": "Exp 1 (all digraphs, n≤4): the first odd k with an odd count is always ≤3. Exp 4(A): the maximal first odd index for monic degree-n polynomials mod 2 is the largest odd ≤ n, for n≤10.",
+      "evidence_checked": "ok",
+      "evidence_experiments": [
+        1,
+        4
+      ],
+      "fp": {
+        "math": [
+          [
+            "v1"
+          ],
+          [
+            "v2"
+          ],
+          [
+            "v2",
+            "\\le",
+            "v1"
+          ],
+          [
+            "v2",
+            "\\le",
+            "v1"
+          ],
+          [
+            "v2",
+            "\\le",
+            "v1",
+            "-",
+            "2"
+          ]
+        ],
+        "math_loose": [
+          [
+            "v1"
+          ],
+          [
+            "v2"
+          ],
+          [
+            "v2",
+            "\\le",
+            "v1"
+          ],
+          [
+            "v2",
+            "\\le",
+            "v1"
+          ],
+          [
+            "v2",
+            "\\le",
+            "v1",
+            "-",
+            "#"
+          ]
+        ],
+        "n_math_tokens": 13,
+        "n_words": 25,
+        "prose": [
+          13765896921443,
+          27997886676478,
+          32662034774818,
+          32816352803913,
+          34117315936838,
+          35498044926758,
+          41328064715522,
+          47021053058057,
+          52672601343488,
+          61844558858969,
+          79568615140586,
+          92063988941341,
+          94494112041126,
+          97078378237763,
+          100001060316206,
+          101920171553159,
+          112162380832975,
+          129632245803615,
+          130291379611417,
+          140201880543395,
+          182405992163957,
+          206209429196240,
+          213083944615509,
+          217590074300287,
+          219104873984023,
+          235768314603639,
+          248240169294650,
+          255139467573621,
+          265275223818061,
+          270907441571002,
+          273827292884621
+        ]
+      },
+      "idea_family": "odd Newton identities in characteristic 2",
+      "key_idea": "Mod 2, (2k-1)e_{2k-1} = Σ ± e_{2k-1-i}s_i with one index odd in each term, so the odd e_k vanish. Then the recursion s_k = Σ e_i s_{k-i} for k>n kills all odd s_k. Even k follow from tr(B^2)≡tr B.",
+      "known_risk": "Close to card 1's induction and to standard Newton exercises; committee rated a similar Newton problem as regional.",
+      "overused_family": false,
+      "self_band": "regional",
+      "sketch_id": "K02",
+      "statement": "In a directed graph on $n$ vertices (loops allowed), suppose the number of closed walks of length $k$ is even for every odd $k\\le n$. Prove that the number of closed walks of every length is even. Show that 'odd $k\\le n$' cannot be replaced by 'odd $k\\le n-2$'.",
+      "statement_form": "prove plus sharpness",
+      "surprise": "none",
+      "triage": {
+        "band": "national-easy",
+        "interest": 4.67,
+        "interest_spread": 1.0,
+        "judges": 3,
+        "objections": [
+          "Routine Newton/Cayley-Hamilton induction; the setter itself says it is likely regional and close to an already rated Newton problem.",
+          "Standard Newton induction in characteristic 2; the graph wording is dressing and the setter admits it is likely regional.",
+          "Once Newton is invoked it is fairly direct. The other sketches in this family are more surprising, and it is a weaker version of S01 and S02."
+        ],
+        "picks": 0,
+        "reasons": [
+          "Clean statement with a neat mod 2 Newton argument, but the sharpness part is just a cycle example and the main idea is a standard exercise.",
+          "Clean statement with a sharp threshold example, and the directed cycle gives a natural sharpness. But the proof is a direct application of Newton identities.",
+          "Combinatorial statement with a clean linear-algebra core, and the odd-index induction mod 2 is a pleasant trick. The sharpness example is a simple cycle."
+        ],
+        "recognized": [
+          "Newton identities mod 2 with traces of powers (odd power sums determine odd elementary symmetric functions) (0.4)",
+          "Newton identities mod 2 / power sums vanishing for odd indices; traces of powers in characteristic p (0.4)",
+          "Standard Newton identity exercises mod 2; related to the closed-walk parity problem (0.4)"
+        ]
+      },
+      "why_interesting": "Combinatorial statement with a clean linear-algebra core; card 1's odd-index induction survives in characteristic 2."
+    },
+    {
+      "answer": "m = n if n is odd, m = n+1 if n is even (the largest odd number ≤ n+1).",
+      "cheap_routes": "Cayley–Hamilton recursion mod 2 has length n, so naive reasoning suggests n conditions; that is wrong for even n. Small cases do not easily reveal the general construction.",
+      "evidence": "Exp 4(B): for n=1..10 the maximal first index where s_k is even, among all monic degree-n polynomials mod 2, is n for odd n and n+1 for even n. Example for n=2: the Fibonacci matrix, where Lucas numbers are odd until k=3.",
+      "evidence_checked": "ok",
+      "evidence_experiments": [
+        4
+      ],
+      "fp": {
+        "math": [
+          [
+            "v1"
+          ],
+          [
+            "v2",
+            "*",
+            "v2"
+          ],
+          [
+            "v3",
+            "=",
+            "v3",
+            "v2"
+          ],
+          [
+            "v4",
+            "v5",
+            "(",
+            "v1",
+            "^",
+            "v6",
+            ")"
+          ],
+          [
+            "v6",
+            "=",
+            "1",
+            ",",
+            "\\ldots",
+            ",",
+            "v3"
+          ],
+          [
+            "v4",
+            "v5",
+            "(",
+            "v1",
+            "^",
+            "v6",
+            ")"
+          ],
+          [
+            "v6",
+            "\\ge",
+            "1"
+          ]
+        ],
+        "math_loose": [
+          [
+            "v1"
+          ],
+          [
+            "v2",
+            "*",
+            "v2"
+          ],
+          [
+            "v3",
+            "=",
+            "v3",
+            "v2"
+          ],
+          [
+            "v4",
+            "v5",
+            "(",
+            "v1",
+            "^",
+            "v6",
+            ")"
+          ],
+          [
+            "v6",
+            "=",
+            "#",
+            ",",
+            "\\ldots",
+            ",",
+            "v3"
+          ],
+          [
+            "v4",
+            "v5",
+            "(",
+            "v1",
+            "^",
+            "v6",
+            ")"
+          ],
+          [
+            "v6",
+            "\\ge",
+            "#"
+          ]
+        ],
+        "n_math_tokens": 32,
+        "n_words": 12,
+        "prose": [
+          52672601343488,
+          85207768573153,
+          90000933643913,
+          92063988941341,
+          130793709531331,
+          140690736975775,
+          158337694739016,
+          163345412052301,
+          186964859847310,
+          230263166782550,
+          246633904125984
+        ]
+      },
+      "idea_family": "add-a-root trick with Newton identities mod 2",
+      "key_idea": "Adjoin a 1×1 block [1]. Then 'all traces odd' becomes 'all traces of A⊕[1] even', a size-(n+1) problem, which is card 1's 'add a root' move. Sharpness for even n: the companion matrix of 1+x+⋯+x^n, whose eigenvalues are the nontrivial (n+1)-th roots of unity, with trace -1 off multiples of n+1 and trace n at multiples.",
+      "known_risk": "none I know of",
+      "overused_family": false,
+      "self_band": "national-easy",
+      "sketch_id": "K03",
+      "statement": "Let $A$ be an $n\\times n$ integer matrix. Find the least $m=m(n)$ such that: if $\\operatorname{tr}(A^k)$ is odd for $k=1,\\dots,m$, then $\\operatorname{tr}(A^k)$ is odd for every $k\\ge1$.",
+      "statement_form": "find the least threshold",
+      "surprise": "For even n you need n+1 conditions, more than the size of the matrix.",
+      "triage": {
+        "band": "national-hard",
+        "interest": 7.33,
+        "interest_spread": 1.0,
+        "judges": 3,
+        "objections": [
+          "Requires Newton identities mod 2 and trace facts; sharpness for even n could be found by searching for roots of unity, though that is not obvious.",
+          "Sharpness for even n needs a careful construction and the odd case needs the justification that n suffices; the integer-matrix setting must be checked to hold with parity arguments.",
+          "Statement is abstract and the sharpness construction for even n is hard to find without already knowing the roots-of-unity idea. It is close to S07 and S01 in machinery."
+        ],
+        "picks": 3,
+        "reasons": [
+          "Short natural statement, with the surprising answer n+1 for even n. Adding a [1] block is a nice decisive trick and the cyclotomic companion matrix example is elegant.",
+          "Very short statement with a surprising answer: for even n one needs n+1 conditions. The trick of adjoining a 1x1 block and the roots-of-unity example are findable by thinking.",
+          "The jump by one for even n is surprising, and the augmentation trick turns it into the even-trace problem. The companion matrix of 1+x+...+x^n is an elegant sharp example."
+        ],
+        "recognized": [
+          "Newton identities mod 2 / power sums of roots; the add-a-[1]-block trick is a variant of standard moves (0.2)"
+        ]
+      },
+      "why_interesting": "The answer jumps by one for even n, which a solver must explain. The augmentation trick is natural only after the problem is seen as one about power sums."
+    },
+    {
+      "answer": "Exactly the powers of 2 (including 1).",
+      "cheap_routes": "The positive direction is routine Newton. The negative direction requires constructing the counterexample; brute force mod 3 with n=3 finds one (e.g. x^3+x-1), so M=3 alone is cheap but general odd p is not.",
+      "evidence": "Exp 5: M=4 (n≤7) and M=8 (n≤5) have no failures, while M=3,5,6,9,15 all fail. For p=3,5,7,11 the companion of x^p-x-1 has s_1,…,s_p ≡ 0 mod p but s_{2p-1} ≢ 0.",
+      "evidence_checked": "ok",
+      "evidence_experiments": [
+        5
+      ],
+      "fp": {
+        "math": [
+          [
+            "v1"
+          ],
+          [
+            "v2"
+          ],
+          [
+            "v2",
+            "*",
+            "v2"
+          ],
+          [
+            "v3"
+          ],
+          [
+            "v1",
+            "|",
+            "v4",
+            "v5",
+            "(",
+            "v3",
+            "^",
+            "v6",
+            ")"
+          ],
+          [
+            "v6",
+            "\\le",
+            "v2"
+          ],
+          [
+            "v1",
+            "|",
+            "v4",
+            "v5",
+            "(",
+            "v3",
+            "^",
+            "v6",
+            ")"
+          ],
+          [
+            "v6"
+          ],
+          [
+            "v1"
+          ]
+        ],
+        "math_loose": [
+          [
+            "v1"
+          ],
+          [
+            "v2"
+          ],
+          [
+            "v2",
+            "*",
+            "v2"
+          ],
+          [
+            "v3"
+          ],
+          [
+            "v1",
+            "|",
+            "v4",
+            "v5",
+            "(",
+            "v3",
+            "^",
+            "v6",
+            ")"
+          ],
+          [
+            "v6",
+            "\\le",
+            "v2"
+          ],
+          [
+            "v1",
+            "|",
+            "v4",
+            "v5",
+            "(",
+            "v3",
+            "^",
+            "v6",
+            ")"
+          ],
+          [
+            "v6"
+          ],
+          [
+            "v1"
+          ]
+        ],
+        "n_math_tokens": 29,
+        "n_words": 19,
+        "prose": [
+          280165954039,
+          15278773811385,
+          52672601343488,
+          66232412902827,
+          85207768573153,
+          90000933643913,
+          92063988941341,
+          100665226809200,
+          100864099322351,
+          130793709531331,
+          139874187078840,
+          158337694739016,
+          163345412052301,
+          167243985348954,
+          167478500755236,
+          183422668884537,
+          230263166782550,
+          236830868896171,
+          247959276599588,
+          252711558149278
+        ]
+      },
+      "idea_family": "Newton identities modulo M; invertibility of indices",
+      "key_idea": "Odd k are invertible mod 2^a, so the odd Newton induction works mod 2^a. For an odd prime p|M, the roots α+i (i∈F_p) of x^p-x-1 have vanishing power sums up to p but not at 2p-1. Taking M/p copies as a direct sum gives a counterexample mod M.",
+      "known_risk": "Artin–Schreier power sums are classical in algebra; I know no olympiad problem with this classification.",
+      "overused_family": false,
+      "self_band": "national-easy",
+      "sketch_id": "K04",
+      "statement": "Call a positive integer $M$ good if for every $n$ and every $n\\times n$ integer matrix $A$ the following holds: if $M\\mid \\operatorname{tr}(A^k)$ for every odd $k\\le n$, then $M\\mid\\operatorname{tr}(A^k)$ for every odd $k$. Determine all good $M$.",
+      "statement_form": "classification of moduli",
+      "surprise": "Odd moduli, even M=3, fail, while arbitrarily large powers of 2 work.",
+      "triage": {
+        "band": "national-hard",
+        "interest": 7.0,
+        "interest_spread": 0.0,
+        "judges": 3,
+        "objections": [
+          "Statement is somewhat contrived with the 'good M' framing, and the odd p counterexample plus direct-sum step takes real algebra, which may be too heavy for a national final.",
+          "The counterexample for general odd p leans on finite field knowledge, and the direct sum with M/p copies and lifting to integer matrices need care; may be too algebraic for olympiad.",
+          "The counterexample for general odd p needs field-theoretic ideas and a direct-sum trick for M/p copies, which is heavy for a national-easy exam. The statement is a bit contrived with 'for every n'."
+        ],
+        "picks": 3,
+        "reasons": [
+          "Surprising answer (exactly the powers of 2) where the odd-prime counterexample comes from roots alpha+i, which is findable by reasoning. The positive side is the Newton induction with odd k invertible.",
+          "Surprising classification (exactly the powers of 2), with a real construction needed for odd primes. A strong student can find the counterexample by thinking about roots α+i.",
+          "The classification 'exactly powers of 2' is surprising and clean, with the obstruction that k=p is not invertible. The counterexample can be reasoned out via roots α+i."
+        ],
+        "recognized": [
+          "Artin-Schreier polynomial x^p-x-1 power sums; no specific contest (0.2)",
+          "Artin-Schreier polynomial x^p-x-1 power sums mod p (0.3)",
+          "Newton identities mod prime powers; Artin–Schreier polynomial x^p-x-1 (0.2)"
+        ]
+      },
+      "why_interesting": "A clean classification where the obstruction is that k=p is not invertible. The counterexample is an Artin–Schreier polynomial, which a strong student can find by reasoning about roots α, α+1, …, α+p-1."
+    },
+    {
+      "answer": "M = 1 or M prime.",
+      "cheap_routes": "Newton plus Frobenius is short once seen. The negative part is immediate. Possibly national-easy, maybe regional to a well-prepared student.",
+      "evidence": "Exp 5 coprime version: no failures for M=3,5,7 (and M=2 by exps 1 and 4); failures for M=4,8,9,6,15. Exp 3: over F_3, matrices with traces 0 at k≢0 mod 3 have characteristic polynomial x^2 (n=2) or (x+c)^3 (n=3).",
+      "evidence_checked": "ok",
+      "evidence_experiments": [
+        5,
+        3,
+        1
+      ],
+      "fp": {
+        "math": [
+          [
+            "v1"
+          ],
+          [
+            "v2"
+          ],
+          [
+            "v2",
+            "*",
+            "v2"
+          ],
+          [
+            "v3"
+          ],
+          [
+            "v1",
+            "|",
+            "v4",
+            "v5",
+            "(",
+            "v3",
+            "^",
+            "v6",
+            ")"
+          ],
+          [
+            "v6",
+            "\\le",
+            "v2"
+          ],
+          [
+            "\\gcd",
+            "(",
+            "v6",
+            ",",
+            "v1",
+            ")",
+            "=",
+            "1"
+          ],
+          [
+            "v1",
+            "|",
+            "v4",
+            "v5",
+            "(",
+            "v3",
+            "^",
+            "v6",
+            ")"
+          ],
+          [
+            "v6",
+            "\\ge",
+            "1"
+          ],
+          [
+            "v1"
+          ]
+        ],
+        "math_loose": [
+          [
+            "v1"
+          ],
+          [
+            "v2"
+          ],
+          [
+            "v2",
+            "*",
+            "v2"
+          ],
+          [
+            "v3"
+          ],
+          [
+            "v1",
+            "|",
+            "v4",
+            "v5",
+            "(",
+            "v3",
+            "^",
+            "v6",
+            ")"
+          ],
+          [
+            "v6",
+            "\\le",
+            "v2"
+          ],
+          [
+            "\\gcd",
+            "(",
+            "v6",
+            ",",
+            "v1",
+            ")",
+            "=",
+            "#"
+          ],
+          [
+            "v1",
+            "|",
+            "v4",
+            "v5",
+            "(",
+            "v3",
+            "^",
+            "v6",
+            ")"
+          ],
+          [
+            "v6",
+            "\\ge",
+            "#"
+          ],
+          [
+            "v1"
+          ]
+        ],
+        "n_math_tokens": 39,
+        "n_words": 17,
+        "prose": [
+          15278773811385,
+          66232412902827,
+          85207768573153,
+          90000933643913,
+          94281581394954,
+          113459648793896,
+          126982859639219,
+          130793709531331,
+          139874187078840,
+          158337694739016,
+          163345412052301,
+          167243985348954,
+          183422668884537,
+          236830868896171,
+          252711558149278
+        ]
+      },
+      "idea_family": "Newton identities mod p and Frobenius",
+      "key_idea": "For prime p, Newton gives e_k≡0 for all k coprime to p, so the characteristic polynomial is ≡ x^r h(x^p) = x^r h(x)^p mod p. Every nonzero eigenvalue then has multiplicity divisible by p, and all power sums vanish. For composite M, with p its smallest prime factor, the directed p-cycle is a counterexample, since tr(A^p)=p.",
+      "known_risk": "Related to the classical fact tr(A^p)≡tr(A) mod p and to characteristic-p nilpotency criteria; the exact classification is not something I know as a problem.",
+      "self_band": "national-easy",
+      "sketch_id": "K05",
+      "statement": "Call a positive integer $M$ good if for every $n$ and every $n\\times n$ integer matrix $A$: whenever $M\\mid\\operatorname{tr}(A^k)$ for all $k\\le n$ with $\\gcd(k,M)=1$, we have $M\\mid\\operatorname{tr}(A^k)$ for all $k\\ge1$. Determine all good $M$.",
+      "statement_form": "classification of moduli",
+      "surprise": "Even k divisible by p, which are never checked, come out divisible by p. Prime powers p^2 already fail.",
+      "why_interesting": "Frobenius turns h(x^p) into h(x)^p, giving a multiplicity statement. The composite counterexample is the simplest possible graph."
+    },
+    {
+      "answer": "(proof problem)",
+      "cheap_routes": "A direct combinatorial involution seems hard. The algebraic route is the natural one and is not a computation.",
+      "evidence": "Exp 0: 920 random checks showed no mismatch between 'odd traces even' and 'odd e_k even'. Exp 2: the counts of matrices with all odd e_k even (1,8,176,18944 for n=1..4) equal exp 1's counts of digraphs with all odd closed-walk counts even.",
+      "evidence_checked": "ok",
+      "evidence_experiments": [
+        0,
+        1,
+        2
+      ],
+      "fp": {
+        "math": [
+          [
+            "v1"
+          ],
+          [
+            "v2"
+          ],
+          [
+            "v2"
+          ],
+          [
+            "v2"
+          ],
+          [
+            "v2"
+          ],
+          [
+            "v2"
+          ],
+          [
+            "v2"
+          ]
+        ],
+        "math_loose": [
+          [
+            "v1"
+          ],
+          [
+            "v2"
+          ],
+          [
+            "v2"
+          ],
+          [
+            "v2"
+          ],
+          [
+            "v2"
+          ],
+          [
+            "v2"
+          ],
+          [
+            "v2"
+          ]
+        ],
+        "n_math_tokens": 7,
+        "n_words": 40,
+        "prose": [
+          280165954039,
+          10893772954932,
+          19404020200315,
+          28837969856538,
+          32662034774818,
+          32816352803913,
+          34117315936838,
+          35498044926758,
+          41328064715522,
+          41715807348215,
+          46213330435755,
+          47021053058057,
+          51124428092227,
+          52672601343488,
+          53664016238463,
+          56385674018024,
+          57385841876065,
+          58594942199115,
+          60362379608831,
+          60815562975575,
+          61844558858969,
+          63929798354168,
+          71020838986489,
+          79568615140586,
+          92063988941341,
+          94494112041126,
+          97078378237763,
+          101920171553159,
+          105807361652918,
+          108103729804955,
+          110909009181611,
+          112162380832975,
+          129632245803615,
+          130291379611417,
+          130808639769005,
+          141760388282828,
+          142594543408014,
+          147714112539992,
+          155161371428625,
+          157157920306337,
+          162568757138067,
+          175686543250704,
+          177162312044785,
+          177452121999750,
+          177490694181527,
+          182405992163957,
+          185396619695613,
+          193271022551928,
+          206209429196240,
+          216646557874751,
+          217590074300287,
+          235768314603639,
+          248240169294650,
+          252249388683623,
+          255139467573621,
+          265509731482551,
+          269962725941926,
+          274753929030952,
+          276451786724177
+        ]
+      },
+      "idea_family": "cycle covers as principal minors mod 2",
+      "key_idea": "Mod 2 a determinant equals a permanent, so the sum of k×k principal minors counts cycle families of size k mod 2, i.e. e_k. Closed walks give tr(A^k)=s_k, and odd Newton identities link the two.",
+      "known_risk": "Combines card 2's cycle/minor link with card 1's Newton move; the components are known, the equivalence as a problem is not known to me.",
+      "overused_family": false,
+      "self_band": "national-easy",
+      "sketch_id": "K06",
+      "statement": "In a directed graph $G$ (loops allowed, a loop is a cycle of length 1), a cycle family of size $k$ is a set of pairwise vertex-disjoint directed cycles containing $k$ vertices in total. Prove that the following are equivalent: (a) for every odd $k$, the number of closed walks of length $k$ is even; (b) for every odd $k$, the number of cycle families of size $k$ is even.",
+      "statement_form": "prove equivalence",
+      "surprise": "Walks, which may revisit vertices, and disjoint cycle families have the same odd-length parity behaviour.",
+      "triage": {
+        "band": "national-easy",
+        "interest": 5.67,
+        "interest_spread": 1.0,
+        "judges": 3,
+        "objections": [
+          "Mostly assembles known ingredients and the combinatorial statement looks unmotivated, with no surprising answer.",
+          "Needs knowing Newton identities and the principal-minor expansion; without that machinery a direct combinatorial proof is hard, so it is knowledge-gated rather than insight-gated.",
+          "The proof is mostly a recognition of known tools; it needs Newton and det≡perm, and there is no sharp threshold or surprising numeric answer."
+        ],
+        "picks": 1,
+        "reasons": [
+          "Link between closed walks and disjoint cycle families is nice, but it is a proof-only statement with a purely algebraic route.",
+          "The equivalence of two combinatorial parity conditions is surprising at first sight, and the bridge via det≡perm plus Newton is a nice hidden link. The statement is short and natural.",
+          "Linking walks and disjoint cycle families through hidden algebra is appealing. The equivalence statement is short and natural."
+        ],
+        "recognized": [
+          "det ≡ perm mod 2; sum of principal minors counts cycle covers; Newton identities (0.3)",
+          "det ≡ perm mod 2 and Newton identities; cycle covers counting by principal minors (0.3)",
+          "det≡perm mod 2 and sum of principal minors counting cycle covers; Newton identities (0.3)"
+        ]
+      },
+      "why_interesting": "Two purely combinatorial counts are linked only through hidden linear algebra. The solver must recognise both det≡perm and Newton."
+    },
+    {
+      "answer": "m = largest odd integer ≤ a+b (when G and H can differ at all).",
+      "cheap_routes": "Same as sketch 1; the construction for general (a,b) is the only real work.",
+      "evidence": "Exp 4, degree pairs (a,b) with a<b≤6: the maximal first differing index equals the largest odd ≤ a+b in every case listed.",
+      "evidence_checked": "ok",
+      "evidence_experiments": [
+        4
+      ],
+      "fp": {
+        "math": [
+          [
+            "v1",
+            ",",
+            "v2",
+            "\\ge",
+            "1"
+          ],
+          [
+            "v3"
+          ],
+          [
+            "v4"
+          ],
+          [
+            "v1"
+          ],
+          [
+            "v5"
+          ],
+          [
+            "v2"
+          ],
+          [
+            "v6"
+          ],
+          [
+            "v6",
+            "=",
+            "1",
+            ",",
+            "\\ldots",
+            ",",
+            "v3"
+          ],
+          [
+            "v6"
+          ]
+        ],
+        "math_loose": [
+          [
+            "v1",
+            ",",
+            "v2",
+            "\\ge",
+            "#"
+          ],
+          [
+            "v3"
+          ],
+          [
+            "v4"
+          ],
+          [
+            "v1"
+          ],
+          [
+            "v5"
+          ],
+          [
+            "v2"
+          ],
+          [
+            "v6"
+          ],
+          [
+            "v6",
+            "=",
+            "#",
+            ",",
+            "\\ldots",
+            ",",
+            "v3"
+          ],
+          [
+            "v6"
+          ]
+        ],
+        "n_math_tokens": 19,
+        "n_words": 25,
+        "prose": [
+          32662034774818,
+          32816352803913,
+          34117315936838,
+          35498044926758,
+          36580906090910,
+          41328064715522,
+          61844558858969,
+          64157063098506,
+          64534834018331,
+          66920620513378,
+          79568615140586,
+          94281581394954,
+          94494112041126,
+          94889352145425,
+          97078378237763,
+          109639702843902,
+          112162380832975,
+          113459648793896,
+          126982859639219,
+          129632245803615,
+          130291379611417,
+          137704441227959,
+          140690736975775,
+          157894133359088,
+          157906200033949,
+          158337694739016,
+          190410346372489,
+          206209429196240,
+          211631947556331,
+          213083944615509,
+          217590074300287,
+          219104873984023,
+          235768314603639,
+          246633904125984,
+          248240169294650,
+          255139467573621,
+          270959592185499,
+          274927772116104
+        ]
+      },
+      "idea_family": "odd Newton identities in characteristic 2",
+      "key_idea": "Use the same disjoint-union reduction as sketch 1, applied to a+b eigenvalues. The construction needs f·g ≡ (square)+x^{ε} with deg f=a and deg g=b.",
+      "known_risk": "Essentially a generalisation of sketch 1; may be merged.",
+      "overused_family": false,
+      "self_band": "national-easy",
+      "sketch_id": "K07",
+      "statement": "Let $a,b\\ge1$. Find the least $m$ such that whenever $G$ is a directed graph on $a$ vertices and $H$ one on $b$ vertices (loops allowed) whose numbers of closed walks of length $k$ have equal parity for $k=1,\\dots,m$, the parities agree for every $k$.",
+      "statement_form": "find the least threshold, two parameters",
+      "surprise": "Unequal sizes cost nothing beyond a+b, rounded down to an odd number.",
+      "triage": {
+        "band": "national-hard",
+        "interest": 4.67,
+        "interest_spread": 1.0,
+        "judges": 3,
+        "objections": [
+          "Redundant generalisation of S07 and S01; the extra parameters add bookkeeping rather than ideas.",
+          "A parameter generalisation of S05 with a messier answer and case analysis (when G and H can differ); should be merged rather than developed separately.",
+          "Merely a generalisation of S01 with a messier statement and edge cases (when G and H can differ at all). It adds nothing conceptually."
+        ],
+        "picks": 0,
+        "reasons": [
+          "Generalises S07 with a parity-rounding answer, but the construction for general (a,b) is fiddly.",
+          "Generalises the two-graph question with a visible parity rounding, but adds little beyond S05.",
+          "The same core idea as S01, with the parity rounding of a+b as a small extra feature."
+        ],
+        "recognized": [
+          "Generalisation of S01 (0.5)"
+        ]
+      },
+      "why_interesting": "Generalises sketch 1. The parity rounding of a+b is a visible feature of the answer."
+    },
+    {
+      "answer": "(proof problem); the p×p identity matrix, or the directed p-cycle, shows n<p is needed.",
+      "cheap_routes": "Direct Newton plus Cayley–Hamilton; regional.",
+      "evidence": "Exp 3: over F_3 with n=2, all 9 matrices with traces vanishing at k≢0 have characteristic polynomial x^2. Exp 5: the coprime version has no failures for primes.",
+      "evidence_checked": "ok",
+      "evidence_experiments": [
+        3,
+        5
+      ],
+      "fp": {
+        "math": [
+          [
+            "v1"
+          ],
+          [
+            "v2"
+          ],
+          [
+            "v3",
+            "*",
+            "v3"
+          ],
+          [
+            "v3",
+            "<",
+            "v1"
+          ],
+          [
+            "v1",
+            "|",
+            "v4",
+            "v5",
+            "(",
+            "v2",
+            "^",
+            "v6",
+            ")"
+          ],
+          [
+            "v6",
+            "=",
+            "1",
+            ",",
+            "\\ldots",
+            ",",
+            "v3"
+          ],
+          [
+            "v2",
+            "^",
+            "v3"
+          ],
+          [
+            "v1"
+          ],
+          [
+            "v3",
+            "<",
+            "v1"
+          ]
+        ],
+        "math_loose": [
+          [
+            "v1"
+          ],
+          [
+            "v2"
+          ],
+          [
+            "v3",
+            "*",
+            "v3"
+          ],
+          [
+            "v3",
+            "<",
+            "v1"
+          ],
+          [
+            "v1",
+            "|",
+            "v4",
+            "v5",
+            "(",
+            "v2",
+            "^",
+            "v6",
+            ")"
+          ],
+          [
+            "v6",
+            "=",
+            "#",
+            ",",
+            "\\ldots",
+            ",",
+            "v3"
+          ],
+          [
+            "v2",
+            "^",
+            "v3"
+          ],
+          [
+            "v1"
+          ],
+          [
+            "v3",
+            "<",
+            "v1"
+          ]
+        ],
+        "n_math_tokens": 31,
+        "n_words": 17,
+        "prose": [
+          2348472194793,
+          17901116422397,
+          72917846678704,
+          85207768573153,
+          90000933643913,
+          97627624396150,
+          127369756451705,
+          130793709531331,
+          139874187078840,
+          140201880543395,
+          149362764672211,
+          158337694739016,
+          161827333900473,
+          163345412052301,
+          163972765159155,
+          169359729496158,
+          178322313649436,
+          256124543850476,
+          262296900847040,
+          266110520756658,
+          270901925073775,
+          270907441571002
+        ]
+      },
+      "idea_family": "Newton identities mod p and Cayley–Hamilton",
+      "key_idea": "All k≤n are invertible mod p, so Newton gives e_k≡0 and the characteristic polynomial is ≡ x^n. Cayley–Hamilton then gives A^n≡0.",
+      "known_risk": "Characteristic-p version of the classical 'traces of all powers vanish implies nilpotent'; likely known.",
+      "overused_family": false,
+      "self_band": "regional",
+      "sketch_id": "K08",
+      "statement": "Let $p$ be a prime and $A$ an $n\\times n$ integer matrix with $n<p$. Suppose $p\\mid\\operatorname{tr}(A^k)$ for $k=1,\\dots,n$. Prove that every entry of $A^n$ is divisible by $p$. Show that the hypothesis $n<p$ cannot be dropped.",
+      "statement_form": "prove plus sharpness",
+      "surprise": "none",
+      "triage": {
+        "band": "regional",
+        "interest": 4.0,
+        "interest_spread": 0.0,
+        "judges": 3,
+        "objections": [
+          "Known textbook-style exercise; solved by directly applying Newton and Cayley-Hamilton.",
+          "Standard Newton plus Cayley-Hamilton exercise; too routine.",
+          "Standard exercise with no surprise; the solution is routine."
+        ],
+        "picks": 0,
+        "reasons": [
+          "Short and tidy, with a natural sharpness example, but nothing surprising.",
+          "Short and tidy with a natural sharpness example. Little surprise.",
+          "Short and clean, and the identity matrix example for n<p is natural. But it is a direct application of known tools."
+        ],
+        "recognized": [
+          "Traces of all powers zero implies nilpotent, characteristic p version (Newton plus Cayley-Hamilton) (0.6)",
+          "Traces of all powers zero implies nilpotent, characteristic p version (n<p) (0.6)",
+          "Characteristic-p version of 'all power traces zero implies nilpotent' (standard Newton plus Cayley–Hamilton exercise) (0.6)"
+        ]
+      },
+      "why_interesting": "A short, clean use of Newton and Cayley–Hamilton mod p, with a natural limiting example."
+    }
+  ],
+  "status": "done",
   "subject": "algebra",
-  "updated": "2026-12-04T15:40:10Z"
+  "surviving": [
+    "K01",
+    "K02",
+    "K03",
+    "K04",
+    "K06",
+    "K07",
+    "K08"
+  ],
+  "triage": {
+    "1": {
+      "aliases": {
+        "S01": "K02",
+        "S02": "K08",
+        "S03": "K04",
+        "S04": "K03",
+        "S05": "K06",
+        "S06": "K07",
+        "S07": "K01"
+      },
+      "ratings": [
+        {
+          "band": "regional",
+          "interest": 4,
+          "objection": "Routine Newton/Cayley-Hamilton induction; the setter itself says it is likely regional and close to an already rated Newton problem.",
+          "reason": "Clean statement with a neat mod 2 Newton argument, but the sharpness part is just a cycle example and the main idea is a standard exercise.",
+          "recognized": "Newton identities mod 2 with traces of powers (odd power sums determine odd elementary symmetric functions)",
+          "recognized_confidence": 0.4,
+          "sketch_id": "K02"
+        },
+        {
+          "band": "regional",
+          "interest": 4,
+          "objection": "Known textbook-style exercise; solved by directly applying Newton and Cayley-Hamilton.",
+          "reason": "Short and tidy, with a natural sharpness example, but nothing surprising.",
+          "recognized": "Traces of all powers zero implies nilpotent, characteristic p version (Newton plus Cayley-Hamilton)",
+          "recognized_confidence": 0.6,
+          "sketch_id": "K08"
+        },
+        {
+          "band": "national-hard",
+          "interest": 7,
+          "objection": "Statement is somewhat contrived with the 'good M' framing, and the odd p counterexample plus direct-sum step takes real algebra, which may be too heavy for a national final.",
+          "reason": "Surprising answer (exactly the powers of 2) where the odd-prime counterexample comes from roots alpha+i, which is findable by reasoning. The positive side is the Newton induction with odd k invertible.",
+          "recognized": "Artin-Schreier polynomial x^p-x-1 power sums; no specific contest",
+          "recognized_confidence": 0.2,
+          "sketch_id": "K04"
+        },
+        {
+          "band": "national-easy",
+          "interest": 7,
+          "objection": "Requires Newton identities mod 2 and trace facts; sharpness for even n could be found by searching for roots of unity, though that is not obvious.",
+          "reason": "Short natural statement, with the surprising answer n+1 for even n. Adding a [1] block is a nice decisive trick and the cyclotomic companion matrix example is elegant.",
+          "recognized": "",
+          "recognized_confidence": 0,
+          "sketch_id": "K03"
+        },
+        {
+          "band": "national-easy",
+          "interest": 5,
+          "objection": "Mostly assembles known ingredients and the combinatorial statement looks unmotivated, with no surprising answer.",
+          "reason": "Link between closed walks and disjoint cycle families is nice, but it is a proof-only statement with a purely algebraic route.",
+          "recognized": "det ≡ perm mod 2; sum of principal minors counts cycle covers; Newton identities",
+          "recognized_confidence": 0.3,
+          "sketch_id": "K06"
+        },
+        {
+          "band": "national-hard",
+          "interest": 4,
+          "objection": "Redundant generalisation of S07 and S01; the extra parameters add bookkeeping rather than ideas.",
+          "reason": "Generalises S07 with a parity-rounding answer, but the construction for general (a,b) is fiddly.",
+          "recognized": "",
+          "recognized_confidence": 0,
+          "sketch_id": "K07"
+        },
+        {
+          "band": "national-hard",
+          "interest": 8,
+          "objection": "Sharpness construction (a product of characteristic polynomials equal to a square plus x) is hard to find and may be too heavy.",
+          "reason": "Natural statement with the surprising threshold 2n-1 and a striking extremal pair (C_n and C_n with a chord). The disjoint union reduction is a decisive observation.",
+          "recognized": "",
+          "recognized_confidence": 0,
+          "sketch_id": "K01"
+        }
+      ],
+      "request": "rq-5b0b864490c65f2d07c0",
+      "top_picks": [
+        "K01",
+        "K03",
+        "K04"
+      ]
+    },
+    "2": {
+      "aliases": {
+        "S01": "K02",
+        "S02": "K06",
+        "S03": "K08",
+        "S04": "K04",
+        "S05": "K01",
+        "S06": "K07",
+        "S07": "K03"
+      },
+      "ratings": [
+        {
+          "band": "national-easy",
+          "interest": 5,
+          "objection": "Standard Newton induction in characteristic 2; the graph wording is dressing and the setter admits it is likely regional.",
+          "reason": "Clean statement with a sharp threshold example, and the directed cycle gives a natural sharpness. But the proof is a direct application of Newton identities.",
+          "recognized": "Newton identities mod 2 / power sums vanishing for odd indices; traces of powers in characteristic p",
+          "recognized_confidence": 0.4,
+          "sketch_id": "K02"
+        },
+        {
+          "band": "national-easy",
+          "interest": 6,
+          "objection": "Needs knowing Newton identities and the principal-minor expansion; without that machinery a direct combinatorial proof is hard, so it is knowledge-gated rather than insight-gated.",
+          "reason": "The equivalence of two combinatorial parity conditions is surprising at first sight, and the bridge via det≡perm plus Newton is a nice hidden link. The statement is short and natural.",
+          "recognized": "det ≡ perm mod 2 and Newton identities; cycle covers counting by principal minors",
+          "recognized_confidence": 0.3,
+          "sketch_id": "K06"
+        },
+        {
+          "band": "regional",
+          "interest": 4,
+          "objection": "Standard Newton plus Cayley-Hamilton exercise; too routine.",
+          "reason": "Short and tidy with a natural sharpness example. Little surprise.",
+          "recognized": "Traces of all powers zero implies nilpotent, characteristic p version (n<p)",
+          "recognized_confidence": 0.6,
+          "sketch_id": "K08"
+        },
+        {
+          "band": "national-hard",
+          "interest": 7,
+          "objection": "The counterexample for general odd p leans on finite field knowledge, and the direct sum with M/p copies and lifting to integer matrices need care; may be too algebraic for olympiad.",
+          "reason": "Surprising classification (exactly the powers of 2), with a real construction needed for odd primes. A strong student can find the counterexample by thinking about roots α+i.",
+          "recognized": "Artin-Schreier polynomial x^p-x-1 power sums mod p",
+          "recognized_confidence": 0.3,
+          "sketch_id": "K04"
+        },
+        {
+          "band": "national-hard",
+          "interest": 7,
+          "objection": "Sharpness construction needs a polynomial identity mod 2 that is hard to find, and the claimed answer has not been verified for general n.",
+          "reason": "Comparing two graphs by merging them into a union is a neat reduction. The threshold 2n-1 with the cycle versus the cycle plus a chord is a striking extremal pair.",
+          "recognized": "",
+          "recognized_confidence": 0.1,
+          "sketch_id": "K01"
+        },
+        {
+          "band": "national-hard",
+          "interest": 5,
+          "objection": "A parameter generalisation of S05 with a messier answer and case analysis (when G and H can differ); should be merged rather than developed separately.",
+          "reason": "Generalises the two-graph question with a visible parity rounding, but adds little beyond S05.",
+          "recognized": "",
+          "recognized_confidence": 0.1,
+          "sketch_id": "K07"
+        },
+        {
+          "band": "national-hard",
+          "interest": 8,
+          "objection": "Sharpness for even n needs a careful construction and the odd case needs the justification that n suffices; the integer-matrix setting must be checked to hold with parity arguments.",
+          "reason": "Very short statement with a surprising answer: for even n one needs n+1 conditions. The trick of adjoining a 1x1 block and the roots-of-unity example are findable by thinking.",
+          "recognized": "",
+          "recognized_confidence": 0.1,
+          "sketch_id": "K03"
+        }
+      ],
+      "request": "rq-f17b4e4ac8c641ab68f7",
+      "top_picks": [
+        "K03",
+        "K04",
+        "K01",
+        "K06"
+      ]
+    },
+    "3": {
+      "aliases": {
+        "S01": "K01",
+        "S02": "K03",
+        "S03": "K06",
+        "S04": "K04",
+        "S05": "K07",
+        "S06": "K08",
+        "S07": "K02"
+      },
+      "ratings": [
+        {
+          "band": "national-hard",
+          "interest": 8,
+          "objection": "Sharpness needs a delicate construction (f·g = square + x) that may be heavy for an exam, and the statement is somewhat technical.",
+          "reason": "Reducing two graphs to a disjoint union of double size is a neat observation, and the answer 2n-1 rather than n is surprising. The cycle versus cycle-with-chord extremal pair is memorable.",
+          "recognized": "Newton identities mod 2 with tr(A^{2k})≡tr(A^k); no specific source recalled",
+          "recognized_confidence": 0.2,
+          "sketch_id": "K01"
+        },
+        {
+          "band": "national-hard",
+          "interest": 7,
+          "objection": "Statement is abstract and the sharpness construction for even n is hard to find without already knowing the roots-of-unity idea. It is close to S07 and S01 in machinery.",
+          "reason": "The jump by one for even n is surprising, and the augmentation trick turns it into the even-trace problem. The companion matrix of 1+x+...+x^n is an elegant sharp example.",
+          "recognized": "Newton identities mod 2 / power sums of roots; the add-a-[1]-block trick is a variant of standard moves",
+          "recognized_confidence": 0.2,
+          "sketch_id": "K03"
+        },
+        {
+          "band": "national-hard",
+          "interest": 6,
+          "objection": "The proof is mostly a recognition of known tools; it needs Newton and det≡perm, and there is no sharp threshold or surprising numeric answer.",
+          "reason": "Linking walks and disjoint cycle families through hidden algebra is appealing. The equivalence statement is short and natural.",
+          "recognized": "det≡perm mod 2 and sum of principal minors counting cycle covers; Newton identities",
+          "recognized_confidence": 0.3,
+          "sketch_id": "K06"
+        },
+        {
+          "band": "national-hard",
+          "interest": 7,
+          "objection": "The counterexample for general odd p needs field-theoretic ideas and a direct-sum trick for M/p copies, which is heavy for a national-easy exam. The statement is a bit contrived with 'for every n'.",
+          "reason": "The classification 'exactly powers of 2' is surprising and clean, with the obstruction that k=p is not invertible. The counterexample can be reasoned out via roots α+i.",
+          "recognized": "Newton identities mod prime powers; Artin–Schreier polynomial x^p-x-1",
+          "recognized_confidence": 0.2,
+          "sketch_id": "K04"
+        },
+        {
+          "band": "national-hard",
+          "interest": 5,
+          "objection": "Merely a generalisation of S01 with a messier statement and edge cases (when G and H can differ at all). It adds nothing conceptually.",
+          "reason": "The same core idea as S01, with the parity rounding of a+b as a small extra feature.",
+          "recognized": "Generalisation of S01",
+          "recognized_confidence": 0.5,
+          "sketch_id": "K07"
+        },
+        {
+          "band": "regional",
+          "interest": 4,
+          "objection": "Standard exercise with no surprise; the solution is routine.",
+          "reason": "Short and clean, and the identity matrix example for n<p is natural. But it is a direct application of known tools.",
+          "recognized": "Characteristic-p version of 'all power traces zero implies nilpotent' (standard Newton plus Cayley–Hamilton exercise)",
+          "recognized_confidence": 0.6,
+          "sketch_id": "K08"
+        },
+        {
+          "band": "national-easy",
+          "interest": 5,
+          "objection": "Once Newton is invoked it is fairly direct. The other sketches in this family are more surprising, and it is a weaker version of S01 and S02.",
+          "reason": "Combinatorial statement with a clean linear-algebra core, and the odd-index induction mod 2 is a pleasant trick. The sharpness example is a simple cycle.",
+          "recognized": "Standard Newton identity exercises mod 2; related to the closed-walk parity problem",
+          "recognized_confidence": 0.4,
+          "sketch_id": "K02"
+        }
+      ],
+      "request": "rq-9b4a7e5709e0e55cc758",
+      "top_picks": [
+        "K01",
+        "K04",
+        "K03"
+      ]
+    }
+  },
+  "updated": "2026-12-04T15:57:46Z"
 }

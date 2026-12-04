@@ -311,9 +311,36 @@ def _parse_probe(text: str) -> tuple[str, str]:
     return m.group(1).lower(), (m.group(2) or "")
 
 
+def _same_problem_groups(ctx, session: dict) -> list[set[str]]:
+    """One cheap call: which of the shortlisted sketches are the same problem in disguise.
+
+    The idea-family check only compares the setter's own labels; in the first OpenRouter pilot it let
+    through 'closed walks in a digraph mod 2' and 'traces of matrix powers mod 2' as two picks."""
+    if "dupe_groups" in session:
+        return [set(g) for g in session["dupe_groups"]]
+    conf = ctx.cfg.data["ideation"]
+    by_id = {k["sketch_id"]: k for k in session["sketches"]}
+    shortlist = session.get("ranking", [])[: int(conf["probe_top"]) + int(conf["select"])]
+    if len(shortlist) < 2:
+        session["dupe_groups"] = []
+        return []
+    v, system = roles.prompt("dedupe")
+    user = "Shortlisted sketches:\n\n" + "\n\n".join(f"Sketch {sid}:\n{by_id[sid]['statement'].strip()}\n"
+                                                    f"Key idea: {by_id[sid].get('key_idea', '')}" for sid in shortlist)
+    res = ctx.client.call(role="triage", prompt_version=v, system=system, user=user, schema=roles.DEDUPE,
+                          meta=_meta(session, "dedupe"), key_salt=session["id"])
+    session["requests"].append(res["request_id"])
+    groups = [sorted(set(g["sketch_ids"]) & set(shortlist)) for g in res["output"]["groups"]]
+    session["dupe_groups"] = [g for g in groups if len(g) > 1]
+    session["dupe_reasons"] = [g["why"] for g in res["output"]["groups"]]
+    ctx.store.save_session(session)
+    return [set(g) for g in session["dupe_groups"]]
+
+
 def step_probe(ctx, session: dict) -> None:
     from .llm.evidence import all_urls, norm_url
     conf = ctx.cfg.data["ideation"]
+    groups = _same_problem_groups(ctx, session)
     hard = float(ctx.cfg.data["review"]["hard_similarity"])
     by_id = {k["sketch_id"]: k for k in session["sketches"]}
     probes = session.setdefault("probes", {})
@@ -329,6 +356,9 @@ def step_probe(ctx, session: dict) -> None:
         if len(probes) >= int(conf["probe_top"]) and sid not in probes:
             break
         sk = by_id[sid]
+        if any(sid in g and o in g for o in selected for g in groups):
+            _drop(session, sk, "select", "same problem as a sketch already selected")
+            continue
         if sid not in probes:
             if not ctx.cfg.data["review"]["online"].get("enabled", True):
                 probes[sid] = {"verdict": "skipped", "url": "", "reason": "online search disabled"}
@@ -361,6 +391,10 @@ def step_probe(ctx, session: dict) -> None:
             _drop(session, sk, "probe", f"{'already public' if p['verdict'] == 'known' else 'close public variant'}: "
                                         f"{p['url'] or 'no URL given'}{p.get('note', '')}")
         elif sid not in selected:
+            twin = next((o for o in selected for g in groups if sid in g and o in g), None)
+            if twin:
+                _drop(session, sk, "select", f"same problem as {twin}, already selected")
+                continue
             family = _norm(sk.get("idea_family"))
             if any(_norm(by_id[o].get("idea_family")) == family and family for o in selected):
                 _drop(session, sk, "select", "same idea family as a sketch already selected in this session")

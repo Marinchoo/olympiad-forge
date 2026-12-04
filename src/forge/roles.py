@@ -210,3 +210,6 @@ def triage(bands: list[str]) -> dict:
         })),
         "top_picks": _arr(S),
     })
+
+
+DEDUPE = _obj({"groups": _arr(_obj({"sketch_ids": _arr(S), "why": S}))})

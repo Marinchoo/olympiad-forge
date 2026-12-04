@@ -18,6 +18,7 @@ from .base import LLMRequest, LLMResponse, ProviderError, estimate_tokens
 
 class ReplayProvider:
     name = "replay"
+    can_open_pages = True
     supports_idempotency = False
 
     def __init__(self, root: Path, script: Callable[[LLMRequest, int], LLMResponse | None] | None = None):

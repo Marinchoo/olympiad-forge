@@ -15,6 +15,7 @@ MAX_PAUSED_TURNS = 4
 
 class AnthropicProvider:
     name = "anthropic"
+    can_open_pages = True
     supports_idempotency = False
 
     def __init__(self, refusal_fallbacks: bool = True, timeout_s: float = 1800.0):

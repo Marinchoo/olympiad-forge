@@ -1,0 +1,97 @@
+{
+  "at": "2026-12-04T15:57:19Z",
+  "candidate_id": "s-585bc848de",
+  "cost_usd": 0.021206,
+  "effort": "medium",
+  "evidence": {},
+  "input_sha256": "5478b602f996bf96e79e61026906fef6a5111ea0a08fbb96894835c5db19de09",
+  "model": "claude-sonnet-5-5",
+  "model_served": "anthropic/claude-sonnet-5.5",
+  "output": {
+    "ratings": [
+      {
+        "band": "national-easy",
+        "interest": 5,
+        "objection": "Standard Newton induction in characteristic 2; the graph wording is dressing and the setter admits it is likely regional.",
+        "reason": "Clean statement with a sharp threshold example, and the directed cycle gives a natural sharpness. But the proof is a direct application of Newton identities.",
+        "recognized": "Newton identities mod 2 / power sums vanishing for odd indices; traces of powers in characteristic p",
+        "recognized_confidence": 0.4,
+        "sketch_id": "S01"
+      },
+      {
+        "band": "national-easy",
+        "interest": 6,
+        "objection": "Needs knowing Newton identities and the principal-minor expansion; without that machinery a direct combinatorial proof is hard, so it is knowledge-gated rather than insight-gated.",
+        "reason": "The equivalence of two combinatorial parity conditions is surprising at first sight, and the bridge via det≡perm plus Newton is a nice hidden link. The statement is short and natural.",
+        "recognized": "det ≡ perm mod 2 and Newton identities; cycle covers counting by principal minors",
+        "recognized_confidence": 0.3,
+        "sketch_id": "S02"
+      },
+      {
+        "band": "regional",
+        "interest": 4,
+        "objection": "Standard Newton plus Cayley-Hamilton exercise; too routine.",
+        "reason": "Short and tidy with a natural sharpness example. Little surprise.",
+        "recognized": "Traces of all powers zero implies nilpotent, characteristic p version (n<p)",
+        "recognized_confidence": 0.6,
+        "sketch_id": "S03"
+      },
+      {
+        "band": "national-hard",
+        "interest": 7,
+        "objection": "The counterexample for general odd p leans on finite field knowledge, and the direct sum with M/p copies and lifting to integer matrices need care; may be too algebraic for olympiad.",
+        "reason": "Surprising classification (exactly the powers of 2), with a real construction needed for odd primes. A strong student can find the counterexample by thinking about roots α+i.",
+        "recognized": "Artin-Schreier polynomial x^p-x-1 power sums mod p",
+        "recognized_confidence": 0.3,
+        "sketch_id": "S04"
+      },
+      {
+        "band": "national-hard",
+        "interest": 7,
+        "objection": "Sharpness construction needs a polynomial identity mod 2 that is hard to find, and the claimed answer has not been verified for general n.",
+        "reason": "Comparing two graphs by merging them into a union is a neat reduction. The threshold 2n-1 with the cycle versus the cycle plus a chord is a striking extremal pair.",
+        "recognized": "",
+        "recognized_confidence": 0.1,
+        "sketch_id": "S05"
+      },
+      {
+        "band": "national-hard",
+        "interest": 5,
+        "objection": "A parameter generalisation of S05 with a messier answer and case analysis (when G and H can differ); should be merged rather than developed separately.",
+        "reason": "Generalises the two-graph question with a visible parity rounding, but adds little beyond S05.",
+        "recognized": "",
+        "recognized_confidence": 0.1,
+        "sketch_id": "S06"
+      },
+      {
+        "band": "national-hard",
+        "interest": 8,
+        "objection": "Sharpness for even n needs a careful construction and the odd case needs the justification that n suffices; the integer-matrix setting must be checked to hold with parity arguments.",
+        "reason": "Very short statement with a surprising answer: for even n one needs n+1 conditions. The trick of adjoining a 1x1 block and the roots-of-unity example are findable by thinking.",
+        "recognized": "",
+        "recognized_confidence": 0.1,
+        "sketch_id": "S07"
+      }
+    ],
+    "top_picks": [
+      "S07",
+      "S04",
+      "S05",
+      "S02"
+    ]
+  },
+  "prompt_version": "triage/1",
+  "provider": "openrouter",
+  "provider_request_id": "gen-1796399829-EMuffhMLiMdIeahQaG3y",
+  "request_id": "rq-f17b4e4ac8c641ab68f7",
+  "role": "triage",
+  "stage": "ideate",
+  "status": "completed",
+  "step": "triage-2",
+  "usage": {
+    "cost_usd_micros": 21206,
+    "input_tokens": 4653,
+    "output_tokens": 1190,
+    "reasoning_tokens": 0
+  }
+}

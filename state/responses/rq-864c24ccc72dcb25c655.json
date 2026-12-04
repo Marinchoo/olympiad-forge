@@ -1,0 +1,86 @@
+{
+  "at": "2026-12-04T16:03:33Z",
+  "candidate_id": "c-ea6001e342",
+  "cost_usd": 0.02369,
+  "effort": "medium",
+  "evidence": {},
+  "input_sha256": "c0f205f422a41b65633c2d597d05cdc08a437f9db7039dacdd4696d5e05beb4d",
+  "model": "claude-sonnet-5-5",
+  "model_served": "anthropic/claude-sonnet-5.5",
+  "output": {
+    "matches": [
+      {
+        "confidence": 0.9,
+        "quoted_statement": "Prove that if p and q are distinct odd primes, and a is not divisible by either p or q, we have ordpq(a) = lcm(ordp(a); ordq(a))",
+        "relation": "shares_technique",
+        "title": "Pure math: Order question | Physics Forums",
+        "translatable": false,
+        "url": "https://www.physicsforums.com/threads/pure-math-order-question.289406/",
+        "what_differs": "Only the lcm lemma, which is the first step of the solution. It does not ask about the additive relation or the set of c. The page is not in the list of retrieved pages (none were retrieved), so it was judged from a snippet only."
+      },
+      {
+        "confidence": 0.85,
+        "quoted_statement": "a.b +63 = lcm(a,b) + gcd(a,b)",
+        "relation": "shares_technique",
+        "title": "GCD and LCM Properties in Olympiad Math | PDF | Arithmetic | Abstract Algebra",
+        "translatable": false,
+        "url": "https://www.scribd.com/document/666079413/IOQM-2029-Properties-of-GCD-LCM",
+        "what_differs": "Only the gcd parametrisation a=dx, b=dy. There are no orders modulo primes and no equation lcm=a+b+c. The page is not in the list of retrieved pages, so it was judged from a snippet only."
+      },
+      {
+        "confidence": 0.7,
+        "quoted_statement": "Find all positive integers n such that n divides 2^n − 1",
+        "relation": "unrelated",
+        "title": "Orders Modulo A Prime",
+        "translatable": false,
+        "url": "https://web.evanchen.cc/handouts/ORPR/ORPR.pdf",
+        "what_differs": "A handout on orders in general. No problem about ord_{pq}(2) or an lcm equation was seen. The page is not in the list of retrieved pages, and its full text was not read."
+      },
+      {
+        "confidence": 0.8,
+        "quoted_statement": "",
+        "relation": "shares_technique",
+        "title": "Number Theory Naoki Sato",
+        "translatable": false,
+        "url": "https://artofproblemsolving.com/articles/files/SatoNT.pdf",
+        "what_differs": "Uses the observation that no prime has order 6 for 2, inside a different problem (n | 2^n+1). The report quotes no statement. The page is not in the list of retrieved pages."
+      },
+      {
+        "confidence": 0.85,
+        "quoted_statement": "",
+        "relation": "unrelated",
+        "title": "",
+        "translatable": false,
+        "url": "https://nyjm.albany.edu/j/2021/27-23p.pdf",
+        "what_differs": "A research paper comparing ord_p(α) and ord_p(β). No title or quote was given in the report. The page is not in the list of retrieved pages."
+      },
+      {
+        "confidence": 0.85,
+        "quoted_statement": "",
+        "relation": "unrelated",
+        "title": "",
+        "translatable": false,
+        "url": "https://arxiv.org/html/1912.02554v2",
+        "what_differs": "A research paper comparing orders as p varies. No title or quote was given in the report. The page is not in the list of retrieved pages."
+      }
+    ],
+    "search_gaps": "No pages were fetched, so every judgement rests on snippets. The report says nothing looked close, but the Evan Chen handout and the Sato notes were never opened. Search 5 returned nothing, so the quoted-phrase angle went untested. The Bang/Zsigmondy angle, the small-case angle and the extremal-example angle were not searched. MSE, MathOverflow, AoPS contest collections, journal problem columns and other languages were not covered. Roughly three angles were approached (core condition, key lemma, order-6 fact), but because the report names no results that looked close and gives a reason for not opening them, the main deficiency is that retrieval tools returned no pages. The report states that 5 searches ran, but the retrieved-pages list is empty, so the tools may have failed to retrieve anything.",
+    "searched_adequately": false,
+    "summary": "The report found no page stating this problem or a disguised copy. The pages it names supply only standard tools: the lcm lemma, the gcd parametrisation and the no-prime-of-order-6 fact. The retrieved-pages list is empty, so none of the cited pages was confirmed as retrieved. I treat the search as inadequate: the tools appear to have returned nothing, and the pages the report names were not opened. A human reviewer should rerun the search before relying on the no-match result.",
+    "verdict": "no_match_found"
+  },
+  "prompt_version": "prior-art-judge/2",
+  "provider": "openrouter",
+  "provider_request_id": "gen-1796400203-KYcYHfnpRr5xLlqIq2WT",
+  "request_id": "rq-864c24ccc72dcb25c655",
+  "role": "online_judge",
+  "stage": "prior_art",
+  "status": "completed",
+  "step": "prior-art-judge",
+  "usage": {
+    "cost_usd_micros": 23690,
+    "input_tokens": 4605,
+    "output_tokens": 1448,
+    "reasoning_tokens": 0
+  }
+}
