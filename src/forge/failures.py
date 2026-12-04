@@ -35,6 +35,7 @@ RULES = [
                                           "solver recognised the problem")),
     ("false claim", ("counterexample", "claim or proof to be wrong")),
     ("too easy for the requested band", ("routine shortcut", "below the requested")),
+    ("not interesting enough", ("pooled interest", "rated it unremarkable", "recommended not selecting")),
     ("statement problem (contrived, forced or leaking)", ("contrived", "forced combination", "leaks a hint",
                                                           "simpler, more natural statement",
                                                           "no line where one idea changes")),
@@ -111,7 +112,7 @@ def summary(cand: dict, cfg, cards, costs: dict[str, float]) -> dict:
 
 def _gate_lines(decision: dict) -> list[str]:
     out = []
-    for name in ("correctness", "originality", "difficulty", "editorial"):
+    for name in ("correctness", "originality", "difficulty", "editorial", "interest"):
         gate = (decision.get("gates") or {}).get(name)
         if not gate:
             continue
@@ -306,7 +307,8 @@ def render_index(infos: list[dict]) -> str:
              "(`forge failures` rebuilds it by hand). Each row links to the review that explains the outcome.", "",
              "- **rejected**: a gate failed; final.",
              "- **quarantined**: unresolved (a review was incomplete or inconsistent); can be reopened with `forge reopen`.",
-             "- **abandoned**: the setter gave up before proposing a statement.", ""]
+             "- **abandoned**: the setter gave up before proposing a statement.",
+             "", "Sketches that ideation sessions dropped before full review are listed in [SKETCHES.md](SKETCHES.md).", ""]
     if not infos:
         return "\n".join(lines + ["Nothing here yet.", ""])
     by_cat = Counter(i["category"] for i in infos)
@@ -329,6 +331,36 @@ def render_index(infos: list[dict]) -> str:
         lines.append(f"| [{i['id']}]({i['outcome']}/{i['id']}/review.md) | {i['created'][:10]} | {i['subject']}, {i['route']} | "
                      f"{i['outcome']} | {i['category']} | {i['stopped_at']} | {bands} | ${i['cost_usd']:.2f} | {opening} |")
     return "\n".join(lines) + "\n"
+
+
+def render_sketches(sessions: list[dict]) -> str:
+    """Every sketch an ideation session proposed and did not send to full review, with the reason."""
+    lines = ["# Sketches from ideation sessions", "",
+             "Each session proposes many rough sketches; triage keeps a few for full review. This page lists every "
+             "session and what happened to each sketch. Interest is the judges' pooled 1-10 score.", ""]
+    if not sessions:
+        return "\n".join(lines + ["No sessions yet.", ""])
+    counts = Counter(d["step"] for s in sessions for d in s.get("dropped", []))
+    lines += ["Dropped at: " + ", ".join(f"{k} x{v}" for k, v in counts.most_common()), ""] if counts else []
+    for sess in sorted(sessions, key=lambda x: x.get("created", ""), reverse=True):
+        seed = sess.get("seed", {})
+        lines += [f"## Session {sess['id']} ({sess.get('created', '')[:10]})", "",
+                  f"{sess['subject']}, {sess['route']}, band {sess['band']}, status {sess['status']}"
+                  + (f"; seed object: {seed['object']}" if seed.get("object") else "")
+                  + f"; {len(sess.get('sketches', []))} sketches, sent to review: {', '.join(sess.get('selected', [])) or 'none'}"
+                  + (f" -> {', '.join(sess.get('candidates', []))}" if sess.get("candidates") else ""), "",
+                  "| Sketch | Interest | Band | Outcome | Statement |", "|---|---|---|---|---|"]
+        dropped = {d["sketch_id"]: d for d in sess.get("dropped", [])}
+        for sk in sess.get("sketches", []):
+            tri = sk.get("triage") or {}
+            d = dropped.get(sk["sketch_id"])
+            outcome = (f"dropped at {d['step']}: {d['reason']}" if d else
+                       "sent to full review" if sk["sketch_id"] in sess.get("selected", []) else "pending")
+            text = _flat(sk.get("statement", ""), 220).replace("|", "\\|")
+            lines.append(f"| {sk['sketch_id']} | {tri.get('interest', '-')} | {tri.get('band', '-')} | "
+                         f"{_flat(outcome, 200).replace('|', '/')} | {text} |")
+        lines.append("")
+    return "\n".join(lines)
 
 
 def sync(cfg, store, cards, out_dir: Path | None = None) -> dict:
@@ -367,6 +399,12 @@ def sync(cfg, store, cards, out_dir: Path | None = None) -> dict:
         for stale in folder.iterdir():
             if stale.name not in files:
                 stale.unlink()
+    sessions = store.sessions.all()
+    if sessions:
+        root.mkdir(parents=True, exist_ok=True)
+        text = render_sketches(sessions)
+        if not (root / "SKETCHES.md").exists() or (root / "SKETCHES.md").read_text(encoding="utf-8") != text:
+            atomic_write_text(root / "SKETCHES.md", text)
     if infos or root.exists():
         index = render_index(infos)
         if not (root / "INDEX.md").exists() or (root / "INDEX.md").read_text(encoding="utf-8") != index:

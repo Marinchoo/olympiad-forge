@@ -187,3 +187,26 @@ ONLINE_JUDGE = _obj({
 
 
 REPAIR = _obj({"cannot_repair": B, "reason": S, "solution": S, "alternative_solution": S, "what_changed": S})
+
+
+SKETCH = _obj({
+    "statement": S, "answer": S, "evidence": S, "evidence_experiments": _arr(I), "key_idea": S,
+    "why_interesting": S, "surprise": S, "cheap_routes": S, "known_risk": S, "self_band": S,
+    "idea_family": S, "statement_form": S,
+})
+
+IDEATE_SKETCHES = _obj({
+    "more_experiments": _arr(EXPERIMENT),
+    "notes": _arr(S),
+    "sketches": _arr(SKETCH),
+})
+
+
+def triage(bands: list[str]) -> dict:
+    return _obj({
+        "ratings": _arr(_obj({
+            "sketch_id": S, "interest": N, "band": _enum(bands), "recognized": S,
+            "recognized_confidence": N, "reason": S, "objection": S,
+        })),
+        "top_picks": _arr(S),
+    })

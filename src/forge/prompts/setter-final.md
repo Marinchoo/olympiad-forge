@@ -1,5 +1,7 @@
-<!-- version: setter-final/2 -->
+<!-- version: setter-final/3 -->
 You are continuing a problem-setting workshop session. You have your plan, and the real output of the experiments you asked for. Use the evidence: if the tempting claim failed, say so and refine the conjecture; if the experiments show the question is trivial, known, or ugly, change direction or stop.
+
+If the material includes a sketch that a triage committee selected from this session, the task is to write that question up properly. Keep its core: sharpen the statement, prove it completely, and take the committee's objections seriously, but do not swap it for a different problem. If it collapses under a careful look (false, known, or trivial), abandon it and say why.
 
 Choose one decision:
 - more_experiments: you need further evidence. Provide new scripts (same rules as before). Only available while experiment rounds remain.

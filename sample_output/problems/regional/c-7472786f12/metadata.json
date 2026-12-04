@@ -1,5 +1,5 @@
 {
-  "accepted": "2026-11-11T01:18:28Z",
+  "accepted": "2026-12-04T14:52:39Z",
   "batch_id": "",
   "difficulty": {
     "assessed": "regional",
@@ -38,6 +38,10 @@
   ],
   "fixture": true,
   "id": "c-7472786f12",
+  "interest": null,
+  "interest_gate_notes": [
+    "not triaged (submitted directly); calibrators' elegance 3.0/5"
+  ],
   "models": {
     "provider": "replay",
     "roles": {
@@ -84,7 +88,7 @@
     }
   ],
   "originality": {
-    "claim": "no close match found in the searched corpus or in 6 web searches on 2026-11-11",
+    "claim": "no close match found in the searched corpus or in 6 web searches on 2026-12-04",
     "comparisons": [
       {
         "independent_step": "Apply the unit gap to the parameters p > q and read it as a gap of one between the k-th roots; classify equality.",
@@ -109,11 +113,11 @@
       }
     ],
     "notes": [
-      "no close match found in 6 web searches on 2026-11-11 (1 pages read)",
+      "no close match found in 6 web searches on 2026-12-04 (1 pages read)",
       "no close match found in the searched corpus"
     ],
     "online_search": {
-      "checked_on": "2026-11-11",
+      "checked_on": "2026-12-04",
       "pages_read": 1,
       "performed": true,
       "queries": [
@@ -186,8 +190,8 @@
   ],
   "requests": [
     "rq-25e0a57ddb048ccb4b5a",
-    "rq-b79e3da128382a860b1c",
-    "rq-2b848d7fdf8677350c3e",
+    "rq-cec066959993f87dea76",
+    "rq-b434363538cb6fbcb392",
     "rq-a46f884e80afd36898e5",
     "rq-5aba46740d132c165967",
     "rq-c16cd06c90b1f5208eec",
@@ -198,7 +202,7 @@
     "rq-c251b9cec82a9f3cb425"
   ],
   "route": "combination",
-  "run_id": "run-20261111T011827756623Z-f354",
+  "run_id": "run-20261204T145238357343Z-396f",
   "seed_object": "",
   "subject": "number_theory",
   "verification": {

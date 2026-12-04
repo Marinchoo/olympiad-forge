@@ -15,6 +15,7 @@ def make(workdir, **scheduled):
         "subjects": {"algebra": 0, "combinatorics": 0, "geometry": 0, "number_theory": 1.0},
         "routes": {"single_idea": 0, "combination": 1.0, "exploration": 0},
         "budget": {"max_candidates_per_slot": 2},
+        "workshop": {"mode": "single"},
         "scheduled": {"difficulty": "regional", "count": 1, "max_cost_usd": 20.0, "mine_cards": 3, **scheduled},
     })
     mine_dir = workdir / "fixtures" / "transcripts" / "mine"

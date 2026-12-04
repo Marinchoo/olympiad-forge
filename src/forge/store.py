@@ -36,6 +36,11 @@ class Store:
         self.batches_dir = self.state / "batches"
         self._lock_path = self.state / ".lock"
         self._held = False
+        from .ideation import SessionStore
+        self.sessions = SessionStore(self.state)
+
+    def save_session(self, session: dict) -> None:
+        self.sessions.save(session)
 
     # --- candidates --------------------------------------------------------------------------
     def new_candidate(self, *, band: str, subject: str, route: str, seed: dict, run_id: str,
@@ -68,7 +73,8 @@ class Store:
                 c = read_json(p)
                 if c and (status is None or c.get("status") == status):
                     out.append(c)
-        out.sort(key=lambda c: (c.get("created", ""), c["id"]))
+        # Candidates spawned together by one ideation session are taken best-ranked first.
+        out.sort(key=lambda c: (c.get("created", ""), c.get("seed", {}).get("rank", 0), c["id"]))
         return out
 
     def pending(self) -> list[dict]:

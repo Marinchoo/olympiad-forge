@@ -24,6 +24,9 @@ searcher = { effort = "medium", max_output_tokens = 16000 }
 online_judge = { max_output_tokens = 12000 }
 ablation = { max_output_tokens = 20000 }
 calibrator = { max_output_tokens = 20000 }
+# Triage judges and the quick novelty probe score many rough sketches; a cheaper model does it.
+triage = { model = "claude-sonnet-5-5", effort = "medium", max_output_tokens = 16000 }
+prober = { model = "claude-sonnet-5-5", effort = "medium", max_output_tokens = 8000 }
 
 # USD per million tokens. Keep in step with the provider's price list; the budget uses these numbers.
 [model.pricing."claude-opus-5-5"]
@@ -54,15 +57,31 @@ geometry = 1.0
 number_theory = 1.0
 
 [routes]
-single_idea = 0.45           # develop one idea deeply
+# Live runs: single idea cards kept rebuilding their source problem; computation-led exploration
+# produced the only accepted problem. Exploration now dominates.
+single_idea = 0.15           # develop one idea deeply
 combination = 0.25           # two compatible ideas, with a stated interaction
-exploration = 0.30           # explore an object or small examples until a conjecture emerges
+exploration = 0.60           # explore an object or small examples until a conjecture emerges
 
 [workshop]
 max_experiment_rounds = 2
 experiment_timeout_s = 20
 max_revisions = 1            # one simplification pass when review finds a more natural statement
 max_repairs = 1              # one proof-repair pass when the verifier flags fixable defects
+mode = "sessions"            # "sessions": many sketches per session, best few reviewed; "single": one problem per session
+
+# Ideation sessions: generate many sketches, keep few (see src/forge/ideation.py).
+[ideation]
+max_sketches = 20            # sketches the setter may propose in one session
+judges = 3                   # triage judges; each scores every sketch for interest and difficulty
+min_interest = 6.0           # pooled interest (1-10) a sketch needs to be developed
+recognized_confidence = 0.5  # a judge who recognises a sketch with at least this confidence drops it
+probe_top = 4                # best-ranked sketches given a quick web search
+probe_searches = 4
+probe_fetches = 2
+select = 2                   # sketches per session that are written up and fully reviewed
+max_sessions_per_slot = 3    # sessions a run may start per requested problem before reporting a shortfall
+min_elegance = 3.0           # calibrators' mean elegance (1-5) a session-born problem needs to be accepted
 
 [review]
 hard_similarity = 0.80       # normalized statement or formula-skeleton similarity at or above: reject

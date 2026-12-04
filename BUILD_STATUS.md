@@ -32,7 +32,7 @@ Requirements live in `PROJECT_BRIEF.md` (verbatim owner prompt). Usage is in `RE
 | 5 | Persistent generation and publishing | `pytest tests/test_budget.py tests/test_resume.py tests/test_publish.py` | done |
 | 6 | Continuous operation | `pytest tests/test_workflow.py tests/test_scheduled.py`; `forge controls` | workflows pushed; **`forge.yml` has not completed a run and the live pilot has not run** (no API key secret yet) |
 
-Last full run on the build machine: `pytest` 133 passed; `forge controls` 6/6.
+Last full run on the build machine: `pytest` 139 passed; `forge controls` 6/6.
 
 ## Controls (`forge controls`)
 
@@ -154,11 +154,28 @@ Open issues, **not yet fixed**:
 Expect roughly $0.5 for a candidate rejected early and $2 to $3 for one that goes through the web
 search and every reviewer.
 
+## Ideation sessions (2026-12-04)
+
+The owner found the problems neither original nor interesting. Literature and practice (summary in
+the session of 2026-12-04: human setters write 1.5-2x what they use; SPARQ and verifier-backed
+generation gate validity before difficulty and keep diversity archives; "A Matter of Interest"
+finds interest separate from difficulty and pooled judges closer to people) pointed to one change:
+generate many cheap sketches and select hard, with interest scored on its own.
+
+Built: `src/forge/ideation.py` (plan, explore, sketch, free filter, three-judge triage on
+`claude-sonnet-5-5`, quick probe with four searches, select two), the interest gate, owner ratings
+(`forge rate`), `failed_attempts/SKETCHES.md`, routes reweighted to exploration 0.60. **Tested
+offline only** (`tests/test_ideation.py`, scripted provider). Not known yet: the cost of a live
+session (expected roughly $1-1.5 before the two full reviews), whether triage scores track the
+owner's taste, and whether the probe's VERDICT line is reliably produced.
+
 ## Next action
 
-Owner: read `problems/national-easy/c-0149ec5331/` (statement, solution, motivation) critically.
-Coding agent: bring the search cost down (open issue 1) before larger batches, then continue with
-`forge resume --max-cost-usd 8`, which finishes `c-75f00a93d9` and opens a new batch.
+Owner: rate the accepted problem and a few failed attempts (`forge rate <id> <1-5> --note ...`),
+then run `forge generate --difficulty national-easy --count 1 --max-cost-usd 8` and read
+`failed_attempts/SKETCHES.md`. Coding agent: check the first live session's cost against its
+reservations, whether every probe ended with a VERDICT line, and how the judges' interest scores
+compare with the owner's ratings.
 
 ## Log
 
@@ -197,3 +214,5 @@ Coding agent: bring the search cost down (open issue 1) before larger batches, t
   every run stopping at the missing-`ANTHROPIC_API_KEY`-secret check. Daily schedule removed from the
   workflow and `[scheduled] paused = true`; manual dispatch still works. To restore: `paused = false`,
   `forge schedule-sync`, add the API key secret, commit and push.
+- 2026-12-04: rebuilt around ideation sessions (many sketches, triage, probe, few full reviews), interest gate,
+  owner ratings. Offline tests only.

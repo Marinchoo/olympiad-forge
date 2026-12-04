@@ -264,11 +264,12 @@ def test_missing_credentials_stop_the_run_without_charging_or_blaming_candidates
     run = Run(cfg, kind="generate", max_cost_usd=2.0, log=lambda s: None)
     rec = execute(run, generate_body("national-hard", 1, route="exploration"))
     assert rec["outcome"] == "provider_unavailable" and "credentials" in rec["detail"]
-    assert rec["spent_usd"] == 0 and len(rec["pending_left"]) == 1
+    assert rec["spent_usd"] == 0 and rec["pending_left"] == []
     ev = events(workdir / "live" / "state" / "ledger")
     assert [e["event"] for e in ev] == ["issued", "failed"] and ev[1]["cost_usd"] == 0
-    cand = run.store.load_candidate(rec["pending_left"][0])
-    assert cand["status"] == "pending" and cand["stage"] == "develop" and not cand.get("stage_failures")
+    # The ideation session waits at its first step, not charged and not marked as failed.
+    [session] = run.store.sessions.all()
+    assert session["status"] == "plan" and not session.get("failures")
     # A later run starts clean: nothing is treated as possibly billed.
     again = Ledger(workdir / "live" / "state" / "ledger", "run-later", 2.0, 60.0)
     assert again.month_spent() == 0 and not again.uncertain()

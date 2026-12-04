@@ -1,10 +1,10 @@
 {
-  "at": "2026-11-11T01:18:28Z",
+  "at": "2026-12-04T14:52:39Z",
   "candidate_id": "c-0cdecde438",
-  "cost_usd": 0.047004,
+  "cost_usd": 0.0476,
   "effort": "high",
   "evidence": {},
-  "input_sha256": "16e4f10c7911309a3fd9290814077e712ceb29d92232accb21f87a4f1ef59581",
+  "input_sha256": "ccccbbe36e63cf848dc4c40875d8423ba3c2501768bc4946f4e4b1ad9abca152",
   "model": "claude-opus-5-5",
   "model_served": "replay:claude-opus-5-5",
   "output": {
@@ -54,16 +54,16 @@
     "statement": "Let $N\\ge 3$ be an integer. Over all triples of integers $1\\le a<b<c\\le N$ with $b^2\\ne ac$, determine the minimum value of $\\left|\\frac{b}{a}-\\frac{c}{b}\\right|$ and all triples for which it is attained.",
     "statement_form": "exact minimum with all minimisers"
   },
-  "prompt_version": "setter-final/2",
+  "prompt_version": "setter-final/3",
   "provider": "replay",
-  "provider_request_id": "replay-rq-5b4465c276e25d83d22d",
-  "request_id": "rq-5b4465c276e25d83d22d",
+  "provider_request_id": "replay-rq-369ef7c1210f0ae8cc60",
+  "request_id": "rq-369ef7c1210f0ae8cc60",
   "role": "setter",
   "stage": "develop",
   "status": "completed",
   "step": "setter-final-2",
   "usage": {
-    "input_tokens": 4296,
+    "input_tokens": 4445,
     "output_tokens": 1491
   }
 }

@@ -33,6 +33,7 @@ forge status                                               # collection, pending
 
 forge review my-problem.json --difficulty national-easy    # send your own problem through the gates
 forge failures                                             # rebuild failed_attempts/ (also done after every run)
+forge rate <id> 4 --note "surprising equality case"        # your verdict; calibrates the triage judges
 forge reopen <id> [--stage prior_art]                      # send a quarantined candidate back into review
 forge reopen --inadequate-search                           # ...all those held only for an incomplete web search
 forge redecide <id>                                        # re-apply the gates to saved reviews (free), after a rule change
@@ -50,14 +51,36 @@ with every model call).
 acceptable problems out of a requested twenty, it publishes three and reports a shortfall of
 seventeen; the batch stays open and `forge resume` or the next scheduled run keeps filling it.
 
-## What happens to a candidate
+## Ideation sessions: many sketches, few problems
 
-```
-develop -> static -> originality -> verify -> solve -> prior_art -> ablation -> difficulty -> decide -> publish
- setter     free      local         fresh     statement  web search   remove       anchors      gates
- + real     checks    neighbours    verifier  only       for public   ingredients  (held out)
- experiments          compared      + repair             relatives
-```
+Since December 2026 a run does not ask the setter for one problem at a time. Each **ideation
+session** (`src/forge/ideation.py`, configured under `[ideation]`) works like a problem committee:
+
+1. **plan and explore**: the setter plans experiments on a starting object or idea and they run in
+   the sandbox; the setter is asked for computations that could surprise it, not confirm it;
+2. **sketch**: from the real output it proposes 10-20 rough sketches, each with its evidence,
+   key idea, why it might be interesting, how it might fall to cheap routes, and what it resembles;
+3. **filter (free)**: sketches that match a known problem, a collection problem, an earlier sketch
+   or each other are dropped, as are sketches citing experiments that never ran;
+4. **triage**: three judges on a cheaper model score every surviving sketch for interest (1-10)
+   and difficulty separately, without seeing ids and in different orders, and say whether they
+   recognise it; anything recognised, below `min_interest`, or below the requested band is dropped;
+5. **probe**: the best few get a short web search (four searches); anything public is dropped;
+6. **select**: the top two (never two from the same idea family) are written up and go through
+   the full review below.
+
+Interest is also a gate at the end: a session-born problem is rejected if its pooled triage score
+is below `min_interest`, if the calibrators' mean elegance is below `min_elegance`, or if every
+calibrator recommends not selecting it. `failed_attempts/SKETCHES.md` lists every sketch of every
+session and what happened to it.
+
+**Rate problems.** `forge rate <id> <1-5> --note "..."` records your verdict; the triage judges and
+the setter see your most recent ratings and notes as examples of what you find interesting. A few
+ratings, high and low, do more for the taste of the system than any prompt change.
+
+Set `[workshop] mode = "single"` to go back to one problem per session.
+
+## What happens to a candidate
 
 - **develop.** The setter gets a band, a subject, a route (one idea, a combination, or exploration
   of an object) and idea cards in our own words. With each card it is told which known problem the

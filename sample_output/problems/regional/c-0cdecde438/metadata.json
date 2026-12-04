@@ -1,5 +1,5 @@
 {
-  "accepted": "2026-11-11T01:18:29Z",
+  "accepted": "2026-12-04T14:52:39Z",
   "batch_id": "",
   "difficulty": {
     "assessed": "regional",
@@ -38,6 +38,10 @@
   ],
   "fixture": true,
   "id": "c-0cdecde438",
+  "interest": null,
+  "interest_gate_notes": [
+    "not triaged (submitted directly); calibrators' elegance 2.0/5"
+  ],
   "models": {
     "provider": "replay",
     "roles": {
@@ -92,7 +96,7 @@
     }
   ],
   "originality": {
-    "claim": "no close match found in the searched corpus or in 6 web searches on 2026-11-11",
+    "claim": "no close match found in the searched corpus or in 6 web searches on 2026-12-04",
     "comparisons": [
       {
         "independent_step": "Recognise the difference of the ratios as a nonzero integer over ab, then settle uniqueness by the sign cases.",
@@ -118,11 +122,11 @@
     ],
     "notes": [
       "possible relative recalled by the reviewer (unverified): Standard fact: two distinct fractions with denominators q and s differ by at least 1/(qs) - The lower bound is this fact applied to b/a and c/b; the exact minimum and the unique minimiser are extra.",
-      "no close match found in 6 web searches on 2026-11-11 (1 pages read)",
+      "no close match found in 6 web searches on 2026-12-04 (1 pages read)",
       "no close match found in the searched corpus"
     ],
     "online_search": {
-      "checked_on": "2026-11-11",
+      "checked_on": "2026-12-04",
       "pages_read": 1,
       "performed": true,
       "queries": [
@@ -186,8 +190,8 @@
   ],
   "requests": [
     "rq-92c6ba904c595775d1cd",
-    "rq-a3a18e3726a6fce05c5e",
-    "rq-5b4465c276e25d83d22d",
+    "rq-b3960ebd39cc3b9c7708",
+    "rq-369ef7c1210f0ae8cc60",
     "rq-5af4e6e4f90011e4eb9a",
     "rq-001e448cc943829630e7",
     "rq-a599e48604ebc50e9022",
@@ -198,7 +202,7 @@
     "rq-3a0ab7f4210a276c4297"
   ],
   "route": "single_idea",
-  "run_id": "run-20261111T011827756623Z-f354",
+  "run_id": "run-20261204T145238357343Z-396f",
   "seed_object": "",
   "subject": "number_theory",
   "verification": {

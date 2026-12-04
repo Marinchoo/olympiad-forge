@@ -154,6 +154,8 @@ def build_metadata(ctx, cand: dict, decision: dict) -> dict:
                       "notes": gates["editorial"].get("notes", [])},
         "patterns": {k: prop.get(k, "") for k in ("idea_family", "proof_pattern", "statement_form", "extremal_example")},
         "elegance_recorded_not_used": decision.get("elegance_recorded_not_used", []),
+        "interest": {k: v for k, v in (art.get("triage") or {}).items() if k != "probe"} or None,
+        "interest_gate_notes": gates.get("interest", {}).get("notes", []),
         "models": {"provider": ctx.client.provider.name,
                    "roles": {r: ctx.cfg.role_settings(r)["model"] for r in ("setter", "verifier", "solver", "originality", "searcher",
                                                                             "online_judge", "ablation", "calibrator")}},

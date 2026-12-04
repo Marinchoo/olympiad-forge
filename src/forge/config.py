@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Any
 
 ROLES = ("miner", "setter", "verifier", "solver", "originality", "searcher", "online_judge", "ablation",
-         "calibrator")
+         "calibrator", "triage", "prober")
 SUBJECTS = ("algebra", "combinatorics", "geometry", "number_theory")
 ROUTES = ("single_idea", "combination", "exploration")
 
@@ -34,7 +34,11 @@ DEFAULTS: dict[str, Any] = {
     },
     "subjects": {s: 1.0 for s in SUBJECTS},
     "routes": {"single_idea": 0.45, "combination": 0.25, "exploration": 0.30},
-    "workshop": {"max_experiment_rounds": 2, "experiment_timeout_s": 20, "max_revisions": 1, "max_repairs": 1},
+    "workshop": {"max_experiment_rounds": 2, "experiment_timeout_s": 20, "max_revisions": 1, "max_repairs": 1,
+                 "mode": "sessions"},
+    "ideation": {"max_sketches": 20, "judges": 3, "min_interest": 6.0, "recognized_confidence": 0.5,
+                 "probe_top": 4, "probe_searches": 4, "probe_fetches": 2, "select": 2,
+                 "max_sessions_per_slot": 3, "min_elegance": 3.0},
     "review": {
         "hard_similarity": 0.80,
         "close_similarity": 0.50,

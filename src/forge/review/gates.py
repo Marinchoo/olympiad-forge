@@ -9,6 +9,7 @@ configuration and nothing else, and never looks at candidate or fixture identifi
 from __future__ import annotations
 
 import re
+import statistics
 
 PASS, REJECT, QUARANTINE = "pass", "reject", "quarantine"
 CHEAP_ROUTES = {"direct_computation", "standard_theorem", "brute_force_or_casework", "known_trick"}
@@ -273,6 +274,33 @@ def editorial_gate(art: dict, route: str) -> dict:
     return g
 
 
+def interest_gate(art: dict, ideation_cfg: dict) -> dict:
+    """Interest is its own gate for problems born in an ideation session: elegance, difficulty and
+    correctness are separate questions, and none of them can stand in for another.
+
+    Problems submitted for review directly (controls, human submissions) were not triaged; for
+    them the gate only records what the calibrators said."""
+    g = _gate()
+    tri = art.get("triage")
+    reports = art.get("difficulty", {}).get("reports") or []
+    elegance = [float(r["elegance"]) for r in reports if r.get("elegance") is not None]
+    if not tri:
+        g["notes"].append("not triaged (submitted directly); calibrators' elegance "
+                          + (f"{statistics.mean(elegance):.1f}/5" if elegance else "not recorded"))
+        return g
+    g["notes"].append(f"triage: pooled interest {tri.get('interest')}/10 from {tri.get('judges')} judges, "
+                      f"spread {tri.get('interest_spread')}, picked by {tri.get('picks')}")
+    if tri.get("interest") is not None and float(tri["interest"]) < float(ideation_cfg["min_interest"]):
+        _raise(g, REJECT, f"pooled interest {tri['interest']} below {ideation_cfg['min_interest']}")
+    if elegance and statistics.mean(elegance) < float(ideation_cfg["min_elegance"]):
+        _raise(g, REJECT, f"calibrators rated it unremarkable: mean elegance {statistics.mean(elegance):.1f}/5 "
+                          f"below {ideation_cfg['min_elegance']}")
+    if reports and all(r.get("select_recommendation") == "do_not_select" for r in reports):
+        _raise(g, REJECT, "every calibrator recommended not selecting it: "
+                          + " | ".join(r.get("strongest_objection", "")[:160] for r in reports))
+    return g
+
+
 def evaluate(cand: dict, cfg) -> dict:
     art = cand["artifacts"]
     review_cfg = cfg.data["review"]
@@ -282,8 +310,10 @@ def evaluate(cand: dict, cfg) -> dict:
         "originality": originality_gate(art, review_cfg),
         "difficulty": difficulty_gate(art, cfg.band_names, target),
         "editorial": editorial_gate(art, cand.get("route", "")),
+        "interest": interest_gate(art, cfg.data["ideation"]),
     }
-    statuses = [gates[k]["status"] for k in ("correctness", "originality", "editorial")] + [gates["difficulty"]["status"]]
+    statuses = [gates[k]["status"] for k in ("correctness", "originality", "editorial", "interest")] \
+        + [gates["difficulty"]["status"]]
     diff = gates["difficulty"]
     # Report the reasons that decided the outcome: the rejecting gates if any gate rejected,
     # otherwise the unresolved ones. (A candidate stopped early by a free check has reviews that

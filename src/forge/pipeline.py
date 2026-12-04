@@ -109,6 +109,20 @@ def _plan_message(ctx: Context, cand: dict) -> str:
     avoid = seed.get("avoid") or {}
     if any(avoid.values()):
         parts.append("Already over-represented in the collection (steer away):\n" + _dumps(avoid, indent=2))
+    sketch = seed.get("sketch")
+    if sketch:
+        tri = sketch.get("triage") or {}
+        parts.append(
+            "This session already explored the material and produced many sketches. A triage committee picked the "
+            "one below to be written up. Write up this question: you may sharpen, generalise or simplify it, but do "
+            "not switch to a different question. If it does not survive a careful look, abandon it.\n\n"
+            "Selected sketch:\n" + sketch["statement"].strip()
+            + f"\nClaimed answer: {sketch.get('answer') or '(none stated)'}"
+            + f"\nKey idea: {sketch.get('key_idea', '')}"
+            + f"\nEvidence: {sketch.get('evidence', '')}"
+            + (f"\nWhat the committee liked: " + " | ".join(tri.get("reasons", [])) if tri.get("reasons") else "")
+            + (f"\nThe committee's objections (address them if you can): " + " | ".join(tri.get("objections", []))
+               if tri.get("objections") else ""))
     return "\n\n".join(parts)
 
 
@@ -210,7 +224,13 @@ def stage_develop(ctx: Context, cand: dict) -> str:
         checked.append(entry)
     out = {**out, "failed_conjectures": checked}
     art["proposal"] = out
-    art["notes"] = art["plan"]["notes"] + art.get("round_notes", []) + out["notes"]
+    base_notes = art["session_notes"] if "session_notes" in art else art["plan"]["notes"]
+    if seed.get("sketch"):
+        tri = cand["artifacts"].get("triage", {})
+        base_notes = base_notes + [
+            f"Chosen from ideation session {seed.get('session_id')} as sketch {tri.get('sketch_id', '')}, "
+            f"with pooled interest {tri.get('interest', '?')}/10 from {tri.get('judges', '?')} judges."]
+    art["notes"] = base_notes + art.get("round_notes", []) + out["notes"]
     _record(cand, "develop", "proposed", requests)
     return "static"
 

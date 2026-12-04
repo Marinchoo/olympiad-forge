@@ -52,6 +52,11 @@ def _report(rec: dict) -> int:
     if rec.get("pending_left"):
         print(f"  pending for `forge resume`: {', '.join(rec['pending_left'])}")
     fa = rec.get("failed_attempts") or {}
+    for sess in rec.get("sessions", []):
+        print(f"  session {sess['id']}: {sess['sketches']} sketches, {sess['dropped']} dropped, "
+              f"{len(sess['candidates'])} sent to full review")
+    if rec.get("sketches_dropped_by"):
+        print("  sketches dropped at: " + ", ".join(f"{k} x{v}" for k, v in rec["sketches_dropped_by"].items()))
     if fa.get("attempts"):
         print(f"  {fa['attempts']} attempt(s) not accepted so far; reasons and reviews in failed_attempts/INDEX.md")
     for e in rec.get("errors", [])[:3]:
@@ -167,6 +172,14 @@ def cmd_status(a) -> int:
     print(f"spend {m['key']}: ${m.get('total_usd', 0):.4f} of ${m['ceiling_usd']:.2f} monthly ceiling"
           + (f" (includes ${m.get('uncertain_usd', 0):.4f} reserved for requests with unknown outcome)" if m.get("uncertain_usd") else ""))
     print(f"corpus: {data['corpus']['problems']} problems {data['corpus']['by_source']}; idea cards: {data['idea_cards']}")
+    sessions = store.sessions.all()
+    if sessions:
+        open_ = [x["id"] for x in sessions if x["status"] not in ("done", "failed")]
+        n_sk = sum(len(x.get("sketches", [])) for x in sessions)
+        n_sel = sum(len(x.get("selected", [])) for x in sessions)
+        print(f"ideation sessions: {len(sessions)} ({n_sk} sketches, {n_sel} sent to full review)"
+              + (f"; open: {', '.join(open_)}" if open_ else "") + " - see failed_attempts/SKETCHES.md")
+    print(f"workshop mode: {cfg.data['workshop'].get('mode', 'sessions')}")
     sch = data["scheduled"]
     print(f"scheduled profile: {sch['count']} x {sch['difficulty']} per run, ${sch['max_cost_usd']} per run, cron '{sch['cron']}'"
           + (" [PAUSED]" if sch.get("paused") or sch["paused_env"] in ("1", "true", "yes") else ""))
@@ -325,6 +338,34 @@ def _refresh_failures(cfg, store) -> dict:
     from .failures import sync
     from .ideas import CardStore
     return sync(cfg, store, CardStore(cfg.state_dir / "ideas" / "cards.jsonl"))
+
+
+def cmd_rate(a) -> int:
+    """Record your own verdict on a problem or candidate; triage judges use these as calibration."""
+    from .collection import Collection
+    from .ratings import add_rating
+    from .store import Store
+    cfg = load_config()
+    store = Store(cfg)
+    cand = store.load_candidate(a.id)
+    statement = ""
+    if cand and cand.get("artifacts", {}).get("develop", {}).get("proposal"):
+        statement = cand["artifacts"]["develop"]["proposal"]["statement"]
+    else:
+        entry = Collection(cfg.state_dir / "collection.json", cfg.collection_dir).get(a.id)
+        path = cfg.collection_dir / entry["band"] / entry["id"] / "statement.md" if entry else None
+        if path and path.exists():
+            statement = path.read_text(encoding="utf-8").split("\n", 2)[-1]
+    if not statement.strip():
+        print(f"no statement found for {a.id}", file=sys.stderr)
+        return 1
+    try:
+        row = add_rating(cfg.state_dir, a.id, a.rating, a.note, statement)
+    except ValueError as e:
+        print(str(e), file=sys.stderr)
+        return 2
+    print(f"rated {a.id}: {row['rating']}/5" + (f" ({row['note']})" if row["note"] else ""))
+    return 0
 
 
 def cmd_failures(a) -> int:
@@ -499,6 +540,12 @@ def build_parser() -> argparse.ArgumentParser:
     rt.add_argument("id")
     rt.add_argument("--reason", required=True)
     rt.set_defaults(fn=cmd_retire)
+
+    rt2 = sub.add_parser("rate", help="your own 1-5 verdict on a problem; calibrates the triage judges")
+    rt2.add_argument("id")
+    rt2.add_argument("rating", type=int)
+    rt2.add_argument("--note", default="", help="what you liked or disliked, in a sentence")
+    rt2.set_defaults(fn=cmd_rate)
 
     fl = sub.add_parser("failures", help="rebuild failed_attempts/ (why each candidate was not accepted)")
     fl.set_defaults(fn=cmd_failures)

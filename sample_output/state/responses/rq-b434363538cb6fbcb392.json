@@ -1,10 +1,10 @@
 {
-  "at": "2026-11-11T01:18:28Z",
+  "at": "2026-12-04T14:52:38Z",
   "candidate_id": "c-7472786f12",
-  "cost_usd": 0.064416,
+  "cost_usd": 0.065016,
   "effort": "high",
   "evidence": {},
-  "input_sha256": "e382d460aa8c23cf481789f3440dd07bd21712b06a5035aa9565cd7b2e991a37",
+  "input_sha256": "ea0108e8ac7c0070de5c8365eb939aa9802fddbec4e56e38d7f5f3bc2579007d",
   "model": "claude-opus-5-5",
   "model_served": "replay:claude-opus-5-5",
   "output": {
@@ -62,16 +62,16 @@
     "statement": "Let $k\\ge 2$ be an integer, and let $a<b$ be positive integers such that $a^{k-1}b$ is a perfect $k$-th power. Prove that $$\\sqrt[k]{b}-\\sqrt[k]{a}\\ \\ge\\ 1,$$ and determine all pairs $(a,b)$ for which equality holds.",
     "statement_form": "sharp inequality with equality classification"
   },
-  "prompt_version": "setter-final/2",
+  "prompt_version": "setter-final/3",
   "provider": "replay",
-  "provider_request_id": "replay-rq-2b848d7fdf8677350c3e",
-  "request_id": "rq-2b848d7fdf8677350c3e",
+  "provider_request_id": "replay-rq-b434363538cb6fbcb392",
+  "request_id": "rq-b434363538cb6fbcb392",
   "role": "setter",
   "stage": "develop",
   "status": "completed",
   "step": "setter-final-2",
   "usage": {
-    "input_tokens": 4734,
+    "input_tokens": 4884,
     "output_tokens": 2274
   }
 }

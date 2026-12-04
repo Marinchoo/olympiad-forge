@@ -158,6 +158,9 @@ class Run:
     def resume_pending(self) -> int:
         """Finish work left by earlier runs before anything new is started."""
         n = 0
+        for session in self.store.sessions.open_sessions():
+            self.log(f"resuming ideation session {session['id']} at {session['status']}")
+            self._run_session(session)
         while True:
             todo = [c for c in self.store.pending() if c["id"] not in self.skip]
             if not todo:
@@ -223,6 +226,9 @@ class Run:
             if pending:                       # e.g. a revised child of a candidate just processed
                 self.process(pending[0])
                 continue
+            if self.cfg.data["workshop"].get("mode", "sessions") == "sessions":
+                self.run_new_session(batch, subject, route, include_fixture_cards)
+                continue
             if started >= per_slot * batch["count"]:
                 raise CandidateLimit(f"{started} candidates started for {batch['count']} slots")
             rng = random.Random(short_hash(batch["id"], batch["candidates_started"]))
@@ -238,6 +244,54 @@ class Run:
             started += 1
             self.log(f"new candidate {cand['id']}: {pick['subject']} / {pick['route']}")
             self.process(cand)
+
+    def run_new_session(self, batch: dict, subject: str | None, route: str | None,
+                        include_fixture_cards: bool = False) -> list[str]:
+        """Start an ideation session for this batch; its selected sketches become pending candidates."""
+        from .ideation import new_session
+        limit = int(self.cfg.data["ideation"]["max_sessions_per_slot"]) * batch["count"]
+        done = batch.get("sessions_started", 0)
+        if done >= limit:
+            raise CandidateLimit(f"{done} ideation sessions started for {batch['count']} slots")
+        rng = random.Random(short_hash(batch["id"], "session", done))
+        pick = choose_seed(self.cfg, self.ctx.cards, self.ctx.collection, self.store, rng, subject=subject,
+                           route=route, include_fixture_cards=include_fixture_cards, batch_id=batch["id"])
+        session = new_session(batch, pick, self.run_id, salt=f"{batch['id']}:{done}")
+        batch["sessions_started"] = done + 1
+        self.store.save_batch(batch)
+        self.store.save_session(session)
+        self.log(f"new ideation session {session['id']}: {pick['subject']} / {pick['route']}")
+        return self._run_session(session)
+
+    def _run_session(self, session: dict) -> list[str]:
+        from .ideation import run_session
+        try:
+            created = run_session(self.ctx, session, log=self.log)
+        except (BudgetExhausted, Interrupted, KeyboardInterrupt, ProviderUnavailable):
+            self.store.save_session(session)
+            raise
+        except (RequestFailed, RequestUnresolved) as e:
+            session.setdefault("failures", []).append({"step": session["status"], "reason": str(e)[:400], "at": now_iso()})
+            if len(session["failures"]) >= 2:
+                session["status"] = "failed"
+            self.store.save_session(session)
+            self.record["errors"].append({"session": session["id"], "error": str(e)[:400]})
+            self.consecutive_failures += 1
+            if self.consecutive_failures >= 3:
+                raise RepeatedFailures(str(e))
+            return []
+        self.consecutive_failures = 0
+        self.record.setdefault("sessions", []).append(
+            {"id": session["id"], "sketches": len(session["sketches"]), "dropped": len(session["dropped"]),
+             "selected": session["selected"], "candidates": created})
+        for d in session["dropped"]:
+            self.record.setdefault("sketches_dropped_by", {}).setdefault(d["step"], 0)
+            self.record["sketches_dropped_by"][d["step"]] += 1
+        batch = next((b for b in self.store.batches() if b["id"] == session["batch_id"]), None)
+        if batch is not None:
+            batch["candidates_started"] = batch.get("candidates_started", 0) + len(created)
+            self.store.save_batch(batch)
+        return created
 
     # --- closing -----------------------------------------------------------------------------
     def close(self, outcome: str, detail: str = "", batch: dict | None = None) -> dict:
