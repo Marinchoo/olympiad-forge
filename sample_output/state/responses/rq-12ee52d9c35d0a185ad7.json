@@ -1,12 +1,12 @@
 {
-  "at": "2026-12-04T14:52:39Z",
+  "at": "2026-12-04T15:08:14Z",
   "candidate_id": "c-7472786f12",
-  "cost_usd": 0.014464,
-  "effort": "high",
+  "cost_usd": 0.00723,
+  "effort": "medium",
   "evidence": {},
-  "input_sha256": "da8cd874fa36c72fe9833f04f7e807d9bd4b17d4b8c3b6b19abd17784d394819",
-  "model": "claude-opus-5-5",
-  "model_served": "replay:claude-opus-5-5",
+  "input_sha256": "f0a8a3fe6e1c523d14d3bbc35ebb781ec9ac6230ab4e303a9afc5adbf0cafdc7",
+  "model": "claude-sonnet-5-5",
+  "model_served": "replay:claude-sonnet-5-5",
   "output": {
     "matches": [
       {
@@ -26,14 +26,14 @@
   },
   "prompt_version": "prior-art-judge/2",
   "provider": "replay",
-  "provider_request_id": "replay-rq-6c2cfd327d61308829d7",
-  "request_id": "rq-6c2cfd327d61308829d7",
+  "provider_request_id": "replay-rq-12ee52d9c35d0a185ad7",
+  "request_id": "rq-12ee52d9c35d0a185ad7",
   "role": "online_judge",
   "stage": "prior_art",
   "status": "completed",
   "step": "prior-art-judge",
   "usage": {
-    "input_tokens": 2051,
+    "input_tokens": 2050,
     "output_tokens": 313
   }
 }

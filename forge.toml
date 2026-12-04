@@ -1,5 +1,8 @@
 # olympiad-forge configuration. Everything an operator normally changes lives in this file.
 
+# Layer config/profiles/<name>.toml over this file ("" for none). FORGE_PROFILE=<name> overrides it.
+profile = "pilot"
+
 [paths]
 collection = "problems"      # accepted problems: problems/<difficulty>/<stable-id>/
 state = "state"              # durable, committed: candidates, ledger, runs, corpus index, idea cards
@@ -7,7 +10,7 @@ cache = ".cache"             # fetched source text; never committed (see docs/SO
 failed = "failed_attempts"   # readable record of every candidate that was not accepted, rebuilt after each run
 
 [model]
-provider = "anthropic"       # "anthropic" (live) or "replay" (offline transcripts, tests and demos)
+provider = "openrouter"      # "openrouter" (OPENROUTER_API_KEY), "anthropic" (ANTHROPIC_API_KEY), or "replay" (offline)
 default = "claude-opus-5-5"
 effort = "high"              # low | medium | high | xhigh | max
 max_output_tokens = 40000    # includes thinking; each call reserves this much output against the budget
@@ -42,9 +45,17 @@ output = 10.0
 input = 0.5
 output = 2.5
 
+# OpenRouter settings (used when [model] provider = "openrouter").
+[openrouter]
+require_parameters = true    # only route to endpoints that enforce the JSON schema
+web_engine = "native"        # web search engine for the prior-art checks: native (the model searches) or exa
+web_max_results = 5
+web_context_size = "medium"
+providers = []               # optional preferred upstream providers, e.g. ["anthropic"]
+
 [budget]
 default_run_usd = 5.0
-monthly_ceiling_usd = 60.0   # hard stop across all runs in a calendar month (UTC)
+monthly_ceiling_usd = 25.0   # hard stop across all runs in a calendar month (UTC); kept under the OpenRouter balance
 max_attempts_per_request = 3 # bound on re-issuing a request whose outcome is unknown
 parallel_calls = 2           # independent review calls issued at the same time
 max_candidates_per_slot = 6  # new candidates a run may start per requested problem before reporting a shortfall

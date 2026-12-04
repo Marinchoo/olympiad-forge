@@ -1,0 +1,29 @@
+# Pilot profile: a few problems from a small budget, to judge whether the output is worth more.
+# Layered over forge.toml (profile = "pilot" there, or FORGE_PROFILE=pilot). FORGE_PROFILE=none turns it off.
+#
+# What it changes, and what that costs in quality:
+# - The writing and the judgments that decide acceptance stay on Opus: setter, verifier, statement-only
+#   solver, originality reviewer, calibrators.
+# - Steps that read and sort rather than judge move to Sonnet: triage judges, quick probe, the long
+#   web search, the judge of that search, and the ablation editor. Ablation is the one real trade:
+#   a weaker editor may miss a removable hypothesis.
+# - The long web search is cut from 12 to 6 searches (it was the most expensive single call, $2.92).
+# - Each session sends its best 2 sketches to full review; at most 2 sessions per requested problem.
+
+[model.roles]
+searcher = { model = "claude-sonnet-5-5", effort = "medium", max_output_tokens = 12000 }
+online_judge = { model = "claude-sonnet-5-5", effort = "medium", max_output_tokens = 10000 }
+ablation = { model = "claude-sonnet-5-5", effort = "high", max_output_tokens = 16000 }
+
+[review.online]
+max_searches = 6
+min_searches = 3
+
+[ideation]
+probe_top = 3
+probe_searches = 3
+select = 2
+max_sessions_per_slot = 2
+
+[budget]
+monthly_ceiling_usd = 25.0

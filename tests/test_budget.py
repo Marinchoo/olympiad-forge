@@ -254,25 +254,32 @@ def test_shortfall_is_reported_and_the_bar_is_not_lowered(workdir):
 
 
 def test_missing_credentials_stop_the_run_without_charging_or_blaming_candidates(workdir, monkeypatch):
-    """With no API key the SDK fails before sending. Nothing may stay reserved, no candidate may
-    collect a failure, and the run must say plainly why it stopped."""
-    for var in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_PROFILE"):
+    """With no key nothing may be reserved or charged and the operator is told plainly what is missing.
+    Anthropic: the SDK fails on the first call. OpenRouter: the provider refuses before the run starts."""
+    for var in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_PROFILE", "OPENROUTER_API_KEY"):
         monkeypatch.delenv(var, raising=False)
     monkeypatch.setenv("HOME", str(workdir))                       # no stored profile either
-    cfg = load_config(workdir, overrides={"paths": {"state": "live/state", "collection": "live/problems", "cache": "live/.cache"}})
-    assert cfg.data["model"]["provider"] == "anthropic"
+    paths = {"state": "live/state", "collection": "live/problems", "cache": "live/.cache"}
+    cfg = load_config(workdir, overrides={"paths": paths, "model": {"provider": "anthropic"}})
     run = Run(cfg, kind="generate", max_cost_usd=2.0, log=lambda s: None)
     rec = execute(run, generate_body("national-hard", 1, route="exploration"))
     assert rec["outcome"] == "provider_unavailable" and "credentials" in rec["detail"]
     assert rec["spent_usd"] == 0 and rec["pending_left"] == []
     ev = events(workdir / "live" / "state" / "ledger")
     assert [e["event"] for e in ev] == ["issued", "failed"] and ev[1]["cost_usd"] == 0
-    # The ideation session waits at its first step, not charged and not marked as failed.
     [session] = run.store.sessions.all()
     assert session["status"] == "plan" and not session.get("failures")
-    # A later run starts clean: nothing is treated as possibly billed.
     again = Ledger(workdir / "live" / "state" / "ledger", "run-later", 2.0, 60.0)
     assert again.month_spent() == 0 and not again.uncertain()
+
+    from forge import cli
+    cfg2 = load_config(workdir)
+    assert cfg2.data["model"]["provider"] == "openrouter"
+    with pytest.raises(ProviderError) as e:
+        Run(cfg2, kind="generate", max_cost_usd=2.0, log=lambda s: None)
+    assert "OPENROUTER_API_KEY" in str(e.value)
+    assert not (workdir / "state" / ".lock").exists()             # nothing left locked
+    assert cli.main(["generate", "--difficulty", "regional", "--count", "1"]) == 4
 
 
 def test_unforeseen_provider_exceptions_keep_the_reservation_charged(tmp_path):

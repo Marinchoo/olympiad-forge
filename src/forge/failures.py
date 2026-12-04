@@ -25,6 +25,7 @@ from .util import atomic_write_text, read_json
 
 # Ordered: the first rule that matches any deciding reason names the category.
 RULES = [
+    ("shelved by the owner", ("shelved by the owner",)),
     ("repeat of an earlier attempt", ("duplicate of earlier candidate",)),
     ("copy of a problem in the local corpus", ("could translate its proof", "disguised copy", "after normalisation (p-",
                                                "matches a source problem after normalisation",
@@ -45,6 +46,7 @@ RULES = [
                                             "was not compared explicitly")),
     ("online search incomplete", ("online search", "could not be confirmed among the retrieved pages", "online judge")),
     ("technical failure", ("failed twice", "request outcome unknown")),
+    ("shelved by the owner", ("shelved by the owner",)),
 ]
 
 

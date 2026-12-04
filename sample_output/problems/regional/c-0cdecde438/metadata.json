@@ -1,5 +1,5 @@
 {
-  "accepted": "2026-12-04T14:52:39Z",
+  "accepted": "2026-12-04T15:08:14Z",
   "batch_id": "",
   "difficulty": {
     "assessed": "regional",
@@ -45,11 +45,11 @@
   "models": {
     "provider": "replay",
     "roles": {
-      "ablation": "claude-opus-5-5",
+      "ablation": "claude-sonnet-5-5",
       "calibrator": "claude-opus-5-5",
-      "online_judge": "claude-opus-5-5",
+      "online_judge": "claude-sonnet-5-5",
       "originality": "claude-opus-5-5",
-      "searcher": "claude-opus-5-5",
+      "searcher": "claude-sonnet-5-5",
       "setter": "claude-opus-5-5",
       "solver": "claude-opus-5-5",
       "verifier": "claude-opus-5-5"
@@ -195,14 +195,14 @@
     "rq-5af4e6e4f90011e4eb9a",
     "rq-001e448cc943829630e7",
     "rq-a599e48604ebc50e9022",
-    "rq-5e012f19e995b46cc37d",
-    "rq-7ad802527a60e591c475",
-    "rq-f891662cd0f72c8a4c71",
+    "rq-9669ce9f95d8ba80f765",
+    "rq-5f940201d626a537f55e",
+    "rq-b55d611c631c9423b9c4",
     "rq-226d2a1720a077125d47",
     "rq-3a0ab7f4210a276c4297"
   ],
   "route": "single_idea",
-  "run_id": "run-20261204T145238357343Z-396f",
+  "run_id": "run-20261204T150813682760Z-899f",
   "seed_object": "",
   "subject": "number_theory",
   "verification": {

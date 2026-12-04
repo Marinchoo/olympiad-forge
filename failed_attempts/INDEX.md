@@ -6,6 +6,8 @@
 - **quarantined**: unresolved (a review was incomplete or inconsistent); can be reopened with `forge reopen`.
 - **abandoned**: the setter gave up before proposing a statement.
 
+Sketches that ideation sessions dropped before full review are listed in [SKETCHES.md](SKETCHES.md).
+
 ## By reason
 
 | Reason | Attempts | Cost | Which |

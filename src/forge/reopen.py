@@ -14,6 +14,8 @@ REVIEW_STAGES = [s for s in STAGES if s not in ("develop", "decide", "publish")]
 
 
 def infer_stage(cand: dict) -> str | None:
+    if cand.get("shelved_stage"):
+        return cand["shelved_stage"]
     reasons = " | ".join((cand.get("decision") or {}).get("reasons") or []).lower()
     if not reasons:
         return None
@@ -35,7 +37,7 @@ def reopen(store, cand: dict, stage: str | None = None, note: str = "") -> str:
     if cand["status"] != "quarantined":
         raise ValueError(f"{cand['id']} is {cand['status']}; only quarantined candidates can be reopened")
     stage = stage or infer_stage(cand)
-    if stage not in REVIEW_STAGES + ["decide"]:      # "decide": keep every review, apply the gates again
+    if stage not in REVIEW_STAGES + ["decide", "develop"]:      # "decide": keep every review, apply the gates again
         raise ValueError(f"cannot tell where to reopen {cand['id']}; pass --stage ({', '.join(REVIEW_STAGES)})")
     previous = (cand.get("decision") or {}).get("reasons") or []
     for later in STAGES[STAGES.index(stage):] + ["revise"]:
@@ -43,6 +45,7 @@ def reopen(store, cand: dict, stage: str | None = None, note: str = "") -> str:
     cand.update({"status": "pending", "stage": stage, "decision": None})
     cand.pop("closed", None)
     cand.pop("stage_failures", None)
+    cand.pop("shelved_stage", None)
     cand["history"].append({"stage": "reopen", "at": now_iso(), "requests": [],
                             "outcome": f"reopened at {stage}" + (f": {note}" if note else "")
                             + (f" (was quarantined: {previous[0][:160]})" if previous else "")})

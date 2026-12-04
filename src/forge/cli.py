@@ -24,12 +24,13 @@ def _checkpointer(cfg, run_id_holder: dict, mode: str):
     return cp
 
 
-def _make_run(cfg, kind: str, max_cost: float | None, args: dict):
+def _make_run(cfg, kind: str, max_cost: float | None, args: dict, provider=None):
     from .runner import Run
     mode = os.environ.get("FORGE_GIT_CHECKPOINT", "off")
     holder: dict = {}
     cp = _checkpointer(cfg, holder, mode)
-    run = Run(cfg, kind=kind, max_cost_usd=max_cost, checkpoint=cp, strict_checkpoint=mode == "strict", args=args)
+    run = Run(cfg, kind=kind, max_cost_usd=max_cost, checkpoint=cp, strict_checkpoint=mode == "strict", args=args,
+              provider=provider)
     if cp is not None:
         cp.run_id = run.run_id
         cp.message = f"forge {run.run_id}: state checkpoint"
@@ -368,6 +369,125 @@ def cmd_rate(a) -> int:
     return 0
 
 
+def cmd_estimate(a) -> int:
+    """What a session and a batch are likely to cost, from what each role cost in past live runs."""
+    from .estimate import session_estimate
+    from .store import Store
+    cfg = load_config()
+    est = session_estimate(cfg, Store(cfg).ledger_dir)
+    print(f"profile: {cfg.data.get('profile') or 'none'}; provider: {cfg.data['model']['provider']}")
+    print("per call, by role (rescaled to the configured model):")
+    for role, r in est["roles"].items():
+        print(f"  {role:13s} ${r['usd']:.3f}  {r['model']:20s} ({r['source']}" + (f", {r['calls_seen']} calls" if r["calls_seen"] else "") + ")")
+    print(f"ideation part of a session: about ${est['ideation']:.2f}")
+    print(f"one sketch through every review: about ${est['per_full_review']:.2f}")
+    print(f"one session: about ${est['session_low']:.2f} (picks rejected early) to ${est['session_high']:.2f} (both fully reviewed)")
+    if a.budget:
+        lo, hi = est["session_low"], est["session_high"]
+        print(f"with ${a.budget:.2f}: roughly {int(a.budget // hi)} to {int(a.budget // lo)} sessions")
+    print("These are estimates. The ledger records what each call really cost (OpenRouter reports it exactly).")
+    return 0
+
+
+def cmd_check(a) -> int:
+    """Two tiny live calls that test the provider before real money is spent (a few cents)."""
+    from .budget import Ledger
+    from .llm import make_provider
+    from .llm.base import LLMRequest, ProviderError, cost_usd
+    from .review import online as online_review
+    from .store import Store
+    from .util import now_iso
+    cfg = load_config()
+    store = Store(cfg)
+    provider = make_provider(cfg)
+    run_id = "check-" + now_iso().replace(":", "")
+    ledger = Ledger(store.ledger_dir, run_id, 0.5, cfg.data["budget"]["monthly_ceiling_usd"])
+    ok = True
+    if cfg.data["model"]["provider"] == "openrouter":
+        from .llm.openrouter_provider import key_info
+        try:
+            info = key_info()
+            print(f"OpenRouter key: limit {info.get('limit')}, remaining {info.get('limit_remaining')}, "
+                  f"used {info.get('usage')} (USD; None means no cap set on the key)")
+        except Exception as e:      # informational only
+            print(f"could not read key info: {e}")
+
+    def call(label, role, user, schema, tools=None, max_tokens=600):
+        settings = cfg.role_settings(role)
+        req = LLMRequest(request_id=f"{run_id}-{label}", role=role, model=settings["model"], effort="low",
+                         max_tokens=max_tokens, system="Answer briefly.", user=user, schema=schema,
+                         meta={}, tools=tools or [])
+        ledger.reserve(req.request_id, 0.25, {"role": role, "model": settings["model"], "stage": "check"})
+        try:
+            resp = provider.complete(req)
+        except ProviderError as e:
+            ledger.fail(req.request_id, str(e))
+            raise
+        spent = cost_usd(resp.usage, cfg.price(settings["model"]))
+        ledger.settle(req.request_id, spent, resp.usage)
+        return resp, spent
+
+    schema = {"type": "object", "properties": {"ok": {"type": "boolean"}, "n": {"type": "integer"}},
+              "required": ["ok", "n"], "additionalProperties": False}
+    try:
+        resp, spent = call("json", "setter", "Reply with ok=true and n=7.", schema)
+        data = json.loads(resp.text)
+        good = data == {"ok": True, "n": 7}
+        print(f"1. structured output on {cfg.role_settings('setter')['model']}: {'ok' if good else 'UNEXPECTED: ' + resp.text[:200]}"
+              f" (served by {resp.model_served}; cost ${spent:.4f}"
+              + ("" if resp.usage.get("cost_usd_micros") is not None else ", estimated: provider reported no cost") + ")")
+        ok &= good
+    except Exception as e:
+        print(f"1. structured output FAILED: {e}")
+        return 1
+    try:
+        tools = online_review.tools({"max_searches": 2, "max_fetches": 0, "tool_version": "20250305"})
+        resp, spent = call("web", "prober", "Use web search: which OEIS sequence is 1, 2, 5, 14, 42, 132, 429? "
+                           "Give its A-number and a URL.", None, tools=tools, max_tokens=1200)
+        ev = resp.evidence
+        searches = online_review.searches_executed(ev)
+        print(f"2. web search on {cfg.role_settings('prober')['model']}: {searches} search(es) reported, "
+              f"{len(ev.get('results', []))} result URL(s), {len(ev.get('fetched', []))} with page text; cost ${spent:.4f}")
+        if not ev.get("results"):
+            ok = False
+            print("   no result URLs came back: the prior-art checks would find nothing; check [openrouter] web_engine")
+        if searches == 0:
+            ok = False
+            print("   the provider reported no searches: every online check would be judged incomplete "
+                  "(lower [review.online] min_searches only if you accept that)")
+        print("   answer: " + " ".join(resp.text.split())[:200])
+    except Exception as e:
+        print(f"2. web search FAILED: {e}")
+        ok = False
+    print("all checks passed" if ok else "some checks failed: fix these before a real run")
+    return 0 if ok else 1
+
+
+def cmd_shelve(a) -> int:
+    """Set a pending candidate aside (quarantined) so runs stop spending on it; `forge reopen` brings it back."""
+    from .store import Store
+    from .util import now_iso
+    cfg = load_config()
+    store = Store(cfg)
+    store.acquire_lock("shelve")
+    try:
+        for cid in a.ids:
+            cand = store.load_candidate(cid)
+            if cand is None or cand["status"] != "pending":
+                print(f"{cid}: not a pending candidate", file=sys.stderr)
+                return 1
+            cand["shelved_stage"] = cand["stage"]
+            cand.update({"status": "quarantined", "stage": "done", "closed": now_iso(),
+                         "decision": {"outcome": "quarantined", "gates": {}, "reasons": [f"shelved by the owner: {a.reason}"]}})
+            cand["history"].append({"stage": "shelve", "at": now_iso(), "requests": [], "outcome": a.reason})
+            store.save_candidate(cand)
+            print(f"{cid}: shelved at stage {cand['shelved_stage']} (`forge reopen {cid}` resumes it there)")
+        _refresh_failures(cfg, store)
+    finally:
+        store.release_lock()
+    return 0
+
+
 def cmd_failures(a) -> int:
     """Rebuild failed_attempts/ from state and print the breakdown by reason."""
     from .store import Store
@@ -417,7 +537,8 @@ def cmd_redecide(a) -> int:
     from .reopen import reopen
     from .runner import execute
     cfg = load_config()
-    run = _make_run(cfg, "redecide", 0.0, {"ids": a.ids, "note": a.note})
+    from .llm import NoCallsProvider
+    run = _make_run(cfg, "redecide", 0.0, {"ids": a.ids, "note": a.note}, provider=NoCallsProvider())
 
     def body(r):
         for cid in a.ids:
@@ -547,6 +668,18 @@ def build_parser() -> argparse.ArgumentParser:
     rt2.add_argument("--note", default="", help="what you liked or disliked, in a sentence")
     rt2.set_defaults(fn=cmd_rate)
 
+    es = sub.add_parser("estimate", help="likely cost of a session, from past live runs")
+    es.add_argument("--budget", type=float, default=0.0, help="also say how many sessions this many USD buys")
+    es.set_defaults(fn=cmd_estimate)
+
+    ck = sub.add_parser("check", help="two tiny live calls (a few cents) that test the provider setup")
+    ck.set_defaults(fn=cmd_check)
+
+    sh = sub.add_parser("shelve", help="set pending candidates aside so runs stop spending on them")
+    sh.add_argument("ids", nargs="+")
+    sh.add_argument("--reason", default="set aside to save credits")
+    sh.set_defaults(fn=cmd_shelve)
+
     fl = sub.add_parser("failures", help="rebuild failed_attempts/ (why each candidate was not accepted)")
     fl.set_defaults(fn=cmd_failures)
 
@@ -585,9 +718,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"configuration error: {e}", file=sys.stderr)
         return 2
     except ProviderError as e:
-        print(f"model provider unavailable: {e}\n"
-              "Set ANTHROPIC_API_KEY (locally: export it in your shell; in GitHub: a repository secret).",
-              file=sys.stderr)
+        print(f"model provider unavailable: {e}", file=sys.stderr)
         return 4
 
 

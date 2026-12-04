@@ -68,6 +68,8 @@ DEFAULTS: dict[str, Any] = {
         "cron": "17 5 * * *",
     },
     "sources": {},
+    "openrouter": {"require_parameters": True, "web_engine": "native", "web_max_results": 5,
+                   "web_context_size": "medium", "providers": []},
 }
 
 
@@ -159,6 +161,16 @@ def load_config(root: Path | None = None, overrides: dict | None = None) -> Conf
     if path.exists():
         with path.open("rb") as fh:
             data = _merge(data, tomllib.load(fh))
+    # A named profile (config/profiles/<name>.toml) is layered over forge.toml. FORGE_PROFILE overrides
+    # the `profile` key; FORGE_PROFILE=none switches profiles off.
+    profile = os.environ.get("FORGE_PROFILE", data.get("profile", "")) or ""
+    if profile and profile != "none":
+        ppath = root / "config" / "profiles" / f"{profile}.toml"
+        if not ppath.exists():
+            raise KeyError(f"profile {profile!r} not found at {ppath}")
+        with ppath.open("rb") as fh:
+            data = _merge(data, tomllib.load(fh))
+        data["profile"] = profile
     if overrides:
         data = _merge(data, overrides)
     names = [b["name"] for b in data["bands"]]

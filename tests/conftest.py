@@ -19,6 +19,7 @@ def workdir(tmp_path, monkeypatch) -> Path:
     for name in ("config", "fixtures"):
         shutil.copytree(ROOT / name, tmp_path / name)
     monkeypatch.setenv("FORGE_ROOT", str(tmp_path))
+    monkeypatch.setenv("FORGE_PROFILE", "none")      # tests pin their own settings; the pilot profile is tested apart
     monkeypatch.delenv("FORGE_FAULT", raising=False)
     return tmp_path
 

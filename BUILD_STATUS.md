@@ -32,7 +32,7 @@ Requirements live in `PROJECT_BRIEF.md` (verbatim owner prompt). Usage is in `RE
 | 5 | Persistent generation and publishing | `pytest tests/test_budget.py tests/test_resume.py tests/test_publish.py` | done |
 | 6 | Continuous operation | `pytest tests/test_workflow.py tests/test_scheduled.py`; `forge controls` | workflows pushed; **`forge.yml` has not completed a run and the live pilot has not run** (no API key secret yet) |
 
-Last full run on the build machine: `pytest` 139 passed; `forge controls` 6/6.
+Last full run on the build machine: `pytest` 156 passed; `forge controls` 6/6.
 
 ## Controls (`forge controls`)
 
@@ -169,13 +169,27 @@ offline only** (`tests/test_ideation.py`, scripted provider). Not known yet: the
 session (expected roughly $1-1.5 before the two full reviews), whether triage scores track the
 owner's taste, and whether the probe's VERDICT line is reliably produced.
 
+## OpenRouter and the pilot budget (2026-12-04)
+
+The owner's credit is on OpenRouter ($28.31 at the time), not on an Anthropic key, and the aim is
+a few problems to judge before buying more. Added: `src/forge/llm/openrouter_provider.py` (chat
+completions over HTTP: JSON-schema output with `require_parameters`, reasoning effort, web search as
+the `web` plugin with citations as evidence, exact `usage.cost` into the ledger, 402 stops the run),
+`config/profiles/pilot.toml` (Opus for writing and acceptance judgments, Sonnet for triage, probe,
+long search, its judge and ablation; 6-search prior-art check; monthly ceiling $25),
+`forge estimate`, `forge check`, `forge shelve`. Tested against a fake server only, including one
+full candidate through the real provider code.
+
+Unverified until `forge check` runs with the owner's key: that OpenRouter enforces the JSON schema
+for Claude (if not, `require_parameters` gives a 404 and `forge check` says so); that native web
+search reports `web_search_requests` and citations (if not, every online check is judged
+incomplete and candidates are quarantined rather than accepted); that `usage.cost` is present.
+
 ## Next action
 
-Owner: rate the accepted problem and a few failed attempts (`forge rate <id> <1-5> --note ...`),
-then run `forge generate --difficulty national-easy --count 1 --max-cost-usd 8` and read
-`failed_attempts/SKETCHES.md`. Coding agent: check the first live session's cost against its
-reservations, whether every probe ended with a VERDICT line, and how the judges' interest scores
-compare with the owner's ratings.
+Owner, in their own shell with `OPENROUTER_API_KEY` set: `forge check` (a few cents). If it passes,
+`forge generate --difficulty national-easy --count 1 --max-cost-usd 6`. Coding agent: compare the
+run's real costs with `forge estimate`, and fix whatever `forge check` reports.
 
 ## Log
 
@@ -216,3 +230,5 @@ compare with the owner's ratings.
   `forge schedule-sync`, add the API key secret, commit and push.
 - 2026-12-04: rebuilt around ideation sessions (many sketches, triage, probe, few full reviews), interest gate,
   owner ratings. Offline tests only.
+- 2026-12-04: OpenRouter provider, pilot profile, estimate/check/shelve commands. The owner's first OpenRouter
+  attempt stopped at the missing-key check ($0 spent).

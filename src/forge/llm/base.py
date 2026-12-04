@@ -58,6 +58,9 @@ class Provider(Protocol):
 
 
 def cost_usd(usage: dict, price: dict) -> float:
+    if usage.get("cost_usd_micros") is not None:
+        # The provider reported its exact charge (OpenRouter does): use it, not an estimate.
+        return int(usage["cost_usd_micros"]) / 1_000_000
     inp = usage.get("input_tokens", 0) + usage.get("cache_creation_input_tokens", 0) \
         + usage.get("cache_read_input_tokens", 0)
     tokens = (inp * price["input"] + usage.get("output_tokens", 0) * price["output"]) / 1_000_000

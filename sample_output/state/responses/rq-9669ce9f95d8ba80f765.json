@@ -1,7 +1,7 @@
 {
-  "at": "2026-12-04T14:52:39Z",
+  "at": "2026-12-04T15:08:14Z",
   "candidate_id": "c-0cdecde438",
-  "cost_usd": 0.013616,
+  "cost_usd": 0.006806,
   "effort": "medium",
   "evidence": {
     "cited": [],
@@ -34,22 +34,22 @@
     ],
     "searches_billed": 6
   },
-  "input_sha256": "da8c8e1abaebb3477aff6ec85d5263e09f8fc0fb7f6e53b575b8d852da209a80",
-  "model": "claude-opus-5-5",
-  "model_served": "replay:claude-opus-5-5",
+  "input_sha256": "c28fb305d6ba40dcf93afd785c86eec46e648f883ca9b89530805db898369cd6",
+  "model": "claude-sonnet-5-5",
+  "model_served": "replay:claude-sonnet-5-5",
   "output": {
     "text": "1. Searches\n- minimum of |b/a - c/b| over integers a<b<c at most N not in geometric progression\n- \"b^2 - ac\" nonzero integer three integers ratios closest minimum 1/((N-1)(N-2))\n- consecutive integers N-2, N-1, N minimise difference of consecutive ratios\n- distinct fractions differ by at least reciprocal of product of denominators olympiad problem\n- integers a<b<c b^2 - ac = 1 consecutive integers extremal ratio\n- three integers not in geometric progression closest to geometric olympiad\n\n2. Findings\n- fixture://search/fractions-gap (Distinct fractions are far apart). Statement on the page: \"If $p/q$ and $r/s$ are distinct fractions with positive denominators, then $|p/q-r/s|\\ge 1/(qs)$.\" Relation: shares a technique. It is the general fact behind the lower bound; the page asks for no minimum over triples.\n\n3. Gaps\n- None."
   },
   "prompt_version": "prior-art-search/2",
   "provider": "replay",
-  "provider_request_id": "replay-rq-5e012f19e995b46cc37d",
-  "request_id": "rq-5e012f19e995b46cc37d",
+  "provider_request_id": "replay-rq-9669ce9f95d8ba80f765",
+  "request_id": "rq-9669ce9f95d8ba80f765",
   "role": "searcher",
   "stage": "prior_art",
   "status": "completed",
   "step": "prior-art-search",
   "usage": {
-    "input_tokens": 1659,
+    "input_tokens": 1658,
     "output_tokens": 349
   }
 }

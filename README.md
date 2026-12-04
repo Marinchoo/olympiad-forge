@@ -16,8 +16,16 @@ python3 -m venv .venv && .venv/bin/pip install -e ".[dev]"
 .venv/bin/forge controls            # negative, recovery and positive controls (offline)
 ```
 
-For live runs set the model credential in your own shell (`export ANTHROPIC_API_KEY=...`) and, for
-scheduled runs, as the repository secret `ANTHROPIC_API_KEY`.
+For live runs set the model credential in your own shell. The default provider is OpenRouter
+(`export OPENROUTER_API_KEY=...`); `[model] provider = "anthropic"` uses `ANTHROPIC_API_KEY` instead.
+OpenRouter reports the exact cost of every request, and the ledger records that figure.
+
+Before spending: `forge estimate --budget 25` says what a session is likely to cost (from the real
+cost of every call in earlier runs), and `forge check` makes two tiny live calls (a few cents) that
+confirm structured output and web search work through the provider. `config/profiles/pilot.toml`
+(on by default via `profile = "pilot"`) is a budget profile: it keeps the writing and the
+acceptance judgments on Opus and moves sorting and searching to Sonnet; read its header for the
+trade-offs. `FORGE_PROFILE=none` switches it off for one command.
 
 ## Everyday commands
 
@@ -34,6 +42,9 @@ forge status                                               # collection, pending
 forge review my-problem.json --difficulty national-easy    # send your own problem through the gates
 forge failures                                             # rebuild failed_attempts/ (also done after every run)
 forge rate <id> 4 --note "surprising equality case"        # your verdict; calibrates the triage judges
+forge estimate --budget 25                                 # likely cost of a session, from past live runs
+forge check                                                # two tiny live calls that test the provider
+forge shelve <id> --reason "..."                           # set a pending candidate aside (forge reopen resumes it)
 forge reopen <id> [--stage prior_art]                      # send a quarantined candidate back into review
 forge reopen --inadequate-search                           # ...all those held only for an incomplete web search
 forge redecide <id>                                        # re-apply the gates to saved reviews (free), after a rule change
