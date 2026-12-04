@@ -1,0 +1,100 @@
+{
+  "at": "2026-12-04T17:27:54Z",
+  "candidate_id": "c-1561d80017",
+  "cost_usd": 0.463004,
+  "effort": "high",
+  "evidence": {},
+  "input_sha256": "2460979b2090c1c498095b0f19fd226917eec0aade7df53459cb3aaca4a82120",
+  "model": "claude-opus-5-5",
+  "model_served": "anthropic/claude-opus-5.5",
+  "output": {
+    "abandon_reason": "",
+    "alternative_solution": "",
+    "answer": "",
+    "changed": "The problem couples two triangles on a common base through the antipodal map P→Q. Their incentres then move by rigid opposite translations along parallel lines. This gives a fixed point on a line joining two moving centres, a point that is not an arc midpoint or another standard centre. It is the foot of the bisector of the right angle N_1AN_2, at distance R·tan(45°−∠AOB/4) from O.",
+    "decision": "propose",
+    "decisive_observation": "The two incentres sit on the chords $PN_2$ and $QN_1$ at fixed distances $d_2$, $d_1$ from the arc midpoints. Because $P+Q=N_1+N_2$, these chords are parallel with opposite orientation, so $I_P=N_2+d_2u$ and $I_Q=N_1-d_1u$ for the same unit vector $u$. The weighted average $(d_1I_P+d_2I_Q)/(d_1+d_2)$ is therefore constant.",
+    "experiments": [],
+    "extremal_example": "AB a diameter: the two triangles are point reflections of each other in O and Z=O. P=N_1: then Q=N_2, both incentres lie on N_1N_2, and the line is N_1N_2 itself.",
+    "failed_conjectures": [
+      {
+        "claim": "Every reasonable centre of a triangle built from P and fixed data traces a circle or a line when P runs on a circle.",
+        "counterexample": "A,B on w: K:deg2 | Na:deg4 | Sp:deg4 | Ge:deg6 | Mi:deg4",
+        "experiment_index": 0,
+        "refuted_by": "experiment"
+      },
+      {
+        "claim": "The line I_P I_Q passes through the same fixed point for every P on the circle (not only for P on the smaller arc).",
+        "counterexample": "If AB is not a diameter and P lies on the major arc at angular distance between alpha and 180°-alpha from N2, then Q is also on the major arc. Both incentres then lie on the circle of radius AN1 about N1, so the weighted-average cancellation no longer occurs.",
+        "experiment_index": -1,
+        "refuted_by": "reasoning"
+      }
+    ],
+    "formal": {
+      "check_script": "import random, math, json\ndef inc(X,Y,W):\n    a=math.dist(Y,W); b=math.dist(W,X); c=math.dist(X,Y); s=a+b+c\n    return ((a*X[0]+b*Y[0]+c*W[0])/s,(a*X[1]+b*Y[1]+c*W[1])/s)\ndef pt(t): return (math.cos(t),math.sin(t))\ndef meet(P1,P2,P3,P4):\n    d=(P1[0]-P2[0])*(P3[1]-P4[1])-(P1[1]-P2[1])*(P3[0]-P4[0])\n    if abs(d)<1e-12: return None\n    a=P1[0]*P2[1]-P1[1]*P2[0]; b=P3[0]*P4[1]-P3[1]*P4[0]\n    return ((a*(P3[0]-P4[0])-(P1[0]-P2[0])*b)/d,(a*(P3[1]-P4[1])-(P1[1]-P2[1])*b)/d)\nrandom.seed(1)\ncex=None; n=0\nfor trial in range(3000):\n    phi=random.uniform(0,2*math.pi)\n    alpha=math.pi/2 if trial%50==0 else random.uniform(0.02,math.pi/2)\n    A=pt(phi-alpha); B=pt(phi+alpha)\n    # P on arc gamma (measure 2alpha<=pi); test whether lines I_P I_Q are concurrent at a P-independent point, found independently\n    ss=[random.uniform(-alpha*0.98,alpha*0.98) for _ in range(6)]\n    lines=[]\n    for s in ss:\n        P=pt(phi+s); Q=(-P[0],-P[1])\n        IP=inc(A,B,P); IQ=inc(A,B,Q)\n        if math.dist(IP,IQ)<1e-9: cex='I_P=I_Q at phi=%g alpha=%g s=%g'%(phi,alpha,s); break\n        lines.append((IP,IQ))\n    if cex: break\n    Z=meet(lines[0][0],lines[0][1],lines[1][0],lines[1][1])\n    if Z is None: continue\n    for IP,IQ in lines[2:]:\n        cr=((IQ[0]-IP[0])*(Z[1]-IP[1])-(IQ[1]-IP[1])*(Z[0]-IP[0]))/math.dist(IP,IQ)\n        n+=1\n        if abs(cr)>1e-7: cex='not concurrent: phi=%g alpha=%g dev=%g'%(phi,alpha,cr); break\n    if cex: break\n    # also check against the claimed location OZ = tan(45deg - alpha/2) towards N1\n    N1=pt(phi); k=math.tan(math.pi/4-alpha/2); Zc=(k*N1[0],k*N1[1])\n    if math.dist(Z,Zc)>1e-6: cex='fixed point mislocated: phi=%g alpha=%g'%(phi,alpha); break\nprint(json.dumps({'counterexample':cex,'cases_checked':n,'exhaustive':False}))\n",
+      "claim_type": "none",
+      "domain": "none",
+      "lhs": "",
+      "relation": "none",
+      "rhs": "",
+      "variables": ""
+    },
+    "idea_family": "antipodal coupling of two triangles on a common chord",
+    "ingredients": [
+      {
+        "enabling_line": "Step 2: N_2I_P=d_2 on segment PN_2 and N_1I_Q=d_1 on segment QN_1",
+        "name": "Incentre–excentre (trillium) lemma",
+        "role": "Places each incentre on a chord through an arc midpoint, at a distance from that midpoint that does not depend on P",
+        "source_card": ""
+      },
+      {
+        "enabling_line": "Step 1",
+        "name": "Q lies on the complementary arc",
+        "role": "Ensures the two triangles use different arc midpoints (N_2 for ABP, N_1 for ABQ); otherwise the cancellation fails",
+        "source_card": ""
+      },
+      {
+        "enabling_line": "Step 3: P-N_2=N_1-Q",
+        "name": "Rectangle PN_1QN_2 (P+Q=N_1+N_2)",
+        "role": "Makes the two displacement directions exactly opposite unit vectors",
+        "source_card": ""
+      },
+      {
+        "enabling_line": "Step 4: d_1I_P+d_2I_Q=d_1N_2+d_2N_1",
+        "name": "Fixed weighted average",
+        "role": "Eliminates the moving unit vector and produces the fixed point Z on segment I_PI_Q",
+        "source_card": ""
+      }
+    ],
+    "inherited": "The classical facts that the incentre lies on the bisector through the arc midpoint at distance equal to that midpoint's distance from A, and that two diameters span a rectangle.",
+    "interaction": "In Step 3, the lemma's output (I_P = N_2 + d_2·unit(P−N_2), I_Q = N_1 + d_1·unit(Q−N_1)) is combined with P−N_2 = N_1−Q. Only then are the two unit vectors negatives of each other, so a fixed linear combination cancels them. Without the lemma there is no expression of the incentres in terms of fixed points plus a unit vector. Without Step 1, both incentres could hang off the same midpoint N_1 and no cancellation would occur.",
+    "notes": [
+      "Experiments 0-3 classified the loci of 13 triangle centres in several P-on-a-circle constructions. Away from the textbook cases most loci have degree 4-6, so no clean locus problem came out of them.",
+      "Experiment 4 (fixed-point hunt in triangle ABP) found only the expected bisector and Euler-line concurrences, plus the line through the mittenpunkt and Jc passing through the midpoint of AB.",
+      "Experiment 5, family 'onw F=[0,0]' (chords through the centre, so Q is diametrically opposite P): the line I_P I_Q passes through the fixed point (0.021455,0.006740). For A=onc(-0.7), B=onc(1.3), a hand computation gives d1=2sin(43.71°)=1.3820, d2=2cos(43.71°)=1.4456 and Z=N1(d2-d1)/(d1+d2)=(0.02146,0.00674). This matches the output. The selected sketch is based on this.",
+      "While writing up I found that the sketch's formula has the arc midpoints swapped. For P on the minor arc, the bisector from P passes through the MAJOR-arc midpoint N2, so I_P = N2 + d2*u, while I_Q = N1 - d1*u. The fixed point is unchanged: Z=(d2N1+d1N2)/(d1+d2).",
+      "I considered letting P run over the whole circle and rejected this by reasoning. If P is on the major arc at angular distance between alpha and 180-alpha from N2, then Q is also on the major arc, both incentres lie on the circle centred at N1, and the argument breaks. The restriction that P lies on an arc of measure at most 180 degrees is therefore needed. It also covers the diameter case (Z=O), so the hypothesis 'not a diameter' was replaced by 'arc of measure at most 180 degrees'.",
+      "Identification of the point: Z lies on the diameter N1N2 with ZN1:ZN2=AN1:AN2. Equivalently AZ bisects the right angle N1AN2, and OZ = R tan(45° - angle AOB/4) towards N1.",
+      "Cheap routes tried: complex numbers with A=a^2, B=b^2, P=p^2, Q=(ip)^2 also work. They need care with square-root signs for the two triangles at once, and amount to the same computation. The band is honestly national-easy, possibly borderline lower."
+    ],
+    "proof_pattern": "locate points by a lemma, then cancel the moving part with a fixed weighted average",
+    "self_assessed_band": "national-easy",
+    "solution": "Let $R$ be the radius. Let $N_1$ be the midpoint of $\\gamma$ and $N_2$ the midpoint of the other arc $AB$. Both lie on the perpendicular bisector of $AB$, which passes through $O$, so $N_1N_2$ is a diameter and $N_1+N_2=2O$ (as vectors). By Thales, $\\angle N_1AN_2=90^\\circ$. Put $d_1=AN_1=BN_1$ and $d_2=AN_2=BN_2$, so $d_1^2+d_2^2=4R^2$.\n\n**Lemma (incentre–excentre).** Let $XYW$ be a triangle inscribed in $\\omega$ with incentre $I$, and let $N$ be the midpoint of the arc $XY$ not containing $W$. Then $I$ lies on segment $WN$ and $NI=NX$.\n\n*Proof.* The bisector of $\\angle W$ meets $\\omega$ again at $N$, and $I$ lies on it inside the triangle, hence on segment $WN$. Furthermore\n$$\\angle NXI=\\angle NXY+\\angle YXI=\\angle NWY+\\angle IXW=\\angle IWX+\\angle IXW=\\angle NIX,$$\nthe last step by the exterior angle of triangle $IWX$. Hence $NX=NI$. $\\square$\n\n**Step 1: $Q$ lies on the other arc.** If $Q$ belonged to the closed arc $\\gamma$, then $P$ and $Q$ would both lie on an arc of measure at most $180^\\circ$. The arc between them inside $\\gamma$ would then measure at most $180^\\circ$. But they are diametrically opposite, so it measures exactly $180^\\circ$, which forces $P,Q$ to be the endpoints of $\\gamma$. This contradicts $P\\ne A,B$. Hence $Q$ lies on the open arc $AB$ complementary to $\\gamma$.\n\n**Step 2: the two incentres.** The arc $AB$ not containing $P$ is the complementary arc, with midpoint $N_2$. By the lemma, $I_P$ lies on segment $PN_2$ with $N_2I_P=d_2$. The arc $AB$ not containing $Q$ is $\\gamma$, with midpoint $N_1$, so $I_Q$ lies on segment $QN_1$ with $N_1I_Q=d_1$. Note $P\\ne N_2$ and $Q\\ne N_1$.\n\n**Step 3: opposite directions.** Since $PQ$ and $N_1N_2$ are both diameters, $P+Q=2O=N_1+N_2$, so\n$$P-N_2=N_1-Q .$$\nGeometrically, $PN_1QN_2$ is a rectangle, possibly degenerate. Let $u=\\dfrac{P-N_2}{|P-N_2|}$. Then $\\dfrac{Q-N_1}{|Q-N_1|}=-u$, and Step 2 gives\n$$I_P=N_2+d_2u,\\qquad I_Q=N_1-d_1u .$$\n\n**Step 4: the fixed point.** Multiplying the first equation by $d_1$, the second by $d_2$ and adding, the terms in $u$ cancel:\n$$d_1I_P+d_2I_Q=d_1N_2+d_2N_1 .$$\nDefine\n$$Z=\\frac{d_2N_1+d_1N_2}{d_1+d_2},$$\nwhich does not depend on $P$. Then $Z=\\frac{d_1}{d_1+d_2}I_P+\\frac{d_2}{d_1+d_2}I_Q$, so $Z$ lies on segment $I_PI_Q$ with $I_PZ:ZI_Q=d_2:d_1$.\n\nThe line $I_PI_Q$ is well defined, because\n$$I_P-I_Q=(N_2-N_1)+(d_1+d_2)u .$$\nHere $|N_2-N_1|=2R$ and $d_1+d_2>\\sqrt{d_1^2+d_2^2}=2R$, so this vector is not zero. Hence the line $I_PI_Q$ passes through the fixed point $Z$ for every admissible $P$.\n\n**Identification of $Z$.** $Z$ lies on the diameter $N_1N_2$ with $ZN_1:ZN_2=d_1:d_2=AN_1:AN_2$. By the angle bisector theorem in the right triangle $AN_1N_2$, $Z$ is the point where the bisector of the right angle $N_1AN_2$ meets $N_1N_2$. Let $\\angle AOB=2\\alpha\\le 180^\\circ$ be the measure of $\\gamma$. Then $d_1=2R\\sin\\frac{\\alpha}{2}$ and $d_2=2R\\cos\\frac{\\alpha}{2}$, so\n$$OZ=R\\,\\frac{d_2-d_1}{d_1+d_2}=R\\tan\\Big(45^\\circ-\\frac{\\alpha}{2}\\Big),$$\nmeasured from $O$ towards $N_1$. When $AB$ is a diameter, $Z=O$. $\\blacksquare$",
+    "statement": "Let $A$ and $B$ be distinct points on a circle $\\omega$ with centre $O$, and let $\\gamma$ be one of the two arcs $AB$ of $\\omega$, chosen so that its measure is at most $180^\\circ$. A point $P$ moves on $\\gamma$ ($P\\ne A,B$), and $Q$ is the point of $\\omega$ diametrically opposite to $P$. Let $I_P$ and $I_Q$ be the incentres of triangles $ABP$ and $ABQ$.\n\nProve that, as $P$ moves, the line $I_PI_Q$ always passes through a fixed point.",
+    "statement_form": "line through two moving centres passes through a fixed point"
+  },
+  "prompt_version": "setter-final/3",
+  "provider": "openrouter",
+  "provider_request_id": "gen-1796405074-s3rPexetvE0hFKlYgmZI",
+  "request_id": "rq-1f4c907f8b35cc2059f6",
+  "role": "setter",
+  "stage": "develop",
+  "status": "completed",
+  "step": "setter-final-1",
+  "usage": {
+    "cost_usd_micros": 463004,
+    "input_tokens": 34586,
+    "output_tokens": 16233,
+    "reasoning_tokens": 10689
+  }
+}

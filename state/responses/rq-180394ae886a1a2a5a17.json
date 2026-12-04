@@ -1,0 +1,76 @@
+{
+  "at": "2026-12-04T17:28:55Z",
+  "candidate_id": "c-1561d80017",
+  "cost_usd": 0.070064,
+  "effort": "high",
+  "evidence": {},
+  "input_sha256": "1fab4986f4d4213fcac4c2562ed256c69eb3a95f96c19f91c76f58c5d7fb4521",
+  "model": "claude-opus-5-5",
+  "model_served": "anthropic/claude-opus-5.5",
+  "output": {
+    "adversarial": {
+      "boundary_and_degenerate": "For P=N1 the line I_PI_Q is the diameter N1N2 itself, and Z lies on it. For P close to A or B the incentres stay distinct by the norm inequality. A short chord gives Z close to N1.",
+      "converse_or_completeness": "Not applicable. Only existence of the fixed point is claimed, and Z is constructed explicitly.",
+      "counterexample_search": "Checked numerically for random chords and random positions of P on γ: the points I_P, I_Q and Z are collinear up to rounding error.",
+      "equality_cases": "When γ is a semicircle, d1=d2 and Z=O. This is consistent with the formula.",
+      "extrema_attained": "Not applicable."
+    },
+    "check_script": "import math,random,json\ndef inc(X,Y,W):\n    a=math.dist(Y,W);b=math.dist(X,W);c=math.dist(X,Y);s=a+b+c\n    return ((a*X[0]+b*Y[0]+c*W[0])/s,(a*X[1]+b*Y[1]+c*W[1])/s)\nbad=None;n=0\nfor _ in range(20000):\n    al=random.uniform(0.01,math.pi/2)\n    A=(math.cos(math.pi/2-al),math.sin(math.pi/2-al));B=(math.cos(math.pi/2+al),math.sin(math.pi/2+al))\n    t=random.uniform(math.pi/2-al+1e-4,math.pi/2+al-1e-4)\n    P=(math.cos(t),math.sin(t));Q=(-P[0],-P[1])\n    IP=inc(A,B,P);IQ=inc(A,B,Q)\n    Z=(0,math.tan(math.pi/4-al/2))\n    cr=(IQ[0]-IP[0])*(Z[1]-IP[1])-(IQ[1]-IP[1])*(Z[0]-IP[0])\n    n+=1\n    if abs(cr)>1e-9: bad=(al,t,cr);break\nprint(json.dumps({\"counterexample\":None if bad is None else str(bad),\"cases_checked\":n,\"exhaustive\":False}))",
+    "confidence": 0.96,
+    "formalization_faithful": "not_applicable",
+    "issues": [],
+    "line_checks": [
+      {
+        "comment": "Both arc midpoints lie on the perpendicular bisector of AB, so N1N2 is a diameter. Thales and Pythagoras then give the rest.",
+        "status": "ok",
+        "step": "Setup: N1, N2 antipodal, right angle at A, d1^2+d2^2=4R^2"
+      },
+      {
+        "comment": "This is the standard lemma. The angle chase ∠NXY=∠NWY=∠IWX together with the exterior angle of triangle IWX is correct.",
+        "status": "ok",
+        "step": "Lemma (incentre–excentre)"
+      },
+      {
+        "comment": "If P and Q were antipodal on a closed arc of at most 180°, they would have to be its endpoints, which contradicts P≠A,B.",
+        "status": "ok",
+        "step": "Step 1: Q on the complementary open arc"
+      },
+      {
+        "comment": "This is a correct application of the lemma. The arc not containing P is the complementary arc, and the arc not containing Q is γ.",
+        "status": "ok",
+        "step": "Step 2: I_P on PN2 with N2I_P=d2, I_Q on QN1 with N1I_Q=d1"
+      },
+      {
+        "comment": "It follows from P+Q=N1+N2=2O. Since the incentres lie on the segments, they are at the stated distances along the unit direction.",
+        "status": "ok",
+        "step": "Step 3: P−N2 = N1−Q, so I_P=N2+d2u and I_Q=N1−d1u"
+      },
+      {
+        "comment": "The algebra checks. Since |(d1+d2)u| = d1+d2 > 2R = |N2−N1|, the two incentres are distinct and the line is well defined.",
+        "status": "ok",
+        "step": "Step 4: d1 I_P + d2 I_Q constant; Z on the line; I_P≠I_Q"
+      },
+      {
+        "comment": "ZN1:ZN2=d1:d2, so the angle bisector theorem applies. With d1=2R sin(α/2) and d2=2R cos(α/2), one gets Z−O=((d2−d1)/(d1+d2))·(N1−N2)/2, which gives OZ=R tan(45°−α/2).",
+        "status": "ok",
+        "step": "Identification of Z"
+      }
+    ],
+    "summary": "Every step checks. The incentre–excentre lemma places I_P and I_Q at the fixed distances d2 and d1 from N2 and N1 along antiparallel directions, because PN1QN2 is a rectangle. The weighted combination d1·I_P + d2·I_Q is therefore constant, which gives the fixed point Z on N1N2. The proof also shows I_P≠I_Q, and the explicit identification of Z is correct.",
+    "verdict": "verified"
+  },
+  "prompt_version": "verifier/1",
+  "provider": "openrouter",
+  "provider_request_id": "gen-1796405301-LVicsZUXZgyb85zqUkoG",
+  "request_id": "rq-180394ae886a1a2a5a17",
+  "role": "verifier",
+  "stage": "verify",
+  "status": "completed",
+  "step": "verifier",
+  "usage": {
+    "cost_usd_micros": 70064,
+    "input_tokens": 3546,
+    "output_tokens": 2794,
+    "reasoning_tokens": 1133
+  }
+}

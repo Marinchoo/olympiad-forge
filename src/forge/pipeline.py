@@ -277,9 +277,12 @@ def stage_static(ctx: Context, cand: dict) -> str:
     neighbors.sort(key=lambda n: -max(n["score"], n["proof_score"]))
 
     earlier = []
+    session_id = cand["seed"].get("session_id")
     for other in ctx.store.candidates():
         if other["id"] in (cand["id"], cand.get("parent")) or other["status"] == "pending":
             continue
+        if session_id and other["seed"].get("session_id") == session_id:
+            continue      # picks of one session were already compared by its same-problem check
         ofp = other.get("artifacts", {}).get("static", {}).get("statement_fp")
         if ofp and other["status"] in ("rejected", "quarantined"):
             s = similarity(sfp, ofp)["score"]

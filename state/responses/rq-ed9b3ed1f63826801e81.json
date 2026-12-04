@@ -1,0 +1,103 @@
+{
+  "at": "2026-12-04T17:28:21Z",
+  "candidate_id": "c-1561d80017",
+  "cost_usd": 0.107276,
+  "effort": "high",
+  "evidence": {},
+  "input_sha256": "3ee2282defb70986d3ec76f4d2be277c3d65841bfa8b0704bb75fbb39656d447",
+  "model": "claude-opus-5-5",
+  "model_served": "anthropic/claude-opus-5.5",
+  "output": {
+    "comparisons": [
+      {
+        "independent_step": "The whole geometric argument: the incentre–excentre lemma on both triangles, plus the observation that the chords PN2 and QN1 are parallel with opposite orientation.",
+        "neighbor_id": "c-ea6001e342",
+        "relation": "unrelated",
+        "translatable": false,
+        "what_differs": "Number theory about multiplicative orders of 2 modulo pq, solved with the lcm structure and Zsigmondy/Bang. It shares no geometric content with the incentre fixed-point problem."
+      },
+      {
+        "independent_step": "Locating the incentres on the chords through the arc midpoints at fixed distances, then cancelling the common unit vector by weighting.",
+        "neighbor_id": "c-4d5f0f8489",
+        "relation": "unrelated",
+        "translatable": false,
+        "what_differs": "Linear algebra and combinatorics on closed walks mod 2 via Cayley–Hamilton. It has nothing in common with circle geometry."
+      },
+      {
+        "independent_step": "The entire geometric solution.",
+        "neighbor_id": "p-4d0b490c7cb3",
+        "relation": "unrelated",
+        "translatable": false,
+        "what_differs": "Power sums modulo primes (Putnam 2021 A5)."
+      },
+      {
+        "independent_step": "The entire geometric solution.",
+        "neighbor_id": "p-09c7b9c3c587",
+        "relation": "unrelated",
+        "translatable": false,
+        "what_differs": "Matrices over F2 and acyclic digraphs (Putnam 2021 B5)."
+      },
+      {
+        "independent_step": "The entire geometric solution.",
+        "neighbor_id": "p-e4175484a65e",
+        "relation": "unrelated",
+        "translatable": false,
+        "what_differs": "An integral of a rotational derivative over discs, using averaging and the IVT. It involves circles but no incentres and no fixed-point argument."
+      },
+      {
+        "independent_step": "The entire geometric solution.",
+        "neighbor_id": "p-8a252a32aaaa",
+        "relation": "unrelated",
+        "translatable": false,
+        "what_differs": "A differential inequality problem (Putnam 2023 A3)."
+      },
+      {
+        "independent_step": "The entire geometric solution.",
+        "neighbor_id": "p-0a50a89a7093",
+        "relation": "unrelated",
+        "translatable": false,
+        "what_differs": "A determinant computation (Putnam 2023 B6)."
+      },
+      {
+        "independent_step": "The entire geometric solution.",
+        "neighbor_id": "c-0149ec5331",
+        "relation": "unrelated",
+        "translatable": false,
+        "what_differs": "Enumerative combinatorics of board colourings with monotone wall paths."
+      }
+    ],
+    "confidence": 0.75,
+    "recalled_relatives": [
+      {
+        "confidence": 0.95,
+        "name": "Incenter–excenter lemma (trillium theorem), standard: the arc midpoint N is equidistant from A, B and the incentre",
+        "relation": "Standard lemma used as a tool. It is not a full solution, since the antipodal-parallel-chords cancellation is still needed.",
+        "translatable": false
+      },
+      {
+        "confidence": 0.2,
+        "name": "Vaguely recalled olympiad geometry problem (possibly Sharygin or an Iranian olympiad; source not identified): fixed chord BC, A moving on the circumcircle, A' its antipode, and the line through the incentres of ABC and A'BC passes through a fixed point",
+        "relation": "If it exists, it would be essentially the same statement and could make the problem a near-copy.",
+        "translatable": true
+      }
+    ],
+    "same_discovery": false,
+    "sibling_of_output": "",
+    "summary": "All shown neighbours are from unrelated areas: number theory, linear algebra, combinatorics and analysis. None of them contains incentres, arc midpoints or a fixed-point locus, so none permits a translation. The solution relies on the standard incenter–excenter lemma plus an independent observation: P+Q=N1+N2 makes the chords PN2 and QN1 antiparallel, so a weighted average of the incentres is constant. I have a weak, unverified recollection of a similar olympiad statement (antipodal vertex, incentres, fixed point) but cannot name a source with confidence. Against the searched corpus there is no close match.",
+    "verdict": "no_close_match"
+  },
+  "prompt_version": "originality/1",
+  "provider": "openrouter",
+  "provider_request_id": "gen-1796405277-wxDgRmwoLMVOffz35wLm",
+  "request_id": "rq-ed9b3ed1f63826801e81",
+  "role": "originality",
+  "stage": "originality",
+  "status": "completed",
+  "step": "originality",
+  "usage": {
+    "cost_usd_micros": 107276,
+    "input_tokens": 18044,
+    "output_tokens": 1755,
+    "reasoning_tokens": 394
+  }
+}

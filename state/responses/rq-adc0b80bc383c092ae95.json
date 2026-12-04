@@ -1,0 +1,62 @@
+{
+  "at": "2026-12-04T17:31:00Z",
+  "candidate_id": "c-1561d80017",
+  "cost_usd": 0.066772,
+  "effort": "high",
+  "evidence": {},
+  "input_sha256": "a59734bf18529036ebf77e47285aa2d4093baa571e6162ed57a8d184fa9bf2d3",
+  "model": "claude-opus-5-5",
+  "model_served": "anthropic/claude-opus-5.5",
+  "output": {
+    "after_standard_facts": "Once the incentre–excentre lemma places I_P and I_Q at fixed distances from N2 and N1 along PN2 and QN1, one must notice that these segments are parallel and opposite (the rectangle formed by two diameters). Eliminating the direction by a weighted average, or by homothety, then finishes the proof.",
+    "anchor_comparisons": [
+      {
+        "anchor": "IMO 1975 Problem 1",
+        "reason": "Both quote one standard fact (rearrangement there, the incentre–excentre lemma here) and then need a short reduction with little extra insight.",
+        "relation": "comparable"
+      },
+      {
+        "anchor": "IMO 2006 Problem 1",
+        "reason": "That problem also rests on the incentre–excentre circle, but it requires converting an angle condition into membership of a locus and then a triangle-inequality argument. Here the lemma's output is used directly, with only a parallelism observation added.",
+        "relation": "easier"
+      },
+      {
+        "anchor": "IMO 1964 Problem 1",
+        "reason": "This problem still needs the geometric lemma together with the rectangle and homothety observation, rather than a pure residue check.",
+        "relation": "harder"
+      }
+    ],
+    "answers_agree": "yes",
+    "assessed_band": "national-easy",
+    "confidence": 0.55,
+    "decisive_observation": "By the incentre–excentre lemma, I_P lies on PN2 with N2I_P = AN2, and I_Q lies on QN1 with N1I_Q = AN1. Here N1 and N2 are the midpoints of the two arcs AB. Since PQ and N1N2 are both diameters, PN1QN2 is a rectangle, so PN2 and QN1 are parallel and point in opposite directions. The two incentres therefore sit at fixed distances along opposite, parallel rays from the fixed points N2 and N1. Weighting by these distances eliminates the moving direction, so line I_PI_Q passes through the fixed point dividing N1N2 in the ratio AN1:AN2. That point is the foot of the bisector of the right angle N1AN2.",
+    "easiest_route_kind": "known_trick",
+    "easiest_sound_route": "Apply the incentre–excentre lemma to get I_P = N2 + d2·u and I_Q = N1 − d1·u, where u is the unit vector along PN2. The rectangle PN1QN2 gives the opposite directions. Then d1·I_P + d2·I_Q = d1·N2 + d2·N1, which is constant. Hence Z = (d2·N1 + d1·N2)/(d1 + d2) lies on every line I_PI_Q.",
+    "elegance": 4,
+    "how_a_contestant_finds_it": "Incentres of triangles inscribed in a fixed circle over a fixed chord point straight to the incentre–excentre lemma. This gives I_P and I_Q on segments to the arc midpoints at fixed lengths. Drawing both diameters, PQ and N1N2, shows the rectangle at once. Two points at fixed distances along opposite parallel rays from two fixed points is a standard homothety picture, and the centre lies on N1N2. Computing the special case P = N1 also locates the point.",
+    "no_credit_factors": [
+      "checking that Q lies on the complementary arc (an edge case)",
+      "verifying the line I_PI_Q is well defined (I_P ≠ I_Q)",
+      "the trigonometric identification of Z, which is not needed for the proof"
+    ],
+    "out_of_syllabus": "",
+    "routine_after_standard_facts": false,
+    "select_recommendation": "borderline",
+    "solver_solution_sound": "yes",
+    "strongest_objection": "Once the incentre–excentre lemma is quoted, which any prepared contestant does reflexively here, the rest is a one-line observation (two diameters give a rectangle) followed by a linear combination. There is little left to discover, and the arc-side check (Q lies on the other arc) is the only care needed. Many contestants would finish in well under an hour, so it may sit closer to regional level."
+  },
+  "prompt_version": "calibrator/2",
+  "provider": "openrouter",
+  "provider_request_id": "gen-1796405432-eZAvzWnajvBDEhdMdJvq",
+  "request_id": "rq-adc0b80bc383c092ae95",
+  "role": "calibrator",
+  "stage": "difficulty",
+  "status": "completed",
+  "step": "calibrator-2",
+  "usage": {
+    "cost_usd_micros": 66772,
+    "input_tokens": 6483,
+    "output_tokens": 2042,
+    "reasoning_tokens": 735
+  }
+}

@@ -134,7 +134,9 @@ def test_session_keeps_few_and_records_why_the_rest_went(workdir):
     # Judges are cheap-model calls that never see the setter's sketch ids, in a different order each.
     triage = [c for c in calls if c[0] == "triage" and c[1].startswith("triage-")]
     assert len(triage) == 3 and all("K0" not in u for _, _, u in triage)
-    assert len({u.split("Sketches:")[1][:200] for _, _, u in triage}) > 1
+    orders = {tuple(line for line in u.split("Sketches:")[1].splitlines() if line.startswith("Sketch S") or line[:4] in ("Let ", "Find", "Dete", "For ", "Prov"))
+              for _, _, u in triage}
+    assert len(orders) > 1                                   # the full order differs between judges
     assert run.cfg.role_settings("triage")["model"] == "claude-sonnet-5-5"
     # Only surviving sketches were judged, and only the best few were probed (K06 and the two kept).
     assert all(KNOWN not in u and NEAR_TWIN not in u for _, _, u in triage)
@@ -296,7 +298,7 @@ def test_cut_off_sketch_call_is_retried_once_with_more_room(workdir):
     assert [(s, m) for _, s, _, m in sketch_calls] == [("ideate-sketches-1", 64000), ("ideate-sketches-1-retry", 80000)]
     assert "ran out of room" in sketch_calls[1][2] and "at most 6 sketches" in sketch_calls[1][2]
     [session] = SessionStore(workdir / "live" / "state").all()
-    assert session["truncations"][0]["max_tokens"] == 64000 and session["status"] == "done"
+    assert session["status"] == "done"
     assert rec["outcome"] == "completed"
     ledger = [e for f in sorted((workdir / "live" / "state" / "ledger").glob("*.jsonl")) for e in read_jsonl(f)]
     assert any(e["event"] == "failed" and "truncated" in e.get("reason", "") for e in ledger)
@@ -397,3 +399,38 @@ def test_syllabus_and_routine_rules(workdir):
     assert g["status"] == "reject" and "routine once standard facts are applied" in g["reasons"][0]
     base["difficulty"]["reports"][0]["routine_after_standard_facts"] = False
     assert gates.interest_gate(base, cfg.data["ideation"])["status"] == "pass"       # one judge alone does not decide
+
+
+
+def test_any_cut_off_setter_call_is_retried_once(workdir):
+    """Second pilot: the planning call (not only the sketch call) ran out of room at 40,000 tokens.
+    Every setter call now has a 64,000 limit and one retry at 80,000."""
+    calls = []
+    inner = scripted(workdir, calls)
+    cut = {"done": False}
+
+    def script(req, n):
+        if req.meta.get("step") == "ideate-plan" and not cut["done"]:
+            cut["done"] = True
+            calls.append(("setter", "cut", req.max_tokens))
+            return LLMResponse(text='{"question": "', stop_reason="max_tokens",
+                               usage={"input_tokens": 3000, "output_tokens": req.max_tokens})
+        if req.meta.get("step") == "ideate-plan-retry":
+            calls.append(("setter", "retry", req.max_tokens, "ran out of room" in req.user))
+            req.meta["step"] = "ideate-plan"          # answer with the ordinary plan
+        return inner(req, n)
+
+    cfg = load_config(workdir, overrides={
+        "paths": {"state": "live/state", "collection": "live/problems", "cache": "live/.cache", "failed": "live/failed_attempts"},
+        "model": {"provider": "replay"}, "subjects": {"algebra": 0, "combinatorics": 0, "geometry": 0, "number_theory": 1.0},
+        "routes": {"single_idea": 0, "combination": 0, "exploration": 1.0}, "ideation": {"max_sessions_per_slot": 1}})
+    assert cfg.role_settings("setter")["max_output_tokens"] == 64000
+    run = Run(cfg, kind="generate", max_cost_usd=25.0, provider=ReplayProvider(workdir, script=script), log=lambda s: None)
+
+    def body(r):
+        prepare(r)
+        return generate_body("regional", 1)(r)
+
+    rec = execute(run, body)
+    assert ("setter", "cut", 64000) in calls and ("setter", "retry", 80000, True) in calls
+    assert rec["outcome"] == "completed"

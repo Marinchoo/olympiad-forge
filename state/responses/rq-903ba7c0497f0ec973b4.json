@@ -1,0 +1,116 @@
+{
+  "at": "2026-12-04T17:24:13Z",
+  "candidate_id": "s-98634bd425",
+  "cost_usd": 0.03024,
+  "effort": "medium",
+  "evidence": {},
+  "input_sha256": "14fe1e7a2649612f2eab72512736b794ad1c88db05b898105fd590e87b181aee",
+  "model": "claude-sonnet-5-5",
+  "model_served": "anthropic/claude-sonnet-5.5",
+  "output": {
+    "ratings": [
+      {
+        "after_standard_facts": "Substitute PA^2 = 2R^2 - 2P.A and PB^2 similarly with Q = -P into the symmedian formula and simplify.",
+        "band": "regional",
+        "interest": 4,
+        "objection": "Routine vector/coordinate bash after the barycentric formula for K; no idea to find. It is a special case of S04.",
+        "out_of_syllabus": "",
+        "reason": "The answer is a clean ratio, but the vector computation is short and mechanical once the symmedian formula with weights a^2, b^2 is known.",
+        "recognized": "Fixed-point property of symmedian points on chord pencils (barycentric folklore)",
+        "recognized_confidence": 0.2,
+        "routine_after_standard_facts": true,
+        "sketch_id": "S01"
+      },
+      {
+        "after_standard_facts": "Observe that P-I_P and Q-I_Q are parallel because PN1QN2 is a rectangle and the lines through N1, N2 are parallel.",
+        "band": "regional",
+        "interest": 4,
+        "objection": "Too easy and the collinearity conclusion is weak; it needs the complement fact and rectangle only.",
+        "out_of_syllabus": "",
+        "reason": "Neat short observation with the rectangle PN1QN2, but it is a corollary of the S05 idea with a trivial complement step.",
+        "recognized": "Spieker centre is the complement of the incentre; arc-midpoint rectangle (variant of S05)",
+        "recognized_confidence": 0.3,
+        "routine_after_standard_facts": false,
+        "sketch_id": "S02"
+      },
+      {
+        "after_standard_facts": "Verify the linear-fractional form and deduce collinearity; the locus part is unclear.",
+        "band": "national-easy",
+        "interest": 3,
+        "objection": "Unverified claim, borderline syllabus (conics, projective maps) and unfocused statement.",
+        "out_of_syllabus": "Conics and projective maps for the locus claim",
+        "reason": "The linear-fractional insight is nice, but the sketch is diffuse and the 'not a circle' claim is unverified and needs conic machinery.",
+        "recognized": "Symmedian point as projective/affine image on a circle",
+        "recognized_confidence": 0.2,
+        "routine_after_standard_facts": true,
+        "sketch_id": "S03"
+      },
+      {
+        "after_standard_facts": "Notice the weights are affine in P, then show the affine-over-affine map sends a line to a line, so the K's are collinear with a fixed point.",
+        "band": "national-easy",
+        "interest": 6,
+        "objection": "Once the weights are seen as affine, the rest is a computation; the fixed point formula is ugly, and the statement is somewhat unmotivated.",
+        "out_of_syllabus": "",
+        "reason": "The observation that PA^2 and PB^2 are affine in P on a circle, giving a linear-fractional K_P, is a real idea and the statement is short and general. The collinearity then needs a clean weighted-average argument.",
+        "recognized": "Folklore: barycentric weights a^2, b^2 become affine on a circle; analogous to centroid/orthocentre fixed-point lemmas",
+        "recognized_confidence": 0.2,
+        "routine_after_standard_facts": false,
+        "sketch_id": "S04"
+      },
+      {
+        "after_standard_facts": "Notice that the direction vectors N1P and N2Q are opposite with equal lengths and that the distances N1I_P, N2I_Q are fixed, so a fixed weighted average of I_P and I_Q is constant.",
+        "band": "national-easy",
+        "interest": 7,
+        "objection": "After the lemma and the rectangle, the weighted average is quick; the fixed point is not self-evident to state in the problem, since the problem only says 'fixed point'.",
+        "out_of_syllabus": "",
+        "reason": "The rectangle observation makes the incentres move rigidly in parallel and yields a fixed point from a nice 45-degree bisector. The decisive idea is findable by thought and the tools are elementary.",
+        "recognized": "Incentre-excentre lemma with arc midpoints; rectangle PN1QN2",
+        "recognized_confidence": 0.3,
+        "routine_after_standard_facts": false,
+        "sketch_id": "S05"
+      },
+      {
+        "after_standard_facts": "Angle chase with OJ parallel to PQ.",
+        "band": "regional",
+        "interest": 3,
+        "objection": "Trivial; this is a lemma at best.",
+        "out_of_syllabus": "",
+        "reason": "A cute fact with a two-line angle chase, but too slight to be a problem.",
+        "recognized": "Known lemma: excentre of OPQ lies on circle (incentre-excentre lemma folklore)",
+        "recognized_confidence": 0.4,
+        "routine_after_standard_facts": true,
+        "sketch_id": "S06"
+      },
+      {
+        "after_standard_facts": "Repeat the rectangle and parallel lines trick with excentres on circles about N1, N2, then check the right angle at A.",
+        "band": "national-easy",
+        "interest": 5,
+        "objection": "Essentially S05 repeated with signs; the problem is long and the concyclic add-on is a trivial 90 degree check.",
+        "out_of_syllabus": "",
+        "reason": "Same core idea as S05 with an extra concyclicity finish, but the extra sign bookkeeping and doubling of the argument add length without new ideas.",
+        "recognized": "Variant of S05 with excentres",
+        "recognized_confidence": 0.25,
+        "routine_after_standard_facts": false,
+        "sketch_id": "S07"
+      }
+    ],
+    "top_picks": [
+      "S05",
+      "S04"
+    ]
+  },
+  "prompt_version": "triage/2",
+  "provider": "openrouter",
+  "provider_request_id": "gen-1796405039-zjdZcgvJBVI3tjis193t",
+  "request_id": "rq-903ba7c0497f0ec973b4",
+  "role": "triage",
+  "stage": "ideate",
+  "status": "completed",
+  "step": "triage-3",
+  "usage": {
+    "cost_usd_micros": 30240,
+    "input_tokens": 6305,
+    "output_tokens": 1763,
+    "reasoning_tokens": 0
+  }
+}

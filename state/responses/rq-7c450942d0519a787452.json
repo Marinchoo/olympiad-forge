@@ -1,0 +1,27 @@
+{
+  "at": "2026-12-04T17:24:16Z",
+  "candidate_id": "s-98634bd425",
+  "cost_usd": 0.002314,
+  "effort": "medium",
+  "evidence": {},
+  "input_sha256": "c0fcbe900ea4674777bcfe5ff1152139ac65fbe7ff4bb6eb17398f420f15cbbe",
+  "model": "claude-sonnet-5-5",
+  "model_served": "anthropic/claude-sonnet-5.5",
+  "output": {
+    "groups": []
+  },
+  "prompt_version": "dedupe/1",
+  "provider": "openrouter",
+  "provider_request_id": "gen-1796405053-2OJKjWHUhEwxQ2opZcsr",
+  "request_id": "rq-7c450942d0519a787452",
+  "role": "triage",
+  "stage": "ideate",
+  "status": "completed",
+  "step": "dedupe",
+  "usage": {
+    "cost_usd_micros": 2314,
+    "input_tokens": 1107,
+    "output_tokens": 10,
+    "reasoning_tokens": 0
+  }
+}

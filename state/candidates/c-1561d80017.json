@@ -1,0 +1,3430 @@
+{
+  "artifacts": {
+    "ablation": {
+      "report": {
+        "artificial_difficulty": [
+          "Step 1 is a small edge-case check about which arc contains Q, not an idea, but it is mathematically required and not padding.",
+          "The non-degeneracy of the line I_PI_Q (d_1+d_2>2R) is a short bookkeeping point.",
+          "The semicircle case γ=180° is a mild edge case covered by the same proof, with Z=O.",
+          "The problem is slightly hidden because the fixed point must be guessed, for example from the symmetric case where AB is a diameter or from the weights d_2:d_1."
+        ],
+        "decorative_elements": [
+          "The 'Identification of Z' paragraph (the bisector of angle N_1AN_2 and the formula OZ=R tan(45°−α/2)) is a bonus not needed for the proof, though it is harmless as a remark."
+        ],
+        "hypothesis_tests": [
+          {
+            "item": "A≠B on circle ω with centre O",
+            "kind": "hypothesis",
+            "needed": true,
+            "what_happens_if_removed": "If A=B there are no triangles ABP, so the problem is meaningless."
+          },
+          {
+            "item": "Arc γ has measure at most 180°",
+            "kind": "hypothesis",
+            "needed": true,
+            "what_happens_if_removed": "If γ is the major arc, P can be chosen with Q also on γ. Both incentres then hang off the same midpoint and the fixed-point claim fails. This hypothesis is exactly what places Q on the other arc."
+          },
+          {
+            "item": "P≠A,B",
+            "kind": "hypothesis",
+            "needed": true,
+            "what_happens_if_removed": "The triangle ABP degenerates and the incentre is undefined."
+          },
+          {
+            "item": "Q is diametrically opposite P",
+            "kind": "definition",
+            "needed": true,
+            "what_happens_if_removed": "This is the source of the rectangle and of the opposite directions. For a general Q the line I_PI_Q is not concurrent."
+          },
+          {
+            "item": "I_P, I_Q incentres (not, say, other centres)",
+            "kind": "definition",
+            "needed": true,
+            "what_happens_if_removed": "The statement changes. The incentre lemma is what supplies constant distances to the arc midpoints."
+          },
+          {
+            "item": "The 'moving P' story",
+            "kind": "story",
+            "needed": true,
+            "what_happens_if_removed": "This is only the quantifier over P in 'for every P the line passes through a fixed point'. It is not decoration."
+          }
+        ],
+        "independent_exercises_joined": false,
+        "ingredient_tests": [
+          {
+            "explanation": "Without it the incentres are not tied to fixed points N_1, N_2 at fixed distances d_1, d_2 along a moving direction. There is then no expression I_P = N_2 + d_2u to cancel. A coordinate proof would have to recreate the lemma.",
+            "ingredient": "Incentre–excentre (trillium) lemma",
+            "proof_survives_without_it": false
+          },
+          {
+            "explanation": "This is a short configuration check, not a real idea. It is needed, because if P and Q were on the same arc both incentres would hang off the same midpoint and the cancellation fails. It is guaranteed exactly by the hypothesis that the arc γ is at most 180°.",
+            "ingredient": "Q lies on the complementary arc",
+            "proof_survives_without_it": false
+          },
+          {
+            "explanation": "It is what makes the two displacement directions exactly opposite. Without it the two unit vectors are unrelated and no fixed combination eliminates them.",
+            "ingredient": "Rectangle PN_1QN_2 (P+Q=N_1+N_2)",
+            "proof_survives_without_it": false
+          },
+          {
+            "explanation": "This is the conclusion step. The weights d_1, d_2 are constants because the lemma gives constant distances. Without it the fixed point is never produced.",
+            "ingredient": "Fixed weighted average",
+            "proof_survives_without_it": false
+          }
+        ],
+        "interaction_line": "I_P=N_2+d_2u,\\qquad I_Q=N_1-d_1u (Step 3, obtained by feeding the lemma's output into P-N_2=N_1-Q)",
+        "natural_statement": "The statement as given is already natural: for P on the minor arc AB and Q antipodal to P, the line joining the incentres of ABP and ABQ passes through a fixed point.",
+        "simplification_available": false,
+        "simplified_statement": "",
+        "summary": "The proof is one connected idea: the incentre lemma gives I_P and I_Q as fixed points plus constant multiples of a unit vector, the rectangle makes the vectors opposite, and a fixed weighted average cancels them. Each ingredient and hypothesis is needed. The arc-at-most-180° condition is what guarantees the two triangles use different arc midpoints, so it is not arbitrary. There are no large constants, heavy bookkeeping, or decorative hypotheses, and no more natural restatement exists.",
+        "verdict": "clean"
+      },
+      "request": "rq-ab61284c63b5ae951090"
+    },
+    "develop": {
+      "brief": {
+        "calibration": [
+          {
+            "committee_rated": "regional",
+            "easiest_route": "direct_computation",
+            "objection": "The problem is too easy for a national final. Once the conclusion is restated as a power-of-a-point statement, which the wording invites, a three-line coordinate computation finishes it with no case analysis. It works in every configuration. There is no real ...",
+            "problem": "Circles $\\omega_1$ and $\\omega_2$ touch each other externally at $T$. Both lie on the same side of a line $\\ell$ and touch $\\ell$ at $A$ and $B$ respectively. A circle $\\omega_3$ lies on the same ...",
+            "setter_rated": "national-easy"
+          },
+          {
+            "committee_rated": "regional",
+            "easiest_route": "direct_computation",
+            "objection": "Essentially the whole problem is a mechanical Newton-identity computation plus a discriminant bound. The only 'difficulty' is that q_3 through q_5 give just 3t ∈ Z and one must compute q_6. That is a hidden trap rather than an idea. Sufficiency is immediate ...",
+            "problem": "Real numbers $a,b,c$ satisfy $$a+b+c=0\\qquad\\text{and}\\qquad a^2+b^2+c^2=6 .$$ Suppose that $a^{2n}+b^{2n}+c^{2n}$ is an integer for every positive integer $n$. Determine all possible values of $abc$.",
+            "setter_rated": "national-easy"
+          },
+          {
+            "committee_rated": "national-easy",
+            "easiest_route": "genuine_insight",
+            "objection": "After the single natural idea, most of the work is bookkeeping. One must handle degree-4 vertices, not double count straight lines (H/V vs corner paths), exclude touching pairs in exactly one of the two opposite-corner orientations, and grind double ...",
+            "problem": "Let $m,n$ be positive integers. Each cell of a board with $n$ rows and $m$ columns is coloured black or white so that, reading along any row or any column, the colour changes at most once. In other ...",
+            "setter_rated": "national-hard"
+          },
+          {
+            "committee_rated": "national-easy",
+            "easiest_route": "standard_theorem",
+            "objection": "All the depth sits in citing Zsigmondy/Bang as a black box. Without it the constructions for general c are out of reach. With it the problem is a routine parametrization plus casework, and the 'interesting' exceptional set is just an artifact of the single ...",
+            "problem": "For an odd integer $n>1$ let $\\operatorname{ord}_n(2)$ denote the least positive integer $k$ with $n\\mid 2^k-1$. Determine all integers $c$ for which there exist two distinct odd primes $p$ and $q$ ...",
+            "setter_rated": "national-easy"
+          },
+          {
+            "committee_rated": "national-hard",
+            "easiest_route": "genuine_insight",
+            "objection": "The problem is linear algebra in olympiad dress, resting on Cayley–Hamilton, traces and characteristic polynomials. The sufficiency half is a few lines once the product-polynomial trick is known, and it works over Z with no use of mod 2. All the real ...",
+            "problem": "Let $n$ be a positive integer. A directed graph on $n$ vertices may have loops (edges $v\\to v$) but no multiple edges. For such a graph $G$ and an integer $k\\ge 1$, let $w_k(G)$ be the number of ...",
+            "setter_rated": "national-easy"
+          }
+        ],
+        "cards": [],
+        "earlier_attempts": []
+      },
+      "experiments": [
+        {
+          "code": "from decimal import Decimal as D, getcontext\ngetcontext().prec=80\ndef onc(t):\n    t=D(t);u=1+t*t;return ((1-t*t)/u,2*t/u)\ndef dist(p,q):\n    return ((p[0]-q[0])**2+(p[1]-q[1])**2).sqrt()\ndef bary(T,w):\n    s=sum(w);return (sum(wi*p[0] for wi,p in zip(w,T))/s,sum(wi*p[1] for wi,p in zip(w,T))/s)\ndef centres(A,B,C):\n    a=dist(B,C);b=dist(C,A);c=dist(A,B);s=(a+b+c)/2\n    a2,b2,c2=a*a,b*b,c*c\n    SA=(b2+c2-a2)/2;SB=(c2+a2-b2)/2;SC=(a2+b2-c2)/2\n    T=(A,B,C);d={}\n    d['I']=bary(T,[a,b,c]);d['G']=bary(T,[1,1,1])\n    d['O']=bary(T,[a2*SA,b2*SB,c2*SC]);d['H']=bary(T,[SB*SC,SC*SA,SA*SB])\n    O,H=d['O'],d['H'];d['N9']=((O[0]+H[0])/2,(O[1]+H[1])/2)\n    d['K']=bary(T,[a2,b2,c2]);d['Na']=bary(T,[s-a,s-b,s-c])\n    d['Sp']=bary(T,[b+c,c+a,a+b]);d['Ge']=bary(T,[(s-b)*(s-c),(s-c)*(s-a),(s-a)*(s-b)])\n    d['Mi']=bary(T,[a*(s-a),b*(s-b),c*(s-c)])\n    d['Ja']=bary(T,[-a,b,c]);d['Jb']=bary(T,[a,-b,c]);d['Jc']=bary(T,[a,b,-c])\n    return d\ndef rank(M,eps=D('1e-40')):\n    M=[r[:] for r in M];n=len(M);m=len(M[0]);r=0\n    for c in range(m):\n        if r==n: break\n        piv=max(range(r,n),key=lambda i:abs(M[i][c]))\n        if abs(M[piv][c])<eps: continue\n        M[r],M[piv]=M[piv],M[r]\n        for i in range(r+1,n):\n            f=M[i][c]/M[r][c]\n            M[i]=[x-f*y for x,y in zip(M[i],M[r])]\n        r+=1\n    return r\ndef kind(pts,maxd=6):\n    n=len(pts);mx=sum(p[0] for p in pts)/n;my=sum(p[1] for p in pts)/n\n    sc=max(max(abs(p[0]-mx),abs(p[1]-my)) for p in pts)\n    if sc<D('1e-30'): return 'fixed'\n    q=[((x-mx)/sc,(y-my)/sc) for x,y in pts]\n    def ev(d):\n        mon=[(i,j) for i in range(d+1) for j in range(d+1-i)]\n        rows=[]\n        for x,y in q[:len(mon)+6]:\n            xp=[D(1)];yp=[D(1)]\n            for _ in range(d):\n                xp.append(xp[-1]*x);yp.append(yp[-1]*y)\n            rows.append([xp[i]*yp[j] for i,j in mon])\n        return rank(rows)<len(mon)\n    if ev(1): return 'line'\n    if rank([[x*x+y*y,x,y,D(1)] for x,y in q[:12]])<4: return 'circle'\n    for d in range(2,maxd+1):\n        if ev(d): return 'deg%d'%d\n    return '>deg%d'%maxd\nconfigs=[('A,B on w',onc('-0.7'),onc('1.3')),('A=O,B on w',(D(0),D(0)),onc('1.3')),('A in,B on w',(D('0.3'),D('-0.2')),onc('1.3')),('A,B off w',(D('2.1'),D('0.4')),(D('-0.5'),D('1.7')))]\nts=[D('-0.6')+D(i)*D('0.045') for i in range(40)]\nfor name,A,B in configs:\n    data={}\n    for t in ts:\n        for k,v in centres(A,B,onc(t)).items(): data.setdefault(k,[]).append(v)\n    print(name,' | '.join('%s:%s'%(k,kind(v)) for k,v in data.items()))\n",
+          "purpose": "Triangle ABP with P on the unit circle. Configurations: A and B on the circle; A = centre, B on the circle; A inside, B on the circle; A and B both off the circle. For each of 13 centres, report whether the locus is fixed, a line, a circle, or the least degree of an algebraic curve through it. Exact Decimal arithmetic at 80 digits avoids false positives.",
+          "ran_at": "2026-12-04T17:14:00Z",
+          "result": {
+            "ok": true,
+            "rejected": "",
+            "seconds": 0.203,
+            "stderr": "",
+            "stdout": "A,B on w I:circle | G:circle | O:fixed | H:circle | N9:circle | K:deg2 | Na:deg4 | Sp:deg4 | Ge:deg6 | Mi:deg4 | Ja:circle | Jb:circle | Jc:circle\nA=O,B on w I:deg3 | G:circle | O:line | H:deg3 | N9:deg3 | K:deg2 | Na:deg5 | Sp:deg5 | Ge:deg6 | Mi:deg4 | Ja:deg3 | Jb:circle | Jc:circle\nA in,B on w I:deg5 | G:circle | O:line | H:deg3 | N9:deg3 | K:deg2 | Na:>deg6 | Sp:>deg6 | Ge:>deg6 | Mi:>deg6 | Ja:deg5 | Jb:deg5 | Jc:deg5\nA,B off w I:deg6 | G:circle | O:line | H:deg4 | N9:deg4 | K:deg2 | Na:>deg6 | Sp:>deg6 | Ge:>deg6 | Mi:>deg6 | Ja:deg6 | Jb:deg6 | Jc:deg6\n",
+            "timed_out": false
+          },
+          "round": 0
+        },
+        {
+          "code": "from decimal import Decimal as D, getcontext\ngetcontext().prec=80\ndef onc(t):\n    t=D(t);u=1+t*t;return ((1-t*t)/u,2*t/u)\ndef dist(p,q):\n    return ((p[0]-q[0])**2+(p[1]-q[1])**2).sqrt()\ndef bary(T,w):\n    s=sum(w);return (sum(wi*p[0] for wi,p in zip(w,T))/s,sum(wi*p[1] for wi,p in zip(w,T))/s)\ndef centres(A,B,C):\n    a=dist(B,C);b=dist(C,A);c=dist(A,B);s=(a+b+c)/2\n    a2,b2,c2=a*a,b*b,c*c\n    SA=(b2+c2-a2)/2;SB=(c2+a2-b2)/2;SC=(a2+b2-c2)/2\n    T=(A,B,C);d={}\n    d['I']=bary(T,[a,b,c]);d['G']=bary(T,[1,1,1])\n    d['O']=bary(T,[a2*SA,b2*SB,c2*SC]);d['H']=bary(T,[SB*SC,SC*SA,SA*SB])\n    O,H=d['O'],d['H'];d['N9']=((O[0]+H[0])/2,(O[1]+H[1])/2)\n    d['K']=bary(T,[a2,b2,c2]);d['Na']=bary(T,[s-a,s-b,s-c])\n    d['Sp']=bary(T,[b+c,c+a,a+b]);d['Ge']=bary(T,[(s-b)*(s-c),(s-c)*(s-a),(s-a)*(s-b)])\n    d['Mi']=bary(T,[a*(s-a),b*(s-b),c*(s-c)])\n    d['Ja']=bary(T,[-a,b,c]);d['Jb']=bary(T,[a,-b,c]);d['Jc']=bary(T,[a,b,-c])\n    return d\ndef rank(M,eps=D('1e-40')):\n    M=[r[:] for r in M];n=len(M);m=len(M[0]);r=0\n    for c in range(m):\n        if r==n: break\n        piv=max(range(r,n),key=lambda i:abs(M[i][c]))\n        if abs(M[piv][c])<eps: continue\n        M[r],M[piv]=M[piv],M[r]\n        for i in range(r+1,n):\n            f=M[i][c]/M[r][c]\n            M[i]=[x-f*y for x,y in zip(M[i],M[r])]\n        r+=1\n    return r\ndef kind(pts,maxd=6):\n    n=len(pts);mx=sum(p[0] for p in pts)/n;my=sum(p[1] for p in pts)/n\n    sc=max(max(abs(p[0]-mx),abs(p[1]-my)) for p in pts)\n    if sc<D('1e-30'): return 'fixed'\n    q=[((x-mx)/sc,(y-my)/sc) for x,y in pts]\n    def ev(d):\n        mon=[(i,j) for i in range(d+1) for j in range(d+1-i)]\n        rows=[]\n        for x,y in q[:len(mon)+6]:\n            xp=[D(1)];yp=[D(1)]\n            for _ in range(d):\n                xp.append(xp[-1]*x);yp.append(yp[-1]*y)\n            rows.append([xp[i]*yp[j] for i,j in mon])\n        return rank(rows)<len(mon)\n    if ev(1): return 'line'\n    if rank([[x*x+y*y,x,y,D(1)] for x,y in q[:12]])<4: return 'circle'\n    for d in range(2,maxd+1):\n        if ev(d): return 'deg%d'%d\n    return '>deg%d'%maxd\ndef second(P,F):\n    dx=F[0]-P[0];dy=F[1]-P[1];s=-2*(P[0]*dx+P[1]*dy)/(dx*dx+dy*dy)\n    return (P[0]+s*dx,P[1]+s*dy)\nO=(D(0),D(0));T=onc('-1.26')\nts=[D('-0.3')+D(i)*D('0.02') for i in range(40)]\nfor fname,F in [('F inside',(D('0.35'),D('0.1'))),('F outside',(D('1.8'),D('0.3')))]:\n    for tri in ['OPQ','TPQ']:\n        data={}\n        for t in ts:\n            P=onc(t);Q=second(P,F);Z=O if tri=='OPQ' else T\n            for k,v in centres(Z,P,Q).items(): data.setdefault(k,[]).append(v)\n        print(fname,tri,' | '.join('%s:%s'%(k,kind(v)) for k,v in data.items()))\n",
+          "purpose": "Chords through a fixed point F (inside or outside). P runs on the circle and PF meets the circle again at Q. Classify the loci of the centres of triangles OPQ (O the centre) and TPQ (T a fixed point on the circle).",
+          "ran_at": "2026-12-04T17:14:01Z",
+          "result": {
+            "ok": true,
+            "rejected": "",
+            "seconds": 0.138,
+            "stderr": "",
+            "stdout": "F inside OPQ I:deg3 | G:circle | O:line | H:deg3 | N9:deg3 | K:deg2 | Na:deg5 | Sp:deg5 | Ge:deg6 | Mi:deg4 | Ja:deg3 | Jb:circle | Jc:circle\nF inside TPQ I:deg4 | G:circle | O:fixed | H:circle | N9:circle | K:deg2 | Na:>deg6 | Sp:>deg6 | Ge:>deg6 | Mi:>deg6 | Ja:deg4 | Jb:deg4 | Jc:deg4\nF outside OPQ I:deg3 | G:circle | O:line | H:deg3 | N9:deg3 | K:deg2 | Na:deg5 | Sp:deg5 | Ge:deg6 | Mi:deg4 | Ja:deg3 | Jb:circle | Jc:circle\nF outside TPQ I:deg4 | G:circle | O:fixed | H:circle | N9:circle | K:deg2 | Na:>deg6 | Sp:>deg6 | Ge:>deg6 | Mi:>deg6 | Ja:deg4 | Jb:deg4 | Jc:deg4\n",
+            "timed_out": false
+          },
+          "round": 0
+        },
+        {
+          "code": "from decimal import Decimal as D, getcontext\ngetcontext().prec=80\ndef onc(t):\n    t=D(t);u=1+t*t;return ((1-t*t)/u,2*t/u)\ndef dist(p,q):\n    return ((p[0]-q[0])**2+(p[1]-q[1])**2).sqrt()\ndef bary(T,w):\n    s=sum(w);return (sum(wi*p[0] for wi,p in zip(w,T))/s,sum(wi*p[1] for wi,p in zip(w,T))/s)\ndef centres(A,B,C):\n    a=dist(B,C);b=dist(C,A);c=dist(A,B);s=(a+b+c)/2\n    a2,b2,c2=a*a,b*b,c*c\n    SA=(b2+c2-a2)/2;SB=(c2+a2-b2)/2;SC=(a2+b2-c2)/2\n    T=(A,B,C);d={}\n    d['I']=bary(T,[a,b,c]);d['G']=bary(T,[1,1,1])\n    d['O']=bary(T,[a2*SA,b2*SB,c2*SC]);d['H']=bary(T,[SB*SC,SC*SA,SA*SB])\n    O,H=d['O'],d['H'];d['N9']=((O[0]+H[0])/2,(O[1]+H[1])/2)\n    d['K']=bary(T,[a2,b2,c2]);d['Na']=bary(T,[s-a,s-b,s-c])\n    d['Sp']=bary(T,[b+c,c+a,a+b]);d['Ge']=bary(T,[(s-b)*(s-c),(s-c)*(s-a),(s-a)*(s-b)])\n    d['Mi']=bary(T,[a*(s-a),b*(s-b),c*(s-c)])\n    d['Ja']=bary(T,[-a,b,c]);d['Jb']=bary(T,[a,-b,c]);d['Jc']=bary(T,[a,b,-c])\n    return d\ndef rank(M,eps=D('1e-40')):\n    M=[r[:] for r in M];n=len(M);m=len(M[0]);r=0\n    for c in range(m):\n        if r==n: break\n        piv=max(range(r,n),key=lambda i:abs(M[i][c]))\n        if abs(M[piv][c])<eps: continue\n        M[r],M[piv]=M[piv],M[r]\n        for i in range(r+1,n):\n            f=M[i][c]/M[r][c]\n            M[i]=[x-f*y for x,y in zip(M[i],M[r])]\n        r+=1\n    return r\ndef kind(pts,maxd=6):\n    n=len(pts);mx=sum(p[0] for p in pts)/n;my=sum(p[1] for p in pts)/n\n    sc=max(max(abs(p[0]-mx),abs(p[1]-my)) for p in pts)\n    if sc<D('1e-30'): return 'fixed'\n    q=[((x-mx)/sc,(y-my)/sc) for x,y in pts]\n    def ev(d):\n        mon=[(i,j) for i in range(d+1) for j in range(d+1-i)]\n        rows=[]\n        for x,y in q[:len(mon)+6]:\n            xp=[D(1)];yp=[D(1)]\n            for _ in range(d):\n                xp.append(xp[-1]*x);yp.append(yp[-1]*y)\n            rows.append([xp[i]*yp[j] for i,j in mon])\n        return rank(rows)<len(mon)\n    if ev(1): return 'line'\n    if rank([[x*x+y*y,x,y,D(1)] for x,y in q[:12]])<4: return 'circle'\n    for d in range(2,maxd+1):\n        if ev(d): return 'deg%d'%d\n    return '>deg%d'%maxd\ndef meet(l1,l2):\n    d=l1[0]*l2[1]-l1[1]*l2[0]\n    return ((l1[2]*l2[1]-l1[1]*l2[2])/d,(l1[0]*l2[2]-l1[2]*l2[0])/d)\ndef tg(P): return (P[0],P[1],D(1))\nO=(D(0),D(0));A=onc('-0.7');B=onc('1.3')\nm1=(D('0.1'),D(1),D('1.5'));m2=(D(1),D('-1.2'),D('1.7'))\nts=[D('-0.3')+D(i)*D('0.02') for i in range(40)]\nfor lab,L1,L2 in [('tangent lines',tg(A),tg(B)),('generic lines',m1,m2)]:\n    K=meet(L1,L2)\n    for tri in ['KXY','OXY']:\n        data={}\n        for t in ts:\n            P=onc(t);X=meet(tg(P),L1);Y=meet(tg(P),L2);Z=K if tri=='KXY' else O\n            for k,v in centres(Z,X,Y).items(): data.setdefault(k,[]).append(v)\n        print(lab,tri,' | '.join('%s:%s'%(k,kind(v)) for k,v in data.items()))\n",
+          "purpose": "The tangent at P meets two fixed lines at X and Y, and K is the intersection of the two fixed lines. Case (a): the fixed lines are tangents at A and B, so the circle is an in- or excircle of KXY. Case (b): the fixed lines are generic. Classify the loci of the centres of KXY and OXY.",
+          "ran_at": "2026-12-04T17:14:01Z",
+          "result": {
+            "ok": true,
+            "rejected": "",
+            "seconds": 0.125,
+            "stderr": "",
+            "stdout": "tangent lines KXY I:line | G:deg2 | O:deg2 | H:deg2 | N9:deg2 | K:deg4 | Na:deg2 | Sp:deg2 | Ge:deg4 | Mi:deg2 | Ja:fixed | Jb:line | Jc:line\ntangent lines OXY I:deg2 | G:deg2 | O:line | H:deg2 | N9:deg2 | K:deg2 | Na:deg4 | Sp:deg4 | Ge:deg4 | Mi:deg4 | Ja:deg2 | Jb:deg2 | Jc:deg2\ngeneric lines KXY I:line | G:deg4 | O:deg4 | H:deg4 | N9:deg4 | K:deg4 | Na:deg4 | Sp:deg4 | Ge:deg4 | Mi:deg4 | Ja:line | Jb:line | Jc:line\ngeneric lines OXY I:>deg6 | G:deg4 | O:deg4 | H:deg4 | N9:deg4 | K:deg6 | Na:>deg6 | Sp:>deg6 | Ge:>deg6 | Mi:>deg6 | Ja:>deg6 | Jb:>deg6 | Jc:>deg6\n",
+            "timed_out": false
+          },
+          "round": 0
+        },
+        {
+          "code": "from decimal import Decimal as D, getcontext\ngetcontext().prec=80\ndef onc(t):\n    t=D(t);u=1+t*t;return ((1-t*t)/u,2*t/u)\ndef dist(p,q):\n    return ((p[0]-q[0])**2+(p[1]-q[1])**2).sqrt()\ndef bary(T,w):\n    s=sum(w);return (sum(wi*p[0] for wi,p in zip(w,T))/s,sum(wi*p[1] for wi,p in zip(w,T))/s)\ndef centres(A,B,C):\n    a=dist(B,C);b=dist(C,A);c=dist(A,B);s=(a+b+c)/2\n    a2,b2,c2=a*a,b*b,c*c\n    SA=(b2+c2-a2)/2;SB=(c2+a2-b2)/2;SC=(a2+b2-c2)/2\n    T=(A,B,C);d={}\n    d['I']=bary(T,[a,b,c]);d['G']=bary(T,[1,1,1])\n    d['O']=bary(T,[a2*SA,b2*SB,c2*SC]);d['H']=bary(T,[SB*SC,SC*SA,SA*SB])\n    O,H=d['O'],d['H'];d['N9']=((O[0]+H[0])/2,(O[1]+H[1])/2)\n    d['K']=bary(T,[a2,b2,c2]);d['Na']=bary(T,[s-a,s-b,s-c])\n    d['Sp']=bary(T,[b+c,c+a,a+b]);d['Ge']=bary(T,[(s-b)*(s-c),(s-c)*(s-a),(s-a)*(s-b)])\n    d['Mi']=bary(T,[a*(s-a),b*(s-b),c*(s-c)])\n    d['Ja']=bary(T,[-a,b,c]);d['Jb']=bary(T,[a,-b,c]);d['Jc']=bary(T,[a,b,-c])\n    return d\ndef rank(M,eps=D('1e-40')):\n    M=[r[:] for r in M];n=len(M);m=len(M[0]);r=0\n    for c in range(m):\n        if r==n: break\n        piv=max(range(r,n),key=lambda i:abs(M[i][c]))\n        if abs(M[piv][c])<eps: continue\n        M[r],M[piv]=M[piv],M[r]\n        for i in range(r+1,n):\n            f=M[i][c]/M[r][c]\n            M[i]=[x-f*y for x,y in zip(M[i],M[r])]\n        r+=1\n    return r\ndef kind(pts,maxd=6):\n    n=len(pts);mx=sum(p[0] for p in pts)/n;my=sum(p[1] for p in pts)/n\n    sc=max(max(abs(p[0]-mx),abs(p[1]-my)) for p in pts)\n    if sc<D('1e-30'): return 'fixed'\n    q=[((x-mx)/sc,(y-my)/sc) for x,y in pts]\n    def ev(d):\n        mon=[(i,j) for i in range(d+1) for j in range(d+1-i)]\n        rows=[]\n        for x,y in q[:len(mon)+6]:\n            xp=[D(1)];yp=[D(1)]\n            for _ in range(d):\n                xp.append(xp[-1]*x);yp.append(yp[-1]*y)\n            rows.append([xp[i]*yp[j] for i,j in mon])\n        return rank(rows)<len(mon)\n    if ev(1): return 'line'\n    if rank([[x*x+y*y,x,y,D(1)] for x,y in q[:12]])<4: return 'circle'\n    for d in range(2,maxd+1):\n        if ev(d): return 'deg%d'%d\n    return '>deg%d'%maxd\ndef second(P,F):\n    dx=F[0]-P[0];dy=F[1]-P[1];s=-2*(P[0]*dx+P[1]*dy)/(dx*dx+dy*dy)\n    return (P[0]+s*dx,P[1]+s*dy)\nts=[D('-0.3')+D(i)*D('0.02') for i in range(40)]\nconfigs=[('A,B in',(D('0.3'),D('-0.2')),(D('-0.4'),D('0.5'))),('A in,B out',(D('0.3'),D('-0.2')),(D('-1.5'),D('-1.2'))),('A=O,B in',(D(0),D(0)),(D('-0.4'),D('0.5'))),('A,B out',(D('-1.5'),D('-1.2')),(D('-1.6'),D('1.0')))]\nfor name,A,B in configs:\n    data={}\n    for t in ts:\n        P=onc(t)\n        for k,v in centres(P,second(P,A),second(P,B)).items(): data.setdefault(k,[]).append(v)\n    print(name,' | '.join('%s:%s'%(k,kind(v)) for k,v in data.items()))\n",
+          "purpose": "Fixed points A and B in several positions (both inside, one inside and one outside, A = centre, both outside). PA and PB meet the circle again at P1 and P2. Classify the loci of the centres of the inscribed triangle P P1 P2. Its circumcentre is trivially fixed, but the other centres are unclear.",
+          "ran_at": "2026-12-04T17:14:01Z",
+          "result": {
+            "ok": true,
+            "rejected": "",
+            "seconds": 0.379,
+            "stderr": "",
+            "stdout": "A,B in I:>deg6 | G:deg6 | O:fixed | H:deg6 | N9:deg6 | K:deg6 | Na:>deg6 | Sp:>deg6 | Ge:>deg6 | Mi:>deg6 | Ja:>deg6 | Jb:>deg6 | Jc:>deg6\nA in,B out I:>deg6 | G:deg6 | O:fixed | H:deg6 | N9:deg6 | K:deg6 | Na:>deg6 | Sp:>deg6 | Ge:>deg6 | Mi:>deg6 | Ja:>deg6 | Jb:>deg6 | Jc:>deg6\nA=O,B in I:deg6 | G:circle | O:fixed | H:circle | N9:circle | K:deg6 | Na:>deg6 | Sp:>deg6 | Ge:>deg6 | Mi:>deg6 | Ja:deg6 | Jb:deg6 | Jc:deg6\nA,B out I:>deg6 | G:deg6 | O:fixed | H:deg6 | N9:deg6 | K:deg6 | Na:>deg6 | Sp:>deg6 | Ge:>deg6 | Mi:>deg6 | Ja:>deg6 | Jb:>deg6 | Jc:>deg6\n",
+            "timed_out": false
+          },
+          "round": 0
+        },
+        {
+          "code": "from decimal import Decimal as D, getcontext\ngetcontext().prec=80\ndef onc(t):\n    t=D(t);u=1+t*t;return ((1-t*t)/u,2*t/u)\ndef dist(p,q):\n    return ((p[0]-q[0])**2+(p[1]-q[1])**2).sqrt()\ndef bary(T,w):\n    s=sum(w);return (sum(wi*p[0] for wi,p in zip(w,T))/s,sum(wi*p[1] for wi,p in zip(w,T))/s)\ndef centres(A,B,C):\n    a=dist(B,C);b=dist(C,A);c=dist(A,B);s=(a+b+c)/2\n    a2,b2,c2=a*a,b*b,c*c\n    SA=(b2+c2-a2)/2;SB=(c2+a2-b2)/2;SC=(a2+b2-c2)/2\n    T=(A,B,C);d={}\n    d['I']=bary(T,[a,b,c]);d['G']=bary(T,[1,1,1])\n    d['O']=bary(T,[a2*SA,b2*SB,c2*SC]);d['H']=bary(T,[SB*SC,SC*SA,SA*SB])\n    O,H=d['O'],d['H'];d['N9']=((O[0]+H[0])/2,(O[1]+H[1])/2)\n    d['K']=bary(T,[a2,b2,c2]);d['Na']=bary(T,[s-a,s-b,s-c])\n    d['Sp']=bary(T,[b+c,c+a,a+b]);d['Ge']=bary(T,[(s-b)*(s-c),(s-c)*(s-a),(s-a)*(s-b)])\n    d['Mi']=bary(T,[a*(s-a),b*(s-b),c*(s-c)])\n    d['Ja']=bary(T,[-a,b,c]);d['Jb']=bary(T,[a,-b,c]);d['Jc']=bary(T,[a,b,-c])\n    return d\ndef line(X,Y):\n    a=Y[1]-X[1];b=X[0]-Y[0];return (a,b,a*X[0]+b*X[1])\ndef meet(l1,l2):\n    d=l1[0]*l2[1]-l1[1]*l2[0]\n    if abs(d)<D('1e-50'): return None\n    return ((l1[2]*l2[1]-l1[1]*l2[2])/d,(l1[0]*l2[2]-l1[2]*l2[0])/d)\ndef pdist(Z,l): return abs(l[0]*Z[0]+l[1]*Z[1]-l[2])/(l[0]**2+l[1]**2).sqrt()\ntol=D('1e-30')\nts=[D('-0.6')+D(i)*D('0.1') for i in range(16)]\nfor name,A,B in [('A,B on w',onc('-0.7'),onc('1.3')),('A,B off w',(D('2.1'),D('0.4')),(D('-0.5'),D('1.7')))]:\n    data={}\n    for t in ts:\n        for k,v in centres(A,B,onc(t)).items(): data.setdefault(k,[]).append(v)\n    keys=[k for k in data if max(dist(p,data[k][0]) for p in data[k])>tol]\n    print(name,'fixed centres:',[k for k in data if k not in keys])\n    for i in range(len(keys)):\n        for j in range(i+1,len(keys)):\n            X,Y=data[keys[i]],data[keys[j]]\n            if min(dist(X[s],Y[s]) for s in range(len(ts)))<tol: continue\n            Ls=[line(X[s],Y[s]) for s in range(len(ts))]\n            Z=meet(Ls[0],Ls[7])\n            if Z is None: continue\n            if max(pdist(Z,l) for l in Ls)<tol:\n                print('  fixed point',keys[i],keys[j],'Z=(%.6f,%.6f)'%(float(Z[0]),float(Z[1])))\n            cr=max(abs(l[0]*Ls[0][1]-l[1]*Ls[0][0])/((l[0]**2+l[1]**2).sqrt()*(Ls[0][0]**2+Ls[0][1]**2).sqrt()) for l in Ls)\n            if cr<tol: print('  constant direction',keys[i],keys[j])\n",
+          "purpose": "Fixed-point hunt. In triangle ABP, with A and B on the circle or A and B generic, test for every pair of non-fixed centres whether the line through them passes through a fixed point, or keeps a fixed direction, as P moves. The line I-Jc must show up as a sanity check, since it passes through the arc midpoint.",
+          "ran_at": "2026-12-04T17:14:01Z",
+          "result": {
+            "ok": true,
+            "rejected": "",
+            "seconds": 0.084,
+            "stderr": "",
+            "stdout": "A,B on w fixed centres: ['O']\n  fixed point I Ja Z=(0.342282,-0.939597)\n  fixed point I Jb Z=(-0.256506,0.966543)\n  fixed point I Jc Z=(-0.954035,-0.299697)\n  fixed point G H Z=(-0.000000,-0.000000)\n  fixed point G N9 Z=(-0.000000,-0.000000)\n  fixed point H N9 Z=(-0.000000,-0.000000)\n  fixed point Mi Jc Z=(0.042888,0.013473)\n  fixed point Ja Jb Z=(0.954035,0.299697)\n  fixed point Ja Jc Z=(-0.256506,0.966543)\n  fixed point Jb Jc Z=(0.342282,-0.939597)\nA,B off w fixed centres: []\n  fixed point I Ja Z=(2.100000,0.400000)\n  fixed point I Jb Z=(-0.500000,1.700000)\n  fixed point Mi Jc Z=(0.800000,1.050000)\n  fixed point Ja Jc Z=(-0.500000,1.700000)\n  fixed point Jb Jc Z=(2.100000,0.400000)\n",
+            "timed_out": false
+          },
+          "round": 0
+        },
+        {
+          "code": "from decimal import Decimal as D, getcontext\ngetcontext().prec=60\ndef onc(t):\n    t=D(t);u=1+t*t;return ((1-t*t)/u,2*t/u)\ndef dist(p,q): return ((p[0]-q[0])**2+(p[1]-q[1])**2).sqrt()\ndef bary(T,w):\n    s=sum(w);return (sum(wi*p[0] for wi,p in zip(w,T))/s,sum(wi*p[1] for wi,p in zip(w,T))/s)\ndef centres(A,B,C):\n    a=dist(B,C);b=dist(C,A);c=dist(A,B);s=(a+b+c)/2\n    a2,b2,c2=a*a,b*b,c*c\n    SA=(b2+c2-a2)/2;SB=(c2+a2-b2)/2;SC=(a2+b2-c2)/2\n    T=(A,B,C);d={}\n    d['I']=bary(T,[a,b,c]);d['G']=bary(T,[1,1,1])\n    d['O']=bary(T,[a2*SA,b2*SB,c2*SC]);d['H']=bary(T,[SB*SC,SC*SA,SA*SB])\n    O,H=d['O'],d['H'];d['N9']=((O[0]+H[0])/2,(O[1]+H[1])/2)\n    d['K']=bary(T,[a2,b2,c2]);d['X69']=bary(T,[SA,SB,SC]);d['Na']=bary(T,[s-a,s-b,s-c])\n    d['Sp']=bary(T,[b+c,c+a,a+b]);d['Ge']=bary(T,[(s-b)*(s-c),(s-c)*(s-a),(s-a)*(s-b)])\n    d['Mi']=bary(T,[a*(s-a),b*(s-b),c*(s-c)])\n    d['Ja']=bary(T,[-a,b,c]);d['Jb']=bary(T,[a,-b,c]);d['Jc']=bary(T,[a,b,-c])\n    return d\ndef line(X,Y):\n    a=Y[1]-X[1];b=X[0]-Y[0];return (a,b,a*X[0]+b*X[1])\ndef meet(l1,l2):\n    d=l1[0]*l2[1]-l1[1]*l2[0]\n    if abs(d)<D('1e-45'): return None\n    return ((l1[2]*l2[1]-l1[1]*l2[2])/d,(l1[0]*l2[2]-l1[2]*l2[0])/d)\ndef pdist(Z,l): return abs(l[0]*Z[0]+l[1]*Z[1]-l[2])/(l[0]**2+l[1]**2).sqrt()\ndef secdir(P,v):\n    s=-2*(P[0]*v[0]+P[1]*v[1])/(v[0]**2+v[1]**2);return (P[0]+s*v[0],P[1]+s*v[1])\ndef dot(u,v): return u[0]*v[0]+u[1]*v[1]\ndef phi(A,B,F):\n    p=dot(F,F)-1;c2=dist(A,B)**2\n    return bary((A,B,F),[dist(B,F)**2-p,dist(A,F)**2-p,c2])\ndef phiinf(A,B,v):\n    c2=dist(A,B)**2;den=-2*(dot(A,v)+dot(B,v))\n    if abs(den)<D('1e-40'): return 'infinite'\n    wA=-2*dot(B,v);wB=-2*dot(A,v)\n    return ((wA*A[0]+wB*B[0]+c2*v[0])/den,(wA*A[1]+wB*B[1]+c2*v[1])/den)\ntol=D('1e-25')\nts=[D('-0.35')+D(i)*D('0.07') for i in range(12)]\nA=onc('-0.7');B=onc('1.3');dd=1+dot(A,B);Tp=((A[0]+B[0])/dd,(A[1]+B[1])/dd)\nM=((A[0]+B[0])/2,(A[1]+B[1])/2);Tr=(2*M[0]-Tp[0],2*M[1]-Tp[1])\nprint('A,B on w: T=',[float(x) for x in Tp],'refl T in AB=',[float(x) for x in Tr],'M=',[float(x) for x in M])\nab=(B[0]-A[0],B[1]-A[1]);perp=(-ab[1],ab[0])\nA2=(D('2.1'),D('0.4'));B2=(D('-0.5'),D('1.7'))\nfams=[]\nfor nm,AA,BB in [('onw',A,B),('gen',A2,B2)]:\n    for F in [(D('0.35'),D('0.1')),(D('1.8'),D('0.3')),(D(0),D(0))]:\n        fams.append((nm+' F=%s'%str([float(x) for x in F]),AA,BB,'pt',F))\n    for v in [ab,perp,(D(1),D('0.3'))]:\n        fams.append((nm+' dir=%s'%str([float(x) for x in v]),AA,BB,'dir',v))\nfams.append(('onw F=T',A,B,'pt',Tp))\nfor nm,AA,BB,ty,F in fams:\n    data={}\n    for t in ts:\n        P=onc(t);Q=secdir(P,(F[0]-P[0],F[1]-P[1])) if ty=='pt' else secdir(P,F)\n        cP=centres(AA,BB,P);cQ=centres(AA,BB,Q)\n        for k in cP: data.setdefault(k,[]).append(line(cP[k],cQ[k]))\n    pred=phi(AA,BB,F) if ty=='pt' else phiinf(AA,BB,F)\n    out=[]\n    for k,Ls in data.items():\n        Z=meet(Ls[0],Ls[5])\n        if Z is not None and max(pdist(Z,l) for l in Ls)<tol: out.append('%s:(%.6f,%.6f)'%(k,float(Z[0]),float(Z[1])))\n        else:\n            cr=max(abs(l[0]*Ls[0][1]-l[1]*Ls[0][0])/((l[0]**2+l[1]**2).sqrt()*(Ls[0][0]**2+Ls[0][1]**2).sqrt()) for l in Ls)\n            if cr<tol: out.append('%s:fixeddir'%k)\n    print(nm,'pred K:',pred if pred=='infinite' else [float(x) for x in pred],'|',' '.join(out))\n",
+          "purpose": "Check the claimed collineation. The barycentric weights of the symmedian point are affine in P on the circle, so K_P K_Q should pass through the fixed point Phi(F) for chords PQ through F. For parallel chords the line should pass through Phi_inf, and for chords perpendicular to AB with A,B on the circle this should be the reflection of the pole T in AB. Also scan every other centre for fixed points or fixed directions of X_P X_Q over several chord families.",
+          "ran_at": "2026-12-04T17:18:51Z",
+          "result": {
+            "ok": true,
+            "rejected": "",
+            "seconds": 0.122,
+            "stderr": "",
+            "stdout": "A,B on w: T= [21.22222222222222, 6.666666666666667] refl T in AB= [-21.13644591923577, -6.6397212311735405] M= [0.042888151493226216, 0.01347271774656321]\nonw F=[0.35, 0.1] pred K: [0.19898747692015206, 0.05248953891924933] | G:(0.145259,0.042315) H:(0.435776,0.126945) N9:(0.217888,0.063473) K:(0.198987,0.052490)\nonw F=[1.8, 0.3] pred K: [0.9972717143422436, 0.03686309629182243] | G:(0.628592,0.108982) H:(1.885776,0.326945) N9:(0.942888,0.163473) K:(0.997272,0.036863)\nonw F=[0.0, 0.0] pred K: [0.021465765912014087, 0.0067431725378054716] | I:(0.021455,0.006740) G:(0.028592,0.008982) H:(0.085776,0.026945) N9:(0.042888,0.013473) K:(0.021466,0.006743) Sp:(0.042888,0.013473) Ja:(42.422990,13.326594) Jb:(42.422990,13.326594) Jc:(0.021455,0.006740)\nonw dir=[-0.5987874554028093, 1.9061400663656096] pred K: infinite | I:fixeddir G:fixeddir H:fixeddir N9:fixeddir K:fixeddir X69:fixeddir Na:fixeddir Sp:fixeddir Ge:fixeddir Mi:fixeddir Ja:fixeddir Jb:fixeddir Jc:fixeddir\nonw dir=[-1.9061400663656096, -0.5987874554028093] pred K: [-21.13644591923577, -6.6397212311735405] | G:fixeddir H:fixeddir N9:fixeddir K:(-21.136446,-6.639721)\nonw dir=[1.0, 0.3] pred K: [-21.3083466241361, -6.092503987240829] | G:fixeddir H:fixeddir N9:fixeddir K:(-21.308347,-6.092504)\ngen F=[0.35, 0.1] pred K: [0.5813778580024067, 0.561913357400722] | G:(0.650000,0.733333) O:fixeddir K:(0.581378,0.561913)\ngen F=[1.8, 0.3] pred K: [2.3929084380610415, 0.06391382405745062] | G:(1.133333,0.800000) O:fixeddir K:(2.392908,0.063914)\ngen F=[0.0, 0.0] pred K: [0.32538546255506606, 0.6126101321585903] | G:(0.533333,0.700000) O:fixeddir K:(0.325385,0.612610)\ngen dir=[-0.5987874554028093, 1.9061400663656096] pred K: [3.353556211078335, -2.4562930186823992] | G:fixeddir O:fixeddir K:(3.353556,-2.456293)\ngen dir=[-1.9061400663656096, -0.5987874554028093] pred K: [-2.3305722891566263, 1.0930722891566265] | G:fixeddir O:fixeddir K:(-2.330572,1.093072)\ngen dir=[1.0, 0.3] pred K: [-2.3829596412556056, 1.1257847533632288] | G:fixeddir O:fixeddir K:(-2.382960,1.125785)\nonw F=T pred K: [21.22222222222222, 6.666666666666667] | G:(7.102666,2.231204) H:(21.307999,6.693612) N9:(10.653999,3.346806) K:(21.222222,6.666667) X69:(-21.136446,-6.639721)\n",
+            "timed_out": false
+          },
+          "round": 1
+        },
+        {
+          "code": "from decimal import Decimal as D, getcontext\ngetcontext().prec=60\ndef onc(t):\n    t=D(t);u=1+t*t;return ((1-t*t)/u,2*t/u)\ndef dist(p,q): return ((p[0]-q[0])**2+(p[1]-q[1])**2).sqrt()\ndef bary(T,w):\n    s=sum(w);return (sum(wi*p[0] for wi,p in zip(w,T))/s,sum(wi*p[1] for wi,p in zip(w,T))/s)\ndef centres(A,B,C):\n    a=dist(B,C);b=dist(C,A);c=dist(A,B);s=(a+b+c)/2\n    a2,b2,c2=a*a,b*b,c*c\n    SA=(b2+c2-a2)/2;SB=(c2+a2-b2)/2;SC=(a2+b2-c2)/2\n    T=(A,B,C);d={}\n    d['I']=bary(T,[a,b,c]);d['G']=bary(T,[1,1,1])\n    d['O']=bary(T,[a2*SA,b2*SB,c2*SC]);d['H']=bary(T,[SB*SC,SC*SA,SA*SB])\n    O,H=d['O'],d['H'];d['N9']=((O[0]+H[0])/2,(O[1]+H[1])/2)\n    d['K']=bary(T,[a2,b2,c2]);d['Na']=bary(T,[s-a,s-b,s-c])\n    d['Sp']=bary(T,[b+c,c+a,a+b]);d['Mi']=bary(T,[a*(s-a),b*(s-b),c*(s-c)])\n    d['Ja']=bary(T,[-a,b,c]);d['Jb']=bary(T,[a,-b,c]);d['Jc']=bary(T,[a,b,-c])\n    return d\ndef line(X,Y):\n    a=Y[1]-X[1];b=X[0]-Y[0];return (a,b,a*X[0]+b*X[1])\ndef meet(l1,l2):\n    d=l1[0]*l2[1]-l1[1]*l2[0]\n    if abs(d)<D('1e-45'): return None\n    return ((l1[2]*l2[1]-l1[1]*l2[2])/d,(l1[0]*l2[2]-l1[2]*l2[0])/d)\ndef pdist(Z,l): return abs(l[0]*Z[0]+l[1]*Z[1]-l[2])/(l[0]**2+l[1]**2).sqrt()\ndef second(P,F):\n    dx=F[0]-P[0];dy=F[1]-P[1];s=-2*(P[0]*dx+P[1]*dy)/(dx*dx+dy*dy);return (P[0]+s*dx,P[1]+s*dy)\ntol=D('1e-25')\nts=[D('-0.3')+D(i)*D('0.06') for i in range(12)]\nO=(D(0),D(0));T=onc('-1.26')\nfor fname,F in [('F in',(D('0.35'),D('0.1'))),('F out',(D('1.8'),D('0.3')))]:\n    for tri in ['OPQ','TPQ']:\n        data={}\n        for t in ts:\n            P=onc(t);Q=second(P,F);Z0=O if tri=='OPQ' else T\n            for k,v in centres(Z0,P,Q).items(): data.setdefault(k,[]).append(v)\n        keys=[k for k in data if max(dist(p,data[k][0]) for p in data[k])>tol]\n        out=[]\n        for i in range(len(keys)):\n            for j in range(i+1,len(keys)):\n                X,Y=data[keys[i]],data[keys[j]]\n                if min(dist(X[s],Y[s]) for s in range(len(ts)))<tol: continue\n                Ls=[line(X[s],Y[s]) for s in range(len(ts))]\n                Z=meet(Ls[0],Ls[6])\n                if Z is not None and max(pdist(Z,l) for l in Ls)<tol: out.append('%s-%s:(%.5f,%.5f)'%(keys[i],keys[j],float(Z[0]),float(Z[1])))\n                else:\n                    cr=max(abs(l[0]*Ls[0][1]-l[1]*Ls[0][0])/((l[0]**2+l[1]**2).sqrt()*(Ls[0][0]**2+Ls[0][1]**2).sqrt()) for l in Ls)\n                    if cr<tol: out.append('%s-%s:dir'%(keys[i],keys[j]))\n        print(fname,tri,'fixed:',[k for k in data if k not in keys],'F=',[float(x) for x in F],'|',' '.join(out))\n",
+          "purpose": "Chord PQ through a fixed F, for the triangles OPQ and TPQ, and for triangle ABP with A,B on the circle and P,Q swapped in. For each pair of centres of the same triangle, test whether the joining line passes through a fixed point or keeps a fixed direction as the chord rotates. This hunts for non-textbook fixed points.",
+          "ran_at": "2026-12-04T17:18:51Z",
+          "result": {
+            "ok": true,
+            "rejected": "",
+            "seconds": 0.126,
+            "stderr": "",
+            "stdout": "F in OPQ fixed: [] F= [0.35, 0.1] | I-G:(-0.00000,-0.00000) I-O:(-0.00000,-0.00000) I-H:(-0.00000,0.00000) I-N9:(-0.00000,0.00000) I-K:(-0.00000,0.00000) I-Na:(-0.00000,0.00000) I-Sp:(-0.00000,0.00000) I-Mi:(-0.00000,0.00000) I-Ja:(-0.00000,0.00000) G-O:(-0.00000,-0.00000) G-H:(-0.00000,0.00000) G-N9:(-0.00000,0.00000) G-K:(-0.00000,0.00000) G-Na:(-0.00000,0.00000) G-Sp:(-0.00000,0.00000) G-Mi:(-0.00000,0.00000) G-Ja:(0.00000,0.00000) O-H:(-0.00000,-0.00000) O-N9:(-0.00000,0.00000) O-K:(-0.00000,-0.00000) O-Na:(-0.00000,-0.00000) O-Sp:(-0.00000,-0.00000) O-Mi:(-0.00000,-0.00000) O-Ja:(0.00000,0.00000) H-N9:(-0.00000,-0.00000) H-K:(-0.00000,0.00000) H-Na:(0.00000,0.00000) H-Sp:(-0.00000,0.00000) H-Mi:(-0.00000,-0.00000) H-Ja:(-0.00000,-0.00000) N9-K:(-0.00000,0.00000) N9-Na:(-0.00000,0.00000) N9-Sp:(-0.00000,0.00000) N9-Mi:(-0.00000,0.00000) N9-Ja:(-0.00000,-0.00000) K-Na:(-0.00000,0.00000) K-Sp:(-0.00000,0.00000) K-Mi:(-0.00000,0.00000) K-Ja:(-0.00000,0.00000) Na-Sp:(-0.00000,-0.00000) Na-Mi:(-0.00000,-0.00000) Na-Ja:(0.00000,-0.00000) Sp-Mi:(0.00000,-0.00000) Sp-Ja:(0.00000,-0.00000) Mi-Ja:(0.00000,-0.00000) Jb-Jc:(-0.00000,-0.00000)\nF in TPQ fixed: ['O'] F= [0.35, 0.1] | I-Ja:(-0.22708,-0.97388) G-H:(-0.00000,-0.00000) G-N9:(-0.00000,0.00000) H-N9:(-0.00000,-0.00000) Jb-Jc:(-0.22708,-0.97388)\nF out OPQ fixed: [] F= [1.8, 0.3] | I-G:(-0.00000,0.00000) I-O:(-0.00000,0.00000) I-H:(-0.00000,0.00000) I-N9:(-0.00000,0.00000) I-K:(-0.00000,0.00000) I-Na:(-0.00000,0.00000) I-Sp:(0.00000,-0.00000) I-Mi:(-0.00000,0.00000) I-Ja:(0.00000,-0.00000) G-O:(-0.00000,0.00000) G-H:(-0.00000,0.00000) G-N9:(0.00000,-0.00000) G-K:(-0.00000,0.00000) G-Na:(0.00000,-0.00000) G-Sp:(0.00000,-0.00000) G-Mi:(0.00000,-0.00000) G-Ja:(-0.00000,0.00000) O-H:(-0.00000,0.00000) O-N9:(-0.00000,0.00000) O-K:(-0.00000,0.00000) O-Na:(0.00000,-0.00000) O-Sp:(-0.00000,0.00000) O-Mi:(0.00000,0.00000) O-Ja:(-0.00000,0.00000) H-N9:(-0.00000,0.00000) H-K:(-0.00000,0.00000) H-Na:(-0.00000,0.00000) H-Sp:(-0.00000,0.00000) H-Mi:(-0.00000,0.00000) H-Ja:(-0.00000,0.00000) N9-K:(-0.00000,0.00000) N9-Na:(-0.00000,-0.00000) N9-Sp:(-0.00000,-0.00000) N9-Mi:(-0.00000,-0.00000) N9-Ja:(-0.00000,0.00000) K-Na:(0.00000,-0.00000) K-Sp:(0.00000,-0.00000) K-Mi:(-0.00000,0.00000) K-Ja:(-0.00000,0.00000) Na-Sp:(-0.00000,0.00000) Na-Mi:(-0.00000,0.00000) Na-Ja:(-0.00000,-0.00000) Sp-Mi:(-0.00000,0.00000) Sp-Ja:(-0.00000,0.00000) Mi-Ja:(-0.00000,-0.00000) Jb-Jc:(-0.00000,-0.00000)\nF out TPQ fixed: ['O'] F= [1.8, 0.3] | I-Ja:(-0.22708,-0.97388) G-H:(-0.00000,0.00000) G-N9:(0.00000,0.00000) H-N9:(-0.00000,-0.00000) Jb-Jc:(-0.22708,-0.97388)\n",
+            "timed_out": false
+          },
+          "round": 1
+        }
+      ],
+      "final_request": "rq-1f4c907f8b35cc2059f6",
+      "notes": [
+        "I chose exact high-precision arithmetic: Decimal at 80 digits, with rational parametrisation of the circle P=((1-t^2)/(1+t^2), 2t/(1+t^2)). Locus classification is then a rank test. Fixed, line and circle are tested first, then the least degree d<=6 of an algebraic curve through 34+ sample points. This rules out floating-point false circles.",
+        "Sampling ranges for t were chosen to stay on one branch (P on one arc, so the incentre is not mixed with an excentre) and to avoid degeneracies. These include tangents at P parallel to a fixed line, PF tangent to the circle, and T coinciding with Q.",
+        "The expected textbook outputs for A,B on the circle are: G, H and N9 trace circles, I and the excentres trace circles (arcs), O is fixed. They are sanity checks and not candidate problems. The candidates are the anomalies: unexpected circles or lines in the chord, tangent and P P1 P2 constructions; unexpected fixed points in experiment 5; or natural centres such as the symmedian point, Nagel point, Spieker centre or mittenpunkt that are not circles even though a nearby centre is.",
+        "Decision: after seeing the tables, I will look for (i) a centre of the triangle in experiments 2-4 that unexpectedly traces a circle, which would give a 'show the locus is a circle' or 'show the circle passes through a fixed point' problem with a synthetic idea, and (ii) a fixed-point line from experiment 5 not explained by angle bisectors.",
+        "The experiments so far mostly confirm textbook loci. Some results are trivial: G and H are circles; O lies on a perpendicular bisector; the incentre and excentres lie on the bisector at K. The genuine structural anomaly is that the symmedian point K traces a conic in every configuration. That is explained because a^2=|B-P|^2 and b^2=|A-P|^2 are affine in P when P lies on the circle, so P -> K is the restriction of a linear-fractional map.",
+        "The usable consequence: for chords PQ through a fixed F, the line K_P K_Q passes through the fixed point Phi(F) with barycentrics (BF^2-p : AF^2-p : AB^2) on A,B,F, where p is the power of F. The proof is a one-line weighted-average argument. My derived special case: for A,B on the circle and chords perpendicular to AB, the fixed point is the reflection in AB of the pole T of AB. I want numerical confirmation before writing sketches on it.",
+        "Experiment 2 scans chord families for non-textbook fixed lines, to broaden the pool beyond the symmedian collineation. Another cute fact found and proved is regional-level only: in triangle OPQ (O the centre), the excentres opposite P and Q are the ends of the diameter of the circle parallel to PQ.",
+        "The strongest finding is that the diameter family with A and B on the circle is special. Experiment 5 (row F=[0,0]) shows that the incentre line I_P I_Q and the line through the P-excentres both pass through the same fixed point, about 0.5 OM. The A-excentre line and the B-excentre line pass through a common far point. The Spieker line passes through M. I proved the incentre and excentre claims by hand: I_P lies on the circle about the arc midpoint N1, I_Q on the circle about N2, and |PN1| = |QN2| because N1 = -N2. The fixed points are Z = (d2 N1 + d1 N2)/(d1+d2), the foot of the bisector of the right angle N1AN2, and its harmonic conjugate Z'.",
+        "Symmedian finding: the barycentric weights PB^2 and PA^2 are affine in P when P is on the circle. So P -> K_P is a linear-fractional map, and K_P K_Q passes through a fixed point for any pencil of chords, even with A and B off the circle (experiment 5, rows 'gen'). For A,B on the circle and chords perpendicular to AB, the fixed point equals the reflection of the pole T of AB in AB. This agrees numerically to 6 decimals, and I confirmed it by hand in coordinates.",
+        "I discarded several findings as trivial or known. G, H and N9 lines (homothety, Euler line). I and the excentre lines in the tangent configuration (they lie on the angle bisector at K). The circumcentre of OXY lying on line KO (incentre-excentre lemma). The Mi-Jc line through M (definition of the mittenpunkt). Every centre of OPQ lying on the symmetry axis.",
+        "Caveat for the incentre sketch: P must lie on the minor arc AB, so that P and Q separate A and B. If P and Q are on the same arc, the derivation fails, and that case was not sampled.",
+        "Chosen from ideation session s-98634bd425 as sketch K01, with pooled interest 7.5/10 from 3 judges.",
+        "Experiments 0-3 classified the loci of 13 triangle centres in several P-on-a-circle constructions. Away from the textbook cases most loci have degree 4-6, so no clean locus problem came out of them.",
+        "Experiment 4 (fixed-point hunt in triangle ABP) found only the expected bisector and Euler-line concurrences, plus the line through the mittenpunkt and Jc passing through the midpoint of AB.",
+        "Experiment 5, family 'onw F=[0,0]' (chords through the centre, so Q is diametrically opposite P): the line I_P I_Q passes through the fixed point (0.021455,0.006740). For A=onc(-0.7), B=onc(1.3), a hand computation gives d1=2sin(43.71°)=1.3820, d2=2cos(43.71°)=1.4456 and Z=N1(d2-d1)/(d1+d2)=(0.02146,0.00674). This matches the output. The selected sketch is based on this.",
+        "While writing up I found that the sketch's formula has the arc midpoints swapped. For P on the minor arc, the bisector from P passes through the MAJOR-arc midpoint N2, so I_P = N2 + d2*u, while I_Q = N1 - d1*u. The fixed point is unchanged: Z=(d2N1+d1N2)/(d1+d2).",
+        "I considered letting P run over the whole circle and rejected this by reasoning. If P is on the major arc at angular distance between alpha and 180-alpha from N2, then Q is also on the major arc, both incentres lie on the circle centred at N1, and the argument breaks. The restriction that P lies on an arc of measure at most 180 degrees is therefore needed. It also covers the diameter case (Z=O), so the hypothesis 'not a diameter' was replaced by 'arc of measure at most 180 degrees'.",
+        "Identification of the point: Z lies on the diameter N1N2 with ZN1:ZN2=AN1:AN2. Equivalently AZ bisects the right angle N1AN2, and OZ = R tan(45° - angle AOB/4) towards N1.",
+        "Cheap routes tried: complex numbers with A=a^2, B=b^2, P=p^2, Q=(ip)^2 also work. They need care with square-root signs for the two triangles at once, and amount to the same computation. The band is honestly national-easy, possibly borderline lower."
+      ],
+      "plan": {
+        "experiments": [
+          {
+            "code": "from decimal import Decimal as D, getcontext\ngetcontext().prec=80\ndef onc(t):\n    t=D(t);u=1+t*t;return ((1-t*t)/u,2*t/u)\ndef dist(p,q):\n    return ((p[0]-q[0])**2+(p[1]-q[1])**2).sqrt()\ndef bary(T,w):\n    s=sum(w);return (sum(wi*p[0] for wi,p in zip(w,T))/s,sum(wi*p[1] for wi,p in zip(w,T))/s)\ndef centres(A,B,C):\n    a=dist(B,C);b=dist(C,A);c=dist(A,B);s=(a+b+c)/2\n    a2,b2,c2=a*a,b*b,c*c\n    SA=(b2+c2-a2)/2;SB=(c2+a2-b2)/2;SC=(a2+b2-c2)/2\n    T=(A,B,C);d={}\n    d['I']=bary(T,[a,b,c]);d['G']=bary(T,[1,1,1])\n    d['O']=bary(T,[a2*SA,b2*SB,c2*SC]);d['H']=bary(T,[SB*SC,SC*SA,SA*SB])\n    O,H=d['O'],d['H'];d['N9']=((O[0]+H[0])/2,(O[1]+H[1])/2)\n    d['K']=bary(T,[a2,b2,c2]);d['Na']=bary(T,[s-a,s-b,s-c])\n    d['Sp']=bary(T,[b+c,c+a,a+b]);d['Ge']=bary(T,[(s-b)*(s-c),(s-c)*(s-a),(s-a)*(s-b)])\n    d['Mi']=bary(T,[a*(s-a),b*(s-b),c*(s-c)])\n    d['Ja']=bary(T,[-a,b,c]);d['Jb']=bary(T,[a,-b,c]);d['Jc']=bary(T,[a,b,-c])\n    return d\ndef rank(M,eps=D('1e-40')):\n    M=[r[:] for r in M];n=len(M);m=len(M[0]);r=0\n    for c in range(m):\n        if r==n: break\n        piv=max(range(r,n),key=lambda i:abs(M[i][c]))\n        if abs(M[piv][c])<eps: continue\n        M[r],M[piv]=M[piv],M[r]\n        for i in range(r+1,n):\n            f=M[i][c]/M[r][c]\n            M[i]=[x-f*y for x,y in zip(M[i],M[r])]\n        r+=1\n    return r\ndef kind(pts,maxd=6):\n    n=len(pts);mx=sum(p[0] for p in pts)/n;my=sum(p[1] for p in pts)/n\n    sc=max(max(abs(p[0]-mx),abs(p[1]-my)) for p in pts)\n    if sc<D('1e-30'): return 'fixed'\n    q=[((x-mx)/sc,(y-my)/sc) for x,y in pts]\n    def ev(d):\n        mon=[(i,j) for i in range(d+1) for j in range(d+1-i)]\n        rows=[]\n        for x,y in q[:len(mon)+6]:\n            xp=[D(1)];yp=[D(1)]\n            for _ in range(d):\n                xp.append(xp[-1]*x);yp.append(yp[-1]*y)\n            rows.append([xp[i]*yp[j] for i,j in mon])\n        return rank(rows)<len(mon)\n    if ev(1): return 'line'\n    if rank([[x*x+y*y,x,y,D(1)] for x,y in q[:12]])<4: return 'circle'\n    for d in range(2,maxd+1):\n        if ev(d): return 'deg%d'%d\n    return '>deg%d'%maxd\nconfigs=[('A,B on w',onc('-0.7'),onc('1.3')),('A=O,B on w',(D(0),D(0)),onc('1.3')),('A in,B on w',(D('0.3'),D('-0.2')),onc('1.3')),('A,B off w',(D('2.1'),D('0.4')),(D('-0.5'),D('1.7')))]\nts=[D('-0.6')+D(i)*D('0.045') for i in range(40)]\nfor name,A,B in configs:\n    data={}\n    for t in ts:\n        for k,v in centres(A,B,onc(t)).items(): data.setdefault(k,[]).append(v)\n    print(name,' | '.join('%s:%s'%(k,kind(v)) for k,v in data.items()))\n",
+            "purpose": "Triangle ABP with P on the unit circle. Configurations: A and B on the circle; A = centre, B on the circle; A inside, B on the circle; A and B both off the circle. For each of 13 centres, report whether the locus is fixed, a line, a circle, or the least degree of an algebraic curve through it. Exact Decimal arithmetic at 80 digits avoids false positives."
+          },
+          {
+            "code": "from decimal import Decimal as D, getcontext\ngetcontext().prec=80\ndef onc(t):\n    t=D(t);u=1+t*t;return ((1-t*t)/u,2*t/u)\ndef dist(p,q):\n    return ((p[0]-q[0])**2+(p[1]-q[1])**2).sqrt()\ndef bary(T,w):\n    s=sum(w);return (sum(wi*p[0] for wi,p in zip(w,T))/s,sum(wi*p[1] for wi,p in zip(w,T))/s)\ndef centres(A,B,C):\n    a=dist(B,C);b=dist(C,A);c=dist(A,B);s=(a+b+c)/2\n    a2,b2,c2=a*a,b*b,c*c\n    SA=(b2+c2-a2)/2;SB=(c2+a2-b2)/2;SC=(a2+b2-c2)/2\n    T=(A,B,C);d={}\n    d['I']=bary(T,[a,b,c]);d['G']=bary(T,[1,1,1])\n    d['O']=bary(T,[a2*SA,b2*SB,c2*SC]);d['H']=bary(T,[SB*SC,SC*SA,SA*SB])\n    O,H=d['O'],d['H'];d['N9']=((O[0]+H[0])/2,(O[1]+H[1])/2)\n    d['K']=bary(T,[a2,b2,c2]);d['Na']=bary(T,[s-a,s-b,s-c])\n    d['Sp']=bary(T,[b+c,c+a,a+b]);d['Ge']=bary(T,[(s-b)*(s-c),(s-c)*(s-a),(s-a)*(s-b)])\n    d['Mi']=bary(T,[a*(s-a),b*(s-b),c*(s-c)])\n    d['Ja']=bary(T,[-a,b,c]);d['Jb']=bary(T,[a,-b,c]);d['Jc']=bary(T,[a,b,-c])\n    return d\ndef rank(M,eps=D('1e-40')):\n    M=[r[:] for r in M];n=len(M);m=len(M[0]);r=0\n    for c in range(m):\n        if r==n: break\n        piv=max(range(r,n),key=lambda i:abs(M[i][c]))\n        if abs(M[piv][c])<eps: continue\n        M[r],M[piv]=M[piv],M[r]\n        for i in range(r+1,n):\n            f=M[i][c]/M[r][c]\n            M[i]=[x-f*y for x,y in zip(M[i],M[r])]\n        r+=1\n    return r\ndef kind(pts,maxd=6):\n    n=len(pts);mx=sum(p[0] for p in pts)/n;my=sum(p[1] for p in pts)/n\n    sc=max(max(abs(p[0]-mx),abs(p[1]-my)) for p in pts)\n    if sc<D('1e-30'): return 'fixed'\n    q=[((x-mx)/sc,(y-my)/sc) for x,y in pts]\n    def ev(d):\n        mon=[(i,j) for i in range(d+1) for j in range(d+1-i)]\n        rows=[]\n        for x,y in q[:len(mon)+6]:\n            xp=[D(1)];yp=[D(1)]\n            for _ in range(d):\n                xp.append(xp[-1]*x);yp.append(yp[-1]*y)\n            rows.append([xp[i]*yp[j] for i,j in mon])\n        return rank(rows)<len(mon)\n    if ev(1): return 'line'\n    if rank([[x*x+y*y,x,y,D(1)] for x,y in q[:12]])<4: return 'circle'\n    for d in range(2,maxd+1):\n        if ev(d): return 'deg%d'%d\n    return '>deg%d'%maxd\ndef second(P,F):\n    dx=F[0]-P[0];dy=F[1]-P[1];s=-2*(P[0]*dx+P[1]*dy)/(dx*dx+dy*dy)\n    return (P[0]+s*dx,P[1]+s*dy)\nO=(D(0),D(0));T=onc('-1.26')\nts=[D('-0.3')+D(i)*D('0.02') for i in range(40)]\nfor fname,F in [('F inside',(D('0.35'),D('0.1'))),('F outside',(D('1.8'),D('0.3')))]:\n    for tri in ['OPQ','TPQ']:\n        data={}\n        for t in ts:\n            P=onc(t);Q=second(P,F);Z=O if tri=='OPQ' else T\n            for k,v in centres(Z,P,Q).items(): data.setdefault(k,[]).append(v)\n        print(fname,tri,' | '.join('%s:%s'%(k,kind(v)) for k,v in data.items()))\n",
+            "purpose": "Chords through a fixed point F (inside or outside). P runs on the circle and PF meets the circle again at Q. Classify the loci of the centres of triangles OPQ (O the centre) and TPQ (T a fixed point on the circle)."
+          },
+          {
+            "code": "from decimal import Decimal as D, getcontext\ngetcontext().prec=80\ndef onc(t):\n    t=D(t);u=1+t*t;return ((1-t*t)/u,2*t/u)\ndef dist(p,q):\n    return ((p[0]-q[0])**2+(p[1]-q[1])**2).sqrt()\ndef bary(T,w):\n    s=sum(w);return (sum(wi*p[0] for wi,p in zip(w,T))/s,sum(wi*p[1] for wi,p in zip(w,T))/s)\ndef centres(A,B,C):\n    a=dist(B,C);b=dist(C,A);c=dist(A,B);s=(a+b+c)/2\n    a2,b2,c2=a*a,b*b,c*c\n    SA=(b2+c2-a2)/2;SB=(c2+a2-b2)/2;SC=(a2+b2-c2)/2\n    T=(A,B,C);d={}\n    d['I']=bary(T,[a,b,c]);d['G']=bary(T,[1,1,1])\n    d['O']=bary(T,[a2*SA,b2*SB,c2*SC]);d['H']=bary(T,[SB*SC,SC*SA,SA*SB])\n    O,H=d['O'],d['H'];d['N9']=((O[0]+H[0])/2,(O[1]+H[1])/2)\n    d['K']=bary(T,[a2,b2,c2]);d['Na']=bary(T,[s-a,s-b,s-c])\n    d['Sp']=bary(T,[b+c,c+a,a+b]);d['Ge']=bary(T,[(s-b)*(s-c),(s-c)*(s-a),(s-a)*(s-b)])\n    d['Mi']=bary(T,[a*(s-a),b*(s-b),c*(s-c)])\n    d['Ja']=bary(T,[-a,b,c]);d['Jb']=bary(T,[a,-b,c]);d['Jc']=bary(T,[a,b,-c])\n    return d\ndef rank(M,eps=D('1e-40')):\n    M=[r[:] for r in M];n=len(M);m=len(M[0]);r=0\n    for c in range(m):\n        if r==n: break\n        piv=max(range(r,n),key=lambda i:abs(M[i][c]))\n        if abs(M[piv][c])<eps: continue\n        M[r],M[piv]=M[piv],M[r]\n        for i in range(r+1,n):\n            f=M[i][c]/M[r][c]\n            M[i]=[x-f*y for x,y in zip(M[i],M[r])]\n        r+=1\n    return r\ndef kind(pts,maxd=6):\n    n=len(pts);mx=sum(p[0] for p in pts)/n;my=sum(p[1] for p in pts)/n\n    sc=max(max(abs(p[0]-mx),abs(p[1]-my)) for p in pts)\n    if sc<D('1e-30'): return 'fixed'\n    q=[((x-mx)/sc,(y-my)/sc) for x,y in pts]\n    def ev(d):\n        mon=[(i,j) for i in range(d+1) for j in range(d+1-i)]\n        rows=[]\n        for x,y in q[:len(mon)+6]:\n            xp=[D(1)];yp=[D(1)]\n            for _ in range(d):\n                xp.append(xp[-1]*x);yp.append(yp[-1]*y)\n            rows.append([xp[i]*yp[j] for i,j in mon])\n        return rank(rows)<len(mon)\n    if ev(1): return 'line'\n    if rank([[x*x+y*y,x,y,D(1)] for x,y in q[:12]])<4: return 'circle'\n    for d in range(2,maxd+1):\n        if ev(d): return 'deg%d'%d\n    return '>deg%d'%maxd\ndef meet(l1,l2):\n    d=l1[0]*l2[1]-l1[1]*l2[0]\n    return ((l1[2]*l2[1]-l1[1]*l2[2])/d,(l1[0]*l2[2]-l1[2]*l2[0])/d)\ndef tg(P): return (P[0],P[1],D(1))\nO=(D(0),D(0));A=onc('-0.7');B=onc('1.3')\nm1=(D('0.1'),D(1),D('1.5'));m2=(D(1),D('-1.2'),D('1.7'))\nts=[D('-0.3')+D(i)*D('0.02') for i in range(40)]\nfor lab,L1,L2 in [('tangent lines',tg(A),tg(B)),('generic lines',m1,m2)]:\n    K=meet(L1,L2)\n    for tri in ['KXY','OXY']:\n        data={}\n        for t in ts:\n            P=onc(t);X=meet(tg(P),L1);Y=meet(tg(P),L2);Z=K if tri=='KXY' else O\n            for k,v in centres(Z,X,Y).items(): data.setdefault(k,[]).append(v)\n        print(lab,tri,' | '.join('%s:%s'%(k,kind(v)) for k,v in data.items()))\n",
+            "purpose": "The tangent at P meets two fixed lines at X and Y, and K is the intersection of the two fixed lines. Case (a): the fixed lines are tangents at A and B, so the circle is an in- or excircle of KXY. Case (b): the fixed lines are generic. Classify the loci of the centres of KXY and OXY."
+          },
+          {
+            "code": "from decimal import Decimal as D, getcontext\ngetcontext().prec=80\ndef onc(t):\n    t=D(t);u=1+t*t;return ((1-t*t)/u,2*t/u)\ndef dist(p,q):\n    return ((p[0]-q[0])**2+(p[1]-q[1])**2).sqrt()\ndef bary(T,w):\n    s=sum(w);return (sum(wi*p[0] for wi,p in zip(w,T))/s,sum(wi*p[1] for wi,p in zip(w,T))/s)\ndef centres(A,B,C):\n    a=dist(B,C);b=dist(C,A);c=dist(A,B);s=(a+b+c)/2\n    a2,b2,c2=a*a,b*b,c*c\n    SA=(b2+c2-a2)/2;SB=(c2+a2-b2)/2;SC=(a2+b2-c2)/2\n    T=(A,B,C);d={}\n    d['I']=bary(T,[a,b,c]);d['G']=bary(T,[1,1,1])\n    d['O']=bary(T,[a2*SA,b2*SB,c2*SC]);d['H']=bary(T,[SB*SC,SC*SA,SA*SB])\n    O,H=d['O'],d['H'];d['N9']=((O[0]+H[0])/2,(O[1]+H[1])/2)\n    d['K']=bary(T,[a2,b2,c2]);d['Na']=bary(T,[s-a,s-b,s-c])\n    d['Sp']=bary(T,[b+c,c+a,a+b]);d['Ge']=bary(T,[(s-b)*(s-c),(s-c)*(s-a),(s-a)*(s-b)])\n    d['Mi']=bary(T,[a*(s-a),b*(s-b),c*(s-c)])\n    d['Ja']=bary(T,[-a,b,c]);d['Jb']=bary(T,[a,-b,c]);d['Jc']=bary(T,[a,b,-c])\n    return d\ndef rank(M,eps=D('1e-40')):\n    M=[r[:] for r in M];n=len(M);m=len(M[0]);r=0\n    for c in range(m):\n        if r==n: break\n        piv=max(range(r,n),key=lambda i:abs(M[i][c]))\n        if abs(M[piv][c])<eps: continue\n        M[r],M[piv]=M[piv],M[r]\n        for i in range(r+1,n):\n            f=M[i][c]/M[r][c]\n            M[i]=[x-f*y for x,y in zip(M[i],M[r])]\n        r+=1\n    return r\ndef kind(pts,maxd=6):\n    n=len(pts);mx=sum(p[0] for p in pts)/n;my=sum(p[1] for p in pts)/n\n    sc=max(max(abs(p[0]-mx),abs(p[1]-my)) for p in pts)\n    if sc<D('1e-30'): return 'fixed'\n    q=[((x-mx)/sc,(y-my)/sc) for x,y in pts]\n    def ev(d):\n        mon=[(i,j) for i in range(d+1) for j in range(d+1-i)]\n        rows=[]\n        for x,y in q[:len(mon)+6]:\n            xp=[D(1)];yp=[D(1)]\n            for _ in range(d):\n                xp.append(xp[-1]*x);yp.append(yp[-1]*y)\n            rows.append([xp[i]*yp[j] for i,j in mon])\n        return rank(rows)<len(mon)\n    if ev(1): return 'line'\n    if rank([[x*x+y*y,x,y,D(1)] for x,y in q[:12]])<4: return 'circle'\n    for d in range(2,maxd+1):\n        if ev(d): return 'deg%d'%d\n    return '>deg%d'%maxd\ndef second(P,F):\n    dx=F[0]-P[0];dy=F[1]-P[1];s=-2*(P[0]*dx+P[1]*dy)/(dx*dx+dy*dy)\n    return (P[0]+s*dx,P[1]+s*dy)\nts=[D('-0.3')+D(i)*D('0.02') for i in range(40)]\nconfigs=[('A,B in',(D('0.3'),D('-0.2')),(D('-0.4'),D('0.5'))),('A in,B out',(D('0.3'),D('-0.2')),(D('-1.5'),D('-1.2'))),('A=O,B in',(D(0),D(0)),(D('-0.4'),D('0.5'))),('A,B out',(D('-1.5'),D('-1.2')),(D('-1.6'),D('1.0')))]\nfor name,A,B in configs:\n    data={}\n    for t in ts:\n        P=onc(t)\n        for k,v in centres(P,second(P,A),second(P,B)).items(): data.setdefault(k,[]).append(v)\n    print(name,' | '.join('%s:%s'%(k,kind(v)) for k,v in data.items()))\n",
+            "purpose": "Fixed points A and B in several positions (both inside, one inside and one outside, A = centre, both outside). PA and PB meet the circle again at P1 and P2. Classify the loci of the centres of the inscribed triangle P P1 P2. Its circumcentre is trivially fixed, but the other centres are unclear."
+          },
+          {
+            "code": "from decimal import Decimal as D, getcontext\ngetcontext().prec=80\ndef onc(t):\n    t=D(t);u=1+t*t;return ((1-t*t)/u,2*t/u)\ndef dist(p,q):\n    return ((p[0]-q[0])**2+(p[1]-q[1])**2).sqrt()\ndef bary(T,w):\n    s=sum(w);return (sum(wi*p[0] for wi,p in zip(w,T))/s,sum(wi*p[1] for wi,p in zip(w,T))/s)\ndef centres(A,B,C):\n    a=dist(B,C);b=dist(C,A);c=dist(A,B);s=(a+b+c)/2\n    a2,b2,c2=a*a,b*b,c*c\n    SA=(b2+c2-a2)/2;SB=(c2+a2-b2)/2;SC=(a2+b2-c2)/2\n    T=(A,B,C);d={}\n    d['I']=bary(T,[a,b,c]);d['G']=bary(T,[1,1,1])\n    d['O']=bary(T,[a2*SA,b2*SB,c2*SC]);d['H']=bary(T,[SB*SC,SC*SA,SA*SB])\n    O,H=d['O'],d['H'];d['N9']=((O[0]+H[0])/2,(O[1]+H[1])/2)\n    d['K']=bary(T,[a2,b2,c2]);d['Na']=bary(T,[s-a,s-b,s-c])\n    d['Sp']=bary(T,[b+c,c+a,a+b]);d['Ge']=bary(T,[(s-b)*(s-c),(s-c)*(s-a),(s-a)*(s-b)])\n    d['Mi']=bary(T,[a*(s-a),b*(s-b),c*(s-c)])\n    d['Ja']=bary(T,[-a,b,c]);d['Jb']=bary(T,[a,-b,c]);d['Jc']=bary(T,[a,b,-c])\n    return d\ndef line(X,Y):\n    a=Y[1]-X[1];b=X[0]-Y[0];return (a,b,a*X[0]+b*X[1])\ndef meet(l1,l2):\n    d=l1[0]*l2[1]-l1[1]*l2[0]\n    if abs(d)<D('1e-50'): return None\n    return ((l1[2]*l2[1]-l1[1]*l2[2])/d,(l1[0]*l2[2]-l1[2]*l2[0])/d)\ndef pdist(Z,l): return abs(l[0]*Z[0]+l[1]*Z[1]-l[2])/(l[0]**2+l[1]**2).sqrt()\ntol=D('1e-30')\nts=[D('-0.6')+D(i)*D('0.1') for i in range(16)]\nfor name,A,B in [('A,B on w',onc('-0.7'),onc('1.3')),('A,B off w',(D('2.1'),D('0.4')),(D('-0.5'),D('1.7')))]:\n    data={}\n    for t in ts:\n        for k,v in centres(A,B,onc(t)).items(): data.setdefault(k,[]).append(v)\n    keys=[k for k in data if max(dist(p,data[k][0]) for p in data[k])>tol]\n    print(name,'fixed centres:',[k for k in data if k not in keys])\n    for i in range(len(keys)):\n        for j in range(i+1,len(keys)):\n            X,Y=data[keys[i]],data[keys[j]]\n            if min(dist(X[s],Y[s]) for s in range(len(ts)))<tol: continue\n            Ls=[line(X[s],Y[s]) for s in range(len(ts))]\n            Z=meet(Ls[0],Ls[7])\n            if Z is None: continue\n            if max(pdist(Z,l) for l in Ls)<tol:\n                print('  fixed point',keys[i],keys[j],'Z=(%.6f,%.6f)'%(float(Z[0]),float(Z[1])))\n            cr=max(abs(l[0]*Ls[0][1]-l[1]*Ls[0][0])/((l[0]**2+l[1]**2).sqrt()*(Ls[0][0]**2+Ls[0][1]**2).sqrt()) for l in Ls)\n            if cr<tol: print('  constant direction',keys[i],keys[j])\n",
+            "purpose": "Fixed-point hunt. In triangle ABP, with A and B on the circle or A and B generic, test for every pair of non-fixed centres whether the line through them passes through a fixed point, or keeps a fixed direction, as P moves. The line I-Jc must show up as a sanity check, since it passes through the arc midpoint."
+          }
+        ],
+        "notes": [
+          "I chose exact high-precision arithmetic: Decimal at 80 digits, with rational parametrisation of the circle P=((1-t^2)/(1+t^2), 2t/(1+t^2)). Locus classification is then a rank test. Fixed, line and circle are tested first, then the least degree d<=6 of an algebraic curve through 34+ sample points. This rules out floating-point false circles.",
+          "Sampling ranges for t were chosen to stay on one branch (P on one arc, so the incentre is not mixed with an excentre) and to avoid degeneracies. These include tangents at P parallel to a fixed line, PF tangent to the circle, and T coinciding with Q.",
+          "The expected textbook outputs for A,B on the circle are: G, H and N9 trace circles, I and the excentres trace circles (arcs), O is fixed. They are sanity checks and not candidate problems. The candidates are the anomalies: unexpected circles or lines in the chord, tangent and P P1 P2 constructions; unexpected fixed points in experiment 5; or natural centres such as the symmedian point, Nagel point, Spieker centre or mittenpunkt that are not circles even though a nearby centre is.",
+          "Decision: after seeing the tables, I will look for (i) a centre of the triangle in experiments 2-4 that unexpectedly traces a circle, which would give a 'show the locus is a circle' or 'show the circle passes through a fixed point' problem with a synthetic idea, and (ii) a fixed-point line from experiment 5 not explained by angle bisectors."
+        ],
+        "question": "When a point P runs on a fixed circle, which centres of natural P-dependent triangles trace a line or a circle, and which trace higher-degree curves? The triangles tested are ABP with fixed A and B, the triangle cut out by chords through a fixed point, the triangle cut out by the tangent at P and two fixed lines, and the triangle P P1 P2 obtained by re-intersecting PA and PB with the circle. Also, for which pairs of centres does the joining line pass through a fixed point?",
+        "tempting_claim": "Every 'reasonable' centre of a triangle built from P and fixed data traces a circle or a line when P runs on a circle. If it does not, the locus is a conic.",
+        "why_worth_answering": "The famous loci are textbook facts: for A and B on the circle, the centroid, orthocentre and nine-point centre of ABP trace circles, and the incentre traces an arc. They are useless as problems. A non-textbook problem is more likely to come from an unexpected circle or line in a less standard construction, an unexpected fixed point on a line joining two centres, or a natural-looking centre whose locus is not a circle at all. That last kind gives a 'prove it is NOT a circle' or 'determine when it is a circle' problem. Exact high-precision degree detection classifies all of these at once and points to the anomalies."
+      },
+      "plan_request": "rq-5729fd31d8243eb38c84",
+      "proposal": {
+        "abandon_reason": "",
+        "alternative_solution": "",
+        "answer": "",
+        "changed": "The problem couples two triangles on a common base through the antipodal map P→Q. Their incentres then move by rigid opposite translations along parallel lines. This gives a fixed point on a line joining two moving centres, a point that is not an arc midpoint or another standard centre. It is the foot of the bisector of the right angle N_1AN_2, at distance R·tan(45°−∠AOB/4) from O.",
+        "decision": "propose",
+        "decisive_observation": "The two incentres sit on the chords $PN_2$ and $QN_1$ at fixed distances $d_2$, $d_1$ from the arc midpoints. Because $P+Q=N_1+N_2$, these chords are parallel with opposite orientation, so $I_P=N_2+d_2u$ and $I_Q=N_1-d_1u$ for the same unit vector $u$. The weighted average $(d_1I_P+d_2I_Q)/(d_1+d_2)$ is therefore constant.",
+        "experiments": [],
+        "extremal_example": "AB a diameter: the two triangles are point reflections of each other in O and Z=O. P=N_1: then Q=N_2, both incentres lie on N_1N_2, and the line is N_1N_2 itself.",
+        "failed_conjectures": [
+          {
+            "claim": "Every reasonable centre of a triangle built from P and fixed data traces a circle or a line when P runs on a circle.",
+            "counterexample": "A,B on w: K:deg2 | Na:deg4 | Sp:deg4 | Ge:deg6 | Mi:deg4",
+            "evidence_verified": true,
+            "experiment_index": 0,
+            "refuted_by": "experiment"
+          },
+          {
+            "claim": "The line I_P I_Q passes through the same fixed point for every P on the circle (not only for P on the smaller arc).",
+            "counterexample": "If AB is not a diameter and P lies on the major arc at angular distance between alpha and 180°-alpha from N2, then Q is also on the major arc. Both incentres then lie on the circle of radius AN1 about N1, so the weighted-average cancellation no longer occurs.",
+            "evidence_verified": null,
+            "experiment_index": -1,
+            "refuted_by": "reasoning"
+          }
+        ],
+        "formal": {
+          "check_script": "import random, math, json\ndef inc(X,Y,W):\n    a=math.dist(Y,W); b=math.dist(W,X); c=math.dist(X,Y); s=a+b+c\n    return ((a*X[0]+b*Y[0]+c*W[0])/s,(a*X[1]+b*Y[1]+c*W[1])/s)\ndef pt(t): return (math.cos(t),math.sin(t))\ndef meet(P1,P2,P3,P4):\n    d=(P1[0]-P2[0])*(P3[1]-P4[1])-(P1[1]-P2[1])*(P3[0]-P4[0])\n    if abs(d)<1e-12: return None\n    a=P1[0]*P2[1]-P1[1]*P2[0]; b=P3[0]*P4[1]-P3[1]*P4[0]\n    return ((a*(P3[0]-P4[0])-(P1[0]-P2[0])*b)/d,(a*(P3[1]-P4[1])-(P1[1]-P2[1])*b)/d)\nrandom.seed(1)\ncex=None; n=0\nfor trial in range(3000):\n    phi=random.uniform(0,2*math.pi)\n    alpha=math.pi/2 if trial%50==0 else random.uniform(0.02,math.pi/2)\n    A=pt(phi-alpha); B=pt(phi+alpha)\n    # P on arc gamma (measure 2alpha<=pi); test whether lines I_P I_Q are concurrent at a P-independent point, found independently\n    ss=[random.uniform(-alpha*0.98,alpha*0.98) for _ in range(6)]\n    lines=[]\n    for s in ss:\n        P=pt(phi+s); Q=(-P[0],-P[1])\n        IP=inc(A,B,P); IQ=inc(A,B,Q)\n        if math.dist(IP,IQ)<1e-9: cex='I_P=I_Q at phi=%g alpha=%g s=%g'%(phi,alpha,s); break\n        lines.append((IP,IQ))\n    if cex: break\n    Z=meet(lines[0][0],lines[0][1],lines[1][0],lines[1][1])\n    if Z is None: continue\n    for IP,IQ in lines[2:]:\n        cr=((IQ[0]-IP[0])*(Z[1]-IP[1])-(IQ[1]-IP[1])*(Z[0]-IP[0]))/math.dist(IP,IQ)\n        n+=1\n        if abs(cr)>1e-7: cex='not concurrent: phi=%g alpha=%g dev=%g'%(phi,alpha,cr); break\n    if cex: break\n    # also check against the claimed location OZ = tan(45deg - alpha/2) towards N1\n    N1=pt(phi); k=math.tan(math.pi/4-alpha/2); Zc=(k*N1[0],k*N1[1])\n    if math.dist(Z,Zc)>1e-6: cex='fixed point mislocated: phi=%g alpha=%g'%(phi,alpha); break\nprint(json.dumps({'counterexample':cex,'cases_checked':n,'exhaustive':False}))\n",
+          "claim_type": "none",
+          "domain": "none",
+          "lhs": "",
+          "relation": "none",
+          "rhs": "",
+          "variables": ""
+        },
+        "idea_family": "antipodal coupling of two triangles on a common chord",
+        "ingredients": [
+          {
+            "enabling_line": "Step 2: N_2I_P=d_2 on segment PN_2 and N_1I_Q=d_1 on segment QN_1",
+            "name": "Incentre–excentre (trillium) lemma",
+            "role": "Places each incentre on a chord through an arc midpoint, at a distance from that midpoint that does not depend on P",
+            "source_card": ""
+          },
+          {
+            "enabling_line": "Step 1",
+            "name": "Q lies on the complementary arc",
+            "role": "Ensures the two triangles use different arc midpoints (N_2 for ABP, N_1 for ABQ); otherwise the cancellation fails",
+            "source_card": ""
+          },
+          {
+            "enabling_line": "Step 3: P-N_2=N_1-Q",
+            "name": "Rectangle PN_1QN_2 (P+Q=N_1+N_2)",
+            "role": "Makes the two displacement directions exactly opposite unit vectors",
+            "source_card": ""
+          },
+          {
+            "enabling_line": "Step 4: d_1I_P+d_2I_Q=d_1N_2+d_2N_1",
+            "name": "Fixed weighted average",
+            "role": "Eliminates the moving unit vector and produces the fixed point Z on segment I_PI_Q",
+            "source_card": ""
+          }
+        ],
+        "inherited": "The classical facts that the incentre lies on the bisector through the arc midpoint at distance equal to that midpoint's distance from A, and that two diameters span a rectangle.",
+        "interaction": "In Step 3, the lemma's output (I_P = N_2 + d_2·unit(P−N_2), I_Q = N_1 + d_1·unit(Q−N_1)) is combined with P−N_2 = N_1−Q. Only then are the two unit vectors negatives of each other, so a fixed linear combination cancels them. Without the lemma there is no expression of the incentres in terms of fixed points plus a unit vector. Without Step 1, both incentres could hang off the same midpoint N_1 and no cancellation would occur.",
+        "notes": [
+          "Experiments 0-3 classified the loci of 13 triangle centres in several P-on-a-circle constructions. Away from the textbook cases most loci have degree 4-6, so no clean locus problem came out of them.",
+          "Experiment 4 (fixed-point hunt in triangle ABP) found only the expected bisector and Euler-line concurrences, plus the line through the mittenpunkt and Jc passing through the midpoint of AB.",
+          "Experiment 5, family 'onw F=[0,0]' (chords through the centre, so Q is diametrically opposite P): the line I_P I_Q passes through the fixed point (0.021455,0.006740). For A=onc(-0.7), B=onc(1.3), a hand computation gives d1=2sin(43.71°)=1.3820, d2=2cos(43.71°)=1.4456 and Z=N1(d2-d1)/(d1+d2)=(0.02146,0.00674). This matches the output. The selected sketch is based on this.",
+          "While writing up I found that the sketch's formula has the arc midpoints swapped. For P on the minor arc, the bisector from P passes through the MAJOR-arc midpoint N2, so I_P = N2 + d2*u, while I_Q = N1 - d1*u. The fixed point is unchanged: Z=(d2N1+d1N2)/(d1+d2).",
+          "I considered letting P run over the whole circle and rejected this by reasoning. If P is on the major arc at angular distance between alpha and 180-alpha from N2, then Q is also on the major arc, both incentres lie on the circle centred at N1, and the argument breaks. The restriction that P lies on an arc of measure at most 180 degrees is therefore needed. It also covers the diameter case (Z=O), so the hypothesis 'not a diameter' was replaced by 'arc of measure at most 180 degrees'.",
+          "Identification of the point: Z lies on the diameter N1N2 with ZN1:ZN2=AN1:AN2. Equivalently AZ bisects the right angle N1AN2, and OZ = R tan(45° - angle AOB/4) towards N1.",
+          "Cheap routes tried: complex numbers with A=a^2, B=b^2, P=p^2, Q=(ip)^2 also work. They need care with square-root signs for the two triangles at once, and amount to the same computation. The band is honestly national-easy, possibly borderline lower."
+        ],
+        "proof_pattern": "locate points by a lemma, then cancel the moving part with a fixed weighted average",
+        "self_assessed_band": "national-easy",
+        "solution": "Let $R$ be the radius. Let $N_1$ be the midpoint of $\\gamma$ and $N_2$ the midpoint of the other arc $AB$. Both lie on the perpendicular bisector of $AB$, which passes through $O$, so $N_1N_2$ is a diameter and $N_1+N_2=2O$ (as vectors). By Thales, $\\angle N_1AN_2=90^\\circ$. Put $d_1=AN_1=BN_1$ and $d_2=AN_2=BN_2$, so $d_1^2+d_2^2=4R^2$.\n\n**Lemma (incentre–excentre).** Let $XYW$ be a triangle inscribed in $\\omega$ with incentre $I$, and let $N$ be the midpoint of the arc $XY$ not containing $W$. Then $I$ lies on segment $WN$ and $NI=NX$.\n\n*Proof.* The bisector of $\\angle W$ meets $\\omega$ again at $N$, and $I$ lies on it inside the triangle, hence on segment $WN$. Furthermore\n$$\\angle NXI=\\angle NXY+\\angle YXI=\\angle NWY+\\angle IXW=\\angle IWX+\\angle IXW=\\angle NIX,$$\nthe last step by the exterior angle of triangle $IWX$. Hence $NX=NI$. $\\square$\n\n**Step 1: $Q$ lies on the other arc.** If $Q$ belonged to the closed arc $\\gamma$, then $P$ and $Q$ would both lie on an arc of measure at most $180^\\circ$. The arc between them inside $\\gamma$ would then measure at most $180^\\circ$. But they are diametrically opposite, so it measures exactly $180^\\circ$, which forces $P,Q$ to be the endpoints of $\\gamma$. This contradicts $P\\ne A,B$. Hence $Q$ lies on the open arc $AB$ complementary to $\\gamma$.\n\n**Step 2: the two incentres.** The arc $AB$ not containing $P$ is the complementary arc, with midpoint $N_2$. By the lemma, $I_P$ lies on segment $PN_2$ with $N_2I_P=d_2$. The arc $AB$ not containing $Q$ is $\\gamma$, with midpoint $N_1$, so $I_Q$ lies on segment $QN_1$ with $N_1I_Q=d_1$. Note $P\\ne N_2$ and $Q\\ne N_1$.\n\n**Step 3: opposite directions.** Since $PQ$ and $N_1N_2$ are both diameters, $P+Q=2O=N_1+N_2$, so\n$$P-N_2=N_1-Q .$$\nGeometrically, $PN_1QN_2$ is a rectangle, possibly degenerate. Let $u=\\dfrac{P-N_2}{|P-N_2|}$. Then $\\dfrac{Q-N_1}{|Q-N_1|}=-u$, and Step 2 gives\n$$I_P=N_2+d_2u,\\qquad I_Q=N_1-d_1u .$$\n\n**Step 4: the fixed point.** Multiplying the first equation by $d_1$, the second by $d_2$ and adding, the terms in $u$ cancel:\n$$d_1I_P+d_2I_Q=d_1N_2+d_2N_1 .$$\nDefine\n$$Z=\\frac{d_2N_1+d_1N_2}{d_1+d_2},$$\nwhich does not depend on $P$. Then $Z=\\frac{d_1}{d_1+d_2}I_P+\\frac{d_2}{d_1+d_2}I_Q$, so $Z$ lies on segment $I_PI_Q$ with $I_PZ:ZI_Q=d_2:d_1$.\n\nThe line $I_PI_Q$ is well defined, because\n$$I_P-I_Q=(N_2-N_1)+(d_1+d_2)u .$$\nHere $|N_2-N_1|=2R$ and $d_1+d_2>\\sqrt{d_1^2+d_2^2}=2R$, so this vector is not zero. Hence the line $I_PI_Q$ passes through the fixed point $Z$ for every admissible $P$.\n\n**Identification of $Z$.** $Z$ lies on the diameter $N_1N_2$ with $ZN_1:ZN_2=d_1:d_2=AN_1:AN_2$. By the angle bisector theorem in the right triangle $AN_1N_2$, $Z$ is the point where the bisector of the right angle $N_1AN_2$ meets $N_1N_2$. Let $\\angle AOB=2\\alpha\\le 180^\\circ$ be the measure of $\\gamma$. Then $d_1=2R\\sin\\frac{\\alpha}{2}$ and $d_2=2R\\cos\\frac{\\alpha}{2}$, so\n$$OZ=R\\,\\frac{d_2-d_1}{d_1+d_2}=R\\tan\\Big(45^\\circ-\\frac{\\alpha}{2}\\Big),$$\nmeasured from $O$ towards $N_1$. When $AB$ is a diameter, $Z=O$. $\\blacksquare$",
+        "statement": "Let $A$ and $B$ be distinct points on a circle $\\omega$ with centre $O$, and let $\\gamma$ be one of the two arcs $AB$ of $\\omega$, chosen so that its measure is at most $180^\\circ$. A point $P$ moves on $\\gamma$ ($P\\ne A,B$), and $Q$ is the point of $\\omega$ diametrically opposite to $P$. Let $I_P$ and $I_Q$ be the incentres of triangles $ABP$ and $ABQ$.\n\nProve that, as $P$ moves, the line $I_PI_Q$ always passes through a fixed point.",
+        "statement_form": "line through two moving centres passes through a fixed point"
+      },
+      "round": 1,
+      "session_notes": [
+        "I chose exact high-precision arithmetic: Decimal at 80 digits, with rational parametrisation of the circle P=((1-t^2)/(1+t^2), 2t/(1+t^2)). Locus classification is then a rank test. Fixed, line and circle are tested first, then the least degree d<=6 of an algebraic curve through 34+ sample points. This rules out floating-point false circles.",
+        "Sampling ranges for t were chosen to stay on one branch (P on one arc, so the incentre is not mixed with an excentre) and to avoid degeneracies. These include tangents at P parallel to a fixed line, PF tangent to the circle, and T coinciding with Q.",
+        "The expected textbook outputs for A,B on the circle are: G, H and N9 trace circles, I and the excentres trace circles (arcs), O is fixed. They are sanity checks and not candidate problems. The candidates are the anomalies: unexpected circles or lines in the chord, tangent and P P1 P2 constructions; unexpected fixed points in experiment 5; or natural centres such as the symmedian point, Nagel point, Spieker centre or mittenpunkt that are not circles even though a nearby centre is.",
+        "Decision: after seeing the tables, I will look for (i) a centre of the triangle in experiments 2-4 that unexpectedly traces a circle, which would give a 'show the locus is a circle' or 'show the circle passes through a fixed point' problem with a synthetic idea, and (ii) a fixed-point line from experiment 5 not explained by angle bisectors.",
+        "The experiments so far mostly confirm textbook loci. Some results are trivial: G and H are circles; O lies on a perpendicular bisector; the incentre and excentres lie on the bisector at K. The genuine structural anomaly is that the symmedian point K traces a conic in every configuration. That is explained because a^2=|B-P|^2 and b^2=|A-P|^2 are affine in P when P lies on the circle, so P -> K is the restriction of a linear-fractional map.",
+        "The usable consequence: for chords PQ through a fixed F, the line K_P K_Q passes through the fixed point Phi(F) with barycentrics (BF^2-p : AF^2-p : AB^2) on A,B,F, where p is the power of F. The proof is a one-line weighted-average argument. My derived special case: for A,B on the circle and chords perpendicular to AB, the fixed point is the reflection in AB of the pole T of AB. I want numerical confirmation before writing sketches on it.",
+        "Experiment 2 scans chord families for non-textbook fixed lines, to broaden the pool beyond the symmedian collineation. Another cute fact found and proved is regional-level only: in triangle OPQ (O the centre), the excentres opposite P and Q are the ends of the diameter of the circle parallel to PQ.",
+        "The strongest finding is that the diameter family with A and B on the circle is special. Experiment 5 (row F=[0,0]) shows that the incentre line I_P I_Q and the line through the P-excentres both pass through the same fixed point, about 0.5 OM. The A-excentre line and the B-excentre line pass through a common far point. The Spieker line passes through M. I proved the incentre and excentre claims by hand: I_P lies on the circle about the arc midpoint N1, I_Q on the circle about N2, and |PN1| = |QN2| because N1 = -N2. The fixed points are Z = (d2 N1 + d1 N2)/(d1+d2), the foot of the bisector of the right angle N1AN2, and its harmonic conjugate Z'.",
+        "Symmedian finding: the barycentric weights PB^2 and PA^2 are affine in P when P is on the circle. So P -> K_P is a linear-fractional map, and K_P K_Q passes through a fixed point for any pencil of chords, even with A and B off the circle (experiment 5, rows 'gen'). For A,B on the circle and chords perpendicular to AB, the fixed point equals the reflection of the pole T of AB in AB. This agrees numerically to 6 decimals, and I confirmed it by hand in coordinates.",
+        "I discarded several findings as trivial or known. G, H and N9 lines (homothety, Euler line). I and the excentre lines in the tangent configuration (they lie on the angle bisector at K). The circumcentre of OXY lying on line KO (incentre-excentre lemma). The Mi-Jc line through M (definition of the mittenpunkt). Every centre of OPQ lying on the symmetry axis.",
+        "Caveat for the incentre sketch: P must lie on the minor arc AB, so that P and Q separate A and B. If P and Q are on the same arc, the derivation fails, and that case was not sampled."
+      ]
+    },
+    "difficulty": {
+      "reports": [
+        {
+          "after_standard_facts": "After the incenter–excenter lemma, notice that PN ∥ QM (PNQM is a rectangle from the two diameters). Then eliminate the common direction vector by a weighted average, or use similar triangles.",
+          "anchor_comparisons": [
+            {
+              "anchor": "IMO 1959 Problem 1",
+              "reason": "Both need one standard tool followed by a one-line finish. Here the tool is the incenter–excenter lemma plus the rectangle; there it is one Euclidean step.",
+              "relation": "comparable"
+            },
+            {
+              "anchor": "IMO 1964 Problem 1",
+              "reason": "One clear idea and a short verification, with no real search required.",
+              "relation": "comparable"
+            },
+            {
+              "anchor": "IMO 1972 Problem 1",
+              "reason": "The pigeonhole there requires setting up the right counting and the disjointness trick. Here the key lemma is standard and the rectangle is visible at once.",
+              "relation": "easier"
+            },
+            {
+              "anchor": "Erdos divisibility folklore",
+              "reason": "Erdős needs the odd-part decomposition to be invented. Here the incenter–excenter lemma is the first thing a prepared contestant tries, and it nearly finishes the problem.",
+              "relation": "easier"
+            }
+          ],
+          "answers_agree": "yes",
+          "assessed_band": "regional",
+          "confidence": 0.65,
+          "decisive_observation": "By the incenter–excenter lemma, I_P lies on PN at the fixed distance NA from N, and I_Q lies on QM at the fixed distance MA from M. Here M and N are the midpoints of γ and of the complementary arc. Since PQ and MN are both diameters, PNQM is a rectangle, so I_P and I_Q sit on two parallel lines through the fixed points N and M, at fixed distances in opposite directions. The line I_PI_Q therefore cuts MN in the fixed ratio NA:MA.",
+          "easiest_route_kind": "known_trick",
+          "easiest_sound_route": "Apply the incenter–excenter lemma to get I_P = N + NA·u and I_Q = M − MA·u, where u is the unit vector along PN. These are opposite directions because PNQM is a rectangle. Then MA·I_P + NA·I_Q = MA·N + NA·M, so the fixed point divides MN in the ratio NA:MA.",
+          "elegance": 3,
+          "how_a_contestant_finds_it": "Incentres on a circumcircle with a fixed chord AB immediately suggest the incenter–excenter lemma, a standard tool. Writing I_P on chord PN and I_Q on chord QM, one draws the picture and sees two diameters PQ and MN, hence a rectangle with PN ∥ MQ. Fixed distances along parallel lines through fixed points give a fixed point by similar triangles or by a weighted average.",
+          "no_credit_factors": [
+            "Arc-position check that Q lies on the complementary arc",
+            "Check that I_P ≠ I_Q (non-degeneracy)",
+            "Trigonometric identification of the fixed point"
+          ],
+          "out_of_syllabus": "",
+          "routine_after_standard_facts": true,
+          "select_recommendation": "borderline",
+          "solver_solution_sound": "yes",
+          "strongest_objection": "Once the standard incenter–excenter lemma is quoted, the rest is an immediate observation (two diameters form a rectangle) followed by a one-line elimination. There is essentially no non-obvious step left, so this is a textbook exercise on the lemma rather than a national-final problem."
+        },
+        {
+          "after_standard_facts": "Once the incentre–excentre lemma places I_P and I_Q at fixed distances from N2 and N1 along PN2 and QN1, one must notice that these segments are parallel and opposite (the rectangle formed by two diameters). Eliminating the direction by a weighted average, or by homothety, then finishes the proof.",
+          "anchor_comparisons": [
+            {
+              "anchor": "IMO 1975 Problem 1",
+              "reason": "Both quote one standard fact (rearrangement there, the incentre–excentre lemma here) and then need a short reduction with little extra insight.",
+              "relation": "comparable"
+            },
+            {
+              "anchor": "IMO 2006 Problem 1",
+              "reason": "That problem also rests on the incentre–excentre circle, but it requires converting an angle condition into membership of a locus and then a triangle-inequality argument. Here the lemma's output is used directly, with only a parallelism observation added.",
+              "relation": "easier"
+            },
+            {
+              "anchor": "IMO 1964 Problem 1",
+              "reason": "This problem still needs the geometric lemma together with the rectangle and homothety observation, rather than a pure residue check.",
+              "relation": "harder"
+            }
+          ],
+          "answers_agree": "yes",
+          "assessed_band": "national-easy",
+          "confidence": 0.55,
+          "decisive_observation": "By the incentre–excentre lemma, I_P lies on PN2 with N2I_P = AN2, and I_Q lies on QN1 with N1I_Q = AN1. Here N1 and N2 are the midpoints of the two arcs AB. Since PQ and N1N2 are both diameters, PN1QN2 is a rectangle, so PN2 and QN1 are parallel and point in opposite directions. The two incentres therefore sit at fixed distances along opposite, parallel rays from the fixed points N2 and N1. Weighting by these distances eliminates the moving direction, so line I_PI_Q passes through the fixed point dividing N1N2 in the ratio AN1:AN2. That point is the foot of the bisector of the right angle N1AN2.",
+          "easiest_route_kind": "known_trick",
+          "easiest_sound_route": "Apply the incentre–excentre lemma to get I_P = N2 + d2·u and I_Q = N1 − d1·u, where u is the unit vector along PN2. The rectangle PN1QN2 gives the opposite directions. Then d1·I_P + d2·I_Q = d1·N2 + d2·N1, which is constant. Hence Z = (d2·N1 + d1·N2)/(d1 + d2) lies on every line I_PI_Q.",
+          "elegance": 4,
+          "how_a_contestant_finds_it": "Incentres of triangles inscribed in a fixed circle over a fixed chord point straight to the incentre–excentre lemma. This gives I_P and I_Q on segments to the arc midpoints at fixed lengths. Drawing both diameters, PQ and N1N2, shows the rectangle at once. Two points at fixed distances along opposite parallel rays from two fixed points is a standard homothety picture, and the centre lies on N1N2. Computing the special case P = N1 also locates the point.",
+          "no_credit_factors": [
+            "checking that Q lies on the complementary arc (an edge case)",
+            "verifying the line I_PI_Q is well defined (I_P ≠ I_Q)",
+            "the trigonometric identification of Z, which is not needed for the proof"
+          ],
+          "out_of_syllabus": "",
+          "routine_after_standard_facts": false,
+          "select_recommendation": "borderline",
+          "solver_solution_sound": "yes",
+          "strongest_objection": "Once the incentre–excentre lemma is quoted, which any prepared contestant does reflexively here, the rest is a one-line observation (two diameters give a rectangle) followed by a linear combination. There is little left to discover, and the arc-side check (Q lies on the other arc) is the only care needed. Many contestants would finish in well under an hour, so it may sit closer to regional level."
+        }
+      ],
+      "requests": [
+        "rq-6a833487dc9e5aa733f7",
+        "rq-adc0b80bc383c092ae95"
+      ]
+    },
+    "originality": {
+      "neighbors_with_text": [
+        "c-ea6001e342",
+        "c-4d5f0f8489",
+        "p-4d0b490c7cb3",
+        "p-09c7b9c3c587",
+        "p-e4175484a65e",
+        "p-8a252a32aaaa",
+        "p-0a50a89a7093",
+        "c-0149ec5331"
+      ],
+      "report": {
+        "comparisons": [
+          {
+            "independent_step": "The whole geometric argument: the incentre–excentre lemma on both triangles, plus the observation that the chords PN2 and QN1 are parallel with opposite orientation.",
+            "neighbor_id": "c-ea6001e342",
+            "relation": "unrelated",
+            "translatable": false,
+            "what_differs": "Number theory about multiplicative orders of 2 modulo pq, solved with the lcm structure and Zsigmondy/Bang. It shares no geometric content with the incentre fixed-point problem."
+          },
+          {
+            "independent_step": "Locating the incentres on the chords through the arc midpoints at fixed distances, then cancelling the common unit vector by weighting.",
+            "neighbor_id": "c-4d5f0f8489",
+            "relation": "unrelated",
+            "translatable": false,
+            "what_differs": "Linear algebra and combinatorics on closed walks mod 2 via Cayley–Hamilton. It has nothing in common with circle geometry."
+          },
+          {
+            "independent_step": "The entire geometric solution.",
+            "neighbor_id": "p-4d0b490c7cb3",
+            "relation": "unrelated",
+            "translatable": false,
+            "what_differs": "Power sums modulo primes (Putnam 2021 A5)."
+          },
+          {
+            "independent_step": "The entire geometric solution.",
+            "neighbor_id": "p-09c7b9c3c587",
+            "relation": "unrelated",
+            "translatable": false,
+            "what_differs": "Matrices over F2 and acyclic digraphs (Putnam 2021 B5)."
+          },
+          {
+            "independent_step": "The entire geometric solution.",
+            "neighbor_id": "p-e4175484a65e",
+            "relation": "unrelated",
+            "translatable": false,
+            "what_differs": "An integral of a rotational derivative over discs, using averaging and the IVT. It involves circles but no incentres and no fixed-point argument."
+          },
+          {
+            "independent_step": "The entire geometric solution.",
+            "neighbor_id": "p-8a252a32aaaa",
+            "relation": "unrelated",
+            "translatable": false,
+            "what_differs": "A differential inequality problem (Putnam 2023 A3)."
+          },
+          {
+            "independent_step": "The entire geometric solution.",
+            "neighbor_id": "p-0a50a89a7093",
+            "relation": "unrelated",
+            "translatable": false,
+            "what_differs": "A determinant computation (Putnam 2023 B6)."
+          },
+          {
+            "independent_step": "The entire geometric solution.",
+            "neighbor_id": "c-0149ec5331",
+            "relation": "unrelated",
+            "translatable": false,
+            "what_differs": "Enumerative combinatorics of board colourings with monotone wall paths."
+          }
+        ],
+        "confidence": 0.75,
+        "recalled_relatives": [
+          {
+            "confidence": 0.95,
+            "name": "Incenter–excenter lemma (trillium theorem), standard: the arc midpoint N is equidistant from A, B and the incentre",
+            "relation": "Standard lemma used as a tool. It is not a full solution, since the antipodal-parallel-chords cancellation is still needed.",
+            "translatable": false
+          },
+          {
+            "confidence": 0.2,
+            "name": "Vaguely recalled olympiad geometry problem (possibly Sharygin or an Iranian olympiad; source not identified): fixed chord BC, A moving on the circumcircle, A' its antipode, and the line through the incentres of ABC and A'BC passes through a fixed point",
+            "relation": "If it exists, it would be essentially the same statement and could make the problem a near-copy.",
+            "translatable": true
+          }
+        ],
+        "same_discovery": false,
+        "sibling_of_output": "",
+        "summary": "All shown neighbours are from unrelated areas: number theory, linear algebra, combinatorics and analysis. None of them contains incentres, arc midpoints or a fixed-point locus, so none permits a translation. The solution relies on the standard incenter–excenter lemma plus an independent observation: P+Q=N1+N2 makes the chords PN2 and QN1 antiparallel, so a weighted average of the incentres is constant. I have a weak, unverified recollection of a similar olympiad statement (antipodal vertex, incentres, fixed point) but cannot name a source with confidence. Against the searched corpus there is no close match.",
+        "verdict": "no_close_match"
+      },
+      "request": "rq-ed9b3ed1f63826801e81"
+    },
+    "prior_art": {
+      "assessment": {
+        "checked_on": "2026-12-04",
+        "matches": [
+          {
+            "confidence": 0.6,
+            "quote_similarity": 0.0517,
+            "quoted_statement": "the four incentres of the triangles ABD, ABC, BCD, ACD of a cyclic quadrilateral ABCD \"are vertices of a rectangle\"",
+            "relation": "shares_technique",
+            "title": "Japanese theorem for cyclic quadrilaterals",
+            "translatable": false,
+            "url": "https://en.wikipedia.org/wiki/Japanese_theorem_for_cyclic_quadrilaterals",
+            "url_retrieved": false,
+            "what_differs": "The theorem gives a rectangle of incentres but no fixed point. The new problem needs a further argument, using the antipodal condition, that the rectangle's centre is independent of P. The report called this a close variant, but that overstates it: the theorem is a general tool that yields an alternative route, not a statement of the same family. Not in the retrieved list (no pages were retrieved; snippet only)."
+          },
+          {
+            "confidence": 0.5,
+            "quote_similarity": 0.0,
+            "quoted_statement": "",
+            "relation": "shares_technique",
+            "title": "Cut the Knot: Cyclic Quadrilateral (Japanese theorem)",
+            "translatable": false,
+            "url": "https://www.cut-the-knot.org/Curriculum/Geometry/CyclicQuadrilateral.shtml",
+            "url_retrieved": false,
+            "what_differs": "Same Japanese theorem; the report quotes nothing from this page. The title is not given exactly in the report, so it is approximated. Not in the retrieved list."
+          },
+          {
+            "confidence": 0.5,
+            "quote_similarity": 0.0,
+            "quoted_statement": "",
+            "relation": "shares_technique",
+            "title": "ABCD cyclic --> incenters of BCD, etc. form rectangle",
+            "translatable": false,
+            "url": "https://artofproblemsolving.com/community/c6h24483p154713",
+            "url_retrieved": false,
+            "what_differs": "Thread on the rectangle theorem; no fixed point or antipode. Not in the retrieved list."
+          },
+          {
+            "confidence": 0.85,
+            "quote_similarity": 0.1212,
+            "quoted_statement": "isosceles triangle ABC with AB=AC, P variable on arc BC not containing A, \"I_B and I_C the incenters of triangles ABP and ACP\"; \"as P varies, the circumcircle of triangle P I_B I_C passes through a fixed point\"",
+            "relation": "shares_technique",
+            "title": "2016 USAJMO Problems/Problem 1",
+            "translatable": false,
+            "url": "https://artofproblemsolving.com/wiki/index.php/2016_USAJMO_Problems/Problem_1",
+            "url_retrieved": false,
+            "what_differs": "Uses the incentre/arc-midpoint lemma, but it concerns a circle through a fixed point, with no antipode and a different configuration. Not in the retrieved list."
+          }
+        ],
+        "page_similarity": [],
+        "pages_read": 0,
+        "queries": [],
+        "results_seen": 0,
+        "searches_billed": 7,
+        "searches_executed": 7,
+        "tool_errors": []
+      },
+      "enabled": true,
+      "judgment": {
+        "matches": [
+          {
+            "confidence": 0.6,
+            "quoted_statement": "the four incentres of the triangles ABD, ABC, BCD, ACD of a cyclic quadrilateral ABCD \"are vertices of a rectangle\"",
+            "relation": "shares_technique",
+            "title": "Japanese theorem for cyclic quadrilaterals",
+            "translatable": false,
+            "url": "https://en.wikipedia.org/wiki/Japanese_theorem_for_cyclic_quadrilaterals",
+            "what_differs": "The theorem gives a rectangle of incentres but no fixed point. The new problem needs a further argument, using the antipodal condition, that the rectangle's centre is independent of P. The report called this a close variant, but that overstates it: the theorem is a general tool that yields an alternative route, not a statement of the same family. Not in the retrieved list (no pages were retrieved; snippet only)."
+          },
+          {
+            "confidence": 0.5,
+            "quoted_statement": "",
+            "relation": "shares_technique",
+            "title": "Cut the Knot: Cyclic Quadrilateral (Japanese theorem)",
+            "translatable": false,
+            "url": "https://www.cut-the-knot.org/Curriculum/Geometry/CyclicQuadrilateral.shtml",
+            "what_differs": "Same Japanese theorem; the report quotes nothing from this page. The title is not given exactly in the report, so it is approximated. Not in the retrieved list."
+          },
+          {
+            "confidence": 0.5,
+            "quoted_statement": "",
+            "relation": "shares_technique",
+            "title": "ABCD cyclic --> incenters of BCD, etc. form rectangle",
+            "translatable": false,
+            "url": "https://artofproblemsolving.com/community/c6h24483p154713",
+            "what_differs": "Thread on the rectangle theorem; no fixed point or antipode. Not in the retrieved list."
+          },
+          {
+            "confidence": 0.85,
+            "quoted_statement": "isosceles triangle ABC with AB=AC, P variable on arc BC not containing A, \"I_B and I_C the incenters of triangles ABP and ACP\"; \"as P varies, the circumcircle of triangle P I_B I_C passes through a fixed point\"",
+            "relation": "shares_technique",
+            "title": "2016 USAJMO Problems/Problem 1",
+            "translatable": false,
+            "url": "https://artofproblemsolving.com/wiki/index.php/2016_USAJMO_Problems/Problem_1",
+            "what_differs": "Uses the incentre/arc-midpoint lemma, but it concerns a circle through a fixed point, with no antipode and a different configuration. Not in the retrieved list."
+          }
+        ],
+        "search_gaps": "No pages were opened, and the tool can only return snippets. The Japanese theorem pages and the AoPS thread looked close in the report's own judgment (it called them a close variant) and were never followed up with a more specific search for the antipodal or fixed-point case. The report also admits it exceeded the allowance (7 searches against 6). The Sharygin and Iranian Geometry Olympiad lead was not found, and the archives, Crux, Kvant and other languages were not searched. The numeric answer form and the AB-diameter special case were not searched.",
+        "searched_adequately": false,
+        "summary": "Only shared-technique material was found: the Japanese rectangle theorem (an alternative route, but without the fixed point or the antipodal condition), the incentre-excentre lemma, and USAJMO 2016/1. No same problem or disguised copy turned up in the snippets. The search is judged inadequate: the pages that looked close were never followed up with a more specific search, and the search overran its allowance. A human reviewer should check the Sharygin and Iranian archives and the full Japanese-theorem sources before accepting the problem as original.",
+        "verdict": "related_work_only"
+      },
+      "registered_relatives": [],
+      "report": "**Report: originality check for the \"incentres I_P, I_Q of ABP and ABQ, Q antipodal to P\" problem**\n\n**Process note.** I ran 7 searches, one over the allowance of 6. I made the last two in a single parallel block and miscounted. I fetched no pages. Everything below comes from search-result snippets only, so no statement was checked on the full page.\n\n**1. Searches, in order**\n1. fixed chord BC, A moves on circumcircle, A' antipode, line through incenters of ABC and A'BC passes through fixed point\n2. diametrically opposite point incenters of triangles ABP and ABQ line passes through fixed point as P moves on arc\n3. incenters of triangle ABC and triangle with antipode of A on circumcircle, line through them passes fixed point olympiad\n4. \"antipode\" incenters of triangles PAB and QAB, P Q diametrically opposite, line of incenters passes through fixed point, angle bisector of right angle\n5. cyclic quadrilateral incenters rectangle diagonal diameter; incentres of ABC and DBC with AD diameter, line through them fixed point\n6. Japanese theorem cyclic quadrilateral incenter rectangle center of rectangle diagonal diameter fixed point\n7. AB fixed chord, P on circle, P' antipode, incenters of PAB and P'AB, line through incenters passes through fixed point\n\n**2. Findings**\n\nNo page I saw states the new problem, or a renaming of it, with the antipode and the line of the two incentres.\n\n- **Closest: the Japanese theorem for cyclic quadrilaterals.**\n  - URLs: https://en.wikipedia.org/wiki/Japanese_theorem_for_cyclic_quadrilaterals, https://www.cut-the-knot.org/Curriculum/Geometry/CyclicQuadrilateral.shtml, https://artofproblemsolving.com/community/c6h24483p154713 (titled \"ABCD cyclic --> incenters of BCD, etc. form rectangle\"), https://artofproblemsolving.com/wiki/index.php/Japanese_Theorem.\n  - Statement (Wikipedia snippet): the four incentres of the triangles ABD, ABC, BCD, ACD of a cyclic quadrilateral ABCD \"are vertices of a rectangle\".\n  - Relation: close variant, and a reviewer would call it a known tool. In the new problem, A, P, B, Q form a cyclic quadrilateral. I_P and I_Q are the incentres of the triangles obtained by deleting Q and P respectively, so they are opposite vertices of the Japanese rectangle. The line I_PI_Q is therefore a diagonal, and it passes through the rectangle's centre. The new problem then needs one extra step: show that this centre is the same for every P when PQ is a diameter. That step is the \"weighted average is constant\" computation. These snippets do not show it, and nothing I saw treats antipodal P and Q or a fixed point.\n  - The new problem still looks acceptable, but the committee should know the rectangle theorem gives a short alternative route to it.\n\n- **Shares a technique: USAJMO 2016/1.**\n  - URLs: https://artofproblemsolving.com/wiki/index.php/2016_USAJMO_Problems/Problem_1, https://web.evanchen.cc/textbooks/AGEST.pdf (the same problem appears in https://www.lessvrong.com/math/handouts/geo-winter2020.pdf, Problem 2.5).\n  - Statement: isosceles triangle ABC with AB=AC, P variable on arc BC not containing A, \"I_B and I_C the incenters of triangles ABP and ACP\"; \"as P varies, the circumcircle of triangle P I_B I_C passes through a fixed point\".\n  - Relation: shares the incentre/arc-midpoint technique, but it is a different statement, so unrelated as a problem. It has no antipode and concerns a circle, not a line.\n\n- **Unrelated, same family.**\n  - URLs: https://artofproblemsolving.com/community/c241535t499f241535_geo (JMO Preparation) and https://web.evanchen.cc/textbooks/AGEST.pdf.\n  - Statement (from the snippet): \"as X varies along minor arc BC, the line ℓ always passes through a fixed point\" (the full statement was not in the snippet, so it is unrelated as far as I could see).\n\n- **Lead 1, the incenter–excenter lemma.** The snippets confirm it as a standard fact. The lessvrong handout (Lemma 2) states that L_A, the arc midpoint, is the centre of a circle through the incentre and the excentre. This is the standard tool, as the reviewer said.\n\n- **Lead 2, the vaguely recalled Sharygin or Iranian problem.** My first four searches targeted it with several phrasings and did not find it. Searches 5 and 7 repeated the angle with different wording, and the Sharygin and Iran Geometry Olympiad pages that came up did not contain it. Absence from these results does not show it doesn't exist.\n\n**3. Gaps**\n- I fetched no pages, so I did not read the full Japanese-theorem proofs or the AoPS thread. I do not know whether any of them mentions the centre of the rectangle, or the special case where PQ is a diameter.\n- I did not search the full Sharygin or Iranian Geometry Olympiad archives, or Crux, Mathematical Reflections, or Kvant problem columns.\n- I did not search for the answer in its numeric form. The fixed point lies on the diameter through the arc midpoints and satisfies OZ = R·tan(45° − α/2), where 2α is the measure of γ. It is also the foot of the bisector of the right angle N₁AN₂.\n- I did not search the special case where AB is a diameter, which gives Z = O.\n- I overran the search allowance by one, as noted at the top.\n\n**Conclusion.** No duplicate was found in these searches. The nearest known material is the Japanese rectangle theorem, which gives an alternative short proof of the new problem. I could not rule out the possibility that an olympiad lists the antipodal version.",
+      "requests": [
+        "rq-7bce5bf3639e0cc3c346",
+        "rq-e65413e5df8e94ab7526"
+      ]
+    },
+    "solve": {
+      "report": {
+        "answer": "Let M be the midpoint of γ and N the midpoint of the other arc AB. The fixed point is the point X on the diameter MN with NX : XM = NA : MA, namely X = (MA·N + NA·M)/(MA + NA).",
+        "band_estimate": "national-easy",
+        "confidence": 0.9,
+        "effort_note": "Immediate once I noticed that both bisector lines PN and QM are opposite sides of a rectangle; the only care needed was checking which arc midpoint each bisector passes through.",
+        "key_step": "PNQM is a rectangle, since PQ and MN are both diameters. So I_P = N + NA·u and I_Q = M − MA·u with the same unit vector u, and MA·I_P + NA·I_Q is independent of P.",
+        "recognized_source": "",
+        "route": "known_trick",
+        "route_description": "Use the incenter–excenter lemma to write each incentre as a point on a side of rectangle PMQN at a fixed distance from M or N, then eliminate the moving direction.",
+        "solution": "Use vectors with origin O.\n\nSet-up. Let M be the midpoint of γ and N the midpoint of the complementary arc AB, so N = −M. Since γ is at most 180°, the antipodal image of the open arc γ lies in the open complementary arc. Hence Q = −P lies on the complementary arc, and Q ≠ A, B. Also P ≠ N, because N is not on γ, and so Q ≠ M.\n\nWhere the incentres lie.\n- In triangle ABP, the arc AB not containing P is the complementary arc, with midpoint N. So the bisector of angle APB passes through N.\n- By the incenter–excenter lemma, NI_P = NA = NB.\n- The incentre lies inside the triangle, so I_P lies on segment PN.\n- Therefore I_P = N + NA·(P−N)/|P−N|.\n- In the same way, for triangle ABQ the arc not containing Q is γ, with midpoint M. So I_Q = M + MA·(Q−M)/|Q−M|.\n\nThe two directions are opposite. Since Q = −P and M = −N, we get Q − M = −(P − N). Let u = (P−N)/|P−N|. Then\n- I_P = N + NA·u,\n- I_Q = M − MA·u.\n\nEliminating u. Combine the two expressions with weights MA and NA:\n\nMA·I_P + NA·I_Q = MA·N + NA·M.\n\nDefine X = (MA·N + NA·M)/(MA + NA). The relation above says X = (MA·I_P + NA·I_Q)/(MA + NA). So X is a weighted average of I_P and I_Q with positive weights. Hence X lies on segment I_PI_Q, and in particular on line I_PI_Q.\n\nConclusion. X depends only on A, B and ω, not on P. If I_P = I_Q at some position, then X equals that common point, so the statement still holds there. Thus every line I_PI_Q passes through the fixed point X. This X is the point of diameter MN with NX : XM = NA : MA; equivalently, it is where the bisector of the right angle MAN meets MN. ∎",
+        "solved": true,
+        "suspected_error_in_statement": ""
+      },
+      "request": "rq-fb325009e48275030ff4"
+    },
+    "static": {
+      "assessment": {
+        "counterexamples": [],
+        "difficulty_caps": [],
+        "notes": []
+      },
+      "earlier_duplicates": [],
+      "neighbors": [
+        {
+          "kind": "output",
+          "name": "collection national-easy/c-ea6001e342",
+          "neighbor_id": "c-ea6001e342",
+          "proof_score": 0.1278,
+          "score": 0.3929,
+          "statement": {
+            "enough_math": true,
+            "math_loose": 0.4107,
+            "math_strict": 0.3929,
+            "prose": 0.0484,
+            "score": 0.3929
+          },
+          "text_available": true
+        },
+        {
+          "kind": "output",
+          "name": "collection national-hard/c-4d5f0f8489",
+          "neighbor_id": "c-4d5f0f8489",
+          "proof_score": 0.1411,
+          "score": 0.3333,
+          "statement": {
+            "enough_math": true,
+            "math_loose": 0.3448,
+            "math_strict": 0.3333,
+            "prose": 0.0105,
+            "score": 0.3333
+          },
+          "text_available": true
+        },
+        {
+          "fixture": false,
+          "kind": "corpus",
+          "name": "Putnam 2021 A5",
+          "neighbor_id": "p-4d0b490c7cb3",
+          "proof_score": 0.0628,
+          "score": 0.2828,
+          "statement": {
+            "enough_math": true,
+            "math_loose": 0.2828,
+            "math_strict": 0.2828,
+            "prose": 0.0164,
+            "score": 0.2828
+          },
+          "text_available": true,
+          "urls": [
+            "https://kskedlaya.org/putnam-archive/2021.tex"
+          ]
+        },
+        {
+          "fixture": false,
+          "kind": "corpus",
+          "name": "Putnam 2021 B5",
+          "neighbor_id": "p-09c7b9c3c587",
+          "proof_score": 0.0692,
+          "score": 0.2742,
+          "statement": {
+            "enough_math": true,
+            "math_loose": 0.2742,
+            "math_strict": 0.2742,
+            "prose": 0.0132,
+            "score": 0.2742
+          },
+          "text_available": true,
+          "urls": [
+            "https://kskedlaya.org/putnam-archive/2021.tex"
+          ]
+        },
+        {
+          "fixture": false,
+          "kind": "corpus",
+          "name": "Putnam 2021 B3",
+          "neighbor_id": "p-e4175484a65e",
+          "proof_score": 0.0707,
+          "score": 0.2545,
+          "statement": {
+            "enough_math": true,
+            "math_loose": 0.2545,
+            "math_strict": 0.2545,
+            "prose": 0.0326,
+            "score": 0.2545
+          },
+          "text_available": true,
+          "urls": [
+            "https://kskedlaya.org/putnam-archive/2021.tex"
+          ]
+        },
+        {
+          "fixture": false,
+          "kind": "corpus",
+          "name": "Putnam 2023 A3",
+          "neighbor_id": "p-8a252a32aaaa",
+          "proof_score": 0.114,
+          "score": 0.2521,
+          "statement": {
+            "enough_math": true,
+            "math_loose": 0.2521,
+            "math_strict": 0.2521,
+            "prose": 0.0149,
+            "score": 0.2521
+          },
+          "text_available": true,
+          "urls": [
+            "https://kskedlaya.org/putnam-archive/2023.tex"
+          ]
+        },
+        {
+          "fixture": false,
+          "kind": "corpus",
+          "name": "Putnam 2023 B6",
+          "neighbor_id": "p-0a50a89a7093",
+          "proof_score": 0.1204,
+          "score": 0.2289,
+          "statement": {
+            "enough_math": true,
+            "math_loose": 0.2289,
+            "math_strict": 0.2289,
+            "prose": 0.0123,
+            "score": 0.2289
+          },
+          "text_available": true,
+          "urls": [
+            "https://kskedlaya.org/putnam-archive/2023.tex"
+          ]
+        },
+        {
+          "kind": "output",
+          "name": "collection national-easy/c-0149ec5331",
+          "neighbor_id": "c-0149ec5331",
+          "proof_score": 0.1095,
+          "score": 0.0098,
+          "statement": {
+            "enough_math": false,
+            "math_loose": 0.2059,
+            "math_strict": 0.2059,
+            "prose": 0.0098,
+            "score": 0.0098
+          },
+          "text_available": true
+        }
+      ],
+      "proof_fp": {
+        "math": [
+          [
+            "v1"
+          ],
+          [
+            "v2",
+            "_",
+            "1"
+          ],
+          [
+            "v3"
+          ],
+          [
+            "v2",
+            "_",
+            "2"
+          ],
+          [
+            "v4",
+            "v5"
+          ],
+          [
+            "v4",
+            "v5"
+          ],
+          [
+            "v6"
+          ],
+          [
+            "v2",
+            "_",
+            "1",
+            "v2",
+            "_",
+            "2"
+          ],
+          [
+            "v2",
+            "_",
+            "1",
+            "+",
+            "v2",
+            "_",
+            "2",
+            "=",
+            "2",
+            "v6"
+          ],
+          [
+            "\\angle",
+            "v2",
+            "_",
+            "1",
+            "v4",
+            "v2",
+            "_",
+            "2",
+            "=",
+            "#",
+            "^",
+            "\\circ"
+          ],
+          [
+            "v7",
+            "_",
+            "1",
+            "=",
+            "v4",
+            "v2",
+            "_",
+            "1",
+            "=",
+            "v5",
+            "v2",
+            "_",
+            "1"
+          ],
+          [
+            "v7",
+            "_",
+            "2",
+            "=",
+            "v4",
+            "v2",
+            "_",
+            "2",
+            "=",
+            "v5",
+            "v2",
+            "_",
+            "2"
+          ],
+          [
+            "v7",
+            "_",
+            "1",
+            "^",
+            "2",
+            "+",
+            "v7",
+            "_",
+            "2",
+            "^",
+            "2",
+            "=",
+            "4",
+            "v1",
+            "^",
+            "2"
+          ],
+          [
+            "v8",
+            "v9",
+            "v10"
+          ],
+          [
+            "v11"
+          ],
+          [
+            "v12"
+          ],
+          [
+            "v2"
+          ],
+          [
+            "v8",
+            "v9"
+          ],
+          [
+            "v10"
+          ],
+          [
+            "v12"
+          ],
+          [
+            "v10",
+            "v2"
+          ],
+          [
+            "v2",
+            "v12",
+            "=",
+            "v2",
+            "v8"
+          ],
+          [
+            "\\angle",
+            "v10"
+          ],
+          [
+            "v11"
+          ],
+          [
+            "v2"
+          ],
+          [
+            "v12"
+          ],
+          [
+            "v10",
+            "v2"
+          ],
+          [
+            "\\angle",
+            "v2",
+            "v8",
+            "v12",
+            "=",
+            "\\angle",
+            "v2",
+            "v8",
+            "v9",
+            "+",
+            "\\angle",
+            "v9",
+            "v8",
+            "v12",
+            "=",
+            "\\angle",
+            "v2",
+            "v10",
+            "v9",
+            "+",
+            "\\angle",
+            "v12",
+            "v8",
+            "v10",
+            "=",
+            "\\angle",
+            "v12",
+            "v10",
+            "v8",
+            "+",
+            "\\angle",
+            "v12",
+            "v8",
+            "v10",
+            "=",
+            "\\angle",
+            "v2",
+            "v12",
+            "v8",
+            ","
+          ],
+          [
+            "v12",
+            "v10",
+            "v8"
+          ],
+          [
+            "v2",
+            "v8",
+            "=",
+            "v2",
+            "v12"
+          ],
+          [
+            "\\square"
+          ],
+          [
+            "v13"
+          ],
+          [
+            "v13"
+          ],
+          [
+            "v3"
+          ],
+          [
+            "v14"
+          ],
+          [
+            "v13"
+          ],
+          [
+            "#",
+            "^",
+            "\\circ"
+          ],
+          [
+            "v3"
+          ],
+          [
+            "#",
+            "^",
+            "\\circ"
+          ],
+          [
+            "#",
+            "^",
+            "\\circ"
+          ],
+          [
+            "v14",
+            ",",
+            "v13"
+          ],
+          [
+            "v3"
+          ],
+          [
+            "v14",
+            "\\ne",
+            "v4",
+            ",",
+            "v5"
+          ],
+          [
+            "v13"
+          ],
+          [
+            "v4",
+            "v5"
+          ],
+          [
+            "v3"
+          ],
+          [
+            "v4",
+            "v5"
+          ],
+          [
+            "v14"
+          ],
+          [
+            "v2",
+            "_",
+            "2"
+          ],
+          [
+            "v12",
+            "_",
+            "v14"
+          ],
+          [
+            "v14",
+            "v2",
+            "_",
+            "2"
+          ],
+          [
+            "v2",
+            "_",
+            "2",
+            "v12",
+            "_",
+            "v14",
+            "=",
+            "v7",
+            "_",
+            "2"
+          ],
+          [
+            "v4",
+            "v5"
+          ],
+          [
+            "v13"
+          ],
+          [
+            "v3"
+          ],
+          [
+            "v2",
+            "_",
+            "1"
+          ],
+          [
+            "v12",
+            "_",
+            "v13"
+          ],
+          [
+            "v13",
+            "v2",
+            "_",
+            "1"
+          ],
+          [
+            "v2",
+            "_",
+            "1",
+            "v12",
+            "_",
+            "v13",
+            "=",
+            "v7",
+            "_",
+            "1"
+          ],
+          [
+            "v14",
+            "\\ne",
+            "v2",
+            "_",
+            "2"
+          ],
+          [
+            "v13",
+            "\\ne",
+            "v2",
+            "_",
+            "1"
+          ],
+          [
+            "v14",
+            "v13"
+          ],
+          [
+            "v2",
+            "_",
+            "1",
+            "v2",
+            "_",
+            "2"
+          ],
+          [
+            "v14",
+            "+",
+            "v13",
+            "=",
+            "2",
+            "v6",
+            "=",
+            "v2",
+            "_",
+            "1",
+            "+",
+            "v2",
+            "_",
+            "2"
+          ],
+          [
+            "v14",
+            "-",
+            "v2",
+            "_",
+            "2",
+            "=",
+            "v2",
+            "_",
+            "1",
+            "-",
+            "v13",
+            "."
+          ],
+          [
+            "v14",
+            "v2",
+            "_",
+            "1",
+            "v13",
+            "v2",
+            "_",
+            "2"
+          ],
+          [
+            "v15",
+            "=",
+            "(",
+            "v14",
+            "-",
+            "v2",
+            "_",
+            "2",
+            ")",
+            "/",
+            "(",
+            "|",
+            "v14",
+            "-",
+            "v2",
+            "_",
+            "2",
+            "|",
+            ")"
+          ],
+          [
+            "(",
+            "v13",
+            "-",
+            "v2",
+            "_",
+            "1",
+            ")",
+            "/",
+            "(",
+            "|",
+            "v13",
+            "-",
+            "v2",
+            "_",
+            "1",
+            "|",
+            ")",
+            "=",
+            "-",
+            "v15"
+          ],
+          [
+            "v12",
+            "_",
+            "v14",
+            "=",
+            "v2",
+            "_",
+            "2",
+            "+",
+            "v7",
+            "_",
+            "2",
+            "v15",
+            ",",
+            "v12",
+            "_",
+            "v13",
+            "=",
+            "v2",
+            "_",
+            "1",
+            "-",
+            "v7",
+            "_",
+            "1",
+            "v15",
+            "."
+          ],
+          [
+            "v7",
+            "_",
+            "1"
+          ],
+          [
+            "v7",
+            "_",
+            "2"
+          ],
+          [
+            "v15"
+          ],
+          [
+            "v7",
+            "_",
+            "1",
+            "v12",
+            "_",
+            "v14",
+            "+",
+            "v7",
+            "_",
+            "2",
+            "v12",
+            "_",
+            "v13",
+            "=",
+            "v7",
+            "_",
+            "1",
+            "v2",
+            "_",
+            "2",
+            "+",
+            "v7",
+            "_",
+            "2",
+            "v2",
+            "_",
+            "1",
+            "."
+          ],
+          [
+            "v16",
+            "=",
+            "(",
+            "v7",
+            "_",
+            "2",
+            "v2",
+            "_",
+            "1",
+            "+",
+            "v7",
+            "_",
+            "1",
+            "v2",
+            "_",
+            "2",
+            ")",
+            "/",
+            "(",
+            "v7",
+            "_",
+            "1",
+            "+",
+            "v7",
+            "_",
+            "2",
+            ")",
+            ","
+          ],
+          [
+            "v14"
+          ],
+          [
+            "v16",
+            "=",
+            "(",
+            "v7",
+            "_",
+            "1",
+            ")",
+            "/",
+            "(",
+            "v7",
+            "_",
+            "1",
+            "+",
+            "v7",
+            "_",
+            "2",
+            ")",
+            "v12",
+            "_",
+            "v14",
+            "+",
+            "(",
+            "v7",
+            "_",
+            "2",
+            ")",
+            "/",
+            "(",
+            "v7",
+            "_",
+            "1",
+            "+",
+            "v7",
+            "_",
+            "2",
+            ")",
+            "v12",
+            "_",
+            "v13"
+          ],
+          [
+            "v16"
+          ],
+          [
+            "v12",
+            "_",
+            "v14",
+            "v12",
+            "_",
+            "v13"
+          ],
+          [
+            "v12",
+            "_",
+            "v14",
+            "v16",
+            ":",
+            "v16",
+            "v12",
+            "_",
+            "v13",
+            "=",
+            "v7",
+            "_",
+            "2",
+            ":",
+            "v7",
+            "_",
+            "1"
+          ],
+          [
+            "v12",
+            "_",
+            "v14",
+            "v12",
+            "_",
+            "v13"
+          ],
+          [
+            "v12",
+            "_",
+            "v14",
+            "-",
+            "v12",
+            "_",
+            "v13",
+            "=",
+            "(",
+            "v2",
+            "_",
+            "2",
+            "-",
+            "v2",
+            "_",
+            "1",
+            ")",
+            "+",
+            "(",
+            "v7",
+            "_",
+            "1",
+            "+",
+            "v7",
+            "_",
+            "2",
+            ")",
+            "v15",
+            "."
+          ],
+          [
+            "|",
+            "v2",
+            "_",
+            "2",
+            "-",
+            "v2",
+            "_",
+            "1",
+            "|",
+            "=",
+            "2",
+            "v1"
+          ],
+          [
+            "v7",
+            "_",
+            "1",
+            "+",
+            "v7",
+            "_",
+            "2",
+            ">",
+            "\\sqrt",
+            "v7",
+            "_",
+            "1",
+            "^",
+            "2",
+            "+",
+            "v7",
+            "_",
+            "2",
+            "^",
+            "2",
+            "=",
+            "2",
+            "v1"
+          ],
+          [
+            "v12",
+            "_",
+            "v14",
+            "v12",
+            "_",
+            "v13"
+          ],
+          [
+            "v16"
+          ],
+          [
+            "v14"
+          ],
+          [
+            "v16"
+          ],
+          [
+            "v16"
+          ],
+          [
+            "v2",
+            "_",
+            "1",
+            "v2",
+            "_",
+            "2"
+          ],
+          [
+            "v16",
+            "v2",
+            "_",
+            "1",
+            ":",
+            "v16",
+            "v2",
+            "_",
+            "2",
+            "=",
+            "v7",
+            "_",
+            "1",
+            ":",
+            "v7",
+            "_",
+            "2",
+            "=",
+            "v4",
+            "v2",
+            "_",
+            "1",
+            ":",
+            "v4",
+            "v2",
+            "_",
+            "2"
+          ],
+          [
+            "v4",
+            "v2",
+            "_",
+            "1",
+            "v2",
+            "_",
+            "2"
+          ],
+          [
+            "v16"
+          ],
+          [
+            "v2",
+            "_",
+            "1",
+            "v4",
+            "v2",
+            "_",
+            "2"
+          ],
+          [
+            "v2",
+            "_",
+            "1",
+            "v2",
+            "_",
+            "2"
+          ],
+          [
+            "\\angle",
+            "v4",
+            "v6",
+            "v5",
+            "=",
+            "2",
+            "v17",
+            "\\le",
+            "#",
+            "^",
+            "\\circ"
+          ],
+          [
+            "v3"
+          ],
+          [
+            "v7",
+            "_",
+            "1",
+            "=",
+            "2",
+            "v1",
+            "\\sin",
+            "v17",
+            "/",
+            "2"
+          ],
+          [
+            "v7",
+            "_",
+            "2",
+            "=",
+            "2",
+            "v1",
+            "\\cos",
+            "v17",
+            "/",
+            "2"
+          ],
+          [
+            "v6",
+            "v16",
+            "=",
+            "v1",
+            "(",
+            "v7",
+            "_",
+            "2",
+            "-",
+            "v7",
+            "_",
+            "1",
+            ")",
+            "/",
+            "(",
+            "v7",
+            "_",
+            "1",
+            "+",
+            "v7",
+            "_",
+            "2",
+            ")",
+            "=",
+            "v1",
+            "\\tan",
+            "(",
+            "#",
+            "^",
+            "\\circ",
+            "-",
+            "v17",
+            "/",
+            "2",
+            ")",
+            ","
+          ],
+          [
+            "v6"
+          ],
+          [
+            "v2",
+            "_",
+            "1"
+          ],
+          [
+            "v4",
+            "v5"
+          ],
+          [
+            "v16",
+            "=",
+            "v6"
+          ],
+          [
+            "\\blacksquare"
+          ]
+        ],
+        "math_loose": [
+          [
+            "v1"
+          ],
+          [
+            "v2",
+            "_",
+            "#"
+          ],
+          [
+            "v3"
+          ],
+          [
+            "v2",
+            "_",
+            "#"
+          ],
+          [
+            "v4",
+            "v5"
+          ],
+          [
+            "v4",
+            "v5"
+          ],
+          [
+            "v6"
+          ],
+          [
+            "v2",
+            "_",
+            "#",
+            "v2",
+            "_",
+            "#"
+          ],
+          [
+            "v2",
+            "_",
+            "#",
+            "+",
+            "v2",
+            "_",
+            "#",
+            "=",
+            "#",
+            "v6"
+          ],
+          [
+            "\\angle",
+            "v2",
+            "_",
+            "#",
+            "v4",
+            "v2",
+            "_",
+            "#",
+            "=",
+            "#",
+            "^",
+            "\\circ"
+          ],
+          [
+            "v7",
+            "_",
+            "#",
+            "=",
+            "v4",
+            "v2",
+            "_",
+            "#",
+            "=",
+            "v5",
+            "v2",
+            "_",
+            "#"
+          ],
+          [
+            "v7",
+            "_",
+            "#",
+            "=",
+            "v4",
+            "v2",
+            "_",
+            "#",
+            "=",
+            "v5",
+            "v2",
+            "_",
+            "#"
+          ],
+          [
+            "v7",
+            "_",
+            "#",
+            "^",
+            "#",
+            "+",
+            "v7",
+            "_",
+            "#",
+            "^",
+            "#",
+            "=",
+            "#",
+            "v1",
+            "^",
+            "#"
+          ],
+          [
+            "v8",
+            "v9",
+            "v10"
+          ],
+          [
+            "v11"
+          ],
+          [
+            "v12"
+          ],
+          [
+            "v2"
+          ],
+          [
+            "v8",
+            "v9"
+          ],
+          [
+            "v10"
+          ],
+          [
+            "v12"
+          ],
+          [
+            "v10",
+            "v2"
+          ],
+          [
+            "v2",
+            "v12",
+            "=",
+            "v2",
+            "v8"
+          ],
+          [
+            "\\angle",
+            "v10"
+          ],
+          [
+            "v11"
+          ],
+          [
+            "v2"
+          ],
+          [
+            "v12"
+          ],
+          [
+            "v10",
+            "v2"
+          ],
+          [
+            "\\angle",
+            "v2",
+            "v8",
+            "v12",
+            "=",
+            "\\angle",
+            "v2",
+            "v8",
+            "v9",
+            "+",
+            "\\angle",
+            "v9",
+            "v8",
+            "v12",
+            "=",
+            "\\angle",
+            "v2",
+            "v10",
+            "v9",
+            "+",
+            "\\angle",
+            "v12",
+            "v8",
+            "v10",
+            "=",
+            "\\angle",
+            "v12",
+            "v10",
+            "v8",
+            "+",
+            "\\angle",
+            "v12",
+            "v8",
+            "v10",
+            "=",
+            "\\angle",
+            "v2",
+            "v12",
+            "v8",
+            ","
+          ],
+          [
+            "v12",
+            "v10",
+            "v8"
+          ],
+          [
+            "v2",
+            "v8",
+            "=",
+            "v2",
+            "v12"
+          ],
+          [
+            "\\square"
+          ],
+          [
+            "v13"
+          ],
+          [
+            "v13"
+          ],
+          [
+            "v3"
+          ],
+          [
+            "v14"
+          ],
+          [
+            "v13"
+          ],
+          [
+            "#",
+            "^",
+            "\\circ"
+          ],
+          [
+            "v3"
+          ],
+          [
+            "#",
+            "^",
+            "\\circ"
+          ],
+          [
+            "#",
+            "^",
+            "\\circ"
+          ],
+          [
+            "v14",
+            ",",
+            "v13"
+          ],
+          [
+            "v3"
+          ],
+          [
+            "v14",
+            "\\ne",
+            "v4",
+            ",",
+            "v5"
+          ],
+          [
+            "v13"
+          ],
+          [
+            "v4",
+            "v5"
+          ],
+          [
+            "v3"
+          ],
+          [
+            "v4",
+            "v5"
+          ],
+          [
+            "v14"
+          ],
+          [
+            "v2",
+            "_",
+            "#"
+          ],
+          [
+            "v12",
+            "_",
+            "v14"
+          ],
+          [
+            "v14",
+            "v2",
+            "_",
+            "#"
+          ],
+          [
+            "v2",
+            "_",
+            "#",
+            "v12",
+            "_",
+            "v14",
+            "=",
+            "v7",
+            "_",
+            "#"
+          ],
+          [
+            "v4",
+            "v5"
+          ],
+          [
+            "v13"
+          ],
+          [
+            "v3"
+          ],
+          [
+            "v2",
+            "_",
+            "#"
+          ],
+          [
+            "v12",
+            "_",
+            "v13"
+          ],
+          [
+            "v13",
+            "v2",
+            "_",
+            "#"
+          ],
+          [
+            "v2",
+            "_",
+            "#",
+            "v12",
+            "_",
+            "v13",
+            "=",
+            "v7",
+            "_",
+            "#"
+          ],
+          [
+            "v14",
+            "\\ne",
+            "v2",
+            "_",
+            "#"
+          ],
+          [
+            "v13",
+            "\\ne",
+            "v2",
+            "_",
+            "#"
+          ],
+          [
+            "v14",
+            "v13"
+          ],
+          [
+            "v2",
+            "_",
+            "#",
+            "v2",
+            "_",
+            "#"
+          ],
+          [
+            "v14",
+            "+",
+            "v13",
+            "=",
+            "#",
+            "v6",
+            "=",
+            "v2",
+            "_",
+            "#",
+            "+",
+            "v2",
+            "_",
+            "#"
+          ],
+          [
+            "v14",
+            "-",
+            "v2",
+            "_",
+            "#",
+            "=",
+            "v2",
+            "_",
+            "#",
+            "-",
+            "v13",
+            "."
+          ],
+          [
+            "v14",
+            "v2",
+            "_",
+            "#",
+            "v13",
+            "v2",
+            "_",
+            "#"
+          ],
+          [
+            "v15",
+            "=",
+            "(",
+            "v14",
+            "-",
+            "v2",
+            "_",
+            "#",
+            ")",
+            "/",
+            "(",
+            "|",
+            "v14",
+            "-",
+            "v2",
+            "_",
+            "#",
+            "|",
+            ")"
+          ],
+          [
+            "(",
+            "v13",
+            "-",
+            "v2",
+            "_",
+            "#",
+            ")",
+            "/",
+            "(",
+            "|",
+            "v13",
+            "-",
+            "v2",
+            "_",
+            "#",
+            "|",
+            ")",
+            "=",
+            "-",
+            "v15"
+          ],
+          [
+            "v12",
+            "_",
+            "v14",
+            "=",
+            "v2",
+            "_",
+            "#",
+            "+",
+            "v7",
+            "_",
+            "#",
+            "v15",
+            ",",
+            "v12",
+            "_",
+            "v13",
+            "=",
+            "v2",
+            "_",
+            "#",
+            "-",
+            "v7",
+            "_",
+            "#",
+            "v15",
+            "."
+          ],
+          [
+            "v7",
+            "_",
+            "#"
+          ],
+          [
+            "v7",
+            "_",
+            "#"
+          ],
+          [
+            "v15"
+          ],
+          [
+            "v7",
+            "_",
+            "#",
+            "v12",
+            "_",
+            "v14",
+            "+",
+            "v7",
+            "_",
+            "#",
+            "v12",
+            "_",
+            "v13",
+            "=",
+            "v7",
+            "_",
+            "#",
+            "v2",
+            "_",
+            "#",
+            "+",
+            "v7",
+            "_",
+            "#",
+            "v2",
+            "_",
+            "#",
+            "."
+          ],
+          [
+            "v16",
+            "=",
+            "(",
+            "v7",
+            "_",
+            "#",
+            "v2",
+            "_",
+            "#",
+            "+",
+            "v7",
+            "_",
+            "#",
+            "v2",
+            "_",
+            "#",
+            ")",
+            "/",
+            "(",
+            "v7",
+            "_",
+            "#",
+            "+",
+            "v7",
+            "_",
+            "#",
+            ")",
+            ","
+          ],
+          [
+            "v14"
+          ],
+          [
+            "v16",
+            "=",
+            "(",
+            "v7",
+            "_",
+            "#",
+            ")",
+            "/",
+            "(",
+            "v7",
+            "_",
+            "#",
+            "+",
+            "v7",
+            "_",
+            "#",
+            ")",
+            "v12",
+            "_",
+            "v14",
+            "+",
+            "(",
+            "v7",
+            "_",
+            "#",
+            ")",
+            "/",
+            "(",
+            "v7",
+            "_",
+            "#",
+            "+",
+            "v7",
+            "_",
+            "#",
+            ")",
+            "v12",
+            "_",
+            "v13"
+          ],
+          [
+            "v16"
+          ],
+          [
+            "v12",
+            "_",
+            "v14",
+            "v12",
+            "_",
+            "v13"
+          ],
+          [
+            "v12",
+            "_",
+            "v14",
+            "v16",
+            ":",
+            "v16",
+            "v12",
+            "_",
+            "v13",
+            "=",
+            "v7",
+            "_",
+            "#",
+            ":",
+            "v7",
+            "_",
+            "#"
+          ],
+          [
+            "v12",
+            "_",
+            "v14",
+            "v12",
+            "_",
+            "v13"
+          ],
+          [
+            "v12",
+            "_",
+            "v14",
+            "-",
+            "v12",
+            "_",
+            "v13",
+            "=",
+            "(",
+            "v2",
+            "_",
+            "#",
+            "-",
+            "v2",
+            "_",
+            "#",
+            ")",
+            "+",
+            "(",
+            "v7",
+            "_",
+            "#",
+            "+",
+            "v7",
+            "_",
+            "#",
+            ")",
+            "v15",
+            "."
+          ],
+          [
+            "|",
+            "v2",
+            "_",
+            "#",
+            "-",
+            "v2",
+            "_",
+            "#",
+            "|",
+            "=",
+            "#",
+            "v1"
+          ],
+          [
+            "v7",
+            "_",
+            "#",
+            "+",
+            "v7",
+            "_",
+            "#",
+            ">",
+            "\\sqrt",
+            "v7",
+            "_",
+            "#",
+            "^",
+            "#",
+            "+",
+            "v7",
+            "_",
+            "#",
+            "^",
+            "#",
+            "=",
+            "#",
+            "v1"
+          ],
+          [
+            "v12",
+            "_",
+            "v14",
+            "v12",
+            "_",
+            "v13"
+          ],
+          [
+            "v16"
+          ],
+          [
+            "v14"
+          ],
+          [
+            "v16"
+          ],
+          [
+            "v16"
+          ],
+          [
+            "v2",
+            "_",
+            "#",
+            "v2",
+            "_",
+            "#"
+          ],
+          [
+            "v16",
+            "v2",
+            "_",
+            "#",
+            ":",
+            "v16",
+            "v2",
+            "_",
+            "#",
+            "=",
+            "v7",
+            "_",
+            "#",
+            ":",
+            "v7",
+            "_",
+            "#",
+            "=",
+            "v4",
+            "v2",
+            "_",
+            "#",
+            ":",
+            "v4",
+            "v2",
+            "_",
+            "#"
+          ],
+          [
+            "v4",
+            "v2",
+            "_",
+            "#",
+            "v2",
+            "_",
+            "#"
+          ],
+          [
+            "v16"
+          ],
+          [
+            "v2",
+            "_",
+            "#",
+            "v4",
+            "v2",
+            "_",
+            "#"
+          ],
+          [
+            "v2",
+            "_",
+            "#",
+            "v2",
+            "_",
+            "#"
+          ],
+          [
+            "\\angle",
+            "v4",
+            "v6",
+            "v5",
+            "=",
+            "#",
+            "v17",
+            "\\le",
+            "#",
+            "^",
+            "\\circ"
+          ],
+          [
+            "v3"
+          ],
+          [
+            "v7",
+            "_",
+            "#",
+            "=",
+            "#",
+            "v1",
+            "\\sin",
+            "v17",
+            "/",
+            "#"
+          ],
+          [
+            "v7",
+            "_",
+            "#",
+            "=",
+            "#",
+            "v1",
+            "\\cos",
+            "v17",
+            "/",
+            "#"
+          ],
+          [
+            "v6",
+            "v16",
+            "=",
+            "v1",
+            "(",
+            "v7",
+            "_",
+            "#",
+            "-",
+            "v7",
+            "_",
+            "#",
+            ")",
+            "/",
+            "(",
+            "v7",
+            "_",
+            "#",
+            "+",
+            "v7",
+            "_",
+            "#",
+            ")",
+            "=",
+            "v1",
+            "\\tan",
+            "(",
+            "#",
+            "^",
+            "\\circ",
+            "-",
+            "v17",
+            "/",
+            "#",
+            ")",
+            ","
+          ],
+          [
+            "v6"
+          ],
+          [
+            "v2",
+            "_",
+            "#"
+          ],
+          [
+            "v4",
+            "v5"
+          ],
+          [
+            "v16",
+            "=",
+            "v6"
+          ],
+          [
+            "\\blacksquare"
+          ]
+        ],
+        "n_math_tokens": 687,
+        "n_words": 242,
+        "prose": [
+          1107483940112,
+          2931244604684,
+          4050461672352,
+          4198584733498,
+          6526906986574,
+          7187359897631,
+          9453720563924,
+          10294475889014,
+          11216260456291,
+          11316309830919,
+          11354250491484,
+          12132607510875,
+          12888751711812,
+          13418586419180,
+          14142338668082,
+          14976056074072,
+          17723281826515,
+          22019360097818,
+          24383494733497,
+          24423800671741,
+          25256812647131,
+          28273123368423,
+          28798602371379,
+          28837969856538,
+          32743052252115,
+          33428697852347,
+          35846251874976,
+          39343399998690,
+          40831715556174,
+          40972868399199,
+          43913664654871,
+          46245477106047,
+          47790229635864,
+          48539961248383,
+          49900401282673,
+          51436569470909,
+          53553890302631,
+          54478103102365,
+          57287303655269,
+          57319009863957,
+          58341116330876,
+          60011404246595,
+          60072385901834,
+          60465722415957,
+          60593024754801,
+          60595627183825,
+          60596328937171,
+          61984981449476,
+          65189443942278,
+          66766184873296,
+          68259065083917,
+          68666060706260,
+          70758141463952,
+          71137580274877,
+          71843172723904,
+          72361043659970,
+          72937489601845,
+          73190648464196,
+          74044501263398,
+          74479626606363,
+          75070204379918,
+          75150669682424,
+          75661792754724,
+          77654898486752,
+          78387340266737,
+          79310381502996,
+          81201121160260,
+          82051126786947,
+          82399724814908,
+          86392550152308,
+          86528727890207,
+          87966446329777,
+          88338796161814,
+          89714921412479,
+          90109746864281,
+          90192541158286,
+          90890139838293,
+          90905126498409,
+          92662484778445,
+          95593967978457,
+          95729815882988,
+          96608746824222,
+          97491659709733,
+          99445318532516,
+          100539612678907,
+          100868814547597,
+          103206264080811,
+          103790757619056,
+          105271158016422,
+          105328353332059,
+          105807361652918,
+          106413926036880,
+          106445262431606,
+          108631175873924,
+          111982927365852,
+          112664351934562,
+          118219681932512,
+          122376550153703,
+          122422965706936,
+          124489016142707,
+          124605436353600,
+          127052569224123,
+          127467510320880,
+          127758306991310,
+          128809842118377,
+          129632245803615,
+          134622541770097,
+          138091899377142,
+          141815932702782,
+          142063963929485,
+          145919332085142,
+          148090378242777,
+          148949558406342,
+          150351649235916,
+          150817750921298,
+          152019924663911,
+          152165413222324,
+          156261866751198,
+          157460142722794,
+          158337694739016,
+          160724504749372,
+          160756018399053,
+          163427220213916,
+          163871114485150,
+          164340393147306,
+          165261775162451,
+          167298792913113,
+          167527695917264,
+          169835030749323,
+          170010602484381,
+          170476522134244,
+          170689865120950,
+          171290254473763,
+          171752776580783,
+          172277208588482,
+          172726124500396,
+          172842826056576,
+          173559852330159,
+          176671313842223,
+          178337985777231,
+          178721918345896,
+          179212108678187,
+          179712253352304,
+          180132858100719,
+          180699547246855,
+          181415997345138,
+          183006135167094,
+          183812549425236,
+          185741852754513,
+          188936273524460,
+          188998958405452,
+          189028105694852,
+          189664609406298,
+          191183032485388,
+          191204184856497,
+          195291453895380,
+          198444324173732,
+          198672531397819,
+          198871610293180,
+          199849775752858,
+          200313659583747,
+          204128772567631,
+          205847936825818,
+          206516880721367,
+          211802855155134,
+          211998151495823,
+          212452047231228,
+          212914240871394,
+          214026026872244,
+          221588677723890,
+          222386026671426,
+          226310830220151,
+          228485975235268,
+          228503288729181,
+          228792957246429,
+          229697759860533,
+          230030444882415,
+          230942639869210,
+          235125377377270,
+          235230023310985,
+          235588373703671,
+          235963556474563,
+          236182143013777,
+          236276724190967,
+          236974437281109,
+          237202127311228,
+          237867783162454,
+          238215099318539,
+          238661356118241,
+          239442085252963,
+          240631744115406,
+          241295709894287,
+          242426245667078,
+          243326471867627,
+          243633575945758,
+          244907254648268,
+          245249800955454,
+          245526655482418,
+          246146571921618,
+          246556301372227,
+          247200672680967,
+          249440775213585,
+          250575569329458,
+          252086600259628,
+          256629893352405,
+          257635496865462,
+          258293215273554,
+          259897693867190,
+          260626964192176,
+          261048442293789,
+          261168251985949,
+          262727255816985,
+          263204303186689,
+          263220432104229,
+          265705408154497,
+          267417219869005,
+          267552924641910,
+          268925568395633,
+          269728587559812,
+          270732134998912,
+          272789803185061,
+          272951556458977,
+          274952697316518,
+          275868051079314,
+          277018006844527,
+          277084946028426,
+          278812896725358,
+          279901735548089,
+          280176652796755
+        ]
+      },
+      "scripts": [
+        {
+          "cases_checked": 12000,
+          "counterexample": null,
+          "exhaustive": false,
+          "origin": "setter",
+          "ran": true,
+          "seconds": 0.092,
+          "stdout_tail": "{\"counterexample\": null, \"cases_checked\": 12000, \"exhaustive\": false}\n"
+        }
+      ],
+      "search_scope": {
+        "collection_problems": 3,
+        "corpus": {
+          "by_source": {
+            "imo-shortlist": 63,
+            "putnam-archive": 36,
+            "web-search": 2
+          },
+          "problems": 101
+        },
+        "earlier_candidates": 14
+      },
+      "sibling_suspects": [],
+      "statement_fp": {
+        "math": [
+          [
+            "v1"
+          ],
+          [
+            "v2"
+          ],
+          [
+            "v3"
+          ],
+          [
+            "v4"
+          ],
+          [
+            "v5"
+          ],
+          [
+            "v1",
+            "v2"
+          ],
+          [
+            "v3"
+          ],
+          [
+            "#",
+            "^",
+            "\\circ"
+          ],
+          [
+            "v6"
+          ],
+          [
+            "v5"
+          ],
+          [
+            "v6",
+            "\\ne",
+            "v1",
+            ",",
+            "v2"
+          ],
+          [
+            "v7"
+          ],
+          [
+            "v3"
+          ],
+          [
+            "v6"
+          ],
+          [
+            "v8",
+            "_",
+            "v6"
+          ],
+          [
+            "v8",
+            "_",
+            "v7"
+          ],
+          [
+            "v1",
+            "v2",
+            "v6"
+          ],
+          [
+            "v1",
+            "v2",
+            "v7"
+          ],
+          [
+            "v6"
+          ],
+          [
+            "v8",
+            "_",
+            "v6",
+            "v8",
+            "_",
+            "v7"
+          ]
+        ],
+        "math_loose": [
+          [
+            "v1"
+          ],
+          [
+            "v2"
+          ],
+          [
+            "v3"
+          ],
+          [
+            "v4"
+          ],
+          [
+            "v5"
+          ],
+          [
+            "v1",
+            "v2"
+          ],
+          [
+            "v3"
+          ],
+          [
+            "#",
+            "^",
+            "\\circ"
+          ],
+          [
+            "v6"
+          ],
+          [
+            "v5"
+          ],
+          [
+            "v6",
+            "\\ne",
+            "v1",
+            ",",
+            "v2"
+          ],
+          [
+            "v7"
+          ],
+          [
+            "v3"
+          ],
+          [
+            "v6"
+          ],
+          [
+            "v8",
+            "_",
+            "v6"
+          ],
+          [
+            "v8",
+            "_",
+            "v7"
+          ],
+          [
+            "v1",
+            "v2",
+            "v6"
+          ],
+          [
+            "v1",
+            "v2",
+            "v7"
+          ],
+          [
+            "v6"
+          ],
+          [
+            "v8",
+            "_",
+            "v6",
+            "v8",
+            "_",
+            "v7"
+          ]
+        ],
+        "n_math_tokens": 40,
+        "n_words": 42,
+        "prose": [
+          4695886708511,
+          5837393345568,
+          7573138868699,
+          8114064021987,
+          14635339144828,
+          21136725392533,
+          28539580373732,
+          39343399998690,
+          40831715556174,
+          43913664654871,
+          57319009863957,
+          63610498795791,
+          70758141463952,
+          89714921412479,
+          95593967978457,
+          97491659709733,
+          103206264080811,
+          103676271211713,
+          109409840262904,
+          111794952355735,
+          113343563301593,
+          115550901409583,
+          116065292307324,
+          120272792631108,
+          121221738523801,
+          122376550153703,
+          122422965706936,
+          130835563774859,
+          138065798404724,
+          138690857543800,
+          158337694739016,
+          180012951120395,
+          180699547246855,
+          187308473706785,
+          189664609406298,
+          200098405088537,
+          207050398278942,
+          223325190751913,
+          224842715910992,
+          237867783162454,
+          241078098842961,
+          245526655482418,
+          251503660989418,
+          263204303186689,
+          266569466692040,
+          272951556458977,
+          275868051079314,
+          278812896725358
+        ]
+      },
+      "statement_leaks": [],
+      "symbolic": {
+        "ran": false,
+        "skipped": "no symbolic claim"
+      }
+    },
+    "triage": {
+      "band": "national-easy",
+      "interest": 7.5,
+      "interest_spread": 1.0,
+      "judges": 3,
+      "objections": [
+        "Once the incentre-excentre lemma is known, the argument is a short similar-triangles or homothety computation; the distance ratios must be carefully handled.",
+        "The lemma plus the rectangle gives a short solution, and the existence of a fixed point may be guessed from experiment. The identification of Z needs care with the weights.",
+        "After the lemma and the rectangle, the weighted average is quick; the fixed point is not self-evident to state in the problem, since the problem only says 'fixed point'."
+      ],
+      "out_of_syllabus": [],
+      "picks": 3,
+      "probe": {
+        "note": "",
+        "report_tail": " the bisector of the angle between CD and PQ. This is a related tool on the same incentre/arc-midpoint theme. It does not state or prove a fixed-point result for I_P I_Q with PQ a diameter. I did not fetch the page, so I can't say whether the diameter case appears there.\n- The other hits, such as USAJMO 2016/1, were fixed-point problems with different configurations.\n\nThe sketch looks original as far as this quick check goes. The claimed answer and key idea are plausible. N1 and N2 are arc midpoints, so N1N2 is a diameter, and PN1QN2 is a rectangle because PQ is also a diameter.\n\nVERDICT: none",
+        "request": "rq-8a2ea3f5c290044a0c50",
+        "searches": 2,
+        "url": "",
+        "verdict": "none"
+      },
+      "reasons": [
+        "Short natural statement; the key insight is that PN1QN2 is a rectangle so the incentres are rigid translates in opposite directions along parallel lines, giving a fixed point. Needs thinking beyond the lemma, and the fixed point is identified nicely.",
+        "The statement is short and natural. The decisive observation is that PN1QN2 is a rectangle, so the incentre displacements are opposite and parallel, giving a fixed weighted average. The fixed point on the 45° bisector from A is a nice finish, and no heavy machinery is needed.",
+        "The rectangle observation makes the incentres move rigidly in parallel and yields a fixed point from a nice 45-degree bisector. The decisive idea is findable by thought and the tools are elementary."
+      ],
+      "recognized": [
+        "Incentre-excentre lemma application; chord and diameter incentre fixed point (folklore-style) (0.25)",
+        "Incentre-excentre (trillium) lemma; fixed-point-on-line problems with incentres of ABP and ABQ for a diameter PQ (0.3)",
+        "Incentre-excentre lemma with arc midpoints; rectangle PN1QN2 (0.3)"
+      ],
+      "routine_after_standard_facts": [],
+      "session_id": "s-98634bd425",
+      "sketch_id": "K01"
+    },
+    "verify": {
+      "report": {
+        "adversarial": {
+          "boundary_and_degenerate": "For P=N1 the line I_PI_Q is the diameter N1N2 itself, and Z lies on it. For P close to A or B the incentres stay distinct by the norm inequality. A short chord gives Z close to N1.",
+          "converse_or_completeness": "Not applicable. Only existence of the fixed point is claimed, and Z is constructed explicitly.",
+          "counterexample_search": "Checked numerically for random chords and random positions of P on γ: the points I_P, I_Q and Z are collinear up to rounding error.",
+          "equality_cases": "When γ is a semicircle, d1=d2 and Z=O. This is consistent with the formula.",
+          "extrema_attained": "Not applicable."
+        },
+        "check_script": "import math,random,json\ndef inc(X,Y,W):\n    a=math.dist(Y,W);b=math.dist(X,W);c=math.dist(X,Y);s=a+b+c\n    return ((a*X[0]+b*Y[0]+c*W[0])/s,(a*X[1]+b*Y[1]+c*W[1])/s)\nbad=None;n=0\nfor _ in range(20000):\n    al=random.uniform(0.01,math.pi/2)\n    A=(math.cos(math.pi/2-al),math.sin(math.pi/2-al));B=(math.cos(math.pi/2+al),math.sin(math.pi/2+al))\n    t=random.uniform(math.pi/2-al+1e-4,math.pi/2+al-1e-4)\n    P=(math.cos(t),math.sin(t));Q=(-P[0],-P[1])\n    IP=inc(A,B,P);IQ=inc(A,B,Q)\n    Z=(0,math.tan(math.pi/4-al/2))\n    cr=(IQ[0]-IP[0])*(Z[1]-IP[1])-(IQ[1]-IP[1])*(Z[0]-IP[0])\n    n+=1\n    if abs(cr)>1e-9: bad=(al,t,cr);break\nprint(json.dumps({\"counterexample\":None if bad is None else str(bad),\"cases_checked\":n,\"exhaustive\":False}))",
+        "confidence": 0.96,
+        "formalization_faithful": "not_applicable",
+        "issues": [],
+        "line_checks": [
+          {
+            "comment": "Both arc midpoints lie on the perpendicular bisector of AB, so N1N2 is a diameter. Thales and Pythagoras then give the rest.",
+            "status": "ok",
+            "step": "Setup: N1, N2 antipodal, right angle at A, d1^2+d2^2=4R^2"
+          },
+          {
+            "comment": "This is the standard lemma. The angle chase ∠NXY=∠NWY=∠IWX together with the exterior angle of triangle IWX is correct.",
+            "status": "ok",
+            "step": "Lemma (incentre–excentre)"
+          },
+          {
+            "comment": "If P and Q were antipodal on a closed arc of at most 180°, they would have to be its endpoints, which contradicts P≠A,B.",
+            "status": "ok",
+            "step": "Step 1: Q on the complementary open arc"
+          },
+          {
+            "comment": "This is a correct application of the lemma. The arc not containing P is the complementary arc, and the arc not containing Q is γ.",
+            "status": "ok",
+            "step": "Step 2: I_P on PN2 with N2I_P=d2, I_Q on QN1 with N1I_Q=d1"
+          },
+          {
+            "comment": "It follows from P+Q=N1+N2=2O. Since the incentres lie on the segments, they are at the stated distances along the unit direction.",
+            "status": "ok",
+            "step": "Step 3: P−N2 = N1−Q, so I_P=N2+d2u and I_Q=N1−d1u"
+          },
+          {
+            "comment": "The algebra checks. Since |(d1+d2)u| = d1+d2 > 2R = |N2−N1|, the two incentres are distinct and the line is well defined.",
+            "status": "ok",
+            "step": "Step 4: d1 I_P + d2 I_Q constant; Z on the line; I_P≠I_Q"
+          },
+          {
+            "comment": "ZN1:ZN2=d1:d2, so the angle bisector theorem applies. With d1=2R sin(α/2) and d2=2R cos(α/2), one gets Z−O=((d2−d1)/(d1+d2))·(N1−N2)/2, which gives OZ=R tan(45°−α/2).",
+            "status": "ok",
+            "step": "Identification of Z"
+          }
+        ],
+        "summary": "Every step checks. The incentre–excentre lemma places I_P and I_Q at the fixed distances d2 and d1 from N2 and N1 along antiparallel directions, because PN1QN2 is a rectangle. The weighted combination d1·I_P + d2·I_Q is therefore constant, which gives the fixed point Z on N1N2. The proof also shows I_P≠I_Q, and the explicit identification of Z is correct.",
+        "verdict": "verified"
+      },
+      "request": "rq-180394ae886a1a2a5a17",
+      "script_result": {
+        "cases_checked": 20000,
+        "counterexample": null,
+        "exhaustive": false,
+        "origin": "verifier",
+        "ran": true,
+        "seconds": 0.114,
+        "stdout_tail": "{\"counterexample\": null, \"cases_checked\": 20000, \"exhaustive\": false}\n"
+      }
+    }
+  },
+  "band_target": "national-easy",
+  "batch_id": "b-f692ed42",
+  "closed": "2026-12-04T17:31:00Z",
+  "created": "2026-12-04T17:24:34Z",
+  "decision": {
+    "band_published": null,
+    "elegance_recorded_not_used": [
+      3,
+      4
+    ],
+    "fills_requested_slot": false,
+    "gates": {
+      "correctness": {
+        "notes": [
+          "proof verified line by line by a separate verifier; searches found no counterexample (a search is not a proof)"
+        ],
+        "reasons": [],
+        "status": "pass"
+      },
+      "difficulty": {
+        "assessed_band": "regional",
+        "confidence": 0.55,
+        "disagreement_bands": 1,
+        "evidence": [
+          {
+            "band": "regional",
+            "confidence": 0.65,
+            "detail": "Apply the incenter–excenter lemma to get I_P = N + NA·u and I_Q = M − MA·u, where u is the unit vector along PN. These are opposite directions because PNQM is a rectangle. Then MA·I_P + NA·I_Q = MA·N ",
+            "source": "calibrator 1"
+          },
+          {
+            "band": "national-easy",
+            "detail": "known_trick: Use the incenter–excenter lemma to write each incentre as a point on a side of rectangle PMQN at a fixed distance from M or N, then eliminate the moving directi",
+            "source": "independent solver (judged sound)"
+          },
+          {
+            "band": "national-easy",
+            "confidence": 0.55,
+            "detail": "Apply the incentre–excentre lemma to get I_P = N2 + d2·u and I_Q = N1 − d1·u, where u is the unit vector along PN2. The rectangle PN1QN2 gives the opposite directions. Then d1·I_P + d2·I_Q = d1·N2 + d",
+            "source": "calibrator 2"
+          }
+        ],
+        "meets_target": false,
+        "no_credit_factors": [
+          "Arc-position check that Q lies on the complementary arc",
+          "Check that I_P ≠ I_Q (non-degeneracy)",
+          "Trigonometric identification of the fixed point",
+          "checking that Q lies on the complementary arc (an edge case)",
+          "the trigonometric identification of Z, which is not needed for the proof",
+          "verifying the line I_PI_Q is well defined (I_P ≠ I_Q)"
+        ],
+        "notes": [],
+        "reasons": [
+          "easiest credible route puts the problem at regional, below the requested national-easy"
+        ],
+        "status": "pass"
+      },
+      "editorial": {
+        "dropped_ingredient_claims": [],
+        "notes": [
+          "artificial difficulty noted (no credit given): Step 1 is a small edge-case check about which arc contains Q, not an idea, but it is mathematically required and not padding.; The non-degeneracy of the line I_PI_Q (d_1+d_2>2R) is a short bookkeeping point.; The semicircle case γ=180° is a mild edge case covered by the same proof, with Z=O.; The pr"
+        ],
+        "reasons": [],
+        "status": "pass"
+      },
+      "interest": {
+        "notes": [
+          "triage: pooled interest 7.5/10 from 3 judges, spread 1.0, picked by 3"
+        ],
+        "reasons": [],
+        "status": "pass"
+      },
+      "originality": {
+        "notes": [
+          "possible relative recalled by the reviewer (unverified): Incenter–excenter lemma (trillium theorem), standard: the arc midpoint N is equidistant from A, B and the incentre - Standard lemma used as a tool. It is not a full solution, since the antipodal-parallel-chords cancellation is still needed.",
+          "possible relative recalled by the reviewer (unverified): Vaguely recalled olympiad geometry problem (possibly Sharygin or an Iranian olympiad; source not identified): fixed chord BC, A moving on the circumcircle, A' its antipode, and the line through the incentres of ABC and A'BC passes through a fixed point - If it exists, it would be essentially the same statement and could make the problem a near-copy."
+        ],
+        "reasons": [
+          "online search judged inadequate: No pages were opened, and the tool can only return snippets. The Japanese theorem pages and the AoPS thread looked close in the report's own judgment (it called them a close variant) and were never fo"
+        ],
+        "status": "quarantine"
+      }
+    },
+    "outcome": "quarantined",
+    "reasons": [
+      "originality: online search judged inadequate: No pages were opened, and the tool can only return snippets. The Japanese theorem pages and the AoPS thread looked close in the report's own judgment (it called them a close variant) and were never fo"
+    ]
+  },
+  "fixture": false,
+  "history": [
+    {
+      "at": "2026-12-04T17:27:54Z",
+      "outcome": "proposed",
+      "requests": [
+        "rq-1f4c907f8b35cc2059f6"
+      ],
+      "stage": "develop"
+    },
+    {
+      "at": "2026-12-04T17:27:57Z",
+      "outcome": "clear",
+      "requests": [],
+      "stage": "static"
+    },
+    {
+      "at": "2026-12-04T17:28:21Z",
+      "outcome": "no_close_match",
+      "requests": [
+        "rq-ed9b3ed1f63826801e81"
+      ],
+      "stage": "originality"
+    },
+    {
+      "at": "2026-12-04T17:28:55Z",
+      "outcome": "verified",
+      "requests": [
+        "rq-180394ae886a1a2a5a17"
+      ],
+      "stage": "verify"
+    },
+    {
+      "at": "2026-12-04T17:29:29Z",
+      "outcome": "known_trick",
+      "requests": [
+        "rq-fb325009e48275030ff4"
+      ],
+      "stage": "solve"
+    },
+    {
+      "at": "2026-12-04T17:30:09Z",
+      "outcome": "related_work_only",
+      "requests": [
+        "rq-7bce5bf3639e0cc3c346",
+        "rq-e65413e5df8e94ab7526"
+      ],
+      "stage": "prior_art"
+    },
+    {
+      "at": "2026-12-04T17:30:32Z",
+      "outcome": "clean",
+      "requests": [
+        "rq-ab61284c63b5ae951090"
+      ],
+      "stage": "ablation"
+    },
+    {
+      "at": "2026-12-04T17:31:00Z",
+      "outcome": "regional, national-easy",
+      "requests": [
+        "rq-6a833487dc9e5aa733f7",
+        "rq-adc0b80bc383c092ae95"
+      ],
+      "stage": "difficulty"
+    },
+    {
+      "at": "2026-12-04T17:31:00Z",
+      "outcome": "quarantined",
+      "requests": [],
+      "stage": "decide"
+    }
+  ],
+  "id": "c-1561d80017",
+  "parent": "",
+  "route": "exploration",
+  "run_id": "run-20261204T170919455387Z-757b",
+  "seed": {
+    "avoid": {
+      "idea_families": [],
+      "proof_patterns": [],
+      "statement_forms": []
+    },
+    "card_ids": [],
+    "object": "a point moving on a circle and the locus of an associated centre",
+    "rank": 0,
+    "session_id": "s-98634bd425",
+    "sketch": {
+      "answer": "Let N1 and N2 be the midpoints of the minor and major arcs AB. The fixed point Z lies on N1N2 with ZN1:ZN2 = AN1:AN2, i.e. it is where the bisector of the right angle N1AN2 meets N1N2.",
+      "cheap_routes": "Complex numbers with arc midpoints as squares (a = x^2, b = y^2) would work, but sign bookkeeping for the incentre is messy. The synthetic vector route takes a few lines once the lemma and the rectangle are seen.",
+      "evidence": "Experiment 5, row 'onw F=[0,0]': the I-line passes through the fixed point (0.021455,0.006740) on OM. This matches the hand formula y = (d1-d2)/(d1+d2) ≈ 0.0225.",
+      "evidence_checked": "ok",
+      "evidence_experiments": [
+        5
+      ],
+      "idea_family": "incentre-excentre lemma, rigid motion of two points",
+      "key_idea": "By the incentre-excentre lemma, I_P = N1 + d1·(P-N1)/|PN1| and I_Q = N2 + d2·(Q-N2)/|QN2|. Since PN1QN2 is a rectangle, |PN1| = |QN2| and the two direction vectors are opposite. A fixed weighted average of I_P and I_Q is therefore independent of P.",
+      "known_risk": "Closely related to the incentre-excentre lemma. The diameter-pair statement itself I do not know as a published problem.",
+      "overused_family": false,
+      "self_band": "national-easy",
+      "sketch_id": "K01",
+      "statement": "Let $AB$ be a chord of a circle $\\omega$ with centre $O$, not a diameter. A point $P$ moves on the minor arc $AB$, and $Q$ is the point of $\\omega$ diametrically opposite to $P$. Let $I_P$ and $I_Q$ be the incentres of triangles $ABP$ and $ABQ$. Prove that the line $I_PI_Q$ passes through a fixed point.",
+      "statement_form": "prove a line passes through a fixed point",
+      "surprise": "The point is neither M nor O. It sits near OM/2 but is not its midpoint, and it is cut out by a 45° line from A.",
+      "triage": {
+        "band": "national-easy",
+        "interest": 7.5,
+        "interest_spread": 1.0,
+        "judges": 3,
+        "objections": [
+          "Once the incentre-excentre lemma is known, the argument is a short similar-triangles or homothety computation; the distance ratios must be carefully handled.",
+          "The lemma plus the rectangle gives a short solution, and the existence of a fixed point may be guessed from experiment. The identification of Z needs care with the weights.",
+          "After the lemma and the rectangle, the weighted average is quick; the fixed point is not self-evident to state in the problem, since the problem only says 'fixed point'."
+        ],
+        "out_of_syllabus": [],
+        "picks": 3,
+        "reasons": [
+          "Short natural statement; the key insight is that PN1QN2 is a rectangle so the incentres are rigid translates in opposite directions along parallel lines, giving a fixed point. Needs thinking beyond the lemma, and the fixed point is identified nicely.",
+          "The statement is short and natural. The decisive observation is that PN1QN2 is a rectangle, so the incentre displacements are opposite and parallel, giving a fixed weighted average. The fixed point on the 45° bisector from A is a nice finish, and no heavy machinery is needed.",
+          "The rectangle observation makes the incentres move rigidly in parallel and yields a fixed point from a nice 45-degree bisector. The decisive idea is findable by thought and the tools are elementary."
+        ],
+        "recognized": [
+          "Incentre-excentre lemma application; chord and diameter incentre fixed point (folklore-style) (0.25)",
+          "Incentre-excentre (trillium) lemma; fixed-point-on-line problems with incentres of ABP and ABQ for a diameter PQ (0.3)",
+          "Incentre-excentre lemma with arc midpoints; rectangle PN1QN2 (0.3)"
+        ],
+        "routine_after_standard_facts": []
+      },
+      "why_interesting": "The fixed point is not a standard centre. It appears only after the solver notices that PN1QN2 is a rectangle, which makes the two incentres move in a rigid parallel way. Identifying the point as the foot of the 45° bisector from A is a pleasing finish."
+    }
+  },
+  "stage": "done",
+  "status": "quarantined",
+  "subject": "geometry",
+  "transcript": "",
+  "updated": "2026-12-04T17:31:00Z"
+}

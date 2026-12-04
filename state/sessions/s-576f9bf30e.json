@@ -1,0 +1,76 @@
+{
+  "band": "national-easy",
+  "batch_id": "b-f692ed42",
+  "brief": {
+    "calibration": [
+      {
+        "committee_rated": "regional",
+        "easiest_route": "direct_computation",
+        "objection": "Essentially the whole problem is a mechanical Newton-identity computation plus a discriminant bound. The only 'difficulty' is that q_3 through q_5 give just 3t ∈ Z and one must compute q_6. That is a hidden trap rather than an idea. Sufficiency is immediate ...",
+        "problem": "Real numbers $a,b,c$ satisfy $$a+b+c=0\\qquad\\text{and}\\qquad a^2+b^2+c^2=6 .$$ Suppose that $a^{2n}+b^{2n}+c^{2n}$ is an integer for every positive integer $n$. Determine all possible values of $abc$.",
+        "setter_rated": "national-easy"
+      },
+      {
+        "committee_rated": "national-easy",
+        "easiest_route": "genuine_insight",
+        "objection": "After the single natural idea, most of the work is bookkeeping. One must handle degree-4 vertices, not double count straight lines (H/V vs corner paths), exclude touching pairs in exactly one of the two opposite-corner orientations, and grind double ...",
+        "problem": "Let $m,n$ be positive integers. Each cell of a board with $n$ rows and $m$ columns is coloured black or white so that, reading along any row or any column, the colour changes at most once. In other ...",
+        "setter_rated": "national-hard"
+      },
+      {
+        "committee_rated": "national-easy",
+        "easiest_route": "standard_theorem",
+        "objection": "All the depth sits in citing Zsigmondy/Bang as a black box. Without it the constructions for general c are out of reach. With it the problem is a routine parametrization plus casework, and the 'interesting' exceptional set is just an artifact of the single ...",
+        "problem": "For an odd integer $n>1$ let $\\operatorname{ord}_n(2)$ denote the least positive integer $k$ with $n\\mid 2^k-1$. Determine all integers $c$ for which there exist two distinct odd primes $p$ and $q$ ...",
+        "setter_rated": "national-easy"
+      },
+      {
+        "committee_rated": "national-hard",
+        "easiest_route": "genuine_insight",
+        "objection": "The problem is linear algebra in olympiad dress, resting on Cayley–Hamilton, traces and characteristic polynomials. The sufficiency half is a few lines once the product-polynomial trick is known, and it works over Z with no use of mod 2. All the real ...",
+        "problem": "Let $n$ be a positive integer. A directed graph on $n$ vertices may have loops (edges $v\\to v$) but no multiple edges. For such a graph $G$ and an integer $k\\ge 1$, let $w_k(G)$ be the number of ...",
+        "setter_rated": "national-easy"
+      },
+      {
+        "committee_rated": "regional",
+        "easiest_route": "known_trick",
+        "objection": "Once the standard incenter–excenter lemma is quoted, the rest is an immediate observation (two diameters form a rectangle) followed by a one-line elimination. There is essentially no non-obvious step left, so this is a textbook exercise on the lemma rather ...",
+        "problem": "Let $A$ and $B$ be distinct points on a circle $\\omega$ with centre $O$, and let $\\gamma$ be one of the two arcs $AB$ of $\\omega$, chosen so that its measure is at most $180^\\circ$. A point $P$ moves ...",
+        "setter_rated": "national-easy"
+      }
+    ],
+    "cards": [],
+    "earlier_attempts": []
+  },
+  "candidates": [],
+  "created": "2026-12-04T17:33:06Z",
+  "dropped": [],
+  "experiments": [],
+  "failures": [
+    {
+      "at": "2026-12-04T17:41:05Z",
+      "reason": "setter output truncated at max_tokens (40000)",
+      "step": "plan"
+    }
+  ],
+  "id": "s-576f9bf30e",
+  "notes": [],
+  "requests": [],
+  "round": 0,
+  "route": "exploration",
+  "run_id": "run-20261204T170919455387Z-757b",
+  "seed": {
+    "avoid": {
+      "idea_families": [],
+      "proof_patterns": [],
+      "statement_forms": []
+    },
+    "card_ids": [],
+    "object": "a cyclic quadrilateral and the incentres of the four triangles its diagonals cut off"
+  },
+  "selected": [],
+  "sketches": [],
+  "status": "plan",
+  "subject": "geometry",
+  "updated": "2026-12-04T17:41:05Z"
+}

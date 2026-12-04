@@ -1,0 +1,167 @@
+{
+  "at": "2026-12-04T17:23:31Z",
+  "candidate_id": "s-98634bd425",
+  "cost_usd": 0.572432,
+  "effort": "high",
+  "evidence": {},
+  "input_sha256": "7f4153fbb4bcc0919ecc02e98923d5fecc07670a5f343a761c468322091b970c",
+  "model": "claude-opus-5-5",
+  "model_served": "anthropic/claude-opus-5.5",
+  "output": {
+    "more_experiments": [],
+    "notes": [
+      "The strongest finding is that the diameter family with A and B on the circle is special. Experiment 5 (row F=[0,0]) shows that the incentre line I_P I_Q and the line through the P-excentres both pass through the same fixed point, about 0.5 OM. The A-excentre line and the B-excentre line pass through a common far point. The Spieker line passes through M. I proved the incentre and excentre claims by hand: I_P lies on the circle about the arc midpoint N1, I_Q on the circle about N2, and |PN1| = |QN2| because N1 = -N2. The fixed points are Z = (d2 N1 + d1 N2)/(d1+d2), the foot of the bisector of the right angle N1AN2, and its harmonic conjugate Z'.",
+      "Symmedian finding: the barycentric weights PB^2 and PA^2 are affine in P when P is on the circle. So P -> K_P is a linear-fractional map, and K_P K_Q passes through a fixed point for any pencil of chords, even with A and B off the circle (experiment 5, rows 'gen'). For A,B on the circle and chords perpendicular to AB, the fixed point equals the reflection of the pole T of AB in AB. This agrees numerically to 6 decimals, and I confirmed it by hand in coordinates.",
+      "I discarded several findings as trivial or known. G, H and N9 lines (homothety, Euler line). I and the excentre lines in the tangent configuration (they lie on the angle bisector at K). The circumcentre of OXY lying on line KO (incentre-excentre lemma). The Mi-Jc line through M (definition of the mittenpunkt). Every centre of OPQ lying on the symmetry axis.",
+      "Caveat for the incentre sketch: P must lie on the minor arc AB, so that P and Q separate A and B. If P and Q are on the same arc, the derivation fails, and that case was not sampled."
+    ],
+    "sketches": [
+      {
+        "answer": "Let N1 and N2 be the midpoints of the minor and major arcs AB. The fixed point Z lies on N1N2 with ZN1:ZN2 = AN1:AN2, i.e. it is where the bisector of the right angle N1AN2 meets N1N2.",
+        "cheap_routes": "Complex numbers with arc midpoints as squares (a = x^2, b = y^2) would work, but sign bookkeeping for the incentre is messy. The synthetic vector route takes a few lines once the lemma and the rectangle are seen.",
+        "evidence": "Experiment 5, row 'onw F=[0,0]': the I-line passes through the fixed point (0.021455,0.006740) on OM. This matches the hand formula y = (d1-d2)/(d1+d2) ≈ 0.0225.",
+        "evidence_experiments": [
+          5
+        ],
+        "idea_family": "incentre-excentre lemma, rigid motion of two points",
+        "key_idea": "By the incentre-excentre lemma, I_P = N1 + d1·(P-N1)/|PN1| and I_Q = N2 + d2·(Q-N2)/|QN2|. Since PN1QN2 is a rectangle, |PN1| = |QN2| and the two direction vectors are opposite. A fixed weighted average of I_P and I_Q is therefore independent of P.",
+        "known_risk": "Closely related to the incentre-excentre lemma. The diameter-pair statement itself I do not know as a published problem.",
+        "self_band": "national-easy",
+        "statement": "Let $AB$ be a chord of a circle $\\omega$ with centre $O$, not a diameter. A point $P$ moves on the minor arc $AB$, and $Q$ is the point of $\\omega$ diametrically opposite to $P$. Let $I_P$ and $I_Q$ be the incentres of triangles $ABP$ and $ABQ$. Prove that the line $I_PI_Q$ passes through a fixed point.",
+        "statement_form": "prove a line passes through a fixed point",
+        "surprise": "The point is neither M nor O. It sits near OM/2 but is not its midpoint, and it is cut out by a 45° line from A.",
+        "why_interesting": "The fixed point is not a standard centre. It appears only after the solver notices that PN1QN2 is a rectangle, which makes the two incentres move in a rigid parallel way. Identifying the point as the foot of the 45° bisector from A is a pleasing finish."
+      },
+      {
+        "answer": "Z' is the harmonic conjugate of Z with respect to N1 and N2: the point where the external bisector of the right angle N1AN2 meets line N1N2. Since ∠ZAZ' = 90°, the circle on diameter ZZ' passes through A and, by symmetry, through B.",
+        "cheap_routes": "Same as the incentre sketch: complex numbers are possible but sign-heavy.",
+        "evidence": "Experiment 5, row 'onw F=[0,0]': Ja and Jb both give the fixed point (42.42299,13.326594), which lies on line OM. Experiment 4 likewise shows the analogous Ja-Jb coincidences. The concyclicity follows from my hand derivation and was not computed.",
+        "evidence_experiments": [
+          5,
+          4
+        ],
+        "idea_family": "incentre-excentre lemma, harmonic division",
+        "key_idea": "The A- and B-excentres of ABP lie on the circle centred at N2 along line PN2, and those of ABQ lie on the circle centred at N1 along QN1. Lines PN2 and QN1 are parallel, so the same weighted-average trick works with opposite signs.",
+        "known_risk": "Same decisive idea as the incentre sketch; this is really a variant of it. The judges should treat the two as one question.",
+        "self_band": "national-easy",
+        "statement": "With the setup of the previous sketch (P on the minor arc $AB$, $PQ$ a diameter), let $J_P, J_Q$ be the excentres of $ABP$ and $ABQ$ opposite $A$, and $K_P, K_Q$ the excentres opposite $B$. Prove that the lines $J_PJ_Q$ and $K_PK_Q$ pass through one and the same fixed point $Z'$. Let $Z$ be the fixed point of the incentre line $I_PI_Q$. Show that $A$, $B$, $Z$, $Z'$ are concyclic.",
+        "statement_form": "prove concurrence at fixed point plus concyclicity",
+        "surprise": "The A-excentre and B-excentre lines share a single fixed point.",
+        "why_interesting": "Two different excentre families give the same fixed point, and it pairs with the incentre point to make a right angle at A. The solver must organise all four excentre/incentre circles around N1 and N2."
+      },
+      {
+        "answer": "Always collinear with M.",
+        "cheap_routes": "Short once the complement formula is known; likely regional.",
+        "evidence": "Experiment 5, row 'onw F=[0,0]': the Spieker line passes through (0.042888,0.013473), which is M.",
+        "evidence_experiments": [
+          5
+        ],
+        "idea_family": "complement/homothety, arc midpoints",
+        "key_idea": "The Spieker centre is the complement of the incentre, so S_P - M = (P - I_P)/2. The vector P - I_P points along PN1 and Q - I_Q along QN2, and these are parallel because PN1QN2 is a rectangle.",
+        "known_risk": "Elementary; probably too easy for the requested band.",
+        "self_band": "regional",
+        "statement": "Let $A,B$ be fixed points on a circle $\\omega$ with centre $O$, and let $PQ$ be a variable diameter of $\\omega$ with $P$ on the minor arc $AB$. Prove that the Spieker centres (incentres of the medial triangles) of $ABP$ and $ABQ$ are collinear with the midpoint $M$ of $AB$.",
+        "statement_form": "prove collinearity",
+        "surprise": "none",
+        "why_interesting": "It is a short and clean application of the complement map combined with the rectangle of arc midpoints."
+      },
+      {
+        "answer": "Yes. With O the origin, pow(F) the power of F and c = AB, the fixed point is ((|FB|^2 - pow(F))A + (|FA|^2 - pow(F))B + c^2 F) / (|FB|^2 + |FA|^2 - 2pow(F) + c^2).",
+        "cheap_routes": "Coordinates of K are a rational function and could be bashed, but the general position of F makes a blind bash heavy. The linearity observation is the short route.",
+        "evidence": "Experiment 5: for A,B on ω and for generic A,B, with F inside, outside and at the centre, the K-lines are concurrent at a fixed point. In every case it equals the predicted formula to 6 decimals. Experiment 0 shows K traces a conic in every configuration.",
+        "evidence_experiments": [
+          5,
+          0
+        ],
+        "idea_family": "linear-fractional dependence, power of a point",
+        "key_idea": "For P on ω, PB^2 = R^2 + OB^2 - 2 OP·OB is affine in P. Hence K_P = f(P)/g(P) with f vector-affine and g scalar-affine. If F = λP + (1-λ)Q, then the evaluation of f/g at F is a weighted combination of K_P and K_Q.",
+        "known_risk": "The barycentric formula for K is standard. The 'weights linear on the circle' trick may be known in barycentric folklore.",
+        "self_band": "national-easy",
+        "statement": "Let $\\omega$ be a circle, $A,B$ two fixed points (anywhere in the plane) and $F$ a fixed point not on $\\omega$. A line through $F$ meets $\\omega$ at $P$ and $Q$. Let $K_P$ and $K_Q$ be the symmedian points of triangles $ABP$ and $ABQ$. Prove that all lines $K_PK_Q$ pass through a fixed point.",
+        "statement_form": "prove a line passes through a fixed point",
+        "surprise": "It works for A and B anywhere, not only on the circle, while incentres and orthocentres give no such fixed point for general chords (experiment 5 shows only G, H, N9 and K).",
+        "why_interesting": "Nothing about the symmedian point itself suggests linearity. The solver must notice that the weights a^2 and b^2 become linear on the circle and then make the 'affine over affine preserves collinearity' argument by hand."
+      },
+      {
+        "answer": "The fixed point is T', the reflection of the pole of AB in AB.",
+        "cheap_routes": "Coordinates with AB horizontal give a short computation, as above, so this may be closer to a careful bash than an idea. A synthetic route is not obvious.",
+        "evidence": "Experiment 5, row 'onw dir=perp': the K-lines are concurrent at (-21.136446,-6.639721), while the reflection of T in AB is (-21.13644591923577,-6.6397212311735405). I also checked this by hand: with AB horizontal, K_P = (2s^2 x, h + (s^2-h^2)y)/(1+s^2-hy), and sending y to infinity gives (0, 2h - 1/h) = T'.",
+        "evidence_experiments": [
+          5
+        ],
+        "idea_family": "symmedian, pole of a chord, reflection",
+        "key_idea": "K_P is a linear-fractional function of P. For perpendicular chords, P and Q differ only in the coordinate along the direction perpendicular to AB. The common point is the image of that point at infinity, which turns out to be T'.",
+        "known_risk": "none I know of",
+        "self_band": "national-easy",
+        "statement": "Let $A,B$ be points on a circle $\\omega$, and let the tangents at $A$ and $B$ meet at $T$. Let $T'$ be the reflection of $T$ in the line $AB$. A chord $PQ$ of $\\omega$ is perpendicular to $AB$. Prove that the line through the symmedian points of triangles $ABP$ and $ABQ$ passes through $T'$.",
+        "statement_form": "prove a line passes through a named point",
+        "surprise": "The answer is the reflection of T, not T itself, and only for the perpendicular direction.",
+        "why_interesting": "T is the natural point here, since every P-symmedian passes through it. Yet the K-lines pass through the reflection of T, which the solver can reach only by understanding the dependence of K_P on P."
+      },
+      {
+        "answer": "OZ/OM = 4R^2/(4R^2+AB^2).",
+        "cheap_routes": "The vector computation is short; coordinates finish it. Risk of being routine.",
+        "evidence": "Experiment 5, row 'onw F=[0,0]': the K-line fixed point is (0.021466,0.006743). This equals M/(1+s^2) with s = AB/2R ≈ 0.99899, giving the ratio 0.50051. It also matches the predicted formula.",
+        "evidence_experiments": [
+          5
+        ],
+        "idea_family": "linear dependence of symmedian weights",
+        "key_idea": "Set O as origin. For P on the circle, PA^2 = 2R^2 - 2P·A. Since Q = -P, write K_P and K_Q with these weights and exhibit the fixed combination (2R^2 A + 2R^2 B)/(4R^2 + c^2).",
+        "known_risk": "Special case of the general symmedian sketch; the same idea.",
+        "self_band": "regional",
+        "statement": "Let $AB$ be a chord of a circle with centre $O$ and radius $R$, and let $M$ be the midpoint of $AB$. For a variable diameter $PQ$, show that the line joining the symmedian points of $ABP$ and $ABQ$ passes through a fixed point $Z$ on $OM$, and determine $OZ/OM$.",
+        "statement_form": "determine a ratio",
+        "surprise": "The point is close to the midpoint of OM but not equal to it, and is distinct from the incentre fixed point.",
+        "why_interesting": "It gives a computed answer rather than mere existence, and the ratio depends on AB in a clean way."
+      },
+      {
+        "answer": "It is the endpoint J of the radius OJ parallel to PQ, taken in the direction from P to Q.",
+        "cheap_routes": "A two-line angle chase.",
+        "evidence": "Experiments 0 and 1: Jb and Jc of OPQ (and of OBP with A = O) trace circles. My hand computation shows the excentre is at distance R from O along the direction of PQ.",
+        "evidence_experiments": [
+          1,
+          0
+        ],
+        "idea_family": "isosceles triangle, angle chase",
+        "key_idea": "Since OJ ∥ PQ and OP = OJ, we get ∠JPQ = ∠OJP = ∠OPJ, so PJ is the bisector at P. Also OJ is the external bisector at O.",
+        "known_risk": "Likely known folklore; too easy for national-easy.",
+        "self_band": "regional",
+        "statement": "Let $PQ$ be a variable chord of a circle $\\omega$ with centre $O$. Prove that the excentre of triangle $OPQ$ opposite $P$ lies on $\\omega$, and describe it.",
+        "statement_form": "prove a point lies on a circle",
+        "surprise": "The excentre lies on ω, independently of everything else.",
+        "why_interesting": "It is a quick and surprising fact that the excentre lies on the circle itself."
+      },
+      {
+        "answer": "K_P = (PB^2·A + PA^2·B + AB^2·P)/(PA^2+PB^2+AB^2) is linear-fractional in P. The locus is a conic. 'Not a circle unless AB is a diameter' is my unverified guess.",
+        "cheap_routes": "Conics and projective maps are borderline syllabus; the 'not a circle' part may need conic machinery.",
+        "evidence": "Experiment 0 classifies the K-locus as degree 2, not a circle, for A,B on ω. Experiment 5 confirms the collinearity. The non-circle claim was tested only for one chord AB, not for diameters.",
+        "evidence_experiments": [
+          0,
+          5
+        ],
+        "idea_family": "projective map, locus",
+        "key_idea": "Affinity of the squared side lengths on the circle.",
+        "known_risk": "The diameter clause is unverified, and the problem may stray outside the syllabus; probably drop in favour of the general symmedian sketch.",
+        "self_band": "national-easy",
+        "statement": "Let $A,B$ be fixed points on a circle $\\omega$ and let $P$ vary on $\\omega$. Prove that the symmedian point $K$ of triangle $ABP$ is the image of $P$ under a fixed map sending lines to lines. Deduce that for chords $PQ$ through a fixed point $F$, the points $K_P$, $K_Q$ and a fixed point are collinear, and that the locus of $K$ is not a circle unless $AB$ is a diameter.",
+        "statement_form": "prove a structural property and a classification",
+        "surprise": "K's locus is a non-circular conic, while I, G and H trace circles.",
+        "why_interesting": "It explains in one stroke why K behaves like G and H for every pencil of chords, though K's locus is a conic rather than a circle."
+      }
+    ]
+  },
+  "prompt_version": "ideate-sketches/3",
+  "provider": "openrouter",
+  "provider_request_id": "gen-1796404731-6c45KQFVFkiLVnMgj3Us",
+  "request_id": "rq-fc50aba548589ecd266b",
+  "role": "setter",
+  "stage": "ideate",
+  "status": "completed",
+  "step": "ideate-sketches-2",
+  "usage": {
+    "cost_usd_micros": 572432,
+    "input_tokens": 32968,
+    "output_tokens": 22028,
+    "reasoning_tokens": 16347
+  }
+}

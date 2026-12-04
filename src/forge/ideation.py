@@ -140,25 +140,21 @@ def step_sketch(ctx, session: dict) -> None:
 
 
 def _sketch_call(ctx, session: dict, version: str, system: str, user: str) -> dict:
-    """The sketch call writes many sketches after long reasoning over the experiment tables, and the
-    model's reasoning counts against the output limit. A first live run hit 40,000 tokens and lost
-    the whole reply, so this call gets its own, larger limit; if it is still cut off it is retried
-    once with more room and a request for fewer, shorter sketches."""
+    """The sketch call reasons over every experiment table and writes all sketches in one reply. It
+    has its own output limit; if cut off anyway, the client retries once with more room, and here
+    the retry also asks for fewer, shorter sketches."""
     conf = ctx.cfg.data["ideation"]
     step = f"ideate-sketches-{session['round']}"
+    note = ("\n\nYour previous reply to this request ran out of room before it was complete. "
+            f"Propose at most {conf['sketches_after_truncation']} sketches, keep each field to one or two "
+            "sentences, and do not ask for more experiments.")
     try:
         return ctx.client.call(role="setter", prompt_version=version, system=system, user=user,
                                schema=roles.IDEATE_SKETCHES, meta=_meta(session, step), key_salt=session["id"],
-                               max_tokens=int(conf["sketch_max_tokens"]))
+                               max_tokens=int(conf["sketch_max_tokens"]), truncation_note=note)
     except RequestTruncated as e:
         session.setdefault("truncations", []).append({"step": step, "max_tokens": e.max_tokens, "at": now_iso()})
-        ctx.store.save_session(session)
-        shorter = user + ("\n\nYour previous reply to this request ran out of room before it was complete. "
-                          f"Propose at most {conf['sketches_after_truncation']} sketches, keep each field to one or two "
-                          "sentences, and do not ask for more experiments.")
-        return ctx.client.call(role="setter", prompt_version=version, system=system, user=shorter,
-                               schema=roles.IDEATE_SKETCHES, meta=_meta(session, step + "-retry"),
-                               key_salt=session["id"], max_tokens=int(conf["sketch_retry_max_tokens"]))
+        raise
 
 
 def _drop(session: dict, sketch: dict, step: str, reason: str) -> None:

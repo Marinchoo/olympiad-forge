@@ -1,0 +1,102 @@
+{
+  "at": "2026-12-04T17:30:32Z",
+  "candidate_id": "c-1561d80017",
+  "cost_usd": 0.035314,
+  "effort": "high",
+  "evidence": {},
+  "input_sha256": "5ba67d0b5438d22bf86623fea13d2b3a419925bad93c5377a3a34b7aa63c3dcd",
+  "model": "claude-sonnet-5-5",
+  "model_served": "anthropic/claude-sonnet-5.5",
+  "output": {
+    "artificial_difficulty": [
+      "Step 1 is a small edge-case check about which arc contains Q, not an idea, but it is mathematically required and not padding.",
+      "The non-degeneracy of the line I_PI_Q (d_1+d_2>2R) is a short bookkeeping point.",
+      "The semicircle case γ=180° is a mild edge case covered by the same proof, with Z=O.",
+      "The problem is slightly hidden because the fixed point must be guessed, for example from the symmetric case where AB is a diameter or from the weights d_2:d_1."
+    ],
+    "decorative_elements": [
+      "The 'Identification of Z' paragraph (the bisector of angle N_1AN_2 and the formula OZ=R tan(45°−α/2)) is a bonus not needed for the proof, though it is harmless as a remark."
+    ],
+    "hypothesis_tests": [
+      {
+        "item": "A≠B on circle ω with centre O",
+        "kind": "hypothesis",
+        "needed": true,
+        "what_happens_if_removed": "If A=B there are no triangles ABP, so the problem is meaningless."
+      },
+      {
+        "item": "Arc γ has measure at most 180°",
+        "kind": "hypothesis",
+        "needed": true,
+        "what_happens_if_removed": "If γ is the major arc, P can be chosen with Q also on γ. Both incentres then hang off the same midpoint and the fixed-point claim fails. This hypothesis is exactly what places Q on the other arc."
+      },
+      {
+        "item": "P≠A,B",
+        "kind": "hypothesis",
+        "needed": true,
+        "what_happens_if_removed": "The triangle ABP degenerates and the incentre is undefined."
+      },
+      {
+        "item": "Q is diametrically opposite P",
+        "kind": "definition",
+        "needed": true,
+        "what_happens_if_removed": "This is the source of the rectangle and of the opposite directions. For a general Q the line I_PI_Q is not concurrent."
+      },
+      {
+        "item": "I_P, I_Q incentres (not, say, other centres)",
+        "kind": "definition",
+        "needed": true,
+        "what_happens_if_removed": "The statement changes. The incentre lemma is what supplies constant distances to the arc midpoints."
+      },
+      {
+        "item": "The 'moving P' story",
+        "kind": "story",
+        "needed": true,
+        "what_happens_if_removed": "This is only the quantifier over P in 'for every P the line passes through a fixed point'. It is not decoration."
+      }
+    ],
+    "independent_exercises_joined": false,
+    "ingredient_tests": [
+      {
+        "explanation": "Without it the incentres are not tied to fixed points N_1, N_2 at fixed distances d_1, d_2 along a moving direction. There is then no expression I_P = N_2 + d_2u to cancel. A coordinate proof would have to recreate the lemma.",
+        "ingredient": "Incentre–excentre (trillium) lemma",
+        "proof_survives_without_it": false
+      },
+      {
+        "explanation": "This is a short configuration check, not a real idea. It is needed, because if P and Q were on the same arc both incentres would hang off the same midpoint and the cancellation fails. It is guaranteed exactly by the hypothesis that the arc γ is at most 180°.",
+        "ingredient": "Q lies on the complementary arc",
+        "proof_survives_without_it": false
+      },
+      {
+        "explanation": "It is what makes the two displacement directions exactly opposite. Without it the two unit vectors are unrelated and no fixed combination eliminates them.",
+        "ingredient": "Rectangle PN_1QN_2 (P+Q=N_1+N_2)",
+        "proof_survives_without_it": false
+      },
+      {
+        "explanation": "This is the conclusion step. The weights d_1, d_2 are constants because the lemma gives constant distances. Without it the fixed point is never produced.",
+        "ingredient": "Fixed weighted average",
+        "proof_survives_without_it": false
+      }
+    ],
+    "interaction_line": "I_P=N_2+d_2u,\\qquad I_Q=N_1-d_1u (Step 3, obtained by feeding the lemma's output into P-N_2=N_1-Q)",
+    "natural_statement": "The statement as given is already natural: for P on the minor arc AB and Q antipodal to P, the line joining the incentres of ABP and ABQ passes through a fixed point.",
+    "simplification_available": false,
+    "simplified_statement": "",
+    "summary": "The proof is one connected idea: the incentre lemma gives I_P and I_Q as fixed points plus constant multiples of a unit vector, the rectangle makes the vectors opposite, and a fixed weighted average cancels them. Each ingredient and hypothesis is needed. The arc-at-most-180° condition is what guarantees the two triangles use different arc midpoints, so it is not arbitrary. There are no large constants, heavy bookkeeping, or decorative hypotheses, and no more natural restatement exists.",
+    "verdict": "clean"
+  },
+  "prompt_version": "ablation/1",
+  "provider": "openrouter",
+  "provider_request_id": "gen-1796405409-4Kt1BNETtMZlT6gTa1ji",
+  "request_id": "rq-ab61284c63b5ae951090",
+  "role": "ablation",
+  "stage": "ablation",
+  "status": "completed",
+  "step": "ablation",
+  "usage": {
+    "cost_usd_micros": 35314,
+    "input_tokens": 4132,
+    "output_tokens": 2705,
+    "reasoning_tokens": 1135
+  }
+}

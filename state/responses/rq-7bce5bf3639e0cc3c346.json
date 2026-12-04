@@ -1,0 +1,35 @@
+{
+  "at": "2026-12-04T17:30:00Z",
+  "candidate_id": "c-1561d80017",
+  "cost_usd": 0.772726,
+  "effort": "medium",
+  "evidence": {
+    "cited": [],
+    "errors": [],
+    "fetched": [],
+    "queries": [],
+    "results": [],
+    "searches_billed": 7
+  },
+  "input_sha256": "b87252ace984c7700a4829138944b5b5fe08f19be8d62e6880daae49f71443ce",
+  "model": "claude-sonnet-5-5",
+  "model_served": "anthropic/claude-sonnet-5.5",
+  "output": {
+    "text": "**Report: originality check for the \"incentres I_P, I_Q of ABP and ABQ, Q antipodal to P\" problem**\n\n**Process note.** I ran 7 searches, one over the allowance of 6. I made the last two in a single parallel block and miscounted. I fetched no pages. Everything below comes from search-result snippets only, so no statement was checked on the full page.\n\n**1. Searches, in order**\n1. fixed chord BC, A moves on circumcircle, A' antipode, line through incenters of ABC and A'BC passes through fixed point\n2. diametrically opposite point incenters of triangles ABP and ABQ line passes through fixed point as P moves on arc\n3. incenters of triangle ABC and triangle with antipode of A on circumcircle, line through them passes fixed point olympiad\n4. \"antipode\" incenters of triangles PAB and QAB, P Q diametrically opposite, line of incenters passes through fixed point, angle bisector of right angle\n5. cyclic quadrilateral incenters rectangle diagonal diameter; incentres of ABC and DBC with AD diameter, line through them fixed point\n6. Japanese theorem cyclic quadrilateral incenter rectangle center of rectangle diagonal diameter fixed point\n7. AB fixed chord, P on circle, P' antipode, incenters of PAB and P'AB, line through incenters passes through fixed point\n\n**2. Findings**\n\nNo page I saw states the new problem, or a renaming of it, with the antipode and the line of the two incentres.\n\n- **Closest: the Japanese theorem for cyclic quadrilaterals.**\n  - URLs: https://en.wikipedia.org/wiki/Japanese_theorem_for_cyclic_quadrilaterals, https://www.cut-the-knot.org/Curriculum/Geometry/CyclicQuadrilateral.shtml, https://artofproblemsolving.com/community/c6h24483p154713 (titled \"ABCD cyclic --> incenters of BCD, etc. form rectangle\"), https://artofproblemsolving.com/wiki/index.php/Japanese_Theorem.\n  - Statement (Wikipedia snippet): the four incentres of the triangles ABD, ABC, BCD, ACD of a cyclic quadrilateral ABCD \"are vertices of a rectangle\".\n  - Relation: close variant, and a reviewer would call it a known tool. In the new problem, A, P, B, Q form a cyclic quadrilateral. I_P and I_Q are the incentres of the triangles obtained by deleting Q and P respectively, so they are opposite vertices of the Japanese rectangle. The line I_PI_Q is therefore a diagonal, and it passes through the rectangle's centre. The new problem then needs one extra step: show that this centre is the same for every P when PQ is a diameter. That step is the \"weighted average is constant\" computation. These snippets do not show it, and nothing I saw treats antipodal P and Q or a fixed point.\n  - The new problem still looks acceptable, but the committee should know the rectangle theorem gives a short alternative route to it.\n\n- **Shares a technique: USAJMO 2016/1.**\n  - URLs: https://artofproblemsolving.com/wiki/index.php/2016_USAJMO_Problems/Problem_1, https://web.evanchen.cc/textbooks/AGEST.pdf (the same problem appears in https://www.lessvrong.com/math/handouts/geo-winter2020.pdf, Problem 2.5).\n  - Statement: isosceles triangle ABC with AB=AC, P variable on arc BC not containing A, \"I_B and I_C the incenters of triangles ABP and ACP\"; \"as P varies, the circumcircle of triangle P I_B I_C passes through a fixed point\".\n  - Relation: shares the incentre/arc-midpoint technique, but it is a different statement, so unrelated as a problem. It has no antipode and concerns a circle, not a line.\n\n- **Unrelated, same family.**\n  - URLs: https://artofproblemsolving.com/community/c241535t499f241535_geo (JMO Preparation) and https://web.evanchen.cc/textbooks/AGEST.pdf.\n  - Statement (from the snippet): \"as X varies along minor arc BC, the line ℓ always passes through a fixed point\" (the full statement was not in the snippet, so it is unrelated as far as I could see).\n\n- **Lead 1, the incenter–excenter lemma.** The snippets confirm it as a standard fact. The lessvrong handout (Lemma 2) states that L_A, the arc midpoint, is the centre of a circle through the incentre and the excentre. This is the standard tool, as the reviewer said.\n\n- **Lead 2, the vaguely recalled Sharygin or Iranian problem.** My first four searches targeted it with several phrasings and did not find it. Searches 5 and 7 repeated the angle with different wording, and the Sharygin and Iran Geometry Olympiad pages that came up did not contain it. Absence from these results does not show it doesn't exist.\n\n**3. Gaps**\n- I fetched no pages, so I did not read the full Japanese-theorem proofs or the AoPS thread. I do not know whether any of them mentions the centre of the rectangle, or the special case where PQ is a diameter.\n- I did not search the full Sharygin or Iranian Geometry Olympiad archives, or Crux, Mathematical Reflections, or Kvant problem columns.\n- I did not search for the answer in its numeric form. The fixed point lies on the diameter through the arc midpoints and satisfies OZ = R·tan(45° − α/2), where 2α is the measure of γ. It is also the foot of the bisector of the right angle N₁AN₂.\n- I did not search the special case where AB is a diameter, which gives Z = O.\n- I overran the search allowance by one, as noted at the top.\n\n**Conclusion.** No duplicate was found in these searches. The nearest known material is the Japanese rectangle theorem, which gives an alternative short proof of the new problem. I could not rule out the possibility that an olympiad lists the antipodal version."
+  },
+  "prompt_version": "prior-art-search/2",
+  "provider": "openrouter",
+  "provider_request_id": "gen-1796405369-3CMe34XtI5FquAOEnefN",
+  "request_id": "rq-7bce5bf3639e0cc3c346",
+  "role": "searcher",
+  "stage": "prior_art",
+  "status": "completed",
+  "step": "prior-art-search",
+  "usage": {
+    "cost_usd_micros": 772726,
+    "input_tokens": 334968,
+    "output_tokens": 3279,
+    "reasoning_tokens": 585,
+    "web_search_requests": 7
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "at": "2026-12-04T17:29:29Z",
+  "candidate_id": "c-1561d80017",
+  "cost_usd": 0.056744,
+  "effort": "high",
+  "evidence": {},
+  "input_sha256": "542951f0c4d491aeee8f316afcabffce2c42352d7c89a6f3bc53ec9e4894cbc7",
+  "model": "claude-opus-5-5",
+  "model_served": "anthropic/claude-opus-5.5",
+  "output": {
+    "answer": "Let M be the midpoint of γ and N the midpoint of the other arc AB. The fixed point is the point X on the diameter MN with NX : XM = NA : MA, namely X = (MA·N + NA·M)/(MA + NA).",
+    "band_estimate": "national-easy",
+    "confidence": 0.9,
+    "effort_note": "Immediate once I noticed that both bisector lines PN and QM are opposite sides of a rectangle; the only care needed was checking which arc midpoint each bisector passes through.",
+    "key_step": "PNQM is a rectangle, since PQ and MN are both diameters. So I_P = N + NA·u and I_Q = M − MA·u with the same unit vector u, and MA·I_P + NA·I_Q is independent of P.",
+    "recognized_source": "",
+    "route": "known_trick",
+    "route_description": "Use the incenter–excenter lemma to write each incentre as a point on a side of rectangle PMQN at a fixed distance from M or N, then eliminate the moving direction.",
+    "solution": "Use vectors with origin O.\n\nSet-up. Let M be the midpoint of γ and N the midpoint of the complementary arc AB, so N = −M. Since γ is at most 180°, the antipodal image of the open arc γ lies in the open complementary arc. Hence Q = −P lies on the complementary arc, and Q ≠ A, B. Also P ≠ N, because N is not on γ, and so Q ≠ M.\n\nWhere the incentres lie.\n- In triangle ABP, the arc AB not containing P is the complementary arc, with midpoint N. So the bisector of angle APB passes through N.\n- By the incenter–excenter lemma, NI_P = NA = NB.\n- The incentre lies inside the triangle, so I_P lies on segment PN.\n- Therefore I_P = N + NA·(P−N)/|P−N|.\n- In the same way, for triangle ABQ the arc not containing Q is γ, with midpoint M. So I_Q = M + MA·(Q−M)/|Q−M|.\n\nThe two directions are opposite. Since Q = −P and M = −N, we get Q − M = −(P − N). Let u = (P−N)/|P−N|. Then\n- I_P = N + NA·u,\n- I_Q = M − MA·u.\n\nEliminating u. Combine the two expressions with weights MA and NA:\n\nMA·I_P + NA·I_Q = MA·N + NA·M.\n\nDefine X = (MA·N + NA·M)/(MA + NA). The relation above says X = (MA·I_P + NA·I_Q)/(MA + NA). So X is a weighted average of I_P and I_Q with positive weights. Hence X lies on segment I_PI_Q, and in particular on line I_PI_Q.\n\nConclusion. X depends only on A, B and ω, not on P. If I_P = I_Q at some position, then X equals that common point, so the statement still holds there. Thus every line I_PI_Q passes through the fixed point X. This X is the point of diameter MN with NX : XM = NA : MA; equivalently, it is where the bisector of the right angle MAN meets MN. ∎",
+    "solved": true,
+    "suspected_error_in_statement": ""
+  },
+  "prompt_version": "solver/1",
+  "provider": "openrouter",
+  "provider_request_id": "gen-1796405335-LyDnYz7PkkcCbuzVp989",
+  "request_id": "rq-fb325009e48275030ff4",
+  "role": "solver",
+  "stage": "solve",
+  "status": "completed",
+  "step": "solver",
+  "usage": {
+    "cost_usd_micros": 56744,
+    "input_tokens": 1401,
+    "output_tokens": 2557,
+    "reasoning_tokens": 1462
+  }
+}

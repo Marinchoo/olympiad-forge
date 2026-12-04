@@ -110,3 +110,20 @@ def test_sandbox_refuses_dangerous_code_and_enforces_time():
     assert ok.ok and ok.stdout.strip() == "1/2"
     slow = run_script("while True:\n    pass", timeout_s=1.5)
     assert not slow.ok and slow.timed_out
+
+
+
+def test_geometry_names_are_not_formulas():
+    """Second pilot: two different geometry problems with alike point names scored 0.89 and one was
+    rejected as a repeat. Names ($A$, $ABP$, $I_P$, $I_PI_Q$) carry no mathematics."""
+    a = (r"Let $A$ and $B$ be distinct points on a circle $\omega$ with centre $O$. A point $P$ moves on the arc, and "
+         r"$Q$ is diametrically opposite to $P$. Let $I_P$ and $I_Q$ be the incentres of triangles $ABP$ and $ABQ$. "
+         r"Prove that the line $I_PI_Q$ passes through a fixed point.")
+    b = (r"Let $\omega$ be a circle, let $A\neq B$ be two points, and let $F$ be a point inside $\omega$. A line through "
+         r"$F$ meets $\omega$ at $P$ and $Q$. Let $K_P$ and $K_Q$ be the symmedian points of triangles $ABP$ and $ABQ$. "
+         r"Prove that the line $K_PK_Q$ passes through a fixed point $Z$.")
+    s = sim(a, b)
+    assert not s["enough_math"] and s["score"] < 0.5
+    # A genuine relabelling of the same geometry problem is still caught, by its wording.
+    c = a.replace("$A$", "$X$").replace("$B$", "$Y$").replace("ABP", "XYP").replace("ABQ", "XYQ")
+    assert sim(a, c)["score"] >= 0.8

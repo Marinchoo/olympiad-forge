@@ -1,0 +1,67 @@
+{
+  "at": "2026-12-04T17:30:58Z",
+  "candidate_id": "c-1561d80017",
+  "cost_usd": 0.065512,
+  "effort": "high",
+  "evidence": {},
+  "input_sha256": "a5f1cfe0ec1cb02e1c293ce36ae93ab3937890a203fea40507d9c4428cd556c9",
+  "model": "claude-opus-5-5",
+  "model_served": "anthropic/claude-opus-5.5",
+  "output": {
+    "after_standard_facts": "After the incenter–excenter lemma, notice that PN ∥ QM (PNQM is a rectangle from the two diameters). Then eliminate the common direction vector by a weighted average, or use similar triangles.",
+    "anchor_comparisons": [
+      {
+        "anchor": "IMO 1959 Problem 1",
+        "reason": "Both need one standard tool followed by a one-line finish. Here the tool is the incenter–excenter lemma plus the rectangle; there it is one Euclidean step.",
+        "relation": "comparable"
+      },
+      {
+        "anchor": "IMO 1964 Problem 1",
+        "reason": "One clear idea and a short verification, with no real search required.",
+        "relation": "comparable"
+      },
+      {
+        "anchor": "IMO 1972 Problem 1",
+        "reason": "The pigeonhole there requires setting up the right counting and the disjointness trick. Here the key lemma is standard and the rectangle is visible at once.",
+        "relation": "easier"
+      },
+      {
+        "anchor": "Erdos divisibility folklore",
+        "reason": "Erdős needs the odd-part decomposition to be invented. Here the incenter–excenter lemma is the first thing a prepared contestant tries, and it nearly finishes the problem.",
+        "relation": "easier"
+      }
+    ],
+    "answers_agree": "yes",
+    "assessed_band": "regional",
+    "confidence": 0.65,
+    "decisive_observation": "By the incenter–excenter lemma, I_P lies on PN at the fixed distance NA from N, and I_Q lies on QM at the fixed distance MA from M. Here M and N are the midpoints of γ and of the complementary arc. Since PQ and MN are both diameters, PNQM is a rectangle, so I_P and I_Q sit on two parallel lines through the fixed points N and M, at fixed distances in opposite directions. The line I_PI_Q therefore cuts MN in the fixed ratio NA:MA.",
+    "easiest_route_kind": "known_trick",
+    "easiest_sound_route": "Apply the incenter–excenter lemma to get I_P = N + NA·u and I_Q = M − MA·u, where u is the unit vector along PN. These are opposite directions because PNQM is a rectangle. Then MA·I_P + NA·I_Q = MA·N + NA·M, so the fixed point divides MN in the ratio NA:MA.",
+    "elegance": 3,
+    "how_a_contestant_finds_it": "Incentres on a circumcircle with a fixed chord AB immediately suggest the incenter–excenter lemma, a standard tool. Writing I_P on chord PN and I_Q on chord QM, one draws the picture and sees two diameters PQ and MN, hence a rectangle with PN ∥ MQ. Fixed distances along parallel lines through fixed points give a fixed point by similar triangles or by a weighted average.",
+    "no_credit_factors": [
+      "Arc-position check that Q lies on the complementary arc",
+      "Check that I_P ≠ I_Q (non-degeneracy)",
+      "Trigonometric identification of the fixed point"
+    ],
+    "out_of_syllabus": "",
+    "routine_after_standard_facts": true,
+    "select_recommendation": "borderline",
+    "solver_solution_sound": "yes",
+    "strongest_objection": "Once the standard incenter–excenter lemma is quoted, the rest is an immediate observation (two diameters form a rectangle) followed by a one-line elimination. There is essentially no non-obvious step left, so this is a textbook exercise on the lemma rather than a national-final problem."
+  },
+  "prompt_version": "calibrator/2",
+  "provider": "openrouter",
+  "provider_request_id": "gen-1796405432-Yiw8rcRJw5NUJxom5zZ8",
+  "request_id": "rq-6a833487dc9e5aa733f7",
+  "role": "calibrator",
+  "stage": "difficulty",
+  "status": "completed",
+  "step": "calibrator-1",
+  "usage": {
+    "cost_usd_micros": 65512,
+    "input_tokens": 6483,
+    "output_tokens": 1979,
+    "reasoning_tokens": 810
+  }
+}

@@ -248,7 +248,32 @@ def _expr_set_sim(a: list[list[str]], b: list[list[str]]) -> float:
     return score / total if total else 0.0
 
 
+MIN_FORMULA_TOKENS = 3
+
+
+NAME_TOKENS = {"_", ",", "(", ")", "'", "\\ldots", "\\{", "\\}", "[", "]"}
+OPERATOR_TOKENS = {"=", "<", ">", "+", "-", "*", "/", "^", "|", "!", "\\le", "\\ge", "\\ne", "\\equiv",
+                   "\\pmod", "\\bmod", "\\mod", "\\frac", "\\sqrt", "\\sum", "\\prod", "\\binom", "\\lfloor",
+                   "\\lceil", "\\in", "\\subset", "\\subseteq", "\\cup", "\\cap", "\\setminus", "\\rightarrow",
+                   "\\max", "\\min", "\\gcd", "\\infty", "\\perp", "\\parallel", "\\angle", "\\cdot", "\\circ"}
+
+
+def substantive(exprs: list[list[str]]) -> list[list[str]]:
+    """Formulas with real structure. Names of points, triangles and labelled objects ($A$, $ABP$,
+    $I_P$, $I_PI_Q$, $\\omega$) become identical after renaming, so two geometry problems that merely
+    name their points alike looked 89% similar (second OpenRouter pilot). A formula counts only if it
+    contains an operation or relation and is not made of names and punctuation alone."""
+    out = []
+    for e in exprs:
+        if len(e) < MIN_FORMULA_TOKENS:
+            continue
+        if any(t in OPERATOR_TOKENS or t.startswith("\\operatorname") for t in e):
+            out.append(e)
+    return out
+
+
 def math_similarity(a: list[list[str]], b: list[list[str]]) -> float:
+    a, b = substantive(a), substantive(b)
     fa, fb = _flat(a), _flat(b)
     if len(fa) < 8 or len(fb) < 8:
         return 0.0
@@ -268,7 +293,8 @@ def similarity(fa: dict, fb: dict) -> dict:
     strict = math_similarity(fa["math"], fb["math"])
     loose = math_similarity(fa["math_loose"], fb["math_loose"])
     prose = prose_similarity(fa["prose"], fb["prose"])
-    enough_math = min(fa["n_math_tokens"], fb["n_math_tokens"]) >= 12
+    # Computed from the formulas themselves (not the stored count) so that old fingerprints agree.
+    enough_math = min(sum(map(len, substantive(fa["math"]))), sum(map(len, substantive(fb["math"])))) >= 12
     math_part = strict if enough_math else 0.0
     blend = 0.6 * strict + 0.4 * prose if enough_math else prose
     return {

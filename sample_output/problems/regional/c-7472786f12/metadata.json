@@ -1,5 +1,5 @@
 {
-  "accepted": "2026-12-04T17:01:38Z",
+  "accepted": "2026-12-04T19:27:27Z",
   "batch_id": "",
   "difficulty": {
     "assessed": "regional",
@@ -63,8 +63,8 @@
         "fixture://olympiad/2001/1"
       ],
       "name": "Fixture Olympiad 2001 Problem 1",
-      "proof_similarity": 0.2306,
-      "statement_similarity": 0.4615
+      "proof_similarity": 0.2165,
+      "statement_similarity": 0.4091
     },
     {
       "id": "p-c844c5a73f22",
@@ -73,7 +73,7 @@
         "fixture://olympiad/2001/2"
       ],
       "name": "Fixture Olympiad 2001 Problem 2",
-      "proof_similarity": 0.1768,
+      "proof_similarity": 0.1709,
       "statement_similarity": 0.28
     },
     {
@@ -83,7 +83,7 @@
         "fixture://olympiad/2001/3"
       ],
       "name": "Fixture Olympiad 2001 Problem 3",
-      "proof_similarity": 0.051,
+      "proof_similarity": 0.0347,
       "statement_similarity": 0.0294
     }
   ],
@@ -192,7 +192,7 @@
     "rq-d86fae1013dd84bc5f55",
     "rq-1fe1049f2599b6815334",
     "rq-904894d6eeebabcd9640",
-    "rq-a46f884e80afd36898e5",
+    "rq-ac10c99f7b63e145789b",
     "rq-5aba46740d132c165967",
     "rq-c16cd06c90b1f5208eec",
     "rq-635b5595122449d04268",
@@ -202,7 +202,7 @@
     "rq-6e4789719bf98da673e3"
   ],
   "route": "combination",
-  "run_id": "run-20261204T170137423078Z-5682",
+  "run_id": "run-20261204T192726174857Z-1c87",
   "seed_object": "",
   "subject": "number_theory",
   "verification": {

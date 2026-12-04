@@ -1,0 +1,51 @@
+{
+  "at": "2026-12-04T17:24:26Z",
+  "candidate_id": "s-98634bd425",
+  "cost_usd": 0.125726,
+  "effort": "medium",
+  "evidence": {
+    "cited": [],
+    "errors": [],
+    "fetched": [
+      {
+        "similarity": {
+          "math_strict": 0.0,
+          "prose": 0.0328,
+          "score": 0.0328
+        },
+        "text_chars": 153,
+        "title": "On incircles I.Frolov Presented by P.Kozhevnikov, A.Zaslavsky Solutions Part 1",
+        "url": "https://turgor.ru/lktg/2023/5/5-1-geom-sol-eng.pdf"
+      }
+    ],
+    "queries": [],
+    "results": [
+      {
+        "title": "On incircles I.Frolov Presented by P.Kozhevnikov, A.Zaslavsky Solutions Part 1",
+        "url": "https://turgor.ru/lktg/2023/5/5-1-geom-sol-eng.pdf"
+      }
+    ],
+    "searches_billed": 2
+  },
+  "input_sha256": "ccb3bb68e5456f78fd1edb75e8587d15a0763a99ee704f86376028c49eb0a139",
+  "model": "claude-sonnet-5-5",
+  "model_served": "anthropic/claude-sonnet-5.5",
+  "output": {
+    "text": "**Queries run (2 of 3 searches; no pages fetched)**\n1. \"chord AB circle P moves on arc AB, Q diametrically opposite P, incentres of triangles ABP and ABQ, line passes through fixed point\"\n2. \"incenters of ABP and ABQ where PQ diameter, prove line through incenters passes through fixed point olympiad\"\n\nI skipped the third angle (the incentre–excentre lemma with a rectangle PN1QN2). The first two searches turned up nothing close, so I stopped.\n\n**Results**\n- Neither query found a statement of the same problem, a special case, a generalisation or a disguised copy. Most hits were generic circle-geometry notes, Sharygin solution sets and lemma collections.\n- The nearest page was https://turgor.ru/lktg/2023/5/5-1-geom-sol-eng.pdf (Frolov, \"On incircles\", Tournament of Towns 2023 handout). Its Problem 4 and Problem 5 use I₁I₂ ⊥ MN, where M and N are arc midpoints, for incentres of ABC and ABD in a cyclic quadrilateral. A snippet also quotes a known fact: the line joining corresponding incentres (excentres) of triangles PCD and QCD is parallel to the bisector of the angle between CD and PQ. This is a related tool on the same incentre/arc-midpoint theme. It does not state or prove a fixed-point result for I_P I_Q with PQ a diameter. I did not fetch the page, so I can't say whether the diameter case appears there.\n- The other hits, such as USAJMO 2016/1, were fixed-point problems with different configurations.\n\nThe sketch looks original as far as this quick check goes. The claimed answer and key idea are plausible. N1 and N2 are arc midpoints, so N1N2 is a diameter, and PN1QN2 is a rectangle because PQ is also a diameter.\n\nVERDICT: none"
+  },
+  "prompt_version": "probe/1",
+  "provider": "openrouter",
+  "provider_request_id": "gen-1796405056-FGVSutPB5iuIUi7T83yq",
+  "request_id": "rq-8a2ea3f5c290044a0c50",
+  "role": "prober",
+  "stage": "ideate",
+  "status": "completed",
+  "step": "probe-K01",
+  "usage": {
+    "cost_usd_micros": 125726,
+    "input_tokens": 47618,
+    "output_tokens": 1049,
+    "reasoning_tokens": 203,
+    "web_search_requests": 2
+  }
+}

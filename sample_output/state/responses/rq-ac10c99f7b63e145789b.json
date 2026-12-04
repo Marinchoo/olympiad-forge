@@ -1,10 +1,10 @@
 {
-  "at": "2026-12-04T17:01:38Z",
+  "at": "2026-12-04T19:27:27Z",
   "candidate_id": "c-7472786f12",
   "cost_usd": 0.022812,
   "effort": "high",
   "evidence": {},
-  "input_sha256": "1fd63bc84b410cdf1bb002629f8c332491550779db8aef7ae315ab1f9fc129d6",
+  "input_sha256": "a57749e8362e7e3529766c2bf22849f7f38c2b5f39cb7c7aa096525a69c2395b",
   "model": "claude-opus-5-5",
   "model_served": "replay:claude-opus-5-5",
   "output": {
@@ -47,8 +47,8 @@
   },
   "prompt_version": "originality/1",
   "provider": "replay",
-  "provider_request_id": "replay-rq-a46f884e80afd36898e5",
-  "request_id": "rq-a46f884e80afd36898e5",
+  "provider_request_id": "replay-rq-ac10c99f7b63e145789b",
+  "request_id": "rq-ac10c99f7b63e145789b",
   "role": "originality",
   "stage": "originality",
   "status": "completed",

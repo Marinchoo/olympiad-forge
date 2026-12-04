@@ -1,5 +1,5 @@
 {
-  "accepted": "2026-12-04T17:01:38Z",
+  "accepted": "2026-12-04T19:27:28Z",
   "batch_id": "",
   "difficulty": {
     "assessed": "regional",
@@ -57,22 +57,22 @@
   },
   "nearest_relatives": [
     {
+      "id": "c-7472786f12",
+      "kind": "output",
+      "links": [],
+      "name": "collection regional/c-7472786f12",
+      "proof_similarity": 0.1984,
+      "statement_similarity": 0.3607
+    },
+    {
       "id": "p-db36ca53e746",
       "kind": "corpus",
       "links": [
         "fixture://olympiad/2001/1"
       ],
       "name": "Fixture Olympiad 2001 Problem 1",
-      "proof_similarity": 0.2572,
-      "statement_similarity": 0.3793
-    },
-    {
-      "id": "c-7472786f12",
-      "kind": "output",
-      "links": [],
-      "name": "collection regional/c-7472786f12",
-      "proof_similarity": 0.1953,
-      "statement_similarity": 0.3768
+      "proof_similarity": 0.2508,
+      "statement_similarity": 0.3214
     },
     {
       "id": "p-c844c5a73f22",
@@ -81,8 +81,8 @@
         "fixture://olympiad/2001/2"
       ],
       "name": "Fixture Olympiad 2001 Problem 2",
-      "proof_similarity": 0.2006,
-      "statement_similarity": 0.2414
+      "proof_similarity": 0.2119,
+      "statement_similarity": 0.3111
     },
     {
       "id": "p-0e2474ae161d",
@@ -91,7 +91,7 @@
         "fixture://olympiad/2001/3"
       ],
       "name": "Fixture Olympiad 2001 Problem 3",
-      "proof_similarity": 0.0556,
+      "proof_similarity": 0.0583,
       "statement_similarity": 0.0357
     }
   ],
@@ -192,7 +192,7 @@
     "rq-01e72b1f812b67a66a71",
     "rq-b9805d3f904460d7cf00",
     "rq-9f99209bd086c00df8b7",
-    "rq-5af4e6e4f90011e4eb9a",
+    "rq-cb840739cc5c2556db25",
     "rq-001e448cc943829630e7",
     "rq-a599e48604ebc50e9022",
     "rq-9669ce9f95d8ba80f765",
@@ -202,7 +202,7 @@
     "rq-3d9def3c45df8175ab99"
   ],
   "route": "single_idea",
-  "run_id": "run-20261204T170137423078Z-5682",
+  "run_id": "run-20261204T192726174857Z-1c87",
   "seed_object": "",
   "subject": "number_theory",
   "verification": {

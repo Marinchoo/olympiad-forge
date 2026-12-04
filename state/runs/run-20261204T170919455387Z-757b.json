@@ -1,0 +1,85 @@
+{
+  "accepted": [],
+  "accepted_other_band": [],
+  "args": {
+    "count": 1,
+    "difficulty": "national-easy"
+  },
+  "batch": {
+    "accepted": 0,
+    "band": "national-easy",
+    "id": "b-f692ed42",
+    "requested": 1,
+    "shortfall": 1
+  },
+  "closed_candidates": {
+    "c-1561d80017": {
+      "outcome": "quarantined",
+      "reasons": [
+        "originality: online search judged inadequate: No pages were opened, and the tool can only return snippets. The Japanese theorem pages and the AoPS thread looked close in the report's own judgment (it called them a close variant) and were never fo"
+      ],
+      "status": "quarantined"
+    },
+    "c-68f48a31fb": {
+      "outcome": "rejected",
+      "reasons": [
+        "originality: duplicate of earlier candidate c-1561d80017 (quarantined), similarity 0.8936"
+      ],
+      "status": "rejected"
+    }
+  },
+  "detail": "ideation session s-576f9bf30e failed at plan: setter output truncated at max_tokens (40000)",
+  "ended": "2026-12-04T17:41:05Z",
+  "errors": [
+    {
+      "error": "setter output truncated at max_tokens (40000)",
+      "session": "s-576f9bf30e"
+    }
+  ],
+  "failed_attempts": {
+    "attempts": 11,
+    "by_category": {
+      "already public online": 1,
+      "close variant of a known problem": 2,
+      "copy of a problem in the local corpus": 2,
+      "online search incomplete": 2,
+      "proof not established": 1,
+      "repeat of an earlier attempt": 1,
+      "shelved by the owner": 2
+    },
+    "path": "/Users/marinhristov/olympiad-forge/failed_attempts"
+  },
+  "id": "run-20261204T170919455387Z-757b",
+  "kind": "generate",
+  "limit_usd": 6.0,
+  "month_spent_usd": 13.5013,
+  "outcome": "session_failed",
+  "pending_left": [],
+  "provider": "openrouter",
+  "rejection_summary": {
+    "originality": 2
+  },
+  "sessions": [
+    {
+      "candidates": [
+        "c-1561d80017",
+        "c-68f48a31fb"
+      ],
+      "dropped": 6,
+      "id": "s-98634bd425",
+      "selected": [
+        "K01",
+        "K04"
+      ],
+      "sketches": 8
+    }
+  ],
+  "sketches_dropped_by": {
+    "filter": 1,
+    "triage": 5
+  },
+  "spent_usd": 4.8281,
+  "started": "2026-12-04T17:09:19Z",
+  "status": "closed",
+  "uncertain_requests_found": 2
+}

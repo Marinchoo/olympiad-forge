@@ -1,0 +1,38 @@
+{
+  "band_committee": "regional",
+  "band_requested": "national-easy",
+  "band_setter": "national-easy",
+  "batch_id": "b-f692ed42",
+  "category": "close variant of a known problem",
+  "closed": "2026-12-04T17:31:00Z",
+  "cost_usd": 1.661,
+  "created": "2026-12-04T17:24:34Z",
+  "fixture": false,
+  "id": "c-1561d80017",
+  "idea_family": "antipodal coupling of two triangles on a common chord",
+  "opening": "Let $A$ and $B$ be distinct points on a circle $\\omega$ with centre $O$, and let $\\gamma$ be one of the two arcs $AB$ of $\\omega$, chosen ...",
+  "outcome": "quarantined",
+  "parent": "",
+  "reasons": [
+    "originality: online search judged inadequate: No pages were opened, and the tool can only return snippets. The Japanese theorem pages and the AoPS thread looked close in the report's own judgment (it called them a close variant) and were never fo"
+  ],
+  "reopen_stage": "prior_art",
+  "route": "exploration",
+  "seed": {
+    "cards": [],
+    "object": "a point moving on a circle and the locus of an associated centre"
+  },
+  "stages_run": [
+    "develop",
+    "static",
+    "originality",
+    "verify",
+    "solve",
+    "prior_art",
+    "ablation",
+    "difficulty"
+  ],
+  "statement_form": "line through two moving centres passes through a fixed point",
+  "stopped_at": "difficulty",
+  "subject": "geometry"
+}

@@ -96,11 +96,31 @@ class ModelClient:
         rec = read_json(self.dir / f"{request_id}.json")
         return rec if rec and rec.get("status") == "completed" else None
 
-    def call(self, *, role: str, prompt_version: str, system: str, user: str, schema: dict | None,
-             meta: dict | None = None, sanitize: Callable[[dict], dict] | None = None,
-             tools: list | None = None, tool_reserve: dict | None = None,
-             sanitize_evidence: Callable[[dict], dict] | None = None, key_salt: str = "",
-             max_tokens: int | None = None) -> dict:
+    DEFAULT_TRUNCATION_NOTE = ("\n\nYour previous reply to this request ran out of room before it was complete. "
+                               "Keep your reasoning focused and your answer as brief as the task allows.")
+
+    def call(self, *, truncation_note: str | None = None, **kw) -> dict:
+        """Make a model call; if the reply is cut off at its output limit and the role has a retry limit
+        configured ([model] truncation_retry), retry once with that limit and a request for brevity.
+
+        The model's reasoning counts against the output limit, so long writing calls (planning,
+        sketches, write-ups) can run out before answering; in the pilot this cost two calls."""
+        try:
+            return self._call_once(**kw)
+        except RequestTruncated as e:
+            retry = int((self.cfg.data["model"].get("truncation_retry") or {}).get(kw["role"], 0))
+            if retry <= e.max_tokens:
+                raise
+            meta = dict(kw.get("meta") or {})
+            meta["step"] = (meta.get("step") or kw["role"]) + "-retry"
+            return self._call_once(**{**kw, "user": kw["user"] + (truncation_note or self.DEFAULT_TRUNCATION_NOTE),
+                                      "max_tokens": retry, "meta": meta})
+
+    def _call_once(self, *, role: str, prompt_version: str, system: str, user: str, schema: dict | None,
+                   meta: dict | None = None, sanitize: Callable[[dict], dict] | None = None,
+                   tools: list | None = None, tool_reserve: dict | None = None,
+                   sanitize_evidence: Callable[[dict], dict] | None = None, key_salt: str = "",
+                   max_tokens: int | None = None) -> dict:
         """Return {"output": parsed JSON (or {"text": ...} when schema is None), "evidence": {...},
         "request_id": ..., "reused": bool, "cost_usd": float}.
 

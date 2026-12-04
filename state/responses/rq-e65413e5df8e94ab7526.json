@@ -1,0 +1,68 @@
+{
+  "at": "2026-12-04T17:30:09Z",
+  "candidate_id": "c-1561d80017",
+  "cost_usd": 0.023636,
+  "effort": "medium",
+  "evidence": {},
+  "input_sha256": "e00a029ac29db7921fea94d707ab13fa39c1134fd1d426945823e5b5a7acb56e",
+  "model": "claude-sonnet-5-5",
+  "model_served": "anthropic/claude-sonnet-5.5",
+  "output": {
+    "matches": [
+      {
+        "confidence": 0.6,
+        "quoted_statement": "the four incentres of the triangles ABD, ABC, BCD, ACD of a cyclic quadrilateral ABCD \"are vertices of a rectangle\"",
+        "relation": "shares_technique",
+        "title": "Japanese theorem for cyclic quadrilaterals",
+        "translatable": false,
+        "url": "https://en.wikipedia.org/wiki/Japanese_theorem_for_cyclic_quadrilaterals",
+        "what_differs": "The theorem gives a rectangle of incentres but no fixed point. The new problem needs a further argument, using the antipodal condition, that the rectangle's centre is independent of P. The report called this a close variant, but that overstates it: the theorem is a general tool that yields an alternative route, not a statement of the same family. Not in the retrieved list (no pages were retrieved; snippet only)."
+      },
+      {
+        "confidence": 0.5,
+        "quoted_statement": "",
+        "relation": "shares_technique",
+        "title": "Cut the Knot: Cyclic Quadrilateral (Japanese theorem)",
+        "translatable": false,
+        "url": "https://www.cut-the-knot.org/Curriculum/Geometry/CyclicQuadrilateral.shtml",
+        "what_differs": "Same Japanese theorem; the report quotes nothing from this page. The title is not given exactly in the report, so it is approximated. Not in the retrieved list."
+      },
+      {
+        "confidence": 0.5,
+        "quoted_statement": "",
+        "relation": "shares_technique",
+        "title": "ABCD cyclic --> incenters of BCD, etc. form rectangle",
+        "translatable": false,
+        "url": "https://artofproblemsolving.com/community/c6h24483p154713",
+        "what_differs": "Thread on the rectangle theorem; no fixed point or antipode. Not in the retrieved list."
+      },
+      {
+        "confidence": 0.85,
+        "quoted_statement": "isosceles triangle ABC with AB=AC, P variable on arc BC not containing A, \"I_B and I_C the incenters of triangles ABP and ACP\"; \"as P varies, the circumcircle of triangle P I_B I_C passes through a fixed point\"",
+        "relation": "shares_technique",
+        "title": "2016 USAJMO Problems/Problem 1",
+        "translatable": false,
+        "url": "https://artofproblemsolving.com/wiki/index.php/2016_USAJMO_Problems/Problem_1",
+        "what_differs": "Uses the incentre/arc-midpoint lemma, but it concerns a circle through a fixed point, with no antipode and a different configuration. Not in the retrieved list."
+      }
+    ],
+    "search_gaps": "No pages were opened, and the tool can only return snippets. The Japanese theorem pages and the AoPS thread looked close in the report's own judgment (it called them a close variant) and were never followed up with a more specific search for the antipodal or fixed-point case. The report also admits it exceeded the allowance (7 searches against 6). The Sharygin and Iranian Geometry Olympiad lead was not found, and the archives, Crux, Kvant and other languages were not searched. The numeric answer form and the AB-diameter special case were not searched.",
+    "searched_adequately": false,
+    "summary": "Only shared-technique material was found: the Japanese rectangle theorem (an alternative route, but without the fixed point or the antipodal condition), the incentre-excentre lemma, and USAJMO 2016/1. No same problem or disguised copy turned up in the snippets. The search is judged inadequate: the pages that looked close were never followed up with a more specific search, and the search overran its allowance. A human reviewer should check the Sharygin and Iranian archives and the full Japanese-theorem sources before accepting the problem as original.",
+    "verdict": "related_work_only"
+  },
+  "prompt_version": "prior-art-judge/3",
+  "provider": "openrouter",
+  "provider_request_id": "gen-1796405400-pprP94fOmBmmSZfrJIWT",
+  "request_id": "rq-e65413e5df8e94ab7526",
+  "role": "online_judge",
+  "stage": "prior_art",
+  "status": "completed",
+  "step": "prior-art-judge",
+  "usage": {
+    "cost_usd_micros": 23636,
+    "input_tokens": 5633,
+    "output_tokens": 1237,
+    "reasoning_tokens": 0
+  }
+}

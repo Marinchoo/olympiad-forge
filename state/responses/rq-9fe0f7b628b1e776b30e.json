@@ -1,0 +1,116 @@
+{
+  "at": "2026-12-04T17:23:59Z",
+  "candidate_id": "s-98634bd425",
+  "cost_usd": 0.0307,
+  "effort": "medium",
+  "evidence": {},
+  "input_sha256": "e1d4602e0642f8fda765079f6e73a43dc89cdfecd76c403cbf9c40579e22f0fb",
+  "model": "claude-sonnet-5-5",
+  "model_served": "anthropic/claude-sonnet-5.5",
+  "output": {
+    "ratings": [
+      {
+        "after_standard_facts": "After the incentre-excentre lemma and the rectangle observation, one repeats the weighted-average argument with opposite signs and checks the harmonic conjugate gives a right angle.",
+        "band": "national-easy",
+        "interest": 5.5,
+        "objection": "It duplicates S02 and has a heavy statement with many points. Once the idea of S02 is known, the rest is repetition.",
+        "out_of_syllabus": "",
+        "reason": "The excentre version rests on the same rectangle PN1QN2 trick and adds a pleasing right angle at A with Z and Z'. But it is a variant of S02 and the extra work is mostly sign bookkeeping.",
+        "recognized": "Incentre-excenter lemma with arc midpoints; variant of the fixed-line incentre problem",
+        "recognized_confidence": 0.3,
+        "routine_after_standard_facts": true,
+        "sketch_id": "S01"
+      },
+      {
+        "after_standard_facts": "Once I_P is placed on segment PN1 at distance N1A from N1, one must spot the rectangle and the fixed weighted average, then compute the ratio.",
+        "band": "national-easy",
+        "interest": 7.5,
+        "objection": "The lemma plus the rectangle gives a short solution, and the existence of a fixed point may be guessed from experiment. The identification of Z needs care with the weights.",
+        "out_of_syllabus": "",
+        "reason": "The statement is short and natural. The decisive observation is that PN1QN2 is a rectangle, so the incentre displacements are opposite and parallel, giving a fixed weighted average. The fixed point on the 45° bisector from A is a nice finish, and no heavy machinery is needed.",
+        "recognized": "Incentre-excentre (trillium) lemma; fixed-point-on-line problems with incentres of ABP and ABQ for a diameter PQ",
+        "recognized_confidence": 0.3,
+        "routine_after_standard_facts": false,
+        "sketch_id": "S02"
+      },
+      {
+        "after_standard_facts": "Apply the complement map to get S_P - M = (P - I_P)/2 and note the two vectors are parallel by the rectangle.",
+        "band": "regional",
+        "interest": 4,
+        "objection": "It is too easy and depends on knowing the Spieker centre fact. It is an inferior version of S02.",
+        "out_of_syllabus": "",
+        "reason": "The statement is clean and short, but it is S02 in disguise. Once the complement fact is known, only the parallelism of PN1 and QN2 remains.",
+        "recognized": "Spieker centre as complement of the incentre; same rectangle idea as S02",
+        "recognized_confidence": 0.3,
+        "routine_after_standard_facts": true,
+        "sketch_id": "S03"
+      },
+      {
+        "after_standard_facts": "Nothing beyond a two-line angle chase.",
+        "band": "regional",
+        "interest": 3,
+        "objection": "Far too easy for the band and nothing is left to find.",
+        "out_of_syllabus": "",
+        "reason": "The fact is cute but the proof is a two-line angle chase. It is more of a lemma than a problem.",
+        "recognized": "Known folklore: the O-excentre of a triangle OPQ lies on the circle (angle chase)",
+        "recognized_confidence": 0.4,
+        "routine_after_standard_facts": true,
+        "sketch_id": "S04"
+      },
+      {
+        "after_standard_facts": "Use the symmedian barycentric formula, the affine dependence of PA^2 on P, and Q = -P, then compute.",
+        "band": "national-easy",
+        "interest": 4,
+        "objection": "It is essentially a computation once the barycentric formula is known, and it is a special case of S06.",
+        "out_of_syllabus": "",
+        "reason": "The answer is a clean ratio, but the proof is a vector computation using PA^2 = 2R^2 - 2P·A. The idea is the affine trick of S06 in a special case.",
+        "recognized": "Symmedian point barycentrics (a^2:b^2:c^2)",
+        "recognized_confidence": 0.3,
+        "routine_after_standard_facts": true,
+        "sketch_id": "S05"
+      },
+      {
+        "after_standard_facts": "After knowing the symmedian weights, one notes the weights are affine in P and verifies the weighted combination at F, which is algebra.",
+        "band": "national-hard",
+        "interest": 6,
+        "objection": "The statement is not very natural and the final point has an ugly formula. It requires the symmedian barycentric formula, which is not universally known, and the verification is computational.",
+        "out_of_syllabus": "",
+        "reason": "The surprising generality, with A and B anywhere, and the key observation that a^2 and b^2 become affine on the circle make this an attractive idea. The solver must organise the weighted average by hand.",
+        "recognized": "Barycentric symmedian point; the 'affine over affine' trick, related to fixed-point problems for G and H",
+        "recognized_confidence": 0.2,
+        "routine_after_standard_facts": true,
+        "sketch_id": "S06"
+      },
+      {
+        "after_standard_facts": "After the linear-fractional formula, the collinearity is algebra and the locus claim needs conic theory.",
+        "band": "national-hard",
+        "interest": 3.5,
+        "objection": "The 'not a circle' part is unverified and may need conic machinery or projective maps. The problem is a muddle of several claims.",
+        "out_of_syllabus": "Projective maps and conics for the locus claim",
+        "reason": "It has the same idea as S06 but adds a conic locus claim that is unverified and outside the syllabus.",
+        "recognized": "",
+        "recognized_confidence": 0,
+        "routine_after_standard_facts": true,
+        "sketch_id": "S07"
+      }
+    ],
+    "top_picks": [
+      "S02",
+      "S06"
+    ]
+  },
+  "prompt_version": "triage/2",
+  "provider": "openrouter",
+  "provider_request_id": "gen-1796405026-aODuomrLWxlqs3gDK8Gw",
+  "request_id": "rq-9fe0f7b628b1e776b30e",
+  "role": "triage",
+  "stage": "ideate",
+  "status": "completed",
+  "step": "triage-2",
+  "usage": {
+    "cost_usd_micros": 30700,
+    "input_tokens": 6305,
+    "output_tokens": 1809,
+    "reasoning_tokens": 0
+  }
+}

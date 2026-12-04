@@ -1,0 +1,116 @@
+{
+  "at": "2026-12-04T17:23:46Z",
+  "candidate_id": "s-98634bd425",
+  "cost_usd": 0.02902,
+  "effort": "medium",
+  "evidence": {},
+  "input_sha256": "cd62e14f2f98028b15d27ff9d49e641d96d615791a6d45e8b8e62eaa89e264e2",
+  "model": "claude-sonnet-5-5",
+  "model_served": "anthropic/claude-sonnet-5.5",
+  "output": {
+    "ratings": [
+      {
+        "after_standard_facts": "After knowing K barycentrics (a^2:b^2:c^2), one must notice that PA^2, PB^2 are affine in P on the circle and run the weighted-average argument.",
+        "band": "national-hard",
+        "interest": 7,
+        "objection": "The explicit fixed point is messy, and the proof needs a fractional-linear collinearity argument that is slightly beyond a plain synthetic style; the problem as stated is just existence, with a heavy-ish vector proof.",
+        "out_of_syllabus": "",
+        "reason": "The observation that the weights a^2, b^2 are affine in P on the circle makes the symmedian point a projective image of P, which is a surprising and findable idea with a general statement. Short once seen.",
+        "recognized": "Fixed-point for incentre/centroid lines of chords through F (known family of lemmas); affine-over-affine argument for symmedian point",
+        "recognized_confidence": 0.2,
+        "routine_after_standard_facts": false,
+        "sketch_id": "S01"
+      },
+      {
+        "after_standard_facts": "Same rectangle and weighted-average idea as the incentre case, applied to excentre circles with signs, then a right-angle observation.",
+        "band": "national-hard",
+        "interest": 5,
+        "objection": "Statement is long and depends on a previous sketch, and it is a bundle of claims; bookkeeping heavy.",
+        "out_of_syllabus": "",
+        "reason": "Combines several claims and the harmonic and concyclic finish is pleasant, but it is essentially a repeat of S03 with sign changes.",
+        "recognized": "Variant of the incentre fixed-point problem with excentres",
+        "recognized_confidence": 0.2,
+        "routine_after_standard_facts": false,
+        "sketch_id": "S02"
+      },
+      {
+        "after_standard_facts": "Notice the rectangle P N1 Q N2 and that I_P, I_Q divide parallel segments with fixed lengths, so a fixed weighted average is constant.",
+        "band": "national-easy",
+        "interest": 8,
+        "objection": "Once the incentre-excentre lemma is known, the argument is a short similar-triangles or homothety computation; the distance ratios must be carefully handled.",
+        "out_of_syllabus": "",
+        "reason": "Short natural statement; the key insight is that PN1QN2 is a rectangle so the incentres are rigid translates in opposite directions along parallel lines, giving a fixed point. Needs thinking beyond the lemma, and the fixed point is identified nicely.",
+        "recognized": "Incentre-excentre lemma application; chord and diameter incentre fixed point (folklore-style)",
+        "recognized_confidence": 0.25,
+        "routine_after_standard_facts": false,
+        "sketch_id": "S03"
+      },
+      {
+        "after_standard_facts": "Verify the linear-fractional form, then prove a locus claim needing conic machinery.",
+        "band": "national-hard",
+        "interest": 3,
+        "objection": "Unverified claim, conics and projective maps are borderline syllabus, and the statement is a loose bundle.",
+        "out_of_syllabus": "Projective maps and conics",
+        "reason": "Restates the general symmedian idea with a conic locus claim that is unverified and likely false or out of scope.",
+        "recognized": "",
+        "recognized_confidence": 0,
+        "routine_after_standard_facts": false,
+        "sketch_id": "S04"
+      },
+      {
+        "after_standard_facts": "Just the angle chase.",
+        "band": "regional",
+        "interest": 3,
+        "objection": "Too easy and probably folklore; not enough for a final.",
+        "out_of_syllabus": "",
+        "reason": "Neat fact but a two-line angle chase.",
+        "recognized": "Known lemma: excentre of triangle OPQ lies on the circumcircle-type configuration (incentre-excentre/angle chase)",
+        "recognized_confidence": 0.4,
+        "routine_after_standard_facts": true,
+        "sketch_id": "S05"
+      },
+      {
+        "after_standard_facts": "Substitute Q=-P and combine the weighted expressions to find the fixed combination.",
+        "band": "national-easy",
+        "interest": 4,
+        "objection": "Routine computation after the barycentric formula; the idea is not needed because Q=-P makes direct computation easy.",
+        "out_of_syllabus": "",
+        "reason": "Gives a clean ratio but the vector computation is mostly mechanical once K is written in terms of dot products.",
+        "recognized": "Special case of S01",
+        "recognized_confidence": 0.2,
+        "routine_after_standard_facts": true,
+        "sketch_id": "S06"
+      },
+      {
+        "after_standard_facts": "Use S-M=(P-I)/2 and the rectangle for parallelism.",
+        "band": "regional",
+        "interest": 4,
+        "objection": "Too easy, and depends on the Spieker centre formula that is somewhat obscure.",
+        "out_of_syllabus": "",
+        "reason": "Neat short application of the complement map and the rectangle, but small.",
+        "recognized": "Spieker centre as complement of incentre; consequence of the incentre-line sketch",
+        "recognized_confidence": 0.3,
+        "routine_after_standard_facts": false,
+        "sketch_id": "S07"
+      }
+    ],
+    "top_picks": [
+      "S03",
+      "S01"
+    ]
+  },
+  "prompt_version": "triage/2",
+  "provider": "openrouter",
+  "provider_request_id": "gen-1796405011-VFArEteb0XT3s6Z0So2s",
+  "request_id": "rq-895dabbfa6fbe25ff449",
+  "role": "triage",
+  "stage": "ideate",
+  "status": "completed",
+  "step": "triage-1",
+  "usage": {
+    "cost_usd_micros": 29020,
+    "input_tokens": 6305,
+    "output_tokens": 1641,
+    "reasoning_tokens": 0
+  }
+}

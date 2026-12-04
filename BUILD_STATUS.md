@@ -32,7 +32,7 @@ Requirements live in `PROJECT_BRIEF.md` (verbatim owner prompt). Usage is in `RE
 | 5 | Persistent generation and publishing | `pytest tests/test_budget.py tests/test_resume.py tests/test_publish.py` | done |
 | 6 | Continuous operation | `pytest tests/test_workflow.py tests/test_scheduled.py`; `forge controls` | workflows pushed; **`forge.yml` has not completed a run and the live pilot has not run** (no API key secret yet) |
 
-Last full run on the build machine: `pytest` 161 passed; `forge controls` 6/6.
+Last full run on the build machine: `pytest` 163 passed; `forge controls` 6/6.
 
 ## Controls (`forge controls`)
 
@@ -217,11 +217,20 @@ once ord_pq(2) = lcm(ord_p 2, ord_q 2) is applied; existence needs Zsigmondy), c
 triage drops a sketch a majority judge out of syllabus or routine after standard facts; the interest
 gate rejects on the same two grounds from the calibrators.
 
+## Third OpenRouter run (2026-12-04)
+
+$4.83, nothing accepted. Session 1 (geometry): triage dropped 5 of 8 sketches by the new rules; pick 1
+(incentres, fixed point) quarantined for a search gap the searcher itself flagged (Japanese theorem);
+pick 2 (symmedian points, fixed point) falsely rejected as a repeat of pick 1. Session 2 failed at its
+planning call (40,000-token limit). Fixed: every setter call has 64,000 tokens and one retry at 80,000
+(`[model.truncation_retry]`); statement comparison ignores point names and labels (a formula must
+contain an operation or relation), and picks of one session are not re-compared. Pick 2 is queued
+again at `static` from its saved write-up; session `s-576f9bf30e` is open at `plan`.
+
 ## Next action
 
-Owner: `forge generate --difficulty national-easy --count 1 --max-cost-usd 6`, then rate what comes
-back. Coding agent: compare triage scores with the owner's ratings; if they still diverge, raise
-`min_interest` or add the owner's examples to the setter prompt as well.
+Owner: `forge resume --max-cost-usd 5` (reviews the symmedian problem, about $1.20, then resumes the
+open geometry session).
 
 ## Log
 
@@ -267,3 +276,4 @@ back. Coding agent: compare triage scores with the owner's ratings; if they stil
 - 2026-12-04: first OpenRouter pilot stopped at a too-small sketch limit ($3.16); limit, retry and stop-on-failure fixed.
 - 2026-12-04: search adequacy judged on breadth when pages cannot be opened; same-problem check before selection.
 - 2026-12-04: owner rated the three accepted problems 1-2/5; syllabus and routine-after-standard-facts rules added.
+- 2026-12-04: third run; all setter calls get the larger limit and retry; geometry names no longer count as formulas.

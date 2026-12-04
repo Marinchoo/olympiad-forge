@@ -1,0 +1,35 @@
+{
+  "at": "2026-12-04T17:24:34Z",
+  "candidate_id": "s-98634bd425",
+  "cost_usd": 0.173818,
+  "effort": "medium",
+  "evidence": {
+    "cited": [],
+    "errors": [],
+    "fetched": [],
+    "queries": [],
+    "results": [],
+    "searches_billed": 2
+  },
+  "input_sha256": "3d747e011eadc9f59cf5f63e56dd6ce13ec277dd6958d222650d817e47cd0491",
+  "model": "claude-sonnet-5-5",
+  "model_served": "anthropic/claude-sonnet-5.5",
+  "output": {
+    "text": "**Queries run (2 of 3 allowed; no page fetches):**\n1. \"symmedian points of triangles ABP ABQ, P Q on circle line through fixed point, line K_P K_Q passes through fixed point\"\n2. \"olympiad geometry symmedian point of ABP as P varies on circle, barycentric affine in P, concurrent lines fixed point\"\n\n**Results:** Neither search returned this problem, a special case or generalisation of it, or a disguised copy. The hits were general symmedian material:\n- Symmedian basics (Wikipedia, cut-the-knot, AoPS wiki, Yufei Zhao's lemmas), which only give the standard facts.\n- Barycentric-coordinate handouts (Evan Chen) listing K = (a² : b² : c²). That formula is a standard ingredient of the key idea, not the problem.\n- A paper on a new characterization of the symmedian point (https://doi.org/10.3390/geometry3010001). It deals with a single triangle and points on its circumcircle, not a fixed AB with a variable apex on a circle and a secant through a fixed F.\n- A linearity-of-power note (Scribd). It is a related technique, but its problems are different.\n\nI found no statement of \"symmedian points K_P, K_Q of ABP, ABQ with P, Q on ω collinear with F, so K_P K_Q passes through a fixed point\". I did not run a third search.\n\nVERDICT: none"
+  },
+  "prompt_version": "probe/1",
+  "provider": "openrouter",
+  "provider_request_id": "gen-1796405066-uzobetEXKBVXmX8CXo2v",
+  "request_id": "rq-0bfa652b6056d8b51368",
+  "role": "prober",
+  "stage": "ideate",
+  "status": "completed",
+  "step": "probe-K04",
+  "usage": {
+    "cost_usd_micros": 173818,
+    "input_tokens": 73639,
+    "output_tokens": 654,
+    "reasoning_tokens": 0,
+    "web_search_requests": 2
+  }
+}

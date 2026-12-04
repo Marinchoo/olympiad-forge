@@ -1,0 +1,87 @@
+{
+  "at": "2026-12-04T17:33:04Z",
+  "candidate_id": "c-68f48a31fb",
+  "cost_usd": 0.342052,
+  "effort": "high",
+  "evidence": {},
+  "input_sha256": "f42efb4c78bccd8f83c5d18f44bb7a7bf7291fc4c646ad1891ceeb548fd3c2d3",
+  "model": "claude-opus-5-5",
+  "model_served": "anthropic/claude-opus-5.5",
+  "output": {
+    "abandon_reason": "",
+    "alternative_solution": "Projective viewpoint. In homogeneous coordinates the map $X\\mapsto [N(X):s(X)]$ is given by a $3\\times3$ matrix, so it is a projective map $\\Phi$ of the plane. Being given by a matrix, it sends collinear points to collinear points (or to a single point, if the matrix is singular). By the key observation, $\\Phi$ agrees with $P\\mapsto K_P$ on $\\omega$. Since $P$, $F$, $Q$ are collinear, $K_P=\\Phi(P)$, $\\Phi(F)$ and $K_Q=\\Phi(Q)$ are collinear. Hence every line $K_PK_Q$ passes through $\\Phi(F)$. This also explains why the locus of $K_P$ is a conic, namely the image of $\\omega$ under $\\Phi$. The convex-combination argument above is the elementary form of this proof, and it also gives the betweenness.",
+    "answer": "",
+    "changed": "The statement is reformulated as 'a fixed point lies on the segment K_PK_Q' with F inside the circle. This removes the ugly explicit formula from the statement, the parallel exception (s(F)=0), and the degenerate case K_P=K_Q. The proof is made fully elementary: a ratio-lemma proof of the symmedian weights and a one-line convex-combination argument instead of projective maps.",
+    "decision": "propose",
+    "decisive_observation": "For $P$ on the circle, $PA^2$ and $PB^2$ are affine functions of $P$, by expanding $|P-A|^2$ with $|P|=R$. So the barycentric weights $(PB^2,PA^2,AB^2)$ of the symmedian point are affine in $P$, and the weighted average evaluated at $F=\\lambda P+\\mu Q$ is a weighted average of $K_P$ and $K_Q$.",
+    "experiments": [],
+    "extremal_example": "F at the centre: Z = ((OB^2+R^2)A+(OA^2+R^2)B+AB^2·O)/(OA^2+OB^2+AB^2+2R^2); with A,B on ω and F at the centre this becomes (2R^2A+2R^2B+AB^2·O)/(4R^2+AB^2), a point on OM with M the midpoint of AB.",
+    "failed_conjectures": [
+      {
+        "claim": "Every reasonable triangle centre built from P and fixed data traces a line or circle as P runs on a circle, or at worst a conic.",
+        "counterexample": "A,B on w: Na:deg4 | Sp:deg4 | Ge:deg6 | Mi:deg4 (and for A,B off w: Na, Sp, Ge, Mi all >deg6)",
+        "experiment_index": 0,
+        "refuted_by": "experiment"
+      }
+    ],
+    "formal": {
+      "check_script": "import random, math, json\nrandom.seed(1)\ndef d2(p,q): return (p[0]-q[0])**2+(p[1]-q[1])**2\ndef K(A,B,C):\n    a2=d2(B,C);b2=d2(C,A);c2=d2(A,B);s=a2+b2+c2\n    return ((a2*A[0]+b2*B[0]+c2*C[0])/s,(a2*A[1]+b2*B[1]+c2*C[1])/s)\ndef area(A,B,C): return abs((B[0]-A[0])*(C[1]-A[1])-(B[1]-A[1])*(C[0]-A[0]))\ndef chord(F,th):\n    dx,dy=math.cos(th),math.sin(th);b=F[0]*dx+F[1]*dy;c=F[0]**2+F[1]**2-1\n    r=math.sqrt(b*b-c);t1=-b+r;t2=-b-r\n    return (F[0]+t1*dx,F[1]+t1*dy),(F[0]+t2*dx,F[1]+t2*dy)\ndef inter(P1,Q1,P2,Q2):\n    d1=(Q1[0]-P1[0],Q1[1]-P1[1]);d2_=(Q2[0]-P2[0],Q2[1]-P2[1])\n    den=d1[0]*d2_[1]-d1[1]*d2_[0]\n    n1=math.hypot(*d1);n2=math.hypot(*d2_)\n    if n1<1e-9 or n2<1e-9 or abs(den)<1e-6*n1*n2: return None\n    t=((P2[0]-P1[0])*d2_[1]-(P2[1]-P1[1])*d2_[0])/den\n    return (P1[0]+t*d1[0],P1[1]+t*d1[1])\ncex=None;cases=0\nfor trial in range(3000):\n    A=(random.uniform(-3,3),random.uniform(-3,3));B=(random.uniform(-3,3),random.uniform(-3,3))\n    if d2(A,B)<0.01: continue\n    r=0.95*math.sqrt(random.random());ph=random.uniform(0,2*math.pi);F=(r*math.cos(ph),r*math.sin(ph))\n    segs=[]\n    for k in range(8):\n        P,Q=chord(F,random.uniform(0,math.pi))\n        if area(A,B,P)<1e-3 or area(A,B,Q)<1e-3: continue\n        segs.append((K(A,B,P),K(A,B,Q)))\n    if len(segs)<3: continue\n    Z=None\n    for i in range(len(segs)):\n        for j in range(i+1,len(segs)):\n            Z=inter(segs[i][0],segs[i][1],segs[j][0],segs[j][1])\n            if Z: break\n        if Z: break\n    if Z is None: continue\n    for (U,V) in segs:\n        cases+=1\n        L=math.sqrt(d2(U,V));sc=1+abs(Z[0])+abs(Z[1])+abs(U[0])+abs(U[1])\n        if L<1e-9:\n            if math.sqrt(d2(U,Z))>1e-6*sc: cex='degenerate segment not at Z: A=%s B=%s F=%s'%(A,B,F)\n            continue\n        dist=abs((V[0]-U[0])*(Z[1]-U[1])-(V[1]-U[1])*(Z[0]-U[0]))/L\n        t=((Z[0]-U[0])*(V[0]-U[0])+(Z[1]-U[1])*(V[1]-U[1]))/(L*L)\n        if dist>1e-6*sc or t<-1e-6 or t>1+1e-6:\n            cex='A=%s B=%s F=%s dist=%g t=%g'%(A,B,F,dist,t)\n    if cex: break\nprint(json.dumps({'counterexample':cex,'cases_checked':cases,'exhaustive':False}))\n",
+      "claim_type": "none",
+      "domain": "none",
+      "lhs": "",
+      "relation": "none",
+      "rhs": "",
+      "variables": ""
+    },
+    "idea_family": "weights affine on a circle (squared distances linear on a circle)",
+    "ingredients": [
+      {
+        "enabling_line": "Key observation: K_P = N(P)/s(P) via the Lemma",
+        "name": "Barycentric weights of the symmedian point",
+        "role": "Expresses K_P as (a^2A+b^2B+c^2P)/(a^2+b^2+c^2), turning the geometric centre into a weighted average.",
+        "source_card": ""
+      },
+      {
+        "enabling_line": "PB^2=|P|^2-2P·B+|B|^2=alpha(P)",
+        "name": "Squared distance from a point of a circle is affine (power of a point expansion)",
+        "role": "Shows PB^2=alpha(P) and PA^2=beta(P) with alpha, beta affine, so N and s are affine on the whole plane and agree with the weights on the circle.",
+        "source_card": ""
+      },
+      {
+        "enabling_line": "N(F)=λ s(P)K_P+μ s(Q)K_Q, s(F)=λ s(P)+μ s(Q)>0",
+        "name": "Affine functions commute with affine combinations",
+        "role": "Evaluating N and s at F=λP+μQ gives N(F)=λs(P)K_P+μs(Q)K_Q, so Z=N(F)/s(F) is a convex combination of K_P and K_Q.",
+        "source_card": ""
+      }
+    ],
+    "inherited": "The exploration's observation that the symmedian point of ABP traces a conic as P runs on a circle, and the chord-through-a-fixed-point setup that produced the concurrence numerically.",
+    "interaction": "The line 'PB^2 = alpha(P)' turns the non-linear weights of the symmedian point into affine functions of P. Only because N and s are affine can one evaluate them at F=λP+μQ and split them as λN(P)+μN(Q). Without the restriction to the circle, PB^2 is quadratic in P and this splitting fails.",
+    "notes": [
+      "Experiment 0 classified the loci of 13 centres of triangle ABP with P on a circle. G always traces a circle. With A and B on the circle, I, H, N9 and the excentres trace circles and O is fixed; for A and B off the circle, H, N9, I and the excentres trace curves of degree 4-6. The symmedian point K traced a conic (deg2) in every configuration, which was the anomaly. Nagel, Spieker, Gergonne and mittenpunkt traced curves of degree 4 or more.",
+      "Experiments 1-3 (triangles cut out by chords through F, by tangent lines, and inscribed triangles P P1 P2) gave only textbook loci or high-degree curves. No clean candidate came from them.",
+      "Experiment 4 found only expected fixed points: incentre-excentre lines through arc midpoints, the Euler line through O, and Mi-Jc through the midpoint of AB, which is classical.",
+      "Experiment 5 tested chords PQ through a fixed F and the lines K_PK_Q. They were concurrent at the predicted point N(F)/s(F) to 6 decimals for A and B on the circle and for generic A and B, with F inside, outside and at the centre. In the parallel-chord families G, H and N9 (and, for generic A, B, also O) gave a fixed direction. For F inside, G, H and N9 (and for F at the centre also I and Sp) gave fixed points as well, but these are explained by G, H, N9 and Sp being affine in P when A and B are on the circle. Only K gave a fixed point for generic A and B.",
+      "Experiment 6 (chords through F with triangles OPQ and TPQ) gave only degenerate or textbook concurrences.",
+      "Write-up changes in response to the committee. The statement now asks for the existence of a fixed point on the segment K_PK_Q, which avoids the ugly formula in the statement. F is taken inside the circle. This guarantees positive weights, which removes the parallel-lines exception that occurs exactly when s(F)=0 (F outside, on a certain line), and it also covers the case K_P=K_Q. A short proof of the symmedian ratio is included, so the barycentric formula is not a black box. The collinearity argument is reduced to a single convex-combination line."
+    ],
+    "proof_pattern": "linearise on the locus, then evaluate the affine extension at an interior point",
+    "self_assessed_band": "national-easy",
+    "solution": "**Lemma (weights of the symmedian point).** In a triangle $XYC$ with $a=YC$, $b=CX$, $c=XY$, the symmedian point is $K=\\dfrac{a^2X+b^2Y+c^2C}{a^2+b^2+c^2}$.\n\n*Proof.* Let the $C$-symmedian meet $XY$ at $D$, and let $M$ be the midpoint of $XY$. By reflection, $\\angle XCD=\\angle MCY$ and $\\angle DCY=\\angle XCM$.\n\nBy the ratio lemma (compare the areas of $XCD$ and $DCY$),\n$$\\frac{XD}{DY}=\\frac{b\\sin\\angle XCD}{a\\sin\\angle DCY}=\\frac{b\\sin\\angle MCY}{a\\sin\\angle XCM}.$$\nApplied to $M$, the same lemma gives $1=\\frac{XM}{MY}=\\frac{b\\sin\\angle XCM}{a\\sin\\angle MCY}$, so $\\frac{\\sin\\angle MCY}{\\sin\\angle XCM}=\\frac ba$. Hence $XD:DY=b^2:a^2$, that is, $D=\\frac{a^2X+b^2Y}{a^2+b^2}$.\n\nTherefore the point $\\frac{a^2X+b^2Y+c^2C}{a^2+b^2+c^2}=\\frac{(a^2+b^2)D+c^2C}{a^2+b^2+c^2}$ lies on $CD$. By symmetry it lies on all three symmedians, so it is $K$. $\\square$\n\n**Setup.** Work with position vectors, taking the centre of $\\omega$ as origin, and let $R$ be the radius. For an arbitrary point $X$ define\n$$\\alpha(X)=R^2+|B|^2-2\\,X\\cdot B,\\qquad \\beta(X)=R^2+|A|^2-2\\,X\\cdot A,\\qquad \\gamma=AB^2,$$\n$$N(X)=\\alpha(X)A+\\beta(X)B+\\gamma X,\\qquad s(X)=\\alpha(X)+\\beta(X)+\\gamma .$$\nThe functions $\\alpha,\\beta,s$ are affine in $X$ and $N$ is a vector-valued affine function. Hence for real $\\lambda,\\mu$ with $\\lambda+\\mu=1$,\n$$N(\\lambda X+\\mu Y)=\\lambda N(X)+\\mu N(Y),\\qquad s(\\lambda X+\\mu Y)=\\lambda s(X)+\\mu s(Y).\\qquad(*)$$\n\n**Key observation.** If $P\\in\\omega$ then $|P|=R$, so\n$$PB^2=|P|^2-2P\\cdot B+|B|^2=\\alpha(P),\\qquad PA^2=\\beta(P).$$\nIn triangle $ABP$ the side opposite $A$ is $PB$ and the side opposite $B$ is $PA$. So by the Lemma, for every $P\\in\\omega$ with $ABP$ non-degenerate,\n$$K_P=\\frac{N(P)}{s(P)},\\qquad s(P)=PA^2+PB^2+AB^2>0 .$$\nThus, on the circle, the squared side lengths, and hence the symmedian point, depend on $P$ through affine expressions only.\n\n**Conclusion.** Since $F$ is inside $\\omega$ and lies on the chord $PQ$, it lies strictly between $P$ and $Q$. So $F=\\lambda P+\\mu Q$ with $\\lambda,\\mu>0$ and $\\lambda+\\mu=1$. By $(*)$,\n$$N(F)=\\lambda s(P)K_P+\\mu s(Q)K_Q,\\qquad s(F)=\\lambda s(P)+\\mu s(Q)>0 .$$\nPut $Z=\\dfrac{N(F)}{s(F)}$. Then\n$$Z=\\frac{\\lambda s(P)}{\\lambda s(P)+\\mu s(Q)}\\,K_P+\\frac{\\mu s(Q)}{\\lambda s(P)+\\mu s(Q)}\\,K_Q$$\nis a convex combination of $K_P$ and $K_Q$ with positive coefficients, so $Z$ lies on the segment $K_PK_Q$. This holds also when $K_P=K_Q$, in which case $Z=K_P$.\n\nThe point $Z=N(F)/s(F)$ is defined using only $\\omega$, $A$, $B$ and $F$, which proves the claim.\n\nExplicitly, write $p(F)=|F|^2-R^2$ for the power of $F$. Then $\\alpha(F)=FB^2-p(F)$ and $\\beta(F)=FA^2-p(F)$, so\n$$Z=\\frac{(FB^2-p(F))A+(FA^2-p(F))B+AB^2\\,F}{FA^2+FB^2+AB^2-2p(F)}.$$\nWhen $F$ is the centre this becomes $Z=\\dfrac{(OB^2+R^2)A+(OA^2+R^2)B+AB^2\\,O}{OA^2+OB^2+AB^2+2R^2}$.\n\n*Remark.* For $F$ outside $\\omega$ the same computation, now with $\\lambda\\mu<0$, shows that every line $K_PK_Q$ passes through $Z$, provided $s(F)\\ne0$. If $s(F)=0$, which happens for $F$ on a certain line, then $N(F)=\\lambda s(P)(K_P-K_Q)$ and all the lines are parallel. Taking $F$ inside avoids this exception.",
+    "statement": "Let $\\omega$ be a circle, let $A\\neq B$ be two points of the plane (not necessarily on $\\omega$), and let $F$ be a point inside $\\omega$. A variable line through $F$ meets $\\omega$ at $P$ and $Q$. Assume that the triangles $ABP$ and $ABQ$ are non-degenerate, and let $K_P$ and $K_Q$ be their symmedian points (the symmedian point of a triangle is the common point of the reflections of its medians in the corresponding angle bisectors).\n\nProve that there is a point $Z$, depending only on $\\omega$, $A$, $B$ and $F$, which lies on the segment $K_PK_Q$ for every such line.",
+    "statement_form": "prove a fixed point lies on every segment of a family"
+  },
+  "prompt_version": "setter-final/3",
+  "provider": "openrouter",
+  "provider_request_id": "gen-1796405460-dxVyAi5DJ9wNAOugXC6a",
+  "request_id": "rq-63af69850f68cb1ad172",
+  "role": "setter",
+  "stage": "develop",
+  "status": "completed",
+  "step": "setter-final-1",
+  "usage": {
+    "cost_usd_micros": 342052,
+    "input_tokens": 34558,
+    "output_tokens": 10191,
+    "reasoning_tokens": 3984
+  }
+}
