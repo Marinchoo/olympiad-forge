@@ -1,13 +1,14 @@
 {
-  "at": "2026-12-04T15:42:58Z",
+  "at": "2026-12-04T17:01:38Z",
   "candidate_id": "c-7472786f12",
-  "cost_usd": 0.019512,
+  "cost_usd": 0.024132,
   "effort": "high",
   "evidence": {},
-  "input_sha256": "7a87f6410b91571248be3fb4f9ba91523432700d19cf57cd0732923d31242dd2",
+  "input_sha256": "464ee1d8ae4a5144a09cdcad9fe64fe8acd8a58d290915951b634efbb7d64a15",
   "model": "claude-opus-5-5",
   "model_served": "replay:claude-opus-5-5",
   "output": {
+    "after_standard_facts": "After the standard parametrisation, the remaining step is to see where the integer gap applies, which still takes an idea.",
     "anchor_comparisons": [
       {
         "anchor": "IMO 1959 Problem 1",
@@ -29,20 +30,22 @@
     "elegance": 3,
     "how_a_contestant_finds_it": "Trying k = 2 with small numbers (4 and 9, 8 and 18, 12 and 27) shows that the pairs are a common factor times two squares. Writing the pair that way makes the difference of the square roots equal to sqrt(d)(y - x), and the bound is immediate; the same computation works for every k.",
     "no_credit_factors": [],
+    "out_of_syllabus": "",
+    "routine_after_standard_facts": false,
     "select_recommendation": "borderline",
     "solver_solution_sound": "yes",
     "strongest_objection": "The first step is a standard lemma and the second is one line, so strong contestants finish in minutes; for k = 2 the content is close to a folklore exercise about products of integers between consecutive squares."
   },
-  "prompt_version": "calibrator/1",
+  "prompt_version": "calibrator/2",
   "provider": "replay",
-  "provider_request_id": "replay-rq-159604122f9b7fb1e9b6",
-  "request_id": "rq-159604122f9b7fb1e9b6",
+  "provider_request_id": "replay-rq-e9545d4c9b76f413e793",
+  "request_id": "rq-e9545d4c9b76f413e793",
   "role": "calibrator",
   "stage": "difficulty",
   "status": "completed",
   "step": "calibrator-1",
   "usage": {
-    "input_tokens": 2188,
-    "output_tokens": 538
+    "input_tokens": 2918,
+    "output_tokens": 623
   }
 }

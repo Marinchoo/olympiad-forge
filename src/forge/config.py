@@ -69,6 +69,7 @@ DEFAULTS: dict[str, Any] = {
         "cron": "17 5 * * *",
     },
     "sources": {},
+    "olympiad": {"syllabus": "", "standard": ""},
     "openrouter": {"require_parameters": True, "web_engine": "native", "web_max_results": 5,
                    "web_context_size": "medium", "providers": []},
 }

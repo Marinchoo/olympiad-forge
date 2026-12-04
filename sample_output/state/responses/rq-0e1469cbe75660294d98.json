@@ -1,13 +1,14 @@
 {
-  "at": "2026-12-04T15:42:58Z",
+  "at": "2026-12-04T17:01:38Z",
   "candidate_id": "c-0cdecde438",
-  "cost_usd": 0.017588,
+  "cost_usd": 0.022208,
   "effort": "high",
   "evidence": {},
-  "input_sha256": "b0f6f1506efd4056a298fe15983978462103a1c6089176977fb7a70fb45a6c31",
+  "input_sha256": "9dd09daff8efb51d782c41507f835d8315f3ec1779e314c0cbf328923342c89b",
   "model": "claude-opus-5-5",
   "model_served": "replay:claude-opus-5-5",
   "output": {
+    "after_standard_facts": "After the standard parametrisation, the remaining step is to see where the integer gap applies, which still takes an idea.",
     "anchor_comparisons": [
       {
         "anchor": "IMO 1959 Problem 1",
@@ -29,20 +30,22 @@
     "elegance": 2,
     "how_a_contestant_finds_it": "Subtracting two fractions invites a common denominator; once the numerator b^2 - ac is on the page, the hypothesis b^2 != ac reads as 'this integer is not zero', which is the whole bound.",
     "no_credit_factors": [],
+    "out_of_syllabus": "",
+    "routine_after_standard_facts": false,
     "select_recommendation": "borderline",
     "solver_solution_sound": "yes",
     "strongest_objection": "The main bound is a one-line observation and the uniqueness is routine, so it may be too light even for a regional paper."
   },
-  "prompt_version": "calibrator/1",
+  "prompt_version": "calibrator/2",
   "provider": "replay",
-  "provider_request_id": "replay-rq-226d2a1720a077125d47",
-  "request_id": "rq-226d2a1720a077125d47",
+  "provider_request_id": "replay-rq-0e1469cbe75660294d98",
+  "request_id": "rq-0e1469cbe75660294d98",
   "role": "calibrator",
   "stage": "difficulty",
   "status": "completed",
   "step": "calibrator-1",
   "usage": {
-    "input_tokens": 2047,
-    "output_tokens": 470
+    "input_tokens": 2777,
+    "output_tokens": 555
   }
 }

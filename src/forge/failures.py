@@ -36,6 +36,8 @@ RULES = [
                                           "solver recognised the problem")),
     ("false claim", ("counterexample", "claim or proof to be wrong")),
     ("too easy for the requested band", ("routine shortcut", "below the requested")),
+    ("outside the olympiad syllabus", ("outside the olympiad syllabus",)),
+    ("routine after standard facts", ("routine once standard facts",)),
     ("not interesting enough", ("pooled interest", "rated it unremarkable", "recommended not selecting")),
     ("statement problem (contrived, forced or leaking)", ("contrived", "forced combination", "leaks a hint",
                                                           "simpler, more natural statement",

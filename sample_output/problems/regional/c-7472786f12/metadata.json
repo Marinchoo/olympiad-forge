@@ -1,5 +1,5 @@
 {
-  "accepted": "2026-12-04T15:42:58Z",
+  "accepted": "2026-12-04T17:01:38Z",
   "batch_id": "",
   "difficulty": {
     "assessed": "regional",
@@ -189,20 +189,20 @@
     }
   ],
   "requests": [
-    "rq-25e0a57ddb048ccb4b5a",
-    "rq-cec066959993f87dea76",
-    "rq-b434363538cb6fbcb392",
+    "rq-d86fae1013dd84bc5f55",
+    "rq-1fe1049f2599b6815334",
+    "rq-904894d6eeebabcd9640",
     "rq-a46f884e80afd36898e5",
     "rq-5aba46740d132c165967",
     "rq-c16cd06c90b1f5208eec",
     "rq-635b5595122449d04268",
-    "rq-12ee52d9c35d0a185ad7",
+    "rq-ceae26cd1c8803a18dad",
     "rq-87e9249b24a5813f83f2",
-    "rq-159604122f9b7fb1e9b6",
-    "rq-c251b9cec82a9f3cb425"
+    "rq-e9545d4c9b76f413e793",
+    "rq-6e4789719bf98da673e3"
   ],
   "route": "combination",
-  "run_id": "run-20261204T154257513015Z-73ce",
+  "run_id": "run-20261204T170137423078Z-5682",
   "seed_object": "",
   "subject": "number_theory",
   "verification": {

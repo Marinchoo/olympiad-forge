@@ -284,6 +284,14 @@ def interest_gate(art: dict, ideation_cfg: dict) -> dict:
     tri = art.get("triage")
     reports = art.get("difficulty", {}).get("reports") or []
     elegance = [float(r["elegance"]) for r in reports if r.get("elegance") is not None]
+    # The owner's standard: within the high-school syllabus, and not routine after standard facts.
+    # Reports written before these questions existed simply lack the fields.
+    beyond = [r["out_of_syllabus"] for r in reports if r.get("out_of_syllabus", "").strip()]
+    routine = [r.get("after_standard_facts", "") for r in reports if r.get("routine_after_standard_facts")]
+    if reports and beyond and len(beyond) * 2 >= len(reports):
+        _raise(g, REJECT, "the natural solution needs theory outside the olympiad syllabus: " + "; ".join(beyond)[:240])
+    if reports and routine and len(routine) * 2 > len(reports):
+        _raise(g, REJECT, "routine once standard facts are applied: " + "; ".join(routine)[:240])
     if not tri:
         g["notes"].append("not triaged (submitted directly); calibrators' elegance "
                           + (f"{statistics.mean(elegance):.1f}/5" if elegance else "not recorded"))

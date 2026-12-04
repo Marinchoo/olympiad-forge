@@ -1,13 +1,14 @@
 {
-  "at": "2026-12-04T15:42:58Z",
+  "at": "2026-12-04T17:01:38Z",
   "candidate_id": "c-7472786f12",
-  "cost_usd": 0.018232,
+  "cost_usd": 0.022852,
   "effort": "high",
   "evidence": {},
-  "input_sha256": "f1c816be4fae978c0532d8c15ebe27fcab2ec846ba6c0b8061bf771bd464fb20",
+  "input_sha256": "3f17b39a9eadb530eb994433153fd06d5cd612bc6fe7b51d8482d09e6c3c9849",
   "model": "claude-opus-5-5",
   "model_served": "replay:claude-opus-5-5",
   "output": {
+    "after_standard_facts": "After the standard parametrisation, the remaining step is to see where the integer gap applies, which still takes an idea.",
     "anchor_comparisons": [
       {
         "anchor": "IMO 1959 Problem 1",
@@ -29,20 +30,22 @@
     "elegance": 3,
     "how_a_contestant_finds_it": "A perfect-power hypothesis on a product invites looking at prime exponents or dividing out the gcd. Either way the pair becomes d q^k and d p^k, and once the k-th roots are written as d^(1/k) q and d^(1/k) p the claim reads p - q >= 1.",
     "no_credit_factors": [],
+    "out_of_syllabus": "",
+    "routine_after_standard_facts": false,
     "select_recommendation": "select",
     "solver_solution_sound": "yes",
     "strongest_objection": "It is a one-idea problem at the easy end of the band, and the general k adds no difficulty beyond k = 2."
   },
-  "prompt_version": "calibrator/1",
+  "prompt_version": "calibrator/2",
   "provider": "replay",
-  "provider_request_id": "replay-rq-c251b9cec82a9f3cb425",
-  "request_id": "rq-c251b9cec82a9f3cb425",
+  "provider_request_id": "replay-rq-6e4789719bf98da673e3",
+  "request_id": "rq-6e4789719bf98da673e3",
   "role": "calibrator",
   "stage": "difficulty",
   "status": "completed",
   "step": "calibrator-2",
   "usage": {
-    "input_tokens": 2188,
-    "output_tokens": 474
+    "input_tokens": 2918,
+    "output_tokens": 559
   }
 }

@@ -1,10 +1,10 @@
 {
-  "at": "2026-12-04T15:42:58Z",
+  "at": "2026-12-04T17:01:38Z",
   "candidate_id": "c-0cdecde438",
-  "cost_usd": 0.022508,
+  "cost_usd": 0.024648,
   "effort": "high",
   "evidence": {},
-  "input_sha256": "3cf4e2feed6e34501768e6dc97335e614139db0eae9369961f4c405097d6a706",
+  "input_sha256": "2b1a7e4548d72a879a385e16cc3617fd16cc97149870852002bc4cb445258b14",
   "model": "claude-opus-5-5",
   "model_served": "replay:claude-opus-5-5",
   "output": {
@@ -24,14 +24,14 @@
   },
   "prompt_version": "setter-plan/2",
   "provider": "replay",
-  "provider_request_id": "replay-rq-92c6ba904c595775d1cd",
-  "request_id": "rq-92c6ba904c595775d1cd",
+  "provider_request_id": "replay-rq-01e72b1f812b67a66a71",
+  "request_id": "rq-01e72b1f812b67a66a71",
   "role": "setter",
   "stage": "develop",
   "status": "completed",
   "step": "setter-plan",
   "usage": {
-    "input_tokens": 2757,
+    "input_tokens": 3292,
     "output_tokens": 574
   }
 }

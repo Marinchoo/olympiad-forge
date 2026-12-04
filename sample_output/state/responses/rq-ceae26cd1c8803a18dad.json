@@ -1,10 +1,10 @@
 {
-  "at": "2026-12-04T15:42:58Z",
+  "at": "2026-12-04T17:01:38Z",
   "candidate_id": "c-7472786f12",
-  "cost_usd": 0.00723,
+  "cost_usd": 0.00738,
   "effort": "medium",
   "evidence": {},
-  "input_sha256": "f0a8a3fe6e1c523d14d3bbc35ebb781ec9ac6230ab4e303a9afc5adbf0cafdc7",
+  "input_sha256": "89397154e2ff47087e42b62fe4f35fc1af2132f7b526f36d4d17094b049316d6",
   "model": "claude-sonnet-5-5",
   "model_served": "replay:claude-sonnet-5-5",
   "output": {
@@ -24,16 +24,16 @@
     "summary": "Six searches from different angles (condition, root gap, equality case, the reviewer's lead). Only the standard structure lemma turned up.",
     "verdict": "related_work_only"
   },
-  "prompt_version": "prior-art-judge/2",
+  "prompt_version": "prior-art-judge/3",
   "provider": "replay",
-  "provider_request_id": "replay-rq-12ee52d9c35d0a185ad7",
-  "request_id": "rq-12ee52d9c35d0a185ad7",
+  "provider_request_id": "replay-rq-ceae26cd1c8803a18dad",
+  "request_id": "rq-ceae26cd1c8803a18dad",
   "role": "online_judge",
   "stage": "prior_art",
   "status": "completed",
   "step": "prior-art-judge",
   "usage": {
-    "input_tokens": 2050,
+    "input_tokens": 2125,
     "output_tokens": 313
   }
 }

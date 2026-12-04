@@ -81,6 +81,12 @@ max_revisions = 1            # one simplification pass when review finds a more 
 max_repairs = 1              # one proof-repair pass when the verifier flags fixable defects
 mode = "sessions"            # "sessions": many sketches per session, best few reviewed; "single": one problem per session
 
+# What counts as an acceptable olympiad problem. Shown to the setter, the triage judges and the
+# calibrators; a problem whose natural solution needs out-of-scope theory is rejected.
+[olympiad]
+syllabus = """High-school olympiad syllabus. In scope: elementary number theory (divisibility, primes, congruences, orders modulo n, Fermat/Euler, CRT, quadratic residues, lifting the exponent), algebra (inequalities, polynomials, functional equations, sequences), combinatorics (counting, bijections, invariants and monovariants, extremal arguments, pigeonhole, olympiad-level graph theory, games and processes), and Euclidean geometry. Out of scope: linear algebra (matrices, determinants, eigenvalues, Cayley-Hamilton), calculus and real analysis, abstract algebra beyond modular arithmetic, generating-function or analytic machinery that a contestant could not derive on the spot, and named theorems that olympiad juries treat as heavy machinery (Zsigmondy/Bang, Dirichlet on primes in progressions, Chebotarev, the prime number theorem, Szemeredi, and the like)."""
+standard = """A good problem keeps a non-obvious step after every standard fact has been applied. If quoting a well-known fact (for example ord_pq(2) = lcm(ord_p 2, ord_q 2), a classical inequality, or a textbook bijection) turns the rest into routine algebra, casework or computation, the problem is routine, whatever its answer looks like. A surprising answer is not enough on its own; the surprise must be reached by an idea the solver has to find."""
+
 # Ideation sessions: generate many sketches, keep few (see src/forge/ideation.py).
 [ideation]
 max_sketches = 20            # most sketches kept from one reply (the prompt asks for 8-12)

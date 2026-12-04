@@ -23,6 +23,9 @@
     "confidence": 0.75,
     "no_credit_factors": [],
     "elegance": 2,
-    "select_recommendation": "borderline"
+    "select_recommendation": "borderline",
+    "out_of_syllabus": "",
+    "after_standard_facts": "After the standard parametrisation, the remaining step is to see where the integer gap applies, which still takes an idea.",
+    "routine_after_standard_facts": false
   }
 }

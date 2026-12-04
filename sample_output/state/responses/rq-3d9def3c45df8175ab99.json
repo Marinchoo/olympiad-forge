@@ -1,13 +1,14 @@
 {
-  "at": "2026-12-04T15:42:58Z",
+  "at": "2026-12-04T17:01:38Z",
   "candidate_id": "c-0cdecde438",
-  "cost_usd": 0.017628,
+  "cost_usd": 0.022248,
   "effort": "high",
   "evidence": {},
-  "input_sha256": "517ef5f16e56a30400ceec48f1081084425fed5cf8a1519d5d5ecf41e50e4ce9",
+  "input_sha256": "727e16894695fd6dc3b24e43a4bbd7eaaa611281bba91ba9e062cbdd0f5f5330",
   "model": "claude-opus-5-5",
   "model_served": "replay:claude-opus-5-5",
   "output": {
+    "after_standard_facts": "After the standard parametrisation, the remaining step is to see where the integer gap applies, which still takes an idea.",
     "anchor_comparisons": [
       {
         "anchor": "IMO 1959 Problem 1",
@@ -29,20 +30,22 @@
     "elegance": 2,
     "how_a_contestant_finds_it": "The exclusion of geometric progressions points straight at b^2 - ac. A contestant who asks why that case is excluded will write the difference as (b^2 - ac)/(ab) and see the bound.",
     "no_credit_factors": [],
+    "out_of_syllabus": "",
+    "routine_after_standard_facts": false,
     "select_recommendation": "borderline",
     "solver_solution_sound": "yes",
     "strongest_objection": "It is a direct instance of the fact that distinct fractions differ by at least the reciprocal of the product of their denominators."
   },
-  "prompt_version": "calibrator/1",
+  "prompt_version": "calibrator/2",
   "provider": "replay",
-  "provider_request_id": "replay-rq-3a0ab7f4210a276c4297",
-  "request_id": "rq-3a0ab7f4210a276c4297",
+  "provider_request_id": "replay-rq-3d9def3c45df8175ab99",
+  "request_id": "rq-3d9def3c45df8175ab99",
   "role": "calibrator",
   "stage": "difficulty",
   "status": "completed",
   "step": "calibrator-2",
   "usage": {
-    "input_tokens": 2047,
-    "output_tokens": 472
+    "input_tokens": 2777,
+    "output_tokens": 557
   }
 }

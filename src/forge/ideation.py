@@ -230,7 +230,7 @@ def _sketch_view(sk: dict) -> str:
 
 
 def step_triage(ctx, session: dict) -> None:
-    from .pipeline import _band_brief
+    from .pipeline import _band_brief, olympiad_scope
     import random
     conf = ctx.cfg.data["ideation"]
     by_id = {k["sketch_id"]: k for k in session["sketches"]}
@@ -249,7 +249,7 @@ def step_triage(ctx, session: dict) -> None:
             sk["_alias"] = alias
         user = "\n\n".join(x for x in [
             f"Committee seat {seat}. Requested band: {session['band']}",
-            _band_brief(ctx.cfg, session["band"]), _owner_section(ctx),
+            _band_brief(ctx.cfg, session["band"]), olympiad_scope(ctx.cfg), _owner_section(ctx),
             "Sketches:\n\n" + "\n\n".join(_sketch_view(sk) for sk in order),
         ] if x)
         for sk in order:
@@ -289,8 +289,16 @@ def _pool(ctx, session: dict, alive: list[dict]) -> None:
                    "reasons": [r["reason"] for r in ratings], "objections": [r["objection"] for r in ratings],
                    "recognized": [f"{r['recognized']} ({r['recognized_confidence']})" for r in ratings if r.get("recognized", "").strip()]}
         sk["triage"] = summary
+        beyond = [r["out_of_syllabus"] for r in ratings if r.get("out_of_syllabus", "").strip()]
+        routine = [r["after_standard_facts"] for r in ratings if r.get("routine_after_standard_facts")]
+        summary["out_of_syllabus"] = beyond
+        summary["routine_after_standard_facts"] = routine
         if recognised:
             _drop(session, sk, "triage", "a judge recognised it: " + "; ".join(r["recognized"] for r in recognised))
+        elif len(beyond) * 2 > len(ratings):
+            _drop(session, sk, "triage", "needs theory outside the olympiad syllabus: " + "; ".join(beyond)[:240])
+        elif len(routine) * 2 > len(ratings):
+            _drop(session, sk, "triage", "routine once standard facts are applied: " + "; ".join(routine)[:240])
         elif interest < float(conf["min_interest"]):
             _drop(session, sk, "triage", f"pooled interest {interest:.1f} below {conf['min_interest']}")
         elif band and names.index(band) < target:

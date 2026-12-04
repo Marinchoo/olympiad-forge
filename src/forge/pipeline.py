@@ -90,11 +90,21 @@ def _band_brief(cfg, band: str) -> str:
     return "\n".join(lines)
 
 
+def olympiad_scope(cfg) -> str:
+    """The owner's standard for an acceptable problem: syllabus, and what must remain after standard facts."""
+    o = cfg.data.get("olympiad") or {}
+    parts = [x.strip() for x in (o.get("syllabus", ""), o.get("standard", "")) if x and x.strip()]
+    return ("What counts as an acceptable problem here:\n" + "\n\n".join(parts)) if parts else ""
+
+
 def _plan_message(ctx: Context, cand: dict) -> str:
     seed = cand["seed"]
     brief = cand["artifacts"]["develop"]["brief"]
     parts = [_band_brief(ctx.cfg, cand["band_target"]),
              f"Requested band: {cand['band_target']}\nSubject: {cand['subject']}\nRoute: {cand['route']}"]
+    scope = olympiad_scope(ctx.cfg)
+    if scope:
+        parts.append(scope)
     if brief["cards"]:
         parts.append("Idea cards, each with the known problem it was mined from (your problem must not be that "
                      "problem or a variant of it):\n" + _dumps(brief["cards"], indent=2))
@@ -610,6 +620,7 @@ def stage_difficulty(ctx: Context, cand: dict) -> str:
                                                 "effort_note", "band_estimate", "confidence")}, indent=2)
             + "\n\nSolver's solution:\n" + (solve["solution"] or "(none)"),
             "Computational notes: " + "; ".join(cand["artifacts"]["static"]["assessment"]["notes"] or ["none"]),
+            olympiad_scope(ctx.cfg),
         ] if x)
         return ctx.client.call(role="calibrator", prompt_version=v, system=system, user=user,
                                schema=roles.calibrator(ctx.cfg.band_names),

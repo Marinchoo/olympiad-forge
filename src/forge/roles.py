@@ -166,6 +166,9 @@ def calibrator(bands: list[str]) -> dict:
         "no_credit_factors": _arr(S),
         "elegance": I,
         "select_recommendation": _enum(["select", "borderline", "do_not_select"]),
+        "out_of_syllabus": S,
+        "after_standard_facts": S,
+        "routine_after_standard_facts": B,
     })
 
 
@@ -207,6 +210,7 @@ def triage(bands: list[str]) -> dict:
         "ratings": _arr(_obj({
             "sketch_id": S, "interest": N, "band": _enum(bands), "recognized": S,
             "recognized_confidence": N, "reason": S, "objection": S,
+            "out_of_syllabus": S, "after_standard_facts": S, "routine_after_standard_facts": B,
         })),
         "top_picks": _arr(S),
     })

@@ -76,7 +76,9 @@ def scripted(workdir, calls):
                 ratings.append({"sketch_id": alias, "interest": INTEREST.get(sid, 6.5), "band": "regional",
                                 "recognized": "Erdos-Ginzburg-Ziv theorem" if sid == "K05" else "",
                                 "recognized_confidence": 0.9 if sid == "K05" else 0.0,
-                                "reason": f"reason for {sid}", "objection": f"objection to {sid}"})
+                                "reason": f"reason for {sid}", "objection": f"objection to {sid}",
+                                "out_of_syllabus": "", "after_standard_facts": "an idea remains",
+                                "routine_after_standard_facts": False})
             best = sorted(aliases, key=lambda a: -INTEREST.get(f"K{aliases[a] + 1:02d}", 6.5))[:2]
             return reply({"ratings": ratings, "top_picks": best})
         if step == "dedupe":
@@ -343,3 +345,55 @@ def test_same_problem_in_disguise_is_not_selected_twice(workdir):
     assert "probe-K07" not in [s for _, s, _ in calls]                        # not probed: no money spent on it
     dedupe = [u for r, s, u in calls if s == "dedupe"]
     assert len(dedupe) == 1 and "Sketch K02" in dedupe[0] and "Sketch K07" in dedupe[0]
+
+
+def test_syllabus_and_routine_rules(workdir):
+    """Owner's verdicts after the first pilot: a problem that needs Cayley-Hamilton or Zsigmondy, or
+    that is routine once a standard fact is applied, is not acceptable however surprising its answer."""
+    calls = []
+    inner = scripted(workdir, calls)
+
+    def script(req, n):
+        out = inner(req, n)
+        if req.meta.get("step", "").startswith("triage-") and out is not None:
+            data = json.loads(out.text)
+            for r in data["ratings"]:
+                idx = data["ratings"].index(r)
+            for r in data["ratings"]:
+                if "tromino" in req.user.split("Sketch " + r["sketch_id"])[1][:400]:
+                    r["routine_after_standard_facts"] = True
+                    r["after_standard_facts"] = "a colouring argument finishes it at once"
+            return LLMResponse(text=json.dumps(data), usage=out.usage)
+        return out
+
+    cfg = load_config(workdir, overrides={
+        "paths": {"state": "live/state", "collection": "live/problems", "cache": "live/.cache", "failed": "live/failed_attempts"},
+        "model": {"provider": "replay"}, "subjects": {"algebra": 0, "combinatorics": 0, "geometry": 0, "number_theory": 1.0},
+        "routes": {"single_idea": 0, "combination": 0, "exploration": 1.0}, "ideation": {"max_sessions_per_slot": 1}})
+    run = Run(cfg, kind="generate", max_cost_usd=25.0, provider=ReplayProvider(workdir, script=script), log=lambda s: None)
+
+    def body(r):
+        prepare(r)
+        return generate_body("regional", 1)(r)
+
+    execute(run, body)
+    [session] = SessionStore(workdir / "live" / "state").all()
+    why = {d["sketch_id"]: d["reason"] for d in session["dropped"]}
+    assert why["K07"].startswith("routine once standard facts are applied: a colouring argument")
+    # The syllabus and standard reach the setter, the triage judges and the calibrators.
+    for role, step, user in calls:
+        if step in ("ideate-plan", "triage-1") or step.startswith("ideate-sketches") or step.startswith("calibrator"):
+            assert "Out of scope: linear algebra" in user and "non-obvious step after every standard fact" in user, step
+
+    base = {"difficulty": {"reports": [
+        {"elegance": 4, "select_recommendation": "select", "out_of_syllabus": "Cayley-Hamilton", "routine_after_standard_facts": False},
+        {"elegance": 4, "select_recommendation": "select", "out_of_syllabus": "", "routine_after_standard_facts": False}]}}
+    g = gates.interest_gate(base, cfg.data["ideation"])
+    assert g["status"] == "reject" and "outside the olympiad syllabus: Cayley-Hamilton" in g["reasons"][0]
+    base["difficulty"]["reports"][0]["out_of_syllabus"] = ""
+    for r in base["difficulty"]["reports"]:
+        r.update({"routine_after_standard_facts": True, "after_standard_facts": "the lcm formula makes it casework"})
+    g = gates.interest_gate(base, cfg.data["ideation"])
+    assert g["status"] == "reject" and "routine once standard facts are applied" in g["reasons"][0]
+    base["difficulty"]["reports"][0]["routine_after_standard_facts"] = False
+    assert gates.interest_gate(base, cfg.data["ideation"])["status"] == "pass"       # one judge alone does not decide
