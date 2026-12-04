@@ -1,5 +1,5 @@
 {
-  "accepted_at": "2026-12-04T19:27:28Z",
+  "accepted_at": "2026-12-04T19:41:59Z",
   "artifacts": {
     "ablation": {
       "report": {
@@ -88,11 +88,11 @@
         {
           "code": "from fractions import Fraction\nprint(\"N  min |b/a - c/b| over 1<=a<b<c<=N   a minimiser\")\nfor N in range(3, 13):\n    best = None\n    for a in range(1, N + 1):\n        for b in range(a + 1, N + 1):\n            for c in range(b + 1, N + 1):\n                v = abs(Fraction(b, a) - Fraction(c, b))\n                if best is None or v < best[0]:\n                    best = (v, (a, b, c))\n    print(N, best[0], best[1])\n",
           "purpose": "Minimum of |b/a - c/b| over all triples 1 <= a < b < c <= N for N = 3..12, with a minimiser.",
-          "ran_at": "2026-12-04T19:27:27Z",
+          "ran_at": "2026-12-04T19:41:59Z",
           "result": {
             "ok": true,
             "rejected": "",
-            "seconds": 0.03,
+            "seconds": 0.036,
             "stderr": "",
             "stdout": "N  min |b/a - c/b| over 1<=a<b<c<=N   a minimiser\n3 1/2 (1, 2, 3)\n4 0 (1, 2, 4)\n5 0 (1, 2, 4)\n6 0 (1, 2, 4)\n7 0 (1, 2, 4)\n8 0 (1, 2, 4)\n9 0 (1, 2, 4)\n10 0 (1, 2, 4)\n11 0 (1, 2, 4)\n12 0 (1, 2, 4)\n",
             "timed_out": false
@@ -102,11 +102,11 @@
         {
           "code": "from fractions import Fraction\nprint(\"N  min over non-geometric triples  1/((N-1)(N-2))  all minimisers\")\nfor N in range(3, 15):\n    best, where = None, []\n    for a in range(1, N + 1):\n        for b in range(a + 1, N + 1):\n            for c in range(b + 1, N + 1):\n                if b * b == a * c:\n                    continue\n                v = abs(Fraction(b, a) - Fraction(c, b))\n                if best is None or v < best:\n                    best, where = v, [(a, b, c)]\n                elif v == best:\n                    where.append((a, b, c))\n    print(N, best, Fraction(1, (N - 1) * (N - 2)), where)\n",
           "purpose": "Minimum over triples that are not geometric progressions (b^2 != ac), N = 3..14, compared with 1/((N-1)(N-2)), with all minimisers.",
-          "ran_at": "2026-12-04T19:27:27Z",
+          "ran_at": "2026-12-04T19:41:59Z",
           "result": {
             "ok": true,
             "rejected": "",
-            "seconds": 0.03,
+            "seconds": 0.031,
             "stderr": "",
             "stdout": "N  min over non-geometric triples  1/((N-1)(N-2))  all minimisers\n3 1/2 1/2 [(1, 2, 3)]\n4 1/6 1/6 [(2, 3, 4)]\n5 1/12 1/12 [(3, 4, 5)]\n6 1/20 1/20 [(4, 5, 6)]\n7 1/30 1/30 [(5, 6, 7)]\n8 1/42 1/42 [(6, 7, 8)]\n9 1/56 1/56 [(7, 8, 9)]\n10 1/72 1/72 [(8, 9, 10)]\n11 1/90 1/90 [(9, 10, 11)]\n12 1/110 1/110 [(10, 11, 12)]\n13 1/132 1/132 [(11, 12, 13)]\n14 1/156 1/156 [(12, 13, 14)]\n",
             "timed_out": false
@@ -114,7 +114,7 @@
           "round": 1
         }
       ],
-      "final_request": "rq-9f99209bd086c00df8b7",
+      "final_request": "rq-bdc0518d34af45fdf345",
       "notes": [
         "Chose to apply the unit gap to the integer b^2 - ac instead of to a difference of two given integers.",
         "Planned an exhaustive search for small N to see whether the three largest numbers are extremal.",
@@ -143,6 +143,8 @@
         "abandon_reason": "",
         "alternative_solution": "",
         "answer": "The minimum is $\\frac{1}{(N-1)(N-2)}$, attained only for $(a,b,c)=(N-2,N-1,N)$.",
+        "answer_terms": "",
+        "answer_terms_meaning": "",
         "changed": "The gap is applied to the derived integer $b^2-ac$ rather than to a given strict inequality, the excluded case (geometric progressions) is exactly where that integer vanishes, and uniqueness requires ruling out $b^2-ac=-1$.",
         "decision": "propose",
         "decisive_observation": "The difference of the two ratios is $(b^2-ac)/(ab)$ with a nonzero integer numerator, so it is at least $1/(ab)$.",
@@ -304,7 +306,7 @@
         "summary": "An instance of a standard discreteness fact, turned into an exact extremal question with a uniqueness check. Nothing in the searched corpus is close.",
         "verdict": "no_close_match"
       },
-      "request": "rq-cb840739cc5c2556db25"
+      "request": "rq-7c9d33501d454d187c11"
     },
     "prior_art": {
       "assessment": {
@@ -364,7 +366,7 @@
       "registered_relatives": [],
       "report": "1. Searches\n- minimum of |b/a - c/b| over integers a<b<c at most N not in geometric progression\n- \"b^2 - ac\" nonzero integer three integers ratios closest minimum 1/((N-1)(N-2))\n- consecutive integers N-2, N-1, N minimise difference of consecutive ratios\n- distinct fractions differ by at least reciprocal of product of denominators olympiad problem\n- integers a<b<c b^2 - ac = 1 consecutive integers extremal ratio\n- three integers not in geometric progression closest to geometric olympiad\n\n2. Findings\n- fixture://search/fractions-gap (Distinct fractions are far apart). Statement on the page: \"If $p/q$ and $r/s$ are distinct fractions with positive denominators, then $|p/q-r/s|\\ge 1/(qs)$.\" Relation: shares a technique. It is the general fact behind the lower bound; the page asks for no minimum over triples.\n\n3. Gaps\n- None.",
       "requests": [
-        "rq-9669ce9f95d8ba80f765",
+        "rq-e64cd9119bde2fd421ec",
         "rq-cd7c44e339c7fa1a92db"
       ]
     },
@@ -466,6 +468,14 @@
           ]
         }
       ],
+      "oeis": {
+        "hits": [],
+        "known_enumeration": false,
+        "looked_up": false,
+        "meaning": "",
+        "reason": "no integer answer values given",
+        "terms": []
+      },
       "proof_fp": {
         "math": [
           [
@@ -1018,7 +1028,7 @@
           "exhaustive": false,
           "origin": "setter",
           "ran": true,
-          "seconds": 0.265,
+          "seconds": 0.272,
           "stdout_tail": "{\"counterexample\": null, \"cases_checked\": 100790, \"exhaustive\": false}\n"
         }
       ],
@@ -1189,15 +1199,15 @@
         "exhaustive": false,
         "origin": "verifier",
         "ran": true,
-        "seconds": 0.076,
+        "seconds": 0.074,
         "stdout_tail": "{\"counterexample\": null, \"cases_checked\": 31228, \"exhaustive\": false}\n"
       }
     }
   },
   "band_target": "regional",
   "batch_id": "",
-  "closed": "2026-12-04T19:27:28Z",
-  "created": "2026-12-04T19:27:27Z",
+  "closed": "2026-12-04T19:41:59Z",
+  "created": "2026-12-04T19:41:59Z",
   "decision": {
     "band_published": "regional",
     "elegance_recorded_not_used": [
@@ -1271,31 +1281,31 @@
   "fixture": true,
   "history": [
     {
-      "at": "2026-12-04T19:27:27Z",
+      "at": "2026-12-04T19:41:59Z",
       "outcome": "proposed",
       "requests": [
         "rq-01e72b1f812b67a66a71",
-        "rq-b9805d3f904460d7cf00",
-        "rq-9f99209bd086c00df8b7"
+        "rq-56da9c67427bea7834e0",
+        "rq-bdc0518d34af45fdf345"
       ],
       "stage": "develop"
     },
     {
-      "at": "2026-12-04T19:27:28Z",
+      "at": "2026-12-04T19:41:59Z",
       "outcome": "clear",
       "requests": [],
       "stage": "static"
     },
     {
-      "at": "2026-12-04T19:27:28Z",
+      "at": "2026-12-04T19:41:59Z",
       "outcome": "no_close_match",
       "requests": [
-        "rq-cb840739cc5c2556db25"
+        "rq-7c9d33501d454d187c11"
       ],
       "stage": "originality"
     },
     {
-      "at": "2026-12-04T19:27:28Z",
+      "at": "2026-12-04T19:41:59Z",
       "outcome": "verified",
       "requests": [
         "rq-001e448cc943829630e7"
@@ -1303,7 +1313,7 @@
       "stage": "verify"
     },
     {
-      "at": "2026-12-04T19:27:28Z",
+      "at": "2026-12-04T19:41:59Z",
       "outcome": "known_trick",
       "requests": [
         "rq-a599e48604ebc50e9022"
@@ -1311,16 +1321,16 @@
       "stage": "solve"
     },
     {
-      "at": "2026-12-04T19:27:28Z",
+      "at": "2026-12-04T19:41:59Z",
       "outcome": "related_work_only",
       "requests": [
-        "rq-9669ce9f95d8ba80f765",
+        "rq-e64cd9119bde2fd421ec",
         "rq-cd7c44e339c7fa1a92db"
       ],
       "stage": "prior_art"
     },
     {
-      "at": "2026-12-04T19:27:28Z",
+      "at": "2026-12-04T19:41:59Z",
       "outcome": "clean",
       "requests": [
         "rq-b55d611c631c9423b9c4"
@@ -1328,7 +1338,7 @@
       "stage": "ablation"
     },
     {
-      "at": "2026-12-04T19:27:28Z",
+      "at": "2026-12-04T19:41:59Z",
       "outcome": "regional, regional",
       "requests": [
         "rq-0e1469cbe75660294d98",
@@ -1337,13 +1347,13 @@
       "stage": "difficulty"
     },
     {
-      "at": "2026-12-04T19:27:28Z",
+      "at": "2026-12-04T19:41:59Z",
       "outcome": "accepted",
       "requests": [],
       "stage": "decide"
     },
     {
-      "at": "2026-12-04T19:27:28Z",
+      "at": "2026-12-04T19:41:59Z",
       "outcome": "written",
       "requests": [],
       "stage": "publish"
@@ -1358,7 +1368,7 @@
     "path": "problems/regional/c-0cdecde438"
   },
   "route": "single_idea",
-  "run_id": "run-20261204T192726174857Z-1c87",
+  "run_id": "run-20261204T194157526590Z-dd50",
   "seed": {
     "avoid": {},
     "card_ids": [
@@ -1369,5 +1379,5 @@
   "status": "accepted",
   "subject": "number_theory",
   "transcript": "fixtures/transcripts/dev-single",
-  "updated": "2026-12-04T19:27:28Z"
+  "updated": "2026-12-04T19:41:59Z"
 }

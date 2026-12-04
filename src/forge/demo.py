@@ -38,6 +38,7 @@ def fixture_config(root: Path, out_dir: Path):
         "budget": {"monthly_ceiling_usd": 1000.0},
         # The scripted fixtures replay one-problem developments; ideation sessions have their own tests.
         "workshop": {"mode": "single"},
+        "oeis": {"auto_download": False},
     })
 
 

@@ -44,6 +44,8 @@
       "rhs": "",
       "check_script": "\nimport json\nfrom fractions import Fraction\ncounterexample = None\ncases = 0\nfor N in range(3, 41):\n    best, where = None, []\n    for a in range(1, N + 1):\n        for b in range(a + 1, N + 1):\n            for c in range(b + 1, N + 1):\n                if b * b == a * c:\n                    continue\n                cases += 1\n                v = abs(Fraction(b, a) - Fraction(c, b))\n                if best is None or v < best:\n                    best, where = v, [(a, b, c)]\n                elif v == best:\n                    where.append((a, b, c))\n    if best != Fraction(1, (N - 1) * (N - 2)) or where != [(N - 2, N - 1, N)]:\n        counterexample = {\"N\": N, \"minimum\": str(best), \"minimisers\": where}\n        break\nprint(json.dumps({\"counterexample\": counterexample, \"cases_checked\": cases, \"exhaustive\": False}))\n"
     },
-    "self_assessed_band": "regional"
+    "self_assessed_band": "regional",
+    "answer_terms": "",
+    "answer_terms_meaning": ""
   }
 }

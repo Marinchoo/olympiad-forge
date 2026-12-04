@@ -1,16 +1,18 @@
 {
-  "at": "2026-12-04T19:27:26Z",
+  "at": "2026-12-04T19:41:57Z",
   "candidate_id": "c-7472786f12",
-  "cost_usd": 0.041028,
+  "cost_usd": 0.042332,
   "effort": "high",
   "evidence": {},
-  "input_sha256": "3d5d5a5348f26dfbc1d04590588ba7acf1426954d4682b2d971932a81a715561",
+  "input_sha256": "9002546e2256a8a3a7024834ec2d995d30d2b954972fff1c56dc13f4eae1f1ba",
   "model": "claude-opus-5-5",
   "model_served": "replay:claude-opus-5-5",
   "output": {
     "abandon_reason": "",
     "alternative_solution": "",
     "answer": "",
+    "answer_terms": "",
+    "answer_terms_meaning": "",
     "changed": "",
     "decision": "more_experiments",
     "decisive_observation": "",
@@ -57,16 +59,16 @@
     "statement": "",
     "statement_form": ""
   },
-  "prompt_version": "setter-final/3",
+  "prompt_version": "setter-final/4",
   "provider": "replay",
-  "provider_request_id": "replay-rq-1fe1049f2599b6815334",
-  "request_id": "rq-1fe1049f2599b6815334",
+  "provider_request_id": "replay-rq-978cce2150777527299b",
+  "request_id": "rq-978cce2150777527299b",
   "role": "setter",
   "stage": "develop",
   "status": "completed",
   "step": "setter-final-1",
   "usage": {
-    "input_tokens": 4567,
-    "output_tokens": 1138
+    "input_tokens": 4798,
+    "output_tokens": 1157
   }
 }

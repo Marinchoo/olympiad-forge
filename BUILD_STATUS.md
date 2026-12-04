@@ -32,7 +32,7 @@ Requirements live in `PROJECT_BRIEF.md` (verbatim owner prompt). Usage is in `RE
 | 5 | Persistent generation and publishing | `pytest tests/test_budget.py tests/test_resume.py tests/test_publish.py` | done |
 | 6 | Continuous operation | `pytest tests/test_workflow.py tests/test_scheduled.py`; `forge controls` | workflows pushed; **`forge.yml` has not completed a run and the live pilot has not run** (no API key secret yet) |
 
-Last full run on the build machine: `pytest` 163 passed; `forge controls` 6/6.
+Last full run on the build machine: `pytest` 168 passed; `forge controls` 6/6.
 
 ## Controls (`forge controls`)
 
@@ -227,10 +227,22 @@ planning call (40,000-token limit). Fixed: every setter call has 64,000 tokens a
 contain an operation or relation), and picks of one session are not re-compared. Pick 2 is queued
 again at `static` from its saved write-up; session `s-576f9bf30e` is open at `plan`.
 
+## Grid problem was not original (owner's report, 2026-12-04)
+
+`c-0149ec5331` (two-colourings of a grid with at most one change per line) is IBM Ponder This, March
+2004, Part 1, with the same formula; OEIS A032260 has it and links the challenge. Twelve web searches
+on the wording missed it. Retired (`problems/_retired/`) and recorded in the corpus as `owner-report`.
+Added: answer values (`answer_terms`) asked of every sketch and write-up and looked up in a local
+copy of the OEIS (`src/forge/oeis.py`; `/search` is disallowed by robots.txt, so the published data
+files are used). A count whose six or more values are a known sequence is dropped at the free filter
+or rejected at review; other matches must be compared explicitly by the originality reviewer. The
+long search, the probe and the originality reviewer now search equivalent formulations, the answer
+formula and values, and puzzle collections (IBM Ponder This, OEIS, Project Euler, Stack Exchange,
+journal problem columns). `forge oeis 2,16,102,528,2470,11016` looks up values by hand.
+
 ## Next action
 
-Owner: `forge resume --max-cost-usd 5` (reviews the symmedian problem, about $1.20, then resumes the
-open geometry session).
+Owner: `forge resume --max-cost-usd 5`; the first run downloads the OEIS files once (about 42 MB).
 
 ## Log
 
@@ -277,3 +289,4 @@ open geometry session).
 - 2026-12-04: search adequacy judged on breadth when pages cannot be opened; same-problem check before selection.
 - 2026-12-04: owner rated the three accepted problems 1-2/5; syllabus and routine-after-standard-facts rules added.
 - 2026-12-04: third run; all setter calls get the larger limit and retry; geometry names no longer count as formulas.
+- 2026-12-04: grid problem retired as IBM Ponder This 2004 / OEIS A032260; OEIS answer lookup and reformulation searches added.

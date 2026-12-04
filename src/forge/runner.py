@@ -73,6 +73,9 @@ class Run:
             collection=Collection(state / "collection.json", self.store.collection),
             run=self.record, checkpoint=self.checkpoint, log=log, anchors=load_anchors(cfg),
         )
+        if cfg.data.get("oeis", {}).get("enabled", True):
+            from .oeis import OEIS
+            self.ctx.oeis = OEIS(cfg.cache_dir)
         self.skip: set[str] = set()
         self.consecutive_failures = 0
         for old in self.store.runs():
@@ -155,8 +158,20 @@ class Run:
             self.store.save_batch(batch)
 
     # --- phases ------------------------------------------------------------------------------
+    def ensure_oeis(self) -> None:
+        """Download the OEIS sequence files once (about 42 MB, cached locally) if they are missing."""
+        o = self.ctx.oeis
+        if o is None or o.available() or not self.cfg.data.get("oeis", {}).get("auto_download", True):
+            return
+        self.log("downloading the OEIS sequence files once (about 42 MB) for answer lookups")
+        try:
+            o.download()
+        except Exception as e:      # the lookup is a safeguard; a failed download is reported, not fatal
+            self.record["errors"].append({"error": f"OEIS download failed: {e}"})
+
     def resume_pending(self) -> int:
         """Finish work left by earlier runs before anything new is started."""
+        self.ensure_oeis()
         n = 0
         for session in self.store.sessions.open_sessions():
             self.log(f"resuming ideation session {session['id']} at {session['status']}")

@@ -29,7 +29,8 @@ def sketch(statement, family, *, answer="", known="none I know of", ev=(0,)):
     return {"statement": statement, "answer": answer, "evidence": "see the experiments", "evidence_experiments": list(ev),
             "key_idea": "a structural observation", "why_interesting": "short statement, surprising answer",
             "surprise": "the bound is attained only at consecutive powers", "cheap_routes": "none found",
-            "known_risk": known, "self_band": "regional", "idea_family": family, "statement_form": "classification"}
+            "known_risk": known, "self_band": "regional", "idea_family": family, "statement_form": "classification",
+            "answer_terms": "", "answer_terms_meaning": ""}
 
 
 SKETCHES = [

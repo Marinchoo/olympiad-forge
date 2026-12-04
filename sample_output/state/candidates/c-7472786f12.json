@@ -1,5 +1,5 @@
 {
-  "accepted_at": "2026-12-04T19:27:27Z",
+  "accepted_at": "2026-12-04T19:41:59Z",
   "artifacts": {
     "ablation": {
       "report": {
@@ -90,11 +90,11 @@
         {
           "code": "from math import isqrt\ndef is_sq(n):\n    r = isqrt(n)\n    return r * r == n\nprint(\"a  smallest b>a with ab square  b/a\")\nfor a in range(1, 31):\n    b = next(b for b in range(a + 1, 100 * a + 2) if is_sq(a * b))\n    print(a, b, round(b / a, 3))\n",
           "purpose": "For each a up to 30, find the smallest b > a with ab a perfect square, and the ratio b/a.",
-          "ran_at": "2026-12-04T19:27:26Z",
+          "ran_at": "2026-12-04T19:41:57Z",
           "result": {
             "ok": true,
             "rejected": "",
-            "seconds": 0.021,
+            "seconds": 0.02,
             "stderr": "",
             "stdout": "a  smallest b>a with ab square  b/a\n1 4 4.0\n2 8 4.0\n3 12 4.0\n4 9 2.25\n5 20 4.0\n6 24 4.0\n7 28 4.0\n8 18 2.25\n9 16 1.778\n10 40 4.0\n11 44 4.0\n12 27 2.25\n13 52 4.0\n14 56 4.0\n15 60 4.0\n16 25 1.562\n17 68 4.0\n18 32 1.778\n19 76 4.0\n20 45 2.25\n21 84 4.0\n22 88 4.0\n23 92 4.0\n24 54 2.25\n25 36 1.44\n26 104 4.0\n27 48 1.778\n28 63 2.25\n29 116 4.0\n30 120 4.0\n",
             "timed_out": false
@@ -104,11 +104,11 @@
         {
           "code": "from math import isqrt\ndef is_sq(n):\n    r = isqrt(n)\n    return r * r == n\nviolation = None\nequality = []\ncount = 0\nfor a in range(1, 3001):\n    for b in range(a + 1, 3001):\n        if is_sq(a * b):\n            count += 1\n            # sqrt(b) - sqrt(a) >= 1  <=>  b - a - 1 >= 2 sqrt(a)  <=>  (b - a - 1)^2 >= 4a   (b > a)\n            lhs = (b - a - 1) ** 2\n            if lhs < 4 * a and violation is None:\n                violation = (a, b)\n            if lhs == 4 * a and a <= 40:\n                equality.append((a, b))\nprint(\"pairs a<b<=3000 with ab a perfect square:\", count)\nprint(\"first violation of sqrt(b)-sqrt(a) >= 1:\", violation)\nprint(\"equality cases with a <= 40:\", equality)\n",
           "purpose": "Test the refined guess sqrt(b) - sqrt(a) >= 1 over all pairs a < b <= 3000 with ab a perfect square, and list equality cases.",
-          "ran_at": "2026-12-04T19:27:26Z",
+          "ran_at": "2026-12-04T19:41:58Z",
           "result": {
             "ok": true,
             "rejected": "",
-            "seconds": 0.608,
+            "seconds": 0.678,
             "stderr": "",
             "stdout": "pairs a<b<=3000 with ab a perfect square: 5998\nfirst violation of sqrt(b)-sqrt(a) >= 1: None\nequality cases with a <= 40: [(1, 4), (4, 9), (9, 16), (16, 25), (25, 36), (36, 49)]\n",
             "timed_out": false
@@ -118,11 +118,11 @@
         {
           "code": "def icbrt(n):\n    r = round(n ** (1 / 3))\n    while r ** 3 > n:\n        r -= 1\n    while (r + 1) ** 3 <= n:\n        r += 1\n    return r\nsmallest = None\nequality = []\ncount = 0\nfor a in range(1, 401):\n    for b in range(a + 1, 401):\n        m = icbrt(a * a * b)\n        if m ** 3 == a * a * b:\n            count += 1\n            gap = b ** (1 / 3) - a ** (1 / 3)\n            if smallest is None or gap < smallest[0]:\n                smallest = (gap, a, b)\n            if abs(gap - 1) < 1e-9:\n                equality.append((a, b))\nprint(\"pairs a<b<=400 with a^2*b a perfect cube:\", count)\nprint(\"smallest value of cbrt(b)-cbrt(a):\", round(smallest[0], 9), \"at\", smallest[1:])\nprint(\"pairs with gap equal to 1:\", equality)\n",
           "purpose": "Same question for cubes: pairs with a^2*b a perfect cube, gap between cube roots.",
-          "ran_at": "2026-12-04T19:27:26Z",
+          "ran_at": "2026-12-04T19:41:58Z",
           "result": {
             "ok": true,
             "rejected": "",
-            "seconds": 0.054,
+            "seconds": 0.067,
             "stderr": "",
             "stdout": "pairs a<b<=400 with a^2*b a perfect cube: 110\nsmallest value of cbrt(b)-cbrt(a): 1.0 at (27, 64)\npairs with gap equal to 1: [(1, 8), (8, 27), (27, 64), (64, 125), (125, 216), (216, 343)]\n",
             "timed_out": false
@@ -130,7 +130,7 @@
           "round": 1
         }
       ],
-      "final_request": "rq-904894d6eeebabcd9640",
+      "final_request": "rq-c729b508ac04fd43caf7",
       "notes": [
         "Chose to combine the square-product parametrisation with the unit gap between integers.",
         "Planned an enumeration of the smallest partner b for each a to test the tempting claim b >= 4a.",
@@ -162,6 +162,8 @@
         "abandon_reason": "",
         "alternative_solution": "",
         "answer": "Equality holds exactly when $a=n^k$ and $b=(n+1)^k$ for some positive integer $n$.",
+        "answer_terms": "",
+        "answer_terms_meaning": "",
         "changed": "The gap is measured between $k$-th roots instead of between the integers; the hypothesis is generalised from a square product to $a^{k-1}b$ being a $k$-th power (equivalently, $b/a$ is the $k$-th power of a rational number); and the size constraint of the unit-gap card is replaced by a classification of equality.",
         "decision": "propose",
         "decisive_observation": "The hypothesis makes $b/a$ the $k$-th power of a rational number $p/q$ in lowest terms, which forces $a=dq^k$ and $b=dp^k$; the unit gap then applies to the integers $p>q$ rather than to $a<b$.",
@@ -331,7 +333,7 @@
         "summary": "Uses the square-product lemma of one neighbour as a first step and the unit gap of another as the second; neither neighbour contains the inequality between roots or its equality case. The k = 2 case is close in content to a folklore exercise.",
         "verdict": "no_close_match"
       },
-      "request": "rq-ac10c99f7b63e145789b"
+      "request": "rq-f52af63b3fa54cb0d203"
     },
     "prior_art": {
       "assessment": {
@@ -391,7 +393,7 @@
       "registered_relatives": [],
       "report": "1. Searches\n- \"a^(k-1) b perfect k-th power\" \"k-th root of b\" minus \"k-th root of a\" at least 1\n- product of two positive integers is a perfect square, difference of square roots at least 1\n- consecutive perfect k-th powers equality case inequality roots integers\n- two distinct integers strictly between consecutive squares product never a perfect square\n- perfect k-th power ratio b/a rational k-th power implies a = d q^k b = d p^k\n- difference of k-th roots of two integers at least one olympiad problem\n\n2. Findings\n- fixture://search/square-product-lemma (Square products: a = d x^2, b = d y^2). Statement on the page: \"Let $a$ and $b$ be positive integers such that $ab$ is a perfect square. Prove that $a=dx^2$ and $b=dy^2$ for some positive integers $d,x,y$.\" Relation: shares a technique. It is the structure lemma used in the first step; the page has no inequality between roots and no equality case.\n- The lead about integers between consecutive squares: no page stating it was retrieved by these searches.\n\n3. Gaps\n- None of the four searches failed. Non-English sources were not searched.",
       "requests": [
-        "rq-635b5595122449d04268",
+        "rq-e983c1a2718b28709539",
         "rq-ceae26cd1c8803a18dad"
       ]
     },
@@ -479,6 +481,14 @@
           ]
         }
       ],
+      "oeis": {
+        "hits": [],
+        "known_enumeration": false,
+        "looked_up": false,
+        "meaning": "",
+        "reason": "no integer answer values given",
+        "terms": []
+      },
       "proof_fp": {
         "math": [
           [
@@ -1199,7 +1209,7 @@
           "exhaustive": false,
           "origin": "setter",
           "ran": true,
-          "seconds": 0.609,
+          "seconds": 0.605,
           "stdout_tail": "{\"counterexample\": null, \"cases_checked\": 2779, \"exhaustive\": false}\n"
         }
       ],
@@ -1394,15 +1404,15 @@
         "exhaustive": false,
         "origin": "verifier",
         "ran": true,
-        "seconds": 0.368,
+        "seconds": 0.376,
         "stdout_tail": "{\"counterexample\": null, \"cases_checked\": 1167, \"exhaustive\": false}\n"
       }
     }
   },
   "band_target": "regional",
   "batch_id": "",
-  "closed": "2026-12-04T19:27:27Z",
-  "created": "2026-12-04T19:27:26Z",
+  "closed": "2026-12-04T19:41:59Z",
+  "created": "2026-12-04T19:41:57Z",
   "decision": {
     "band_published": "regional",
     "elegance_recorded_not_used": [
@@ -1475,31 +1485,31 @@
   "fixture": true,
   "history": [
     {
-      "at": "2026-12-04T19:27:26Z",
+      "at": "2026-12-04T19:41:58Z",
       "outcome": "proposed",
       "requests": [
         "rq-d86fae1013dd84bc5f55",
-        "rq-1fe1049f2599b6815334",
-        "rq-904894d6eeebabcd9640"
+        "rq-978cce2150777527299b",
+        "rq-c729b508ac04fd43caf7"
       ],
       "stage": "develop"
     },
     {
-      "at": "2026-12-04T19:27:27Z",
+      "at": "2026-12-04T19:41:59Z",
       "outcome": "clear",
       "requests": [],
       "stage": "static"
     },
     {
-      "at": "2026-12-04T19:27:27Z",
+      "at": "2026-12-04T19:41:59Z",
       "outcome": "no_close_match",
       "requests": [
-        "rq-ac10c99f7b63e145789b"
+        "rq-f52af63b3fa54cb0d203"
       ],
       "stage": "originality"
     },
     {
-      "at": "2026-12-04T19:27:27Z",
+      "at": "2026-12-04T19:41:59Z",
       "outcome": "verified",
       "requests": [
         "rq-5aba46740d132c165967"
@@ -1507,7 +1517,7 @@
       "stage": "verify"
     },
     {
-      "at": "2026-12-04T19:27:27Z",
+      "at": "2026-12-04T19:41:59Z",
       "outcome": "known_trick",
       "requests": [
         "rq-c16cd06c90b1f5208eec"
@@ -1515,16 +1525,16 @@
       "stage": "solve"
     },
     {
-      "at": "2026-12-04T19:27:27Z",
+      "at": "2026-12-04T19:41:59Z",
       "outcome": "related_work_only",
       "requests": [
-        "rq-635b5595122449d04268",
+        "rq-e983c1a2718b28709539",
         "rq-ceae26cd1c8803a18dad"
       ],
       "stage": "prior_art"
     },
     {
-      "at": "2026-12-04T19:27:27Z",
+      "at": "2026-12-04T19:41:59Z",
       "outcome": "clean",
       "requests": [
         "rq-87e9249b24a5813f83f2"
@@ -1532,7 +1542,7 @@
       "stage": "ablation"
     },
     {
-      "at": "2026-12-04T19:27:27Z",
+      "at": "2026-12-04T19:41:59Z",
       "outcome": "regional, regional",
       "requests": [
         "rq-e9545d4c9b76f413e793",
@@ -1541,13 +1551,13 @@
       "stage": "difficulty"
     },
     {
-      "at": "2026-12-04T19:27:27Z",
+      "at": "2026-12-04T19:41:59Z",
       "outcome": "accepted",
       "requests": [],
       "stage": "decide"
     },
     {
-      "at": "2026-12-04T19:27:27Z",
+      "at": "2026-12-04T19:41:59Z",
       "outcome": "written",
       "requests": [],
       "stage": "publish"
@@ -1562,7 +1572,7 @@
     "path": "problems/regional/c-7472786f12"
   },
   "route": "combination",
-  "run_id": "run-20261204T192726174857Z-1c87",
+  "run_id": "run-20261204T194157526590Z-dd50",
   "seed": {
     "avoid": {},
     "card_ids": [
@@ -1574,5 +1584,5 @@
   "status": "accepted",
   "subject": "number_theory",
   "transcript": "fixtures/transcripts/dev-combo",
-  "updated": "2026-12-04T19:27:27Z"
+  "updated": "2026-12-04T19:41:59Z"
 }

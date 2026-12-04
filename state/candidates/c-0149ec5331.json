@@ -3526,8 +3526,10 @@
         "status": "pass"
       }
     },
-    "outcome": "accepted",
-    "reasons": []
+    "outcome": "retired",
+    "reasons": [
+      "retired by a human: Not original: IBM Research Ponder This, March 2004, Part 1 (credited to Yuval Dekel, based on work by Vladeta Jovovic and Vladimir Baltic) asks for the number of m x n binary matrices with weakly monotone rows and columns, the same problem, with the same formula; OEIS A032260. Reported by the owner."
+    ]
   },
   "fixture": false,
   "history": [
@@ -3641,8 +3643,8 @@
     "object": "colourings of a grid where each row and column sees a constraint"
   },
   "stage": "done",
-  "status": "accepted",
+  "status": "rejected",
   "subject": "combinatorics",
   "transcript": "",
-  "updated": "2026-11-11T01:08:28Z"
+  "updated": "2026-12-04T19:38:21Z"
 }

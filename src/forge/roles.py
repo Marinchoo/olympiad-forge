@@ -88,6 +88,7 @@ def setter_final(bands: list[str]) -> dict:
         "interaction": S, "inherited": S, "changed": S,
         "idea_family": S, "proof_pattern": S, "statement_form": S, "extremal_example": S,
         "formal": FORMAL,
+        "answer_terms": S, "answer_terms_meaning": S,
         "self_assessed_band": _enum(bands),
     })
 
@@ -195,7 +196,7 @@ REPAIR = _obj({"cannot_repair": B, "reason": S, "solution": S, "alternative_solu
 SKETCH = _obj({
     "statement": S, "answer": S, "evidence": S, "evidence_experiments": _arr(I), "key_idea": S,
     "why_interesting": S, "surprise": S, "cheap_routes": S, "known_risk": S, "self_band": S,
-    "idea_family": S, "statement_form": S,
+    "idea_family": S, "statement_form": S, "answer_terms": S, "answer_terms_meaning": S,
 })
 
 IDEATE_SKETCHES = _obj({

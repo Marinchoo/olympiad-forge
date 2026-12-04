@@ -52,6 +52,8 @@
       "rhs": "",
       "check_script": "\nimport json\n\ndef iroot(n, k):\n    r = round(n ** (1.0 / k))\n    while r ** k > n:\n        r -= 1\n    while (r + 1) ** k <= n:\n        r += 1\n    return r\n\ndef is_kth_power(n, k):\n    return iroot(n, k) ** k == n\n\ncounterexample = None\ncases = 0\nfor k, bound in ((2, 1500), (3, 300), (4, 160), (5, 100)):\n    for a in range(1, bound + 1):\n        for b in range(a + 1, bound + 1):\n            m = iroot(a ** (k - 1) * b, k)\n            if m ** k != a ** (k - 1) * b:\n                continue\n            cases += 1\n            # (m/a)^k = b/a, so b^(1/k) - a^(1/k) = a^(1/k) (m - a)/a.  This is >= 1 exactly when\n            # (m - a)^k >= a^(k-1), with equality in one exactly when equality in the other.\n            holds = (m - a) ** k >= a ** (k - 1)\n            equality = (m - a) ** k == a ** (k - 1)\n            n = iroot(a, k)\n            consecutive = n ** k == a and (n + 1) ** k == b\n            if not holds or equality != consecutive:\n                counterexample = {\"k\": k, \"a\": a, \"b\": b}\n                break\n        if counterexample:\n            break\n    if counterexample:\n        break\nprint(json.dumps({\"counterexample\": counterexample, \"cases_checked\": cases, \"exhaustive\": False}))\n"
     },
-    "self_assessed_band": "regional"
+    "self_assessed_band": "regional",
+    "answer_terms": "",
+    "answer_terms_meaning": ""
   }
 }

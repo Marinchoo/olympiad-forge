@@ -53,6 +53,14 @@ class Context:
     checkpoint: Callable[[str], None] = lambda label: None
     log: Callable[[str], None] = print
     anchors: dict = field(default_factory=dict)
+    oeis: object = None              # forge.oeis.OEIS, or None when not set up
+
+
+def oeis_check(ctx: Context, terms: str, meaning: str, fetch_entries: int = 2) -> dict:
+    from .oeis import check
+    if ctx.oeis is None:
+        return {"terms": [], "looked_up": False, "hits": [], "known_enumeration": False, "reason": "OEIS not configured"}
+    return check(ctx.oeis, terms, meaning, fetch_entries=fetch_entries)
 
 
 def _dumps(obj, **kw) -> str:
@@ -289,6 +297,7 @@ def stage_static(ctx: Context, cand: dict) -> str:
             if s >= float(review["hard_similarity"]):
                 earlier.append({"candidate_id": other["id"], "status": other["status"], "score": s})
 
+    oeis = oeis_check(ctx, prop.get("answer_terms", ""), prop.get("answer_terms_meaning", ""))
     formal = prop.get("formal") or {}
     symbolic = compute.run_symbolic(formal)
     scripts = [compute.run_check_script(formal.get("check_script", ""), "setter")]
@@ -298,6 +307,7 @@ def stage_static(ctx: Context, cand: dict) -> str:
         "earlier_duplicates": earlier,
         "sibling_suspects": ctx.collection.sibling_suspects(prop, review["sibling_similarity"]),
         "statement_leaks": statement_leaks(prop["statement"]),
+        "oeis": oeis,
         "symbolic": symbolic, "scripts": scripts, "assessment": assessment,
         "search_scope": {"corpus": ctx.corpus.scope(), "collection_problems": len(ctx.collection.entries),
                          "earlier_candidates": len(ctx.store.candidates())},
@@ -436,6 +446,14 @@ def _neighbor_dossier(ctx: Context, cand: dict) -> tuple[str, list[str]]:
         if body:
             with_text.append(n["neighbor_id"])
         blocks.append(head + ("\n" + body if body else "\n(text not available locally; scores only)"))
+    for hit in (static.get("oeis") or {}).get("hits", []):
+        e = hit.get("entry") or {}
+        blocks.append(f"Neighbour {hit['anum']} [OEIS sequence whose terms match the answer values "
+                      f"{static['oeis']['terms']} ({static['oeis'].get('meaning', '')})]\nName: {hit['name']}"
+                      + (f"\nFormulas: {' | '.join(e.get('formula', []))[:600]}" if e.get("formula") else "")
+                      + (f"\nLinks and references: {' | '.join(e.get('links', []) + e.get('reference', []))[:900]}"
+                         if e.get("links") or e.get("reference") else ""))
+        with_text.append(hit["anum"])
     return "\n\n---\n\n".join(blocks) if blocks else "(the search returned no neighbours)", with_text
 
 

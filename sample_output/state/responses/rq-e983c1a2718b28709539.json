@@ -1,7 +1,7 @@
 {
-  "at": "2026-12-04T19:27:27Z",
+  "at": "2026-12-04T19:41:59Z",
   "candidate_id": "c-7472786f12",
-  "cost_usd": 0.008186,
+  "cost_usd": 0.008882,
   "effort": "medium",
   "evidence": {
     "cited": [],
@@ -38,22 +38,22 @@
     ],
     "searches_billed": 6
   },
-  "input_sha256": "2208119f835dbb00adb72fdbcc44d084f3c7c4a3b4c40a516e0f7b55be3253ef",
+  "input_sha256": "60601c0bd1c5b4edf65417cfcab0e7cb3220ed0366a51ce07040b3cfd1c4ba84",
   "model": "claude-sonnet-5-5",
   "model_served": "replay:claude-sonnet-5-5",
   "output": {
     "text": "1. Searches\n- \"a^(k-1) b perfect k-th power\" \"k-th root of b\" minus \"k-th root of a\" at least 1\n- product of two positive integers is a perfect square, difference of square roots at least 1\n- consecutive perfect k-th powers equality case inequality roots integers\n- two distinct integers strictly between consecutive squares product never a perfect square\n- perfect k-th power ratio b/a rational k-th power implies a = d q^k b = d p^k\n- difference of k-th roots of two integers at least one olympiad problem\n\n2. Findings\n- fixture://search/square-product-lemma (Square products: a = d x^2, b = d y^2). Statement on the page: \"Let $a$ and $b$ be positive integers such that $ab$ is a perfect square. Prove that $a=dx^2$ and $b=dy^2$ for some positive integers $d,x,y$.\" Relation: shares a technique. It is the structure lemma used in the first step; the page has no inequality between roots and no equality case.\n- The lead about integers between consecutive squares: no page stating it was retrieved by these searches.\n\n3. Gaps\n- None of the four searches failed. Non-English sources were not searched."
   },
-  "prompt_version": "prior-art-search/2",
+  "prompt_version": "prior-art-search/3",
   "provider": "replay",
-  "provider_request_id": "replay-rq-635b5595122449d04268",
-  "request_id": "rq-635b5595122449d04268",
+  "provider_request_id": "replay-rq-e983c1a2718b28709539",
+  "request_id": "rq-e983c1a2718b28709539",
   "role": "searcher",
   "stage": "prior_art",
   "status": "completed",
   "step": "prior-art-search",
   "usage": {
-    "input_tokens": 1813,
+    "input_tokens": 2161,
     "output_tokens": 456
   }
 }

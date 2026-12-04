@@ -1,7 +1,7 @@
 {
-  "at": "2026-12-04T19:27:28Z",
+  "at": "2026-12-04T19:41:59Z",
   "candidate_id": "c-0cdecde438",
-  "cost_usd": 0.006806,
+  "cost_usd": 0.007502,
   "effort": "medium",
   "evidence": {
     "cited": [],
@@ -34,22 +34,22 @@
     ],
     "searches_billed": 6
   },
-  "input_sha256": "c28fb305d6ba40dcf93afd785c86eec46e648f883ca9b89530805db898369cd6",
+  "input_sha256": "c43a7823dd83277000bdf59a8ff2481706d7d21d1735ac18f6e65d78b16f9acd",
   "model": "claude-sonnet-5-5",
   "model_served": "replay:claude-sonnet-5-5",
   "output": {
     "text": "1. Searches\n- minimum of |b/a - c/b| over integers a<b<c at most N not in geometric progression\n- \"b^2 - ac\" nonzero integer three integers ratios closest minimum 1/((N-1)(N-2))\n- consecutive integers N-2, N-1, N minimise difference of consecutive ratios\n- distinct fractions differ by at least reciprocal of product of denominators olympiad problem\n- integers a<b<c b^2 - ac = 1 consecutive integers extremal ratio\n- three integers not in geometric progression closest to geometric olympiad\n\n2. Findings\n- fixture://search/fractions-gap (Distinct fractions are far apart). Statement on the page: \"If $p/q$ and $r/s$ are distinct fractions with positive denominators, then $|p/q-r/s|\\ge 1/(qs)$.\" Relation: shares a technique. It is the general fact behind the lower bound; the page asks for no minimum over triples.\n\n3. Gaps\n- None."
   },
-  "prompt_version": "prior-art-search/2",
+  "prompt_version": "prior-art-search/3",
   "provider": "replay",
-  "provider_request_id": "replay-rq-9669ce9f95d8ba80f765",
-  "request_id": "rq-9669ce9f95d8ba80f765",
+  "provider_request_id": "replay-rq-e64cd9119bde2fd421ec",
+  "request_id": "rq-e64cd9119bde2fd421ec",
   "role": "searcher",
   "stage": "prior_art",
   "status": "completed",
   "step": "prior-art-search",
   "usage": {
-    "input_tokens": 1658,
+    "input_tokens": 2006,
     "output_tokens": 349
   }
 }

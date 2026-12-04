@@ -101,6 +101,12 @@ def originality_gate(art: dict, review_cfg: dict) -> dict:
             what = "an earlier output" if n["kind"] != "corpus" else "a source problem"
             _raise(g, REJECT, f"statement matches {what} after normalisation "
                               f"({n['neighbor_id']} {n.get('name', '')}, similarity {n['score']})")
+    oeis = static.get("oeis") or {}
+    if oeis.get("known_enumeration"):
+        hit = oeis["hits"][0]
+        where = ", ".join(hit.get("entry", {}).get("urls", [])[:2]) or hit["url"]
+        _raise(g, REJECT, f"the answer values {oeis['terms'][:8]} are OEIS {hit['anum']} ({hit['name'][:120]}); "
+                          f"the question has been asked before: {where}")
     for d in static.get("earlier_duplicates", []):
         _raise(g, REJECT, f"duplicate of earlier candidate {d['candidate_id']} ({d['status']}), similarity {d['score']}")
     if g["status"] == REJECT:
@@ -111,6 +117,12 @@ def originality_gate(art: dict, review_cfg: dict) -> dict:
         return g
     rep = orig["report"]
     compared = {c["neighbor_id"]: c for c in rep.get("comparisons", [])}
+    for hit in oeis.get("hits", []):
+        if hit["anum"] not in compared:
+            _raise(g, QUARANTINE, f"OEIS {hit['anum']} matches the answer values and was not compared explicitly")
+        elif compared[hit["anum"]]["translatable"] or compared[hit["anum"]]["relation"] in ("disguised_copy", "close_variant"):
+            _raise(g, REJECT, f"OEIS {hit['anum']} ({hit['name'][:100]}) describes the same quantity: "
+                              f"{compared[hit['anum']]['what_differs'][:160]}")
     for n in neighbors:
         must = n["score"] >= close or n.get("seed_source")
         if must and n.get("text_available") and n["neighbor_id"] not in compared:

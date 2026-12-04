@@ -23,7 +23,7 @@
     }
   },
   "detail": "fixture demo: dev-combo, dev-single",
-  "ended": "2026-12-04T19:27:28Z",
+  "ended": "2026-12-04T19:41:59Z",
   "errors": [],
   "failed_attempts": {
     "attempts": 0,
@@ -51,16 +51,16 @@
       "solution": "s-6cd3d941d722"
     }
   ],
-  "id": "run-20261204T192726174857Z-1c87",
+  "id": "run-20261204T194157526590Z-dd50",
   "kind": "demo",
   "limit_usd": 25.0,
-  "month_spent_usd": 0.5337,
+  "month_spent_usd": 0.5423,
   "outcome": "completed",
   "pending_left": [],
   "provider": "replay",
   "rejection_summary": {},
-  "spent_usd": 0.5337,
-  "started": "2026-12-04T19:27:26Z",
+  "spent_usd": 0.5423,
+  "started": "2026-12-04T19:41:57Z",
   "status": "closed",
   "uncertain_requests_found": 0
 }

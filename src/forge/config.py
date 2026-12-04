@@ -71,6 +71,7 @@ DEFAULTS: dict[str, Any] = {
     },
     "sources": {},
     "olympiad": {"syllabus": "", "standard": ""},
+    "oeis": {"enabled": True, "auto_download": True},
     "openrouter": {"require_parameters": True, "web_engine": "native", "web_max_results": 5,
                    "web_context_size": "medium", "providers": []},
 }

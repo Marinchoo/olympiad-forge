@@ -93,6 +93,13 @@ mode = "sessions"            # "sessions": many sketches per session, best few r
 syllabus = """High-school olympiad syllabus. In scope: elementary number theory (divisibility, primes, congruences, orders modulo n, Fermat/Euler, CRT, quadratic residues, lifting the exponent), algebra (inequalities, polynomials, functional equations, sequences), combinatorics (counting, bijections, invariants and monovariants, extremal arguments, pigeonhole, olympiad-level graph theory, games and processes), and Euclidean geometry. Out of scope: linear algebra (matrices, determinants, eigenvalues, Cayley-Hamilton), calculus and real analysis, abstract algebra beyond modular arithmetic, generating-function or analytic machinery that a contestant could not derive on the spot, and named theorems that olympiad juries treat as heavy machinery (Zsigmondy/Bang, Dirichlet on primes in progressions, Chebotarev, the prime number theorem, Szemeredi, and the like)."""
 standard = """A good problem keeps a non-obvious step after every standard fact has been applied. If quoting a well-known fact (for example ord_pq(2) = lcm(ord_p 2, ord_q 2), a classical inequality, or a textbook bijection) turns the rest into routine algebra, casework or computation, the problem is routine, whatever its answer looks like. A surprising answer is not enough on its own; the surprise must be reached by an idea the solver has to find."""
 
+# Answer values of sketches and problems are looked up in a local copy of the OEIS (downloaded once,
+# about 42 MB; OEIS forbids automated use of its search page). A count whose values are a known
+# sequence has been asked before. See src/forge/oeis.py.
+[oeis]
+enabled = true
+auto_download = true
+
 # Ideation sessions: generate many sketches, keep few (see src/forge/ideation.py).
 [ideation]
 max_sketches = 20            # most sketches kept from one reply (the prompt asks for 8-12)

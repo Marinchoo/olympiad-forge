@@ -488,6 +488,26 @@ def cmd_shelve(a) -> int:
     return 0
 
 
+def cmd_oeis(a) -> int:
+    """Download the OEIS files, or look up answer values: forge oeis 2,16,102,528,2470,11016"""
+    from .oeis import OEIS, check
+    cfg = load_config()
+    o = OEIS(cfg.cache_dir)
+    if a.download or not o.available():
+        info = o.download(refresh=a.download)
+        print("OEIS files: " + ", ".join(f"{k} {v['bytes'] // 1_000_000} MB" for k, v in info.items()))
+    if a.terms:
+        rec = check(o, a.terms, fetch_entries=2)
+        print(rec["reason"])
+        for h in rec["hits"]:
+            print(f"  {h['anum']}: {h['name']}  (starts at term {h['offset'] + 1}) {h['url']}")
+            for u in h.get("entry", {}).get("urls", [])[:4]:
+                print(f"      {u}")
+        if rec["known_enumeration"]:
+            print("  -> a known count: a problem asking for it would be rejected as asked before")
+    return 0
+
+
 def cmd_failures(a) -> int:
     """Rebuild failed_attempts/ from state and print the breakdown by reason."""
     from .store import Store
@@ -679,6 +699,11 @@ def build_parser() -> argparse.ArgumentParser:
     sh.add_argument("ids", nargs="+")
     sh.add_argument("--reason", default="set aside to save credits")
     sh.set_defaults(fn=cmd_shelve)
+
+    oe = sub.add_parser("oeis", help="download the OEIS files, or look up answer values")
+    oe.add_argument("terms", nargs="?", default="")
+    oe.add_argument("--download", action="store_true", help="download (or refresh) the OEIS files")
+    oe.set_defaults(fn=cmd_oeis)
 
     fl = sub.add_parser("failures", help="rebuild failed_attempts/ (why each candidate was not accepted)")
     fl.set_defaults(fn=cmd_failures)

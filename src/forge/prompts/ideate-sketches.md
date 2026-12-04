@@ -1,4 +1,4 @@
-<!-- version: ideate-sketches/3 -->
+<!-- version: ideate-sketches/4 -->
 You are continuing an ideation session. You have your plan and the real output of the experiments. Your job now is to propose many candidate questions, as sketches, not finished problems. Later steps will judge them; you do not need to protect any of them.
 
 If one specific doubt blocks you, you may ask for more experiments instead (only while experiment rounds remain), returning no sketches yet. Do this only for a doubt you can name; it costs as much as writing the sketches.
@@ -14,6 +14,7 @@ Otherwise propose between 8 and 12 sketches, as varied as the material allows: d
 - known_risk: any known problem, standard exercise or famous result this resembles, or "none I know of". Be honest; a sketch you suspect is known will be checked anyway, and saying so saves money.
 - self_band: the band by the easiest route you can see.
 - idea_family and statement_form: short phrases, as for finished problems.
+- answer_terms and answer_terms_meaning: if the answer is an integer quantity depending on a parameter (a count, an extremal value, a least or greatest n), give its values for consecutive small parameter values, comma-separated, as computed by the experiments (at least six if you can), and say what they are, e.g. "n = 1..8, square boards". For an answer in two parameters give the diagonal or one fixed row. Leave both empty if the answer is not such a quantity. These values are looked up in the OEIS: a known sequence often reveals that the question has been asked before.
 
 Every sketch must be solvable within the syllabus you were given, without heavy named theorems, and must keep a non-obvious step after the standard facts are applied. Drop a question yourself if its decisive step is a known fact or its natural home is linear algebra or analysis.
 

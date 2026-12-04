@@ -209,6 +209,12 @@ def step_filter(ctx, session: dict) -> None:
         if "did not run" in sk["evidence_checked"]:
             _drop(session, sk, "filter", "cites experiments that did not run")
             continue
+        from .pipeline import oeis_check
+        sk["oeis"] = oeis_check(ctx, sk.get("answer_terms", ""), sk.get("answer_terms_meaning", ""), fetch_entries=1)
+        if sk["oeis"]["known_enumeration"]:
+            hit = sk["oeis"]["hits"][0]
+            _drop(session, sk, "filter", f"answer values are OEIS {hit['anum']} ({hit['name'][:100]}): asked before")
+            continue
         sk["overused_family"] = _norm(sk.get("idea_family")) in overused
         kept.append(sk)
     session["surviving"] = [k["sketch_id"] for k in kept]
@@ -222,7 +228,9 @@ def _sketch_view(sk: dict) -> str:
                       f"Setter on why it is interesting: {sk.get('why_interesting', '')}",
                       f"Setter on surprise: {sk.get('surprise', '')}",
                       f"Setter on cheap routes: {sk.get('cheap_routes', '')}",
-                      f"Setter's own resemblance check: {sk.get('known_risk', '')}"])
+                      f"Setter's own resemblance check: {sk.get('known_risk', '')}"]
+                     + [f"OEIS: the answer values match {h['anum']} ({h['name'][:120]}); say in 'recognized' if it is the same quantity"
+                        for h in (sk.get("oeis") or {}).get("hits", [])])
 
 
 def step_triage(ctx, session: dict) -> None:
@@ -370,6 +378,8 @@ def step_probe(ctx, session: dict) -> None:
                 user = "\n\n".join([
                     "Sketch\n------\n" + sk["statement"],
                     f"Claimed answer: {sk.get('answer') or '(none)'}", f"Key idea: {sk.get('key_idea', '')}",
+                    (f"First values of the answer: {sk.get('answer_terms')} ({sk.get('answer_terms_meaning', '')})"
+                     if sk.get("answer_terms") else ""),
                     f"Allowance: at most {online['max_searches']} searches and {online['max_fetches']} page fetches.",
                 ])
                 res = ctx.client.call(role="prober", prompt_version=v, system=system, user=user, schema=None,

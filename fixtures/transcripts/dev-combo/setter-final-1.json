@@ -47,6 +47,8 @@
       "rhs": "",
       "check_script": ""
     },
-    "self_assessed_band": "regional"
+    "self_assessed_band": "regional",
+    "answer_terms": "",
+    "answer_terms_meaning": ""
   }
 }
