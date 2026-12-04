@@ -1,0 +1,47 @@
+{
+  "accepted": [
+    "c-ea6001e342",
+    "c-4d5f0f8489"
+  ],
+  "accepted_other_band": [],
+  "args": {},
+  "closed_candidates": {
+    "c-4d5f0f8489": {
+      "outcome": "accepted",
+      "reasons": [],
+      "status": "accepted"
+    },
+    "c-ea6001e342": {
+      "outcome": "accepted",
+      "reasons": [],
+      "status": "accepted"
+    }
+  },
+  "detail": "resumed 2 candidate(s); no open batch",
+  "ended": "2026-12-04T16:18:50Z",
+  "errors": [],
+  "failed_attempts": {
+    "attempts": 9,
+    "by_category": {
+      "already public online": 1,
+      "close variant of a known problem": 1,
+      "copy of a problem in the local corpus": 2,
+      "online search incomplete": 2,
+      "proof not established": 1,
+      "shelved by the owner": 2
+    },
+    "path": "/Users/marinhristov/olympiad-forge/failed_attempts"
+  },
+  "id": "run-20261204T160936084879Z-6885",
+  "kind": "resume",
+  "limit_usd": 4.0,
+  "month_spent_usd": 8.6732,
+  "outcome": "completed",
+  "pending_left": [],
+  "provider": "openrouter",
+  "rejection_summary": {},
+  "spent_usd": 1.5659,
+  "started": "2026-12-04T16:09:36Z",
+  "status": "closed",
+  "uncertain_requests_found": 2
+}

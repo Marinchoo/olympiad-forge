@@ -1,0 +1,63 @@
+{
+  "at": "2026-12-04T16:18:47Z",
+  "candidate_id": "c-4d5f0f8489",
+  "cost_usd": 0.081308,
+  "effort": "high",
+  "evidence": {},
+  "input_sha256": "e6331ea82c5bfe17a47c46e2b69767a971fdd75696e89b4f563d96e137da285d",
+  "model": "claude-opus-5-5",
+  "model_served": "anthropic/claude-opus-5.5",
+  "output": {
+    "anchor_comparisons": [
+      {
+        "anchor": "IMO 1975 Problem 1",
+        "reason": "That problem is an expansion followed by one standard inequality. Here the shared-recurrence trick with d_0 = 0 is needed, plus a nontrivial sharpness construction with careful counting.",
+        "relation": "harder"
+      },
+      {
+        "anchor": "Erdos divisibility folklore",
+        "reason": "That is a single pigeonhole idea. This problem needs both a bound argument and a tight example whose discovery is not routine.",
+        "relation": "harder"
+      },
+      {
+        "anchor": "IMO 2014 Problem 1",
+        "reason": "Both need one clean structural idea: a decreasing integer sequence there, a shared recurrence with a free zero term here. This problem adds a construction half whose difficulty is at least comparable.",
+        "relation": "comparable"
+      },
+      {
+        "anchor": "IMO 2017 Problem 1",
+        "reason": "Both combine an invariant or recurrence argument with explicit verification of examples and case splits.",
+        "relation": "comparable"
+      }
+    ],
+    "answers_agree": "yes",
+    "assessed_band": "national-hard",
+    "confidence": 0.6,
+    "decisive_observation": "Let f and g be the characteristic polynomials of A and B. Their product fg is monic of degree 2n and kills both A and B. So d_k = tr A^k − tr B^k satisfies a linear recurrence of order 2n with integer coefficients, and d_0 = n − n = 0 comes for free. Parity of d_1..d_{2n−1} therefore propagates to every d_k. Tightness needs a pair of graphs whose trace parities first differ at k = 2n−1. Equivalently, in the solver's F_2 language, g = O/F has numerator and denominator degrees summing to n−1, and the pair u^b/1 versus u^b/(1+u^a) realises the extreme case.",
+    "easiest_route_kind": "genuine_insight",
+    "easiest_sound_route": "Sufficiency: Cayley–Hamilton applied to the product fg gives an order-2n recurrence for d_k, and d_0 = 0, so d_1..d_{2n−1} even forces all d_k even. Necessity: compare the odd cycle C_ℓ (ℓ ∈ {n−1, n} odd) against the chorded cycle with return lengths n and n−1, counting closed walks of length ≤ 2n−1. Alternatively, use the solver's companion matrices of 1 + t^{2b+1} and 1 + t^{n−1} + t^n.",
+    "elegance": 4,
+    "how_a_contestant_finds_it": "First write w_k = tr A^k. Cayley–Hamilton gives each sequence its own recurrence of order n. To compare two graphs you need a recurrence both sequences satisfy, and the product polynomial is the natural choice. The free term d_0 = 0 then explains the answer 2n−1 rather than 2n. Small cases (n = 2) suggest that 2n−1 is sharp. A contestant then tries directed cycles against a cycle with one extra chord: n→1 together with n→2, giving return lengths n and n−1. Counting the walks by their position along the cycle gives the parities. Over Q, Newton's identities show that m = n would suffice, so a strong contestant will see that the mod-2 setting is exactly what blocks the division by k.",
+    "no_credit_factors": [
+      "parity casework on n (n odd vs even, n=2 separate) in the construction",
+      "bookkeeping of walk positions in the chorded cycle"
+    ],
+    "select_recommendation": "borderline",
+    "solver_solution_sound": "yes",
+    "strongest_objection": "The problem is linear algebra in olympiad dress, resting on Cayley–Hamilton, traces and characteristic polynomials. The sufficiency half is a few lines once the product-polynomial trick is known, and it works over Z with no use of mod 2. All the real difficulty, and all the role of mod 2, sits in the sharpness construction. That construction requires either the characteristic-2 power-series viewpoint or an inspired graph followed by fiddly walk counting with parity cases on n. Contestants without the linear algebra background are disadvantaged. Some may also wrongly conclude m = n by misapplying Newton's identities mod 2."
+  },
+  "prompt_version": "calibrator/1",
+  "provider": "openrouter",
+  "provider_request_id": "gen-1796401092-acp69tnlQCpsYEuiCvog",
+  "request_id": "rq-f01a70ecd57f8e3d26c4",
+  "role": "calibrator",
+  "stage": "difficulty",
+  "status": "completed",
+  "step": "calibrator-1",
+  "usage": {
+    "cost_usd_micros": 81308,
+    "input_tokens": 6917,
+    "output_tokens": 2682,
+    "reasoning_tokens": 1284
+  }
+}

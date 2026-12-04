@@ -1,0 +1,98 @@
+{
+  "at": "2026-12-04T16:18:12Z",
+  "candidate_id": "c-4d5f0f8489",
+  "cost_usd": 0.045752,
+  "effort": "high",
+  "evidence": {},
+  "input_sha256": "fed77aee1c05fe0f2584ed644f95d1f5d7d376e544994f482863ef6b29ce7f1d",
+  "model": "claude-sonnet-5-5",
+  "model_served": "anthropic/claude-sonnet-5.5",
+  "output": {
+    "artificial_difficulty": [
+      "The sharpness construction needs a case split on the parity of n and a separate n=2 example, which is bookkeeping rather than a new idea.",
+      "The small-n edge cases (n=1, n=2) are handled separately."
+    ],
+    "decorative_elements": [],
+    "hypothesis_tests": [
+      {
+        "item": "directed graphs with loops allowed",
+        "kind": "hypothesis",
+        "needed": true,
+        "what_happens_if_removed": "Without loops the statement changes: the n=2 example uses loops, and the sharp value could differ. Loops make the class exactly all 0-1 matrices, which is natural."
+      },
+      {
+        "item": "no multiple edges",
+        "kind": "hypothesis",
+        "needed": true,
+        "what_happens_if_removed": "Adjacency matrices would be arbitrary nonnegative integer matrices. The upper bound still holds, and mod 2 only 0-1 matrices matter anyway, so the hypothesis only fixes the model."
+      },
+      {
+        "item": "modulus 2",
+        "kind": "constant",
+        "needed": true,
+        "what_happens_if_removed": "This is the content of the problem. Over Z the analogous threshold is different (n,2n type bounds), and the construction is parity-specific."
+      },
+      {
+        "item": "w_k(G)=w_k(H) mod 2 for k=1..m",
+        "kind": "hypothesis",
+        "needed": true,
+        "what_happens_if_removed": "This is the definition of the property being optimised."
+      },
+      {
+        "item": "definition of closed walk as sequences (v_0,...,v_k) with v_k=v_0",
+        "kind": "definition",
+        "needed": true,
+        "what_happens_if_removed": "Counting with starting points is what gives w_k = tr A^k; other conventions would change the counts."
+      },
+      {
+        "item": "n positive integer, same n for G and H",
+        "kind": "hypothesis",
+        "needed": true,
+        "what_happens_if_removed": "With different vertex counts the recurrence order and the d_0=0 trick change."
+      }
+    ],
+    "independent_exercises_joined": false,
+    "ingredient_tests": [
+      {
+        "explanation": "Without w_k = tr A^k there is no algebraic object to which Cayley–Hamilton applies, so no recurrence for the walk counts. The lower-bound construction does not use it, but Part 1 depends on it.",
+        "ingredient": "closed walks = traces of powers of the adjacency matrix",
+        "proof_survives_without_it": false
+      },
+      {
+        "explanation": "Each trace sequence has only its own order-n recurrence, with different coefficients for G and H. The common order-2n recurrence from F=fg is what makes the difference d_k propagate, and it is what gives the bound 2n-1. Using f and g separately gives no recurrence for the difference.",
+        "ingredient": "Cayley–Hamilton for the product f·g (combined spectrum)",
+        "proof_survives_without_it": false
+      },
+      {
+        "explanation": "Without d_0=0 the argument needs 2n consecutive even terms from k=1 to 2n, which gives m=2n. The sharp value 2n-1 needs this observation, and the construction shows it is tight. It is a small observation, but it is needed.",
+        "ingredient": "free initial term d_0=0",
+        "proof_survives_without_it": false
+      },
+      {
+        "explanation": "This is the tool that computes w_k(H) exactly for k≤2n-1 in the sharpness example (r≤2 returns, rotations of BS). Some other exact count would be needed instead. It is used only in Part 2, which is the normal role of a sharpness construction.",
+        "ingredient": "return decomposition at a vertex meeting every cycle",
+        "proof_survives_without_it": false
+      }
+    ],
+    "interaction_line": "Now d_0=n-n=0. If also d_1,...,d_{2n-1} are even, then 2n consecutive terms d_0,...,d_{2n-1} are even. (Together with F(A)=F(B)=0 giving d_{k+2n}=-(c_1d_{k+2n-1}+...+c_{2n}d_k).)",
+    "natural_statement": "Find the least m such that for all n-vertex digraphs G,H, equality mod 2 of tr A^k and tr B^k for k≤m implies equality for all k. This is the problem as stated, and the answer is 2n-1.",
+    "simplification_available": false,
+    "simplified_statement": "Let n be a positive integer. For directed graphs on n vertices (loops allowed, no multiple edges), let w_k be the number of closed walks of length k. Find the least m such that w_k(G)≡w_k(H) (mod 2) for k=1,...,m forces this for all k≥1.",
+    "summary": "The problem is a single coherent idea. Closed walks are traces, and Cayley–Hamilton for the product f·g gives an order-2n recurrence for the difference. The free d_0=0 term brings the bound to 2n-1, and a sharpness construction shows it is tight. I checked the construction for n=2, n=3 and the parity cases in general. Each hypothesis and ingredient is needed, nothing is decorative, and the statement has no simpler natural form. The upper and lower bounds are the usual two halves of a find-the-least problem, not independent exercises joined by 'hence'. The only blemish is mild casework in the construction.",
+    "verdict": "clean"
+  },
+  "prompt_version": "ablation/1",
+  "provider": "openrouter",
+  "provider_request_id": "gen-1796401057-2lZIguQEefSwQccex0Jk",
+  "request_id": "rq-1b1c809d6a2f583b713e",
+  "role": "ablation",
+  "stage": "ablation",
+  "status": "completed",
+  "step": "ablation",
+  "usage": {
+    "cost_usd_micros": 45752,
+    "input_tokens": 4901,
+    "output_tokens": 3595,
+    "reasoning_tokens": 1890
+  }
+}

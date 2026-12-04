@@ -1,0 +1,345 @@
+{
+  "accepted": "2026-12-04T16:18:50Z",
+  "batch_id": "b-951fb8a6",
+  "difficulty": {
+    "assessed": "national-hard",
+    "calibrator_disagreement_bands": 0,
+    "confidence": 0.55,
+    "evidence": [
+      {
+        "band": "national-hard",
+        "confidence": 0.6,
+        "detail": "Sufficiency: Cayley–Hamilton applied to the product fg gives an order-2n recurrence for d_k, and d_0 = 0, so d_1..d_{2n−1} even forces all d_k even. Necessity: compare the odd cycle C_ℓ (ℓ ∈ {n−1, n} ",
+        "source": "calibrator 1"
+      },
+      {
+        "band": "national-hard",
+        "detail": "known_trick: Use Newton's identity S = −tP'/P over F_2, the Frobenius identity F(t^2) = F(t)^2, and a Padé-type degree count on g = O/F.",
+        "source": "independent solver (judged sound)"
+      },
+      {
+        "band": "national-hard",
+        "confidence": 0.55,
+        "detail": "Upper bound: Cayley–Hamilton for fg gives an order-2n integer recurrence for d_k; d_0 = 0 plus d_1..d_{2n−1} even gives 2n consecutive even terms, and induction finishes. Lower bound: an explicit pair",
+        "source": "calibrator 2"
+      }
+    ],
+    "fills_requested_slot": true,
+    "no_credit_factors": [
+      "bookkeeping of walk positions in the chorded cycle",
+      "bookkeeping of walk positions when counting w_n(H) and w_{2n−1}(H)",
+      "parity casework on n (n odd vs even, n=2 separate) in the construction",
+      "parity-of-n casework in the construction",
+      "separate handling of n = 1 and n = 2"
+    ],
+    "target": "national-easy"
+  },
+  "editorial": {
+    "ablation_verdict": "clean",
+    "notes": [
+      "artificial difficulty noted (no credit given): The sharpness construction needs a case split on the parity of n and a separate n=2 example, which is bookkeeping rather than a new idea.; The small-n edge cases (n=1, n=2) are handled separately."
+    ]
+  },
+  "elegance_recorded_not_used": [
+    4,
+    4
+  ],
+  "fixture": false,
+  "id": "c-4d5f0f8489",
+  "interest": {
+    "band": "national-hard",
+    "interest": 7.67,
+    "interest_spread": 1.0,
+    "judges": 3,
+    "objections": [
+      "Sharpness construction (a product of characteristic polynomials equal to a square plus x) is hard to find and may be too heavy.",
+      "Sharpness construction needs a polynomial identity mod 2 that is hard to find, and the claimed answer has not been verified for general n.",
+      "Sharpness needs a delicate construction (f·g = square + x) that may be heavy for an exam, and the statement is somewhat technical."
+    ],
+    "picks": 3,
+    "reasons": [
+      "Natural statement with the surprising threshold 2n-1 and a striking extremal pair (C_n and C_n with a chord). The disjoint union reduction is a decisive observation.",
+      "Comparing two graphs by merging them into a union is a neat reduction. The threshold 2n-1 with the cycle versus the cycle plus a chord is a striking extremal pair.",
+      "Reducing two graphs to a disjoint union of double size is a neat observation, and the answer 2n-1 rather than n is surprising. The cycle versus cycle-with-chord extremal pair is memorable."
+    ],
+    "recognized": [
+      "Newton identities mod 2 with tr(A^{2k})≡tr(A^k); no specific source recalled (0.2)"
+    ],
+    "session_id": "s-585bc848de",
+    "sketch_id": "K01"
+  },
+  "interest_gate_notes": [
+    "triage: pooled interest 7.67/10 from 3 judges, spread 1.0, picked by 3"
+  ],
+  "models": {
+    "provider": "openrouter",
+    "roles": {
+      "ablation": "claude-sonnet-5-5",
+      "calibrator": "claude-opus-5-5",
+      "online_judge": "claude-sonnet-5-5",
+      "originality": "claude-opus-5-5",
+      "searcher": "claude-sonnet-5-5",
+      "setter": "claude-opus-5-5",
+      "solver": "claude-opus-5-5",
+      "verifier": "claude-opus-5-5"
+    }
+  },
+  "nearest_relatives": [
+    {
+      "id": "p-09c7b9c3c587",
+      "kind": "corpus",
+      "links": [
+        "https://kskedlaya.org/putnam-archive/2021.tex"
+      ],
+      "name": "Putnam 2021 B5",
+      "proof_similarity": 0.1039,
+      "statement_similarity": 0.3371
+    },
+    {
+      "id": "p-927dae3cea6a",
+      "kind": "corpus",
+      "links": [
+        "https://kskedlaya.org/putnam-archive/2021.tex"
+      ],
+      "name": "Putnam 2021 B4",
+      "proof_similarity": 0.098,
+      "statement_similarity": 0.3356
+    },
+    {
+      "id": "p-df2523703e71",
+      "kind": "corpus",
+      "links": [
+        "https://kskedlaya.org/putnam-archive/2022.tex"
+      ],
+      "name": "Putnam 2022 A3",
+      "proof_similarity": 0.1134,
+      "statement_similarity": 0.3258
+    },
+    {
+      "id": "p-5cfae4f5bc06",
+      "kind": "corpus",
+      "links": [
+        "https://kskedlaya.org/putnam-archive/2023.tex"
+      ],
+      "name": "Putnam 2023 B4",
+      "proof_similarity": 0.1278,
+      "statement_similarity": 0.3066
+    },
+    {
+      "id": "p-0f197b827982",
+      "kind": "corpus",
+      "links": [
+        "https://kskedlaya.org/putnam-archive/2022.tex"
+      ],
+      "name": "Putnam 2022 B4",
+      "proof_similarity": 0.0814,
+      "statement_similarity": 0.2844
+    },
+    {
+      "id": "p-03f19e0e9a28",
+      "kind": "corpus",
+      "links": [
+        "https://kskedlaya.org/putnam-archive/2022.tex"
+      ],
+      "name": "Putnam 2022 A6",
+      "proof_similarity": 0.1323,
+      "statement_similarity": 0.2203
+    }
+  ],
+  "originality": {
+    "claim": "no close match found in the searched corpus or in 4 web searches on 2026-12-04",
+    "comparisons": [
+      {
+        "independent_step": "Cayley–Hamilton applied to the product of the two characteristic polynomials gives an order-2n recurrence for d_k, with d_0=0 for free. Sharpness needs a two-cycle digraph built for the purpose.",
+        "neighbor_id": "p-09c7b9c3c587",
+        "relation": "unrelated",
+        "translatable": false,
+        "what_differs": "Putnam 2021 B5 works with matrices over F_2 and the associated digraph, but it proves that the property 'all principal minors odd' survives taking powers. It does this via acyclicity and a triangular form. The new problem asks for the sharp number of trace parities (closed-walk counts mod 2) needed to determine all of them. The new problem is not that problem again, nor a special case, generalisation or re-parametrisation of it; the overlap is only the matrix/digraph-over-F_2 setting."
+      },
+      {
+        "independent_step": "The whole argument.",
+        "neighbor_id": "p-927dae3cea6a",
+        "relation": "unrelated",
+        "translatable": false,
+        "what_differs": "Fibonacci numbers, Wilson's theorem and Cassini's identity; there is no matrix-trace or closed-walk content."
+      },
+      {
+        "independent_step": "The whole argument.",
+        "neighbor_id": "p-df2523703e71",
+        "relation": "unrelated",
+        "translatable": false,
+        "what_differs": "Counts periodic sequences given by a rational recurrence mod p. It shares only the general theme of recurrences and congruences."
+      },
+      {
+        "independent_step": "The whole argument.",
+        "neighbor_id": "p-5cfae4f5bc06",
+        "relation": "unrelated",
+        "translatable": false,
+        "what_differs": "A real-analysis optimisation problem with no connection."
+      },
+      {
+        "independent_step": "The whole argument.",
+        "neighbor_id": "p-0f197b827982",
+        "relation": "unrelated",
+        "translatable": false,
+        "what_differs": "Cyclic arithmetic-progression sequences; no connection."
+      },
+      {
+        "independent_step": "Using d_0=0 together with the order-2n recurrence from f·g. The sharpness construction H, with returns B and S whose single primitive closed walk BS first breaks parity agreement at length 2n-1.",
+        "neighbor_id": "p-03f19e0e9a28",
+        "relation": "shares_technique",
+        "translatable": false,
+        "what_differs": "Putnam 2022 A6 also asks for the extremal number of power-sum equalities that forces equality, and it uses a rational-function / pole-order or Newton-identity argument over the reals. The new problem is not that problem again, nor a special case, generalisation or re-parametrisation. It works mod 2, where Newton's identities break down because of division by k. It needs the extra observation that d_0=n-n=0 gives one term for free, so the bound is 2n-1 rather than 2n. It also needs an explicit digraph pair (cycles of lengths n and n-1 sharing a vertex) realising the first discrepancy at 2n-1. That construction has no analogue in A6, whose extremal example uses Chebyshev/cosine points."
+      },
+      {
+        "independent_step": "The whole argument.",
+        "neighbor_id": "c-ea6001e342",
+        "relation": "unrelated",
+        "translatable": false,
+        "what_differs": "Multiplicative orders of 2 modulo primes, Zsigmondy; no matrix or walk structure. It is a different discovery."
+      },
+      {
+        "independent_step": "The whole argument.",
+        "neighbor_id": "c-0149ec5331",
+        "relation": "unrelated",
+        "translatable": false,
+        "what_differs": "Counting board colourings via staircase wall paths; unrelated. It is a different discovery."
+      }
+    ],
+    "notes": [
+      "possible relative recalled by the reviewer (unverified): Standard fact: two sequences satisfying a common linear recurrence of order d that agree on d consecutive terms agree forever (e.g. traces of powers via Cayley–Hamilton) - Supplies the upper-bound half of the proof. Sharpness and the d_0 trick are extra.",
+      "possible relative recalled by the reviewer (unverified): Standard linear algebra exercise: over characteristic 0, tr A^k = tr B^k for k=1..n implies equal characteristic polynomials (Newton's identities) - Characteristic-zero analogue. Its proof fails mod 2, which is why the answer is 2n-1 rather than n.",
+      "no close match found in 4 web searches on 2026-12-04 (0 pages read)",
+      "no close match found in the searched corpus"
+    ],
+    "online_search": {
+      "checked_on": "2026-12-04",
+      "pages_read": 0,
+      "performed": true,
+      "queries": [],
+      "related_public_problems": [
+        {
+          "relation": "unrelated",
+          "title": "Characteristic polynomials of {±1}-matrices modulo a power of 2",
+          "url": "https://arxiv.org/pdf/2511.08333",
+          "url_retrieved": false,
+          "what_differs": "It studies characteristic polynomial congruence classes of ±1 matrices mod 2^e. It does not ask how many initial parities of closed-walk counts determine all of them. It shares only the tools of traces mod 2 and cycle/path graphs. The page is not in the list of retrieved pages (none were retrieved); it was judged from a snippet only."
+        },
+        {
+          "relation": "unrelated",
+          "title": "Trace (linear algebra) - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Trace_(linear_algebra)",
+          "url_retrieved": false,
+          "what_differs": "Background fact only. It has no closed-walk parity statement, no bound on k, and no sharpness construction. The page is not in the list of retrieved pages; it was judged from a snippet only."
+        }
+      ],
+      "results_seen": 0,
+      "searches_executed": 4,
+      "verdict": "no_match_found"
+    },
+    "recalled_relatives_unverified": [
+      {
+        "confidence": 0.8,
+        "name": "Standard fact: two sequences satisfying a common linear recurrence of order d that agree on d consecutive terms agree forever (e.g. traces of powers via Cayley–Hamilton)",
+        "relation": "Supplies the upper-bound half of the proof. Sharpness and the d_0 trick are extra.",
+        "translatable": false
+      },
+      {
+        "confidence": 0.7,
+        "name": "Standard linear algebra exercise: over characteristic 0, tr A^k = tr B^k for k=1..n implies equal characteristic polynomials (Newton's identities)",
+        "relation": "Characteristic-zero analogue. Its proof fails mod 2, which is why the answer is 2n-1 rather than n.",
+        "translatable": false
+      }
+    ],
+    "search_scope": {
+      "collection_problems": 2,
+      "corpus": {
+        "by_source": {
+          "imo-shortlist": 63,
+          "putnam-archive": 36,
+          "web-search": 2
+        },
+        "problems": 101
+      },
+      "earlier_candidates": 12
+    },
+    "verdict": "no_close_match"
+  },
+  "parent": "",
+  "patterns": {
+    "extremal_example": "G = C_n (n odd) or C_{n-1} plus an isolated vertex (n even); H = C_n plus the chord n->2; the parities first differ at k=2n-1",
+    "idea_family": "parity of closed-walk counts / power sums in characteristic 2",
+    "proof_pattern": "linear recurrence with a free initial term for the bound, explicit two-cycle graph with return decomposition for sharpness",
+    "statement_form": "find the least number of checks forcing agreement for all k"
+  },
+  "provenance": [
+    {
+      "card_id": "k-46129a0c87",
+      "links": [
+        "https://kskedlaya.org/putnam-archive/2022.tex"
+      ],
+      "solution_author": "Evan Dummit",
+      "solution_kind": "compiled",
+      "source": "Putnam 2022 A6"
+    },
+    {
+      "card_id": "k-2fefd95e8e",
+      "links": [
+        "https://kskedlaya.org/putnam-archive/2021.tex"
+      ],
+      "solution_author": "",
+      "solution_kind": "compiled",
+      "source": "Putnam 2021 B5"
+    }
+  ],
+  "requests": [
+    "rq-e4eed28b09822ba3e454",
+    "rq-af9af35a21c58b21381d",
+    "rq-a600ef6df8f4d1b32adf",
+    "rq-55dd69b5908afaa99c56",
+    "rq-78d4569e8bfcbe19afbb",
+    "rq-64067074b8b29d8dadee",
+    "rq-1b1c809d6a2f583b713e",
+    "rq-f01a70ecd57f8e3d26c4",
+    "rq-6ccbacfb57d204b27743"
+  ],
+  "route": "combination",
+  "run_id": "run-20261204T154619533037Z-367b",
+  "seed_object": "",
+  "subject": "algebra",
+  "verification": {
+    "computational_checks": {
+      "scripts": [
+        {
+          "cases_checked": 66104,
+          "counterexample": null,
+          "exhaustive": false,
+          "origin": "setter",
+          "ran": true
+        },
+        {
+          "cases_checked": 543,
+          "counterexample": null,
+          "exhaustive": false,
+          "origin": "verifier",
+          "ran": true
+        }
+      ],
+      "symbolic": {
+        "counterexample": null,
+        "evaluated": null,
+        "ran": false,
+        "skipped": "no symbolic claim"
+      }
+    },
+    "human_review": "pending",
+    "independent_solver": {
+      "band_estimate": "national-hard",
+      "route": "known_trick",
+      "solved": true
+    },
+    "status": "proof verified by a separate model verifier; human review pending",
+    "verifier_confidence": 0.95,
+    "verifier_verdict": "verified"
+  }
+}

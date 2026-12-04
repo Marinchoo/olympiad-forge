@@ -1,5 +1,83 @@
 {
+  "accepted_at": "2026-12-04T16:18:50Z",
   "artifacts": {
+    "ablation": {
+      "report": {
+        "artificial_difficulty": [
+          "The sharpness construction needs a case split on the parity of n and a separate n=2 example, which is bookkeeping rather than a new idea.",
+          "The small-n edge cases (n=1, n=2) are handled separately."
+        ],
+        "decorative_elements": [],
+        "hypothesis_tests": [
+          {
+            "item": "directed graphs with loops allowed",
+            "kind": "hypothesis",
+            "needed": true,
+            "what_happens_if_removed": "Without loops the statement changes: the n=2 example uses loops, and the sharp value could differ. Loops make the class exactly all 0-1 matrices, which is natural."
+          },
+          {
+            "item": "no multiple edges",
+            "kind": "hypothesis",
+            "needed": true,
+            "what_happens_if_removed": "Adjacency matrices would be arbitrary nonnegative integer matrices. The upper bound still holds, and mod 2 only 0-1 matrices matter anyway, so the hypothesis only fixes the model."
+          },
+          {
+            "item": "modulus 2",
+            "kind": "constant",
+            "needed": true,
+            "what_happens_if_removed": "This is the content of the problem. Over Z the analogous threshold is different (n,2n type bounds), and the construction is parity-specific."
+          },
+          {
+            "item": "w_k(G)=w_k(H) mod 2 for k=1..m",
+            "kind": "hypothesis",
+            "needed": true,
+            "what_happens_if_removed": "This is the definition of the property being optimised."
+          },
+          {
+            "item": "definition of closed walk as sequences (v_0,...,v_k) with v_k=v_0",
+            "kind": "definition",
+            "needed": true,
+            "what_happens_if_removed": "Counting with starting points is what gives w_k = tr A^k; other conventions would change the counts."
+          },
+          {
+            "item": "n positive integer, same n for G and H",
+            "kind": "hypothesis",
+            "needed": true,
+            "what_happens_if_removed": "With different vertex counts the recurrence order and the d_0=0 trick change."
+          }
+        ],
+        "independent_exercises_joined": false,
+        "ingredient_tests": [
+          {
+            "explanation": "Without w_k = tr A^k there is no algebraic object to which Cayley–Hamilton applies, so no recurrence for the walk counts. The lower-bound construction does not use it, but Part 1 depends on it.",
+            "ingredient": "closed walks = traces of powers of the adjacency matrix",
+            "proof_survives_without_it": false
+          },
+          {
+            "explanation": "Each trace sequence has only its own order-n recurrence, with different coefficients for G and H. The common order-2n recurrence from F=fg is what makes the difference d_k propagate, and it is what gives the bound 2n-1. Using f and g separately gives no recurrence for the difference.",
+            "ingredient": "Cayley–Hamilton for the product f·g (combined spectrum)",
+            "proof_survives_without_it": false
+          },
+          {
+            "explanation": "Without d_0=0 the argument needs 2n consecutive even terms from k=1 to 2n, which gives m=2n. The sharp value 2n-1 needs this observation, and the construction shows it is tight. It is a small observation, but it is needed.",
+            "ingredient": "free initial term d_0=0",
+            "proof_survives_without_it": false
+          },
+          {
+            "explanation": "This is the tool that computes w_k(H) exactly for k≤2n-1 in the sharpness example (r≤2 returns, rotations of BS). Some other exact count would be needed instead. It is used only in Part 2, which is the normal role of a sharpness construction.",
+            "ingredient": "return decomposition at a vertex meeting every cycle",
+            "proof_survives_without_it": false
+          }
+        ],
+        "interaction_line": "Now d_0=n-n=0. If also d_1,...,d_{2n-1} are even, then 2n consecutive terms d_0,...,d_{2n-1} are even. (Together with F(A)=F(B)=0 giving d_{k+2n}=-(c_1d_{k+2n-1}+...+c_{2n}d_k).)",
+        "natural_statement": "Find the least m such that for all n-vertex digraphs G,H, equality mod 2 of tr A^k and tr B^k for k≤m implies equality for all k. This is the problem as stated, and the answer is 2n-1.",
+        "simplification_available": false,
+        "simplified_statement": "Let n be a positive integer. For directed graphs on n vertices (loops allowed, no multiple edges), let w_k be the number of closed walks of length k. Find the least m such that w_k(G)≡w_k(H) (mod 2) for k=1,...,m forces this for all k≥1.",
+        "summary": "The problem is a single coherent idea. Closed walks are traces, and Cayley–Hamilton for the product f·g gives an order-2n recurrence for the difference. The free d_0=0 term brings the bound to 2n-1, and a sharpness construction shows it is tight. I checked the construction for n=2, n=3 and the parity cases in general. Each hypothesis and ingredient is needed, nothing is decorative, and the statement has no simpler natural form. The upper and lower bounds are the usual two halves of a find-the-least problem, not independent exercises joined by 'hence'. The only blemish is mild casework in the construction.",
+        "verdict": "clean"
+      },
+      "request": "rq-1b1c809d6a2f583b713e"
+    },
     "develop": {
       "brief": {
         "calibration": [
@@ -165,6 +243,30 @@
           "round": 1
         }
       ],
+      "final_request": "rq-e4eed28b09822ba3e454",
+      "notes": [
+        "Chosen combination: card 1's odd-index Newton induction, run over F_2 where 2k-1 is invertible. Card 2's link between principal minors and digraph structure turns e_k mod 2 into counts of cycle covers and tr(A^k) into counts of closed walks.",
+        "Observed while planning: tr(B^2)=tr(B)^2 over F_2, so even-length closed-walk parities follow from shorter ones. The statement 'odd traces even implies all traces even' is therefore trivial and is not the problem. The content must lie in the odd-k threshold or in the cycle-cover reformulation.",
+        "Added the odd-order-only principal-minor condition (C4) as a separate possibly-new question beside card 2's acyclicity characterisation. Its n<=4 counts will be compared against the DAG numbers 1,3,25,543.",
+        "Added a mod-3 experiment to see whether the char-p Frobenius phenomenon (char poly becoming x^r times a p-th power) generalises. If it does, that might be the more surprising statement.",
+        "Proven so far, to be checked computationally: (i) mod p, if p | tr(A^k) for every k<=n with p∤k, then p | tr(A^k) for all k. The proof is a Newton induction that skips multiples of p, followed by Cayley–Hamilton (or the log-derivative f'≡0). Sharpness comes from the directed L-cycle, where L is the largest integer <=n coprime to p.",
+        "New idea from card 1's 'add a root at 1' trick. With target 'all closed-walk counts odd', the threshold should be n+1 when n is even, which exceeds the number of vertices. The n=2 Fibonacci digraph (loop at 1, edges 1<->2) has w_1 and w_2 odd and w_3=4 even.",
+        "Two-digraph version: if A and A' have equal walk parities for k<=m, then A⊕A' has all even walk parities, so m=2n-1 suffices. Sharpness needs a splitting of a degree-2n polynomial over F_2. Testing whether 2n-1 is always attained.",
+        "Classification idea: for which primes p does checking only odd k suffice? Conjecture: only p=2. The counterexample is the companion of x^p-x-1, whose root set is invariant under +1, so s_{2p-1} = -1 mod p. Also testing composite moduli such as 9 and 15.",
+        "Core mechanism found: if every odd k is invertible modulo M, the odd-index Newton induction runs mod M. It does so mod 2^a (exp 5: M=4,8 never fail). It fails for every odd prime p because k=p is not invertible; the Artin–Schreier polynomial x^p-x-1 has s_1,...,s_p ≡ 0 but s_{2p-1} ≢ 0 (exp 5 output). The coprime-index analogue holds exactly for prime moduli: the characteristic polynomial becomes x^r h(x)^p mod p, which exp 3 confirms over F_3.",
+        "Over F_2, subtraction is addition. So 'same parities for A and B' is the same as 'all parities zero for A⊕B'. Likewise 'all traces odd' is 'all traces of A⊕[1] even', the add-a-root trick of card 1. This explains the thresholds in exp 4: largest odd ≤ a+b, and largest odd ≤ n+1.",
+        "Explicit sharp pair for the 2n-1 threshold (checked by hand for n=2,3): take H = the directed n-cycle plus the chord n→2, with char poly x^n+x+1 mod 2. Pair it with C_n (char poly x^n+1) when n is odd, or with C_{n-1} plus an isolated vertex (char poly x^n+x) when n is even. The product of the two characteristic polynomials is r(x^2)+x.",
+        "Tournament data (exp 6) gave no clean statement beyond the trivial w_3 = 3·c_3, so it was dropped. Counts for odd-order principal-minor parity (1,4,34,634 and 1,4,50,1778) showed no visible structure, so they were dropped too.",
+        "Sketches 2 and 7 are special or general cases of sketch 1's mechanism; the judges may merge them.",
+        "Chosen from ideation session s-585bc848de as sketch K01, with pooled interest 7.67/10 from 3 judges.",
+        "Exp 0 confirmed the mod-2 odd-index Newton equivalence on 920 random checks with 0 mismatches.",
+        "Exp 2 refuted the side conjecture that 'all odd-order principal minors odd' forces the acyclic/unitriangular structure. That line was dropped.",
+        "Exp 4 is the evidence for the selected sketch. For n<=8, over all pairs of monic degree-n polynomials mod 2 (all of them are characteristic polynomials of digraphs via companion matrices), the largest first index at which the parity sequences differ is exactly 2n-1.",
+        "Write-up decisions. The upper bound does not need Newton identities. Cayley–Hamilton applied to the degree-2n product f·g gives an order-2n linear recurrence for d_k = w_k(G) - w_k(H), and d_0 = n - n = 0 is free. This argument works for any modulus, so the content specific to mod 2 lies entirely in sharpness.",
+        "Committee objection (the sharpness construction is heavy). The pair is C_l plus isolated vertices, with l in {n-1,n} odd, against C_n plus the chord n->2. It can be verified by elementary closed-walk counting with no polynomials. For k<=2n-1 every closed walk of H decomposes into at most two returns to vertex n, so only k in {n-1,n,2n-2,2n-1} contribute, with counts n-1, n, n-1, 2n-1. n=1 and n=2 are handled separately.",
+        "The disjoint-union / generating-function view of the sketch (sum of w_k t^k ≡ odd(D)/D mod 2 with D = det(I - tA)) is kept as the alternative solution. It also shows that the parities agree for all k iff the product of the characteristic polynomials is a square in F_2[x].",
+        "Cheap routes tried. Brute force covers only small n. The upper bound is quick once one thinks of Cayley–Hamilton plus k=0. The real difficulty is believing that the answer exceeds n (over Z, n values suffice) and finding the sharp pair. I rate it national-easy."
+      ],
       "plan": {
         "experiments": [
           {
@@ -195,6 +297,77 @@
         "why_worth_answering": "The mod-2 survival of odd Newton identities is a genuine idea, not a computation. A digraph/closed-walk wording hides the linear algebra. The odd-order-only version of the principal-minor characterisation might give an unexpected structure: a strictly larger class than DAGs with a describable shape, or a surprising count. Either could carry a national-easy problem with one real idea."
       },
       "plan_request": "rq-3053244fa3a74cade22b",
+      "proposal": {
+        "abandon_reason": "",
+        "alternative_solution": "Work in $\\mathbb F_2[[t]]$. For a digraph with adjacency matrix $A$ put $D(t)=\\det(I-tA)$. The standard identity $\\sum_{k\\ge1}\\operatorname{tr}(A^k)t^k=-tD'(t)/D(t)$ comes from $\\log\\det=\\operatorname{tr}\\log$, or from Newton's identities on the eigenvalues. In characteristic $2$, $tD'(t)$ is the odd part $\\mathrm{odd}(D)$ of $D$, since $t\\cdot(jt^{j-1})=jt^j$ and $j\\equiv 1$ exactly for odd $j$. So $P_G(t):=\\sum_{k\\ge 1} w_k(G)t^k\\equiv \\mathrm{odd}(D_G)/D_G$.\n\nBy the product rule, $P_G+P_H\\equiv t(D_GD_H)'/(D_GD_H)=\\mathrm{odd}(E)/E$ with $E=D_GD_H$. This is the series of the disjoint union $G\\sqcup H$. Here $E$ has constant term $1$ and degree at most $2n$, so $\\mathrm{odd}(E)$ has degree at most $2n-1$.\n\nIf the parities agree for $k\\le 2n-1$, then $P_G+P_H\\equiv0\\pmod{t^{2n}}$, so $\\mathrm{odd}(E)=E\\,(P_G+P_H)\\equiv0\\pmod{t^{2n}}$. A polynomial of degree at most $2n-1$ that vanishes modulo $t^{2n}$ is zero, so $\\mathrm{odd}(E)=0$ and $P_G=P_H$. This also shows that agreement for all $k$ holds iff $\\det(xI-A)\\det(xI-B)$ is a square in $\\mathbb F_2[x]$.\n\nFor sharpness, one needs $E$ with $\\mathrm{odd}(E)=t^{2n-1}$, that is $E=R(t)^2+t^{2n-1}$. Modulo $2$, $D$ counts collections of vertex-disjoint cycles. For the graphs of the main solution, $D_{C_n}=1+t^n$, $D_{C_{n-1}\\sqcup K_1}=1+t^{n-1}$ and $D_H=1+t^{n-1}+t^n$. For $n$ odd, $E=1+t^{n-1}+t^{2n-1}+t^{2n}$; for $n$ even, $E=1+t^n+t^{2n-2}+t^{2n-1}$. In both cases $\\mathrm{odd}(E)=t^{2n-1}$, so $P_G+P_H=t^{2n-1}/E=t^{2n-1}+O(t^{2n})$.",
+        "answer": "$m=2n-1$",
+        "changed": "The question becomes how many parity checks determine all closed-walk parities of a pair of digraphs. The answer 2n-1 exceeds the n that suffices over the integers, because Newton's identities lose the even-indexed information mod 2. The new content is the sharp pair (an odd cycle against a cycle with one chord creating an (n-1)-cycle), verified by elementary walk counting. Neither card has an extremal construction of this kind.",
+        "decision": "propose",
+        "decisive_observation": "The difference $d_k=w_k(G)-w_k(H)$ obeys a linear recurrence of order $2n$, from Cayley–Hamilton for the product of the two characteristic polynomials, and $d_0=n-n=0$ comes for free. So only $2n-1$ further values are needed. Mod $2$ this is sharp: cycles of lengths $n$ and $n-1$ through a common vertex make the first discrepancy appear at $k=2n-1$, through the single primitive closed walk $\\mathsf{BS}$.",
+        "experiments": [],
+        "extremal_example": "G = C_n (n odd) or C_{n-1} plus an isolated vertex (n even); H = C_n plus the chord n->2; the parities first differ at k=2n-1",
+        "failed_conjectures": [
+          {
+            "claim": "For a 0/1 matrix over F_2, all odd-order principal minors being odd already forces all principal minors odd (the acyclic, permutation-unitriangular structure).",
+            "counterexample": "n 2: C4 oddMinorsOdd 4 vs C5 allMinorsOdd 3 (n 3: 34 vs 25; n 4: 634 vs 543)",
+            "evidence_verified": true,
+            "experiment_index": 2,
+            "refuted_by": "experiment"
+          }
+        ],
+        "formal": {
+          "check_script": "import json\ndef mul(A,B,n):\n    C=[]\n    for i in range(n):\n        r=0;a=A[i];j=0\n        while a:\n            if a&1: r^=B[j]\n            a>>=1;j+=1\n        C.append(r)\n    return C\ndef tr(A,n): return sum((A[i]>>i)&1 for i in range(n))&1\ndef seq(A,n,K):\n    P=A;s=[]\n    for k in range(K):\n        s.append(tr(P,n));P=mul(P,A,n)\n    return tuple(s)\nce=None;cases=0\nfor n in range(1,5):\n    K=4*n+4\n    S=set()\n    for mask in range(1<<(n*n)):\n        A=[(mask>>(n*i))&((1<<n)-1) for i in range(n)]\n        S.add(seq(A,n,K)); cases+=1\n    m=2*n-1\n    pre={}\n    for s in S:\n        p=s[:m]\n        if p in pre and pre[p]!=s and ce is None: ce='n=%d: agreement on k<=2n-1 does not force agreement up to k=%d'%(n,K)\n        pre[p]=s\n    if n>=2:\n        pre2={}\n        for s in S: pre2.setdefault(s[:m-1],set()).add(s[m-1])\n        if not any(len(v)>1 for v in pre2.values()) and ce is None: ce='n=%d: m=2n-2 already suffices'%n\nfor n in range(2,40):\n    l=n if n%2 else n-1\n    G=[0]*n\n    for i in range(l): G[i]|=1<<((i+1)%l)\n    H=[0]*n\n    for i in range(n): H[i]|=1<<((i+1)%n)\n    H[n-1]|=1<<1\n    sg=seq(G,n,2*n-1); sh=seq(H,n,2*n-1); cases+=1\n    if (sg[:2*n-2]!=sh[:2*n-2] or sg[2*n-2]==sh[2*n-2]) and ce is None: ce='construction fails at n=%d'%n\nprint(json.dumps({'counterexample':ce,'cases_checked':cases,'exhaustive':False}))",
+          "claim_type": "none",
+          "domain": "none",
+          "lhs": "",
+          "relation": "none",
+          "rhs": "",
+          "variables": ""
+        },
+        "idea_family": "parity of closed-walk counts / power sums in characteristic 2",
+        "ingredients": [
+          {
+            "enabling_line": "Setup: w_k(G)=tr A^k, w_0=n",
+            "name": "closed walks = traces of powers of the adjacency matrix",
+            "role": "turns the counts w_k into tr(A^k) so that matrix algebra applies",
+            "source_card": "k-2fefd95e8e"
+          },
+          {
+            "enabling_line": "Part 1: F(A)=F(B)=0, so d_{k+2n}=-(c_1 d_{k+2n-1}+...+c_{2n} d_k)",
+            "name": "Cayley–Hamilton for the product f·g (the disjoint-union / combined-spectrum view)",
+            "role": "gives one linear recurrence of order 2n satisfied by both trace sequences, hence by their difference",
+            "source_card": "k-46129a0c87"
+          },
+          {
+            "enabling_line": "Part 1: d_0=n-n=0, so d_0,...,d_{2n-1} are 2n consecutive even terms",
+            "name": "free initial term d_0=0",
+            "role": "supplies the 2n-th initial value, reducing the needed checks from 2n to 2n-1",
+            "source_card": ""
+          },
+          {
+            "enabling_line": "Part 2, case n>=3: r(n-1)<=k<=2n-1<3(n-1) forces r<=2; w_{2n-1}(H)=2n-1",
+            "name": "return decomposition at a vertex meeting every cycle",
+            "role": "computes w_k(H) for k<=2n-1 exactly (at most two returns) and shows the first parity discrepancy is the 2n-1 rotations of BS",
+            "source_card": ""
+          }
+        ],
+        "inherited": "From card k-46129a0c87: merging two families into one multiset (adding the second as a 'signed' part) so that a comparison condition becomes vanishing of the power sums of one polynomial, and the special role of odd indices in characteristic 2. From card k-2fefd95e8e: working with digraphs over F_2, where principal minors and traces correspond to cycle covers and closed walks.",
+        "interaction": "In Part 1, translating walks into traces (card 2's link between digraphs and matrices) is what makes card 1's idea applicable: replacing the two point sets by one combined multiset of 2n eigenvalues, here the roots of f·g. Cayley–Hamilton for F=fg then yields a single recurrence for w_k(G)-w_k(H). Without the trace translation, the walk counts of two unrelated graphs share no common recurrence. Without combining the two spectra, each sequence separately only has its own order-n recurrence, which says nothing about their difference.",
+        "notes": [
+          "Exp 0 confirmed the mod-2 odd-index Newton equivalence on 920 random checks with 0 mismatches.",
+          "Exp 2 refuted the side conjecture that 'all odd-order principal minors odd' forces the acyclic/unitriangular structure. That line was dropped.",
+          "Exp 4 is the evidence for the selected sketch. For n<=8, over all pairs of monic degree-n polynomials mod 2 (all of them are characteristic polynomials of digraphs via companion matrices), the largest first index at which the parity sequences differ is exactly 2n-1.",
+          "Write-up decisions. The upper bound does not need Newton identities. Cayley–Hamilton applied to the degree-2n product f·g gives an order-2n linear recurrence for d_k = w_k(G) - w_k(H), and d_0 = n - n = 0 is free. This argument works for any modulus, so the content specific to mod 2 lies entirely in sharpness.",
+          "Committee objection (the sharpness construction is heavy). The pair is C_l plus isolated vertices, with l in {n-1,n} odd, against C_n plus the chord n->2. It can be verified by elementary closed-walk counting with no polynomials. For k<=2n-1 every closed walk of H decomposes into at most two returns to vertex n, so only k in {n-1,n,2n-2,2n-1} contribute, with counts n-1, n, n-1, 2n-1. n=1 and n=2 are handled separately.",
+          "The disjoint-union / generating-function view of the sketch (sum of w_k t^k ≡ odd(D)/D mod 2 with D = det(I - tA)) is kept as the alternative solution. It also shows that the parities agree for all k iff the product of the characteristic polynomials is a square in F_2[x].",
+          "Cheap routes tried. Brute force covers only small n. The upper bound is quick once one thinks of Cayley–Hamilton plus k=0. The real difficulty is believing that the answer exceeds n (over Z, n values suffice) and finding the sharp pair. I rate it national-easy."
+        ],
+        "proof_pattern": "linear recurrence with a free initial term for the bound, explicit two-cycle graph with return decomposition for sharpness",
+        "self_assessed_band": "national-easy",
+        "solution": "**Setup.** Let $A$ and $B$ be the adjacency matrices of $G$ and $H$, so $A_{uv}=1$ if $u\\to v$ is an edge and $0$ otherwise. Then $(A^k)_{vv}$ counts closed walks of length $k$ starting at $v$, so $w_k(G)=\\operatorname{tr}A^k$. Put $w_0(G)=\\operatorname{tr}I=n$, and similarly for $H$.\n\n**1. $m=2n-1$ suffices.** Let $f(x)=\\det(xI-A)$ and $g(x)=\\det(xI-B)$. These are monic integer polynomials of degree $n$. Write $F=fg=x^{2n}+c_1x^{2n-1}+\\dots+c_{2n}$ with $c_i\\in\\mathbb Z$.\n\nBy Cayley–Hamilton, $f(A)=0$ and $g(B)=0$, hence $F(A)=F(B)=0$. Multiply by $A^k$ (respectively $B^k$) for $k\\ge0$ and take traces:\n$$\\operatorname{tr}A^{k+2n}+c_1\\operatorname{tr}A^{k+2n-1}+\\dots+c_{2n}\\operatorname{tr}A^{k}=0,$$\nand the same with $B$. So $d_k=w_k(G)-w_k(H)$ for $k\\ge0$ satisfies\n$$d_{k+2n}=-(c_1d_{k+2n-1}+\\dots+c_{2n}d_k)\\qquad(k\\ge0).$$\nNow $d_0=n-n=0$. If also $d_1,\\dots,d_{2n-1}$ are even, then $2n$ consecutive terms $d_0,\\dots,d_{2n-1}$ are even. By induction on $k$ the recurrence makes every $d_k$ even.\n\n**2. $m=2n-2$ does not suffice.** It is enough to exhibit $G,H$ on $n$ vertices with $w_k(G)\\equiv w_k(H)$ for $1\\le k\\le 2n-2$ but not for $k=2n-1$. This also rules out every smaller $m$. For $n=1$ there is nothing to prove, since $m\\ge1$.\n\n*Case $n=2$.* Let $G$ have a single loop at vertex $1$; then $w_k(G)=1$ for all $k$. Let $H$ have edges $1\\to2$, $2\\to1$, $2\\to2$, so $B=\\begin{pmatrix}0&1\\\\1&1\\end{pmatrix}$. Then $\\operatorname{tr}B=1$, $\\operatorname{tr}B^2=3$ and $\\operatorname{tr}B^3=4$. The parities agree for $k=1,2$ and differ for $k=3$.\n\n*Case $n\\ge3$.* Let $C_\\ell$ denote the directed cycle of length $\\ell$. From each vertex of $C_\\ell$ there is exactly one walk of each length, and it is closed iff $\\ell\\mid k$. So $w_k(C_\\ell)=\\ell$ if $\\ell\\mid k$ and $0$ otherwise. Isolated vertices contribute nothing.\n\nLet $\\ell\\in\\{n-1,n\\}$ be the odd one, and let $G$ be $C_\\ell$ together with $n-\\ell$ isolated vertices. The multiples of $\\ell$ in $[1,2n-1]$ are as follows:\n- if $\\ell=n$: only $n$;\n- if $\\ell=n-1$: $n-1$ and $2n-2$, because $3(n-1)>2n-1$.\n\nAll of these give $w_k(G)=\\ell$, which is odd. So in $[1,2n-1]$, $w_k(G)$ is odd exactly for $k\\in\\{n\\}$ (if $n$ is odd) or $k\\in\\{n-1,2n-2\\}$ (if $n$ is even).\n\nLet $H$ have vertices $1,\\dots,n$ and edges $i\\to i+1$ for $1\\le i\\le n-1$, together with $n\\to1$ and $n\\to2$.\n\nDeleting vertex $n$ leaves the path $1\\to2\\to\\dots\\to n-1$, which has no closed walk. So every closed walk visits $n$. Cut a closed walk at its visits to $n$. Between consecutive visits it performs a *return*: leave $n$, then follow the forced path back to $n$. There are two returns:\n- $\\mathsf B$: $n\\to1\\to2\\to\\dots\\to n$, of length $n$;\n- $\\mathsf S$: $n\\to2\\to\\dots\\to n$, of length $n-1$.\n\nA closed walk of length $k\\le 2n-1$ consists of $r\\ge1$ returns with $r(n-1)\\le k\\le 2n-1<3(n-1)$ (as $n\\ge3$). So $r\\le2$, and $k$ is a sum of at most two numbers from $\\{n-1,n\\}$ that does not exceed $2n-1$. Thus $w_k(H)=0$ for $k\\le 2n-1$ unless $k\\in\\{n-1,n,2n-2,2n-1\\}$. These four values are distinct for $n\\ge3$.\n\n- **$k=n-1$ or $k=2n-2$.** The walk uses only $\\mathsf S$, so it never visits vertex $1$. It lies in the cycle $2\\to\\dots\\to n\\to2$ of length $n-1$. Hence $w_{n-1}(H)=w_{2n-2}(H)=n-1$.\n- **$k=n$.** The walk is one $\\mathsf B$. It uses the edge $n\\to1$ exactly once, and the position of that edge in the walk determines the walk. Every one of the $n$ positions occurs, so $w_n(H)=n$.\n- **$k=2n-1$.** The walk consists of one $\\mathsf B$ and one $\\mathsf S$ in cyclic order, so it uses $n\\to1$ exactly once. Its position $i\\in\\{0,\\dots,2n-2\\}$ determines the walk: from $n\\to1$ continue along $\\mathsf B$ to $n$, then along $\\mathsf S$, cyclically. Every position occurs, so $w_{2n-1}(H)=2n-1$.\n\nHence in $[1,2n-1]$, $w_k(H)$ is odd exactly for:\n- $k\\in\\{n,2n-1\\}$ when $n$ is odd (here $n-1$ is even);\n- $k\\in\\{n-1,2n-2,2n-1\\}$ when $n$ is even (here $n$ is even).\n\nComparing with $G$, the parities of $w_k(G)$ and $w_k(H)$ agree for all $1\\le k\\le 2n-2$ and differ at $k=2n-1$.\n\nBy parts 1 and 2, the least such $m$ is $2n-1$. $\\blacksquare$",
+        "statement": "Let $n$ be a positive integer. A directed graph on $n$ vertices may have loops (edges $v\\to v$) but no multiple edges. For such a graph $G$ and an integer $k\\ge 1$, let $w_k(G)$ be the number of closed walks of length $k$ in $G$. These are the sequences $(v_0,v_1,\\dots,v_k)$ of vertices with $v_k=v_0$ such that $v_{i-1}\\to v_i$ is an edge for every $i=1,\\dots,k$.\n\nFind the least positive integer $m$ with the following property. Whenever $G$ and $H$ are directed graphs on $n$ vertices each with\n$$w_k(G)\\equiv w_k(H)\\pmod 2\\quad\\text{for } k=1,2,\\dots,m,$$\nthen $w_k(G)\\equiv w_k(H)\\pmod 2$ for every $k\\ge 1$.",
+        "statement_form": "find the least number of checks forcing agreement for all k"
+      },
       "round": 1,
       "session_notes": [
         "Chosen combination: card 1's odd-index Newton induction, run over F_2 where 2k-1 is invertible. Card 2's link between principal minors and digraph structure turns e_k mod 2 into counts of cycle covers and tr(A^k) into counts of closed walks.",
@@ -211,6 +384,3302 @@
         "Tournament data (exp 6) gave no clean statement beyond the trivial w_3 = 3·c_3, so it was dropped. Counts for odd-order principal-minor parity (1,4,34,634 and 1,4,50,1778) showed no visible structure, so they were dropped too.",
         "Sketches 2 and 7 are special or general cases of sketch 1's mechanism; the judges may merge them."
       ]
+    },
+    "difficulty": {
+      "reports": [
+        {
+          "anchor_comparisons": [
+            {
+              "anchor": "IMO 1975 Problem 1",
+              "reason": "That problem is an expansion followed by one standard inequality. Here the shared-recurrence trick with d_0 = 0 is needed, plus a nontrivial sharpness construction with careful counting.",
+              "relation": "harder"
+            },
+            {
+              "anchor": "Erdos divisibility folklore",
+              "reason": "That is a single pigeonhole idea. This problem needs both a bound argument and a tight example whose discovery is not routine.",
+              "relation": "harder"
+            },
+            {
+              "anchor": "IMO 2014 Problem 1",
+              "reason": "Both need one clean structural idea: a decreasing integer sequence there, a shared recurrence with a free zero term here. This problem adds a construction half whose difficulty is at least comparable.",
+              "relation": "comparable"
+            },
+            {
+              "anchor": "IMO 2017 Problem 1",
+              "reason": "Both combine an invariant or recurrence argument with explicit verification of examples and case splits.",
+              "relation": "comparable"
+            }
+          ],
+          "answers_agree": "yes",
+          "assessed_band": "national-hard",
+          "confidence": 0.6,
+          "decisive_observation": "Let f and g be the characteristic polynomials of A and B. Their product fg is monic of degree 2n and kills both A and B. So d_k = tr A^k − tr B^k satisfies a linear recurrence of order 2n with integer coefficients, and d_0 = n − n = 0 comes for free. Parity of d_1..d_{2n−1} therefore propagates to every d_k. Tightness needs a pair of graphs whose trace parities first differ at k = 2n−1. Equivalently, in the solver's F_2 language, g = O/F has numerator and denominator degrees summing to n−1, and the pair u^b/1 versus u^b/(1+u^a) realises the extreme case.",
+          "easiest_route_kind": "genuine_insight",
+          "easiest_sound_route": "Sufficiency: Cayley–Hamilton applied to the product fg gives an order-2n recurrence for d_k, and d_0 = 0, so d_1..d_{2n−1} even forces all d_k even. Necessity: compare the odd cycle C_ℓ (ℓ ∈ {n−1, n} odd) against the chorded cycle with return lengths n and n−1, counting closed walks of length ≤ 2n−1. Alternatively, use the solver's companion matrices of 1 + t^{2b+1} and 1 + t^{n−1} + t^n.",
+          "elegance": 4,
+          "how_a_contestant_finds_it": "First write w_k = tr A^k. Cayley–Hamilton gives each sequence its own recurrence of order n. To compare two graphs you need a recurrence both sequences satisfy, and the product polynomial is the natural choice. The free term d_0 = 0 then explains the answer 2n−1 rather than 2n. Small cases (n = 2) suggest that 2n−1 is sharp. A contestant then tries directed cycles against a cycle with one extra chord: n→1 together with n→2, giving return lengths n and n−1. Counting the walks by their position along the cycle gives the parities. Over Q, Newton's identities show that m = n would suffice, so a strong contestant will see that the mod-2 setting is exactly what blocks the division by k.",
+          "no_credit_factors": [
+            "parity casework on n (n odd vs even, n=2 separate) in the construction",
+            "bookkeeping of walk positions in the chorded cycle"
+          ],
+          "select_recommendation": "borderline",
+          "solver_solution_sound": "yes",
+          "strongest_objection": "The problem is linear algebra in olympiad dress, resting on Cayley–Hamilton, traces and characteristic polynomials. The sufficiency half is a few lines once the product-polynomial trick is known, and it works over Z with no use of mod 2. All the real difficulty, and all the role of mod 2, sits in the sharpness construction. That construction requires either the characteristic-2 power-series viewpoint or an inspired graph followed by fiddly walk counting with parity cases on n. Contestants without the linear algebra background are disadvantaged. Some may also wrongly conclude m = n by misapplying Newton's identities mod 2."
+        },
+        {
+          "anchor_comparisons": [
+            {
+              "anchor": "IMO 1975 Problem 1",
+              "reason": "Both upper bounds reduce to a standard tool (rearrangement there, Cayley–Hamilton here). But this problem also needs a sharpness construction with nontrivial walk counting, which has no analogue in 1975/1.",
+              "relation": "harder"
+            },
+            {
+              "anchor": "Erdos divisibility folklore",
+              "reason": "That problem is a single pigeonhole idea. Here one needs the recurrence argument with the d_0 trick and a separately discovered extremal example.",
+              "relation": "harder"
+            },
+            {
+              "anchor": "IMO 2017 Problem 1",
+              "reason": "Both need one structural reduction (mod 3 classes there, an order-2n recurrence here) plus careful casework to settle all cases. The sharpness construction here is about as demanding as the residue-1 analysis.",
+              "relation": "comparable"
+            },
+            {
+              "anchor": "IMO 2014 Problem 1",
+              "reason": "Both have one key reformulation followed by clean verification. This one is slightly heavier because of the explicit extremal construction and its verification.",
+              "relation": "comparable"
+            }
+          ],
+          "answers_agree": "yes",
+          "assessed_band": "national-hard",
+          "confidence": 0.55,
+          "decisive_observation": "Write w_k = tr A^k. The product of the two characteristic polynomials, f·g, has degree 2n and kills both A and B. So d_k = w_k(G) − w_k(H) satisfies a monic integer recurrence of order 2n. Since d_0 = n − n = 0 for free, only d_1..d_{2n−1} need checking. Sharpness comes from comparing the odd cycle C_ℓ (ℓ ∈ {n−1, n}) with a 'cycle plus chord' digraph. Over F_2 this digraph has characteristic polynomial 1 + t^{n−1} + t^n, and the two trace sequences first differ in parity at k = 2n−1.",
+          "easiest_route_kind": "standard_theorem",
+          "easiest_sound_route": "Upper bound: Cayley–Hamilton for fg gives an order-2n integer recurrence for d_k; d_0 = 0 plus d_1..d_{2n−1} even gives 2n consecutive even terms, and induction finishes. Lower bound: an explicit pair, either the setter's C_ℓ versus the cycle-with-chord H counted by decomposing walks into returns of lengths n and n−1, or the solver's companion matrices of 1 + t^{2b+1} and 1 + t^{n−1} + t^n, checked through the F_2 generating function identity.",
+          "elegance": 4,
+          "how_a_contestant_finds_it": "Translating closed walks into traces of A^k is standard. A contestant who knows Cayley–Hamilton will look for one linear recurrence satisfied by both trace sequences, and the product f·g is the obvious choice. The off-by-one to 2n−1 comes from noticing that the k = 0 term is automatically equal. For sharpness, small cases help. For n = 2, a loop versus the Fibonacci matrix first differs at k = 3. A natural generalisation is a long cycle versus the same cycle with one extra chord, whose returns have lengths n and n−1. The solver's alternative is over F_2: Frobenius gives P = F(t^2) + tO(t^2), and a Padé-style degree count (deg O + deg F ≤ n−1) yields both bounds at once and gives the extremal polynomials directly.",
+          "no_credit_factors": [
+            "parity-of-n casework in the construction",
+            "separate handling of n = 1 and n = 2",
+            "bookkeeping of walk positions when counting w_n(H) and w_{2n−1}(H)"
+          ],
+          "select_recommendation": "borderline",
+          "solver_solution_sound": "yes",
+          "strongest_objection": "The upper bound is a routine Cayley–Hamilton/recurrence argument, essentially textbook once traces appear. Its only twist is using d_0 = 0. All the real content is in the sharpness construction, which requires splitting n by parity and checking n = 2 separately. The problem also leans on linear algebra (characteristic polynomials, Cayley–Hamilton) that is not in the standard olympiad syllabus, which advantages contestants with university background."
+        }
+      ],
+      "requests": [
+        "rq-f01a70ecd57f8e3d26c4",
+        "rq-6ccbacfb57d204b27743"
+      ]
+    },
+    "originality": {
+      "neighbors_with_text": [
+        "p-09c7b9c3c587",
+        "p-927dae3cea6a",
+        "p-df2523703e71",
+        "p-5cfae4f5bc06",
+        "p-0f197b827982",
+        "p-03f19e0e9a28",
+        "c-ea6001e342",
+        "c-0149ec5331"
+      ],
+      "report": {
+        "comparisons": [
+          {
+            "independent_step": "Cayley–Hamilton applied to the product of the two characteristic polynomials gives an order-2n recurrence for d_k, with d_0=0 for free. Sharpness needs a two-cycle digraph built for the purpose.",
+            "neighbor_id": "p-09c7b9c3c587",
+            "relation": "unrelated",
+            "translatable": false,
+            "what_differs": "Putnam 2021 B5 works with matrices over F_2 and the associated digraph, but it proves that the property 'all principal minors odd' survives taking powers. It does this via acyclicity and a triangular form. The new problem asks for the sharp number of trace parities (closed-walk counts mod 2) needed to determine all of them. The new problem is not that problem again, nor a special case, generalisation or re-parametrisation of it; the overlap is only the matrix/digraph-over-F_2 setting."
+          },
+          {
+            "independent_step": "The whole argument.",
+            "neighbor_id": "p-927dae3cea6a",
+            "relation": "unrelated",
+            "translatable": false,
+            "what_differs": "Fibonacci numbers, Wilson's theorem and Cassini's identity; there is no matrix-trace or closed-walk content."
+          },
+          {
+            "independent_step": "The whole argument.",
+            "neighbor_id": "p-df2523703e71",
+            "relation": "unrelated",
+            "translatable": false,
+            "what_differs": "Counts periodic sequences given by a rational recurrence mod p. It shares only the general theme of recurrences and congruences."
+          },
+          {
+            "independent_step": "The whole argument.",
+            "neighbor_id": "p-5cfae4f5bc06",
+            "relation": "unrelated",
+            "translatable": false,
+            "what_differs": "A real-analysis optimisation problem with no connection."
+          },
+          {
+            "independent_step": "The whole argument.",
+            "neighbor_id": "p-0f197b827982",
+            "relation": "unrelated",
+            "translatable": false,
+            "what_differs": "Cyclic arithmetic-progression sequences; no connection."
+          },
+          {
+            "independent_step": "Using d_0=0 together with the order-2n recurrence from f·g. The sharpness construction H, with returns B and S whose single primitive closed walk BS first breaks parity agreement at length 2n-1.",
+            "neighbor_id": "p-03f19e0e9a28",
+            "relation": "shares_technique",
+            "translatable": false,
+            "what_differs": "Putnam 2022 A6 also asks for the extremal number of power-sum equalities that forces equality, and it uses a rational-function / pole-order or Newton-identity argument over the reals. The new problem is not that problem again, nor a special case, generalisation or re-parametrisation. It works mod 2, where Newton's identities break down because of division by k. It needs the extra observation that d_0=n-n=0 gives one term for free, so the bound is 2n-1 rather than 2n. It also needs an explicit digraph pair (cycles of lengths n and n-1 sharing a vertex) realising the first discrepancy at 2n-1. That construction has no analogue in A6, whose extremal example uses Chebyshev/cosine points."
+          },
+          {
+            "independent_step": "The whole argument.",
+            "neighbor_id": "c-ea6001e342",
+            "relation": "unrelated",
+            "translatable": false,
+            "what_differs": "Multiplicative orders of 2 modulo primes, Zsigmondy; no matrix or walk structure. It is a different discovery."
+          },
+          {
+            "independent_step": "The whole argument.",
+            "neighbor_id": "c-0149ec5331",
+            "relation": "unrelated",
+            "translatable": false,
+            "what_differs": "Counting board colourings via staircase wall paths; unrelated. It is a different discovery."
+          }
+        ],
+        "confidence": 0.8,
+        "recalled_relatives": [
+          {
+            "confidence": 0.8,
+            "name": "Standard fact: two sequences satisfying a common linear recurrence of order d that agree on d consecutive terms agree forever (e.g. traces of powers via Cayley–Hamilton)",
+            "relation": "Supplies the upper-bound half of the proof. Sharpness and the d_0 trick are extra.",
+            "translatable": false
+          },
+          {
+            "confidence": 0.7,
+            "name": "Standard linear algebra exercise: over characteristic 0, tr A^k = tr B^k for k=1..n implies equal characteristic polynomials (Newton's identities)",
+            "relation": "Characteristic-zero analogue. Its proof fails mod 2, which is why the answer is 2n-1 rather than n.",
+            "translatable": false
+          }
+        ],
+        "same_discovery": false,
+        "sibling_of_output": "",
+        "summary": "The new problem asks for the sharp number of parity agreements of closed-walk counts that forces agreement for all lengths; the answer is 2n-1. The upper bound uses the standard recurrence-from-Cayley–Hamilton idea applied to f·g, with the free term d_0=0. The lower bound needs a digraph construction built for the purpose. Putnam 2022 A6, the source of the idea card, shares the theme 'how many power-sum equalities force equality' but works over the reals with different tools and examples, so no proof translates. Putnam 2021 B5 shares only the F_2 matrix/digraph setting. The other corpus and collection neighbours are unrelated, and neither collection problem rests on the same discovery.",
+        "verdict": "no_close_match"
+      },
+      "request": "rq-af9af35a21c58b21381d"
+    },
+    "prior_art": {
+      "assessment": {
+        "checked_on": "2026-12-04",
+        "matches": [
+          {
+            "confidence": 0.85,
+            "quote_similarity": 0.0167,
+            "quoted_statement": "Proposition 2.6 there says that for an undirected simple graph, 1ᵀA^k1 is even.",
+            "relation": "unrelated",
+            "title": "Characteristic polynomials of {±1}-matrices modulo a power of 2",
+            "translatable": false,
+            "url": "https://arxiv.org/pdf/2511.08333",
+            "url_retrieved": false,
+            "what_differs": "It studies characteristic polynomial congruence classes of ±1 matrices mod 2^e. It does not ask how many initial parities of closed-walk counts determine all of them. It shares only the tools of traces mod 2 and cycle/path graphs. The page is not in the list of retrieved pages (none were retrieved); it was judged from a snippet only."
+          },
+          {
+            "confidence": 0.9,
+            "quote_similarity": 0.0143,
+            "quoted_statement": "in characteristic zero, tr(A^k)=0 for all k implies A is nilpotent, and that this fails in positive characteristic (the identity matrix is a counterexample).",
+            "relation": "unrelated",
+            "title": "Trace (linear algebra) - Wikipedia",
+            "translatable": false,
+            "url": "https://en.wikipedia.org/wiki/Trace_(linear_algebra)",
+            "url_retrieved": false,
+            "what_differs": "Background fact only. It has no closed-walk parity statement, no bound on k, and no sharpness construction. The page is not in the list of retrieved pages; it was judged from a snippet only."
+          }
+        ],
+        "page_similarity": [],
+        "pages_read": 0,
+        "queries": [],
+        "results_seen": 0,
+        "searches_billed": 4,
+        "searches_executed": 4,
+        "tool_errors": []
+      },
+      "enabled": true,
+      "judgment": {
+        "matches": [
+          {
+            "confidence": 0.85,
+            "quoted_statement": "Proposition 2.6 there says that for an undirected simple graph, 1ᵀA^k1 is even.",
+            "relation": "unrelated",
+            "title": "Characteristic polynomials of {±1}-matrices modulo a power of 2",
+            "translatable": false,
+            "url": "https://arxiv.org/pdf/2511.08333",
+            "what_differs": "It studies characteristic polynomial congruence classes of ±1 matrices mod 2^e. It does not ask how many initial parities of closed-walk counts determine all of them. It shares only the tools of traces mod 2 and cycle/path graphs. The page is not in the list of retrieved pages (none were retrieved); it was judged from a snippet only."
+          },
+          {
+            "confidence": 0.9,
+            "quoted_statement": "in characteristic zero, tr(A^k)=0 for all k implies A is nilpotent, and that this fails in positive characteristic (the identity matrix is a counterexample).",
+            "relation": "unrelated",
+            "title": "Trace (linear algebra) - Wikipedia",
+            "translatable": false,
+            "url": "https://en.wikipedia.org/wiki/Trace_(linear_algebra)",
+            "what_differs": "Background fact only. It has no closed-walk parity statement, no bound on k, and no sharpness construction. The page is not in the list of retrieved pages; it was judged from a snippet only."
+          }
+        ],
+        "search_gaps": "No page was opened, because the tool returns only titles and excerpts. No excerpt suggested the same problem, so none required follow-up. Untried angles: searching for the extremal construction in words, the small case n=2, and AoPS and Math StackExchange for traces of powers mod 2, Newton identities failing mod 2, or Cayley–Hamilton trace recurrences. Other gaps: the Ihara and Artin–Mazur zeta function mod 2 literature, the research literature on linear recurrences mod 2 and how many terms determine a sequence, other languages, and books. The tool returned no AoPS or MSE results at all, so those sites are effectively unchecked.",
+        "searched_adequately": true,
+        "summary": "Four distinct searches from the angles of core condition, answer, key lemma and reviewer leads found no page stating this problem or a variant. The closest hits (an arXiv paper on ±1 matrices mod 2^e, and the Wikipedia trace article) share only background tools such as traces mod 2. Neither is a match. The search was adequate by the fixed standard, but AoPS and MSE were not effectively reached, so a human reviewer may want to check them.",
+        "verdict": "no_match_found"
+      },
+      "registered_relatives": [],
+      "report": "**Searches** (4 of 6 used, no fetches)\n1. `number of closed walks of length k mod 2 directed graphs n vertices equal for k up to 2n-1 then all k`\n2. `trace of A^k parity same for k=1..m implies all k, adjacency matrices mod 2, olympiad closed walks directed graph loops`\n3. `tr(A^k) ≡ tr(B^k) mod 2 for all k 0-1 matrices n×n how many k suffice 2n-1`\n4. `traces of powers mod 2 of 0-1 matrices, closed walk counts parity determine for all k, first 2n-1 terms, cycles of length n and n-1 sharing vertex`\n\n**Findings**\n\nI fetched no pages, so everything below comes from search-result snippets. No result stated this problem or a renamed version of it. These are the closest results, none of them close:\n\n- https://arxiv.org/pdf/2511.08333, \"Characteristic polynomials of {±1}-matrices modulo a power of 2\" (also at https://arxiv.org/html/2511.08333).\n  - The snippets show it treats walks in digraphs and traces of powers of adjacency matrices.\n  - Proposition 2.6 there says that for an undirected simple graph, 1ᵀA^k1 is even.\n  - It also uses path and cycle constructions mod 2^e.\n  - It is about characteristic-polynomial congruence classes of ±1 matrices, not about how many initial parities of closed-walk counts determine all of them.\n  - Relation: unrelated, apart from sharing the tools of traces mod 2 and cycle and path graphs.\n- https://en.wikipedia.org/wiki/Trace_(linear_algebra), \"Trace (linear algebra) - Wikipedia\".\n  - It notes that in characteristic zero, tr(A^k)=0 for all k implies A is nilpotent, and that this fails in positive characteristic (the identity matrix is a counterexample).\n  - Relation: background for the reviewer's characteristic-zero lead, and not the same statement.\n- https://www.d.umn.edu/~jgreene/papers/Lucas_Traces.pdf, \"Lucas sequences and traces of matrix products\". Unrelated.\n- The remaining hits are generic closed-walk and adjacency-matrix material: UCSD, MIT 6.042, Hopkins and Reiner lecture notes, Dsouza–Krebs, Hemmecke–Kosub, and others. All are unrelated.\n\nFor the two reviewer leads:\n- **Common-recurrence fact (Cayley–Hamilton on traces):** I found no page stating it in this form. I did not look for a page that proves it.\n- **Characteristic-zero Newton-identities exercise:** I found no specific page. The Wikipedia trace snippet only touches the failure in positive characteristic.\n\nNothing found in these searches matches the problem, its answer 2n−1, or the sharpness construction. That construction is the digraph with edges i→i+1, n→1 and n→2, compared against C_n or C_{n−1}. These searches would not detect it if it appeared under different wording.\n\n**Gaps**\n- I stopped after 4 searches and did not use the last 2.\n- I fetched no pages, so I did not read the statements of any near hits in full.\n- Angles not tried:\n  - Searching for the extremal example in words.\n  - Searching for the special case n=2 or small n, such as 2×2 0-1 matrices with equal trace parities.\n  - Searching Math StackExchange or AoPS for \"traces of powers mod 2\", \"Newton identities fail mod 2\", or \"Cayley–Hamilton trace sequence period\".\n  - Searching for combinatorial-species or zeta-function results about closed-walk counts mod p, such as the Ihara or Artin–Mazur zeta function mod 2.\n  - Searching the research literature on \"linear recurrence mod 2, number of terms determine sequence\" for adjacency matrices.\n- The search tool returned no AoPS or Math StackExchange results in these queries, so those sites are effectively unchecked.",
+      "requests": [
+        "rq-78d4569e8bfcbe19afbb",
+        "rq-64067074b8b29d8dadee"
+      ]
+    },
+    "solve": {
+      "report": {
+        "answer": "m = 2n − 1",
+        "band_estimate": "national-hard",
+        "confidence": 0.88,
+        "effort_note": "I reduced to traces over F_2 and noted p_{2k} = p_k. Splitting P into even and odd parts made the rational-function counting immediate. The extremal example was found by fixing F_1 = 1 and solving O_1F_2 − O_2 = u^{n−1}.",
+        "key_step": "In characteristic 2 the power-sum series is equivalent to t·g(t^2) with g = O/F, where deg O + deg F ≤ n − 1. Two such g agreeing mod u^n must coincide, and u^b/1 versus u^b/(1+u^a) agree exactly mod u^{n−1}.",
+        "recognized_source": "",
+        "route": "known_trick",
+        "route_description": "Use Newton's identity S = −tP'/P over F_2, the Frobenius identity F(t^2) = F(t)^2, and a Padé-type degree count on g = O/F.",
+        "solution": "Let A be the 0–1 adjacency matrix of G. Then w_k(G) = tr(A^k), so w_k(G) mod 2 is tr(A^k) computed over F_2.\n\nSet P(t) = det(I − tA) = 1 + e_1 t + … + e_n t^n ∈ F_2[t]. The Newton identity holds over any field: S(t) := Σ_{k≥1} tr(A^k) t^k = −tP'(t)/P(t). Every polynomial of this form (constant term 1, degree ≤ n) occurs: take the companion matrix of x^n P(1/x), which is a 0–1 matrix, i.e. a digraph with loops allowed. So the question is about these polynomials P.\n\n**Structure in characteristic 2.**\n- Let a = ⌊n/2⌋ and b = ⌊(n−1)/2⌋.\n- Set F(u) = Σ_i e_{2i} u^i, so deg F ≤ a and F(0) = 1.\n- Set O(u) = Σ_i e_{2i+1} u^i, so deg O ≤ b.\n- Because the coefficients lie in F_2, the even part of P is F(t^2) = F(t)^2.\n- Also tP'(t) = tO(t^2).\n- Hence P = F(t^2) + tO(t^2) and S = tO(t^2)/P.\n- Put R(t) = tO(t^2)/F(t^2) = t·g(t^2), where g = O/F ∈ F_2[[u]].\n- Then S = R/(1+R) and R = S/(1+S).\n- So the coefficients of S up to t^m determine those of R up to t^m, and conversely.\n- R up to t^m is exactly g modulo u^N, where N = ⌊(m+1)/2⌋.\n\n**Sufficiency of m = 2n−1.** Here N = n. Suppose G and H give O_1/F_1 and O_2/F_2 with g_1 ≡ g_2 (mod u^n).\n- Then O_1F_2 − O_2F_1 ≡ 0 (mod u^n), since F_1F_2 is a unit in F_2[[u]].\n- This numerator has degree ≤ a + b = n − 1, so it is 0.\n- Hence g_1 = g_2, so R_1 = R_2 and S_1 = S_2.\n- Therefore all w_k agree mod 2.\n\n**Necessity (n ≥ 2).** Take O_1 = u^b, F_1 = 1 and O_2 = u^b, F_2 = 1 + u^a.\n- Then O_1F_2 − O_2F_1 = u^{a+b} = u^{n−1}.\n- So g_1 and g_2 agree mod u^{n−1} but differ in the coefficient of u^{n−1}.\n- Thus w_k agree mod 2 for k ≤ 2n−2 and differ at k = 2n−1.\n- The corresponding polynomials are P_1 = 1 + t^{2b+1} and P_2 = 1 + t^{n−1} + t^n; take their companion matrices.\n\nConcretely, for n odd, G is the directed n-cycle: w_k ≡ 1 iff n | k. H has S_H = t^n/(1 + t^{n−1} + t^n) mod 2. Both have only t^n among the terms of degree ≤ 2n−2. At t^{2n−1}, H has coefficient 1 and G has 0.\n\n**Case n = 1.** The graph either has a loop (w_k = 1 for all k) or not (w_k = 0 for all k), so m = 1 = 2n − 1 works.\n\nHence the least m is 2n − 1.",
+        "solved": true,
+        "suspected_error_in_statement": ""
+      },
+      "request": "rq-55dd69b5908afaa99c56"
+    },
+    "static": {
+      "assessment": {
+        "counterexamples": [],
+        "difficulty_caps": [],
+        "notes": []
+      },
+      "earlier_duplicates": [],
+      "neighbors": [
+        {
+          "fixture": false,
+          "kind": "corpus",
+          "name": "Putnam 2021 B5",
+          "neighbor_id": "p-09c7b9c3c587",
+          "proof_score": 0.1039,
+          "score": 0.3371,
+          "seed_source": true,
+          "statement": {
+            "enough_math": true,
+            "math_loose": 0.3371,
+            "math_strict": 0.3371,
+            "prose": 0.0405,
+            "score": 0.3371
+          },
+          "text_available": true,
+          "urls": [
+            "https://kskedlaya.org/putnam-archive/2021.tex"
+          ]
+        },
+        {
+          "fixture": false,
+          "kind": "corpus",
+          "name": "Putnam 2021 B4",
+          "neighbor_id": "p-927dae3cea6a",
+          "proof_score": 0.098,
+          "score": 0.3356,
+          "statement": {
+            "enough_math": true,
+            "math_loose": 0.3221,
+            "math_strict": 0.3356,
+            "prose": 0.05,
+            "score": 0.3356
+          },
+          "text_available": true,
+          "urls": [
+            "https://kskedlaya.org/putnam-archive/2021.tex"
+          ]
+        },
+        {
+          "fixture": false,
+          "kind": "corpus",
+          "name": "Putnam 2022 A3",
+          "neighbor_id": "p-df2523703e71",
+          "proof_score": 0.1134,
+          "score": 0.3258,
+          "statement": {
+            "enough_math": true,
+            "math_loose": 0.3596,
+            "math_strict": 0.3258,
+            "prose": 0.0833,
+            "score": 0.3258
+          },
+          "text_available": true,
+          "urls": [
+            "https://kskedlaya.org/putnam-archive/2022.tex"
+          ]
+        },
+        {
+          "fixture": false,
+          "kind": "corpus",
+          "name": "Putnam 2023 B4",
+          "neighbor_id": "p-5cfae4f5bc06",
+          "proof_score": 0.1278,
+          "score": 0.3066,
+          "statement": {
+            "enough_math": true,
+            "math_loose": 0.3652,
+            "math_strict": 0.3066,
+            "prose": 0.0722,
+            "score": 0.3066
+          },
+          "text_available": true,
+          "urls": [
+            "https://kskedlaya.org/putnam-archive/2023.tex"
+          ]
+        },
+        {
+          "fixture": false,
+          "kind": "corpus",
+          "name": "Putnam 2022 B4",
+          "neighbor_id": "p-0f197b827982",
+          "proof_score": 0.0814,
+          "score": 0.2844,
+          "statement": {
+            "enough_math": true,
+            "math_loose": 0.3128,
+            "math_strict": 0.2844,
+            "prose": 0.0548,
+            "score": 0.2844
+          },
+          "text_available": true,
+          "urls": [
+            "https://kskedlaya.org/putnam-archive/2022.tex"
+          ]
+        },
+        {
+          "fixture": false,
+          "kind": "corpus",
+          "name": "Putnam 2022 A6",
+          "neighbor_id": "p-03f19e0e9a28",
+          "proof_score": 0.1323,
+          "score": 0.2203,
+          "seed_source": true,
+          "statement": {
+            "enough_math": true,
+            "math_loose": 0.2291,
+            "math_strict": 0.2203,
+            "prose": 0.194,
+            "score": 0.2203
+          },
+          "text_available": true,
+          "urls": [
+            "https://kskedlaya.org/putnam-archive/2022.tex"
+          ]
+        },
+        {
+          "kind": "output",
+          "name": "collection national-easy/c-ea6001e342",
+          "neighbor_id": "c-ea6001e342",
+          "proof_score": 0.1865,
+          "score": 0.1607,
+          "statement": {
+            "enough_math": true,
+            "math_loose": 0.2289,
+            "math_strict": 0.1446,
+            "prose": 0.1607,
+            "score": 0.1607
+          },
+          "text_available": true
+        },
+        {
+          "kind": "output",
+          "name": "collection national-easy/c-0149ec5331",
+          "neighbor_id": "c-0149ec5331",
+          "proof_score": 0.1334,
+          "score": 0.0619,
+          "statement": {
+            "enough_math": false,
+            "math_loose": 0.0674,
+            "math_strict": 0.0674,
+            "prose": 0.0619,
+            "score": 0.0619
+          },
+          "text_available": true
+        }
+      ],
+      "proof_fp": {
+        "math": [
+          [
+            "v1"
+          ],
+          [
+            "v2"
+          ],
+          [
+            "v3"
+          ],
+          [
+            "v4"
+          ],
+          [
+            "v1",
+            "_",
+            "v5",
+            "v6",
+            "=",
+            "1"
+          ],
+          [
+            "v5",
+            "\\rightarrow",
+            "v6"
+          ],
+          [
+            "0"
+          ],
+          [
+            "(",
+            "v1",
+            "^",
+            "v7",
+            ")",
+            "_",
+            "v6",
+            "v6"
+          ],
+          [
+            "v7"
+          ],
+          [
+            "v6"
+          ],
+          [
+            "v8",
+            "_",
+            "v7",
+            "v3",
+            "=",
+            "v9",
+            "v10",
+            "v1",
+            "^",
+            "v7"
+          ],
+          [
+            "v8",
+            "_",
+            "0",
+            "v3",
+            "=",
+            "v9",
+            "v10",
+            "v11",
+            "=",
+            "v12"
+          ],
+          [
+            "v4"
+          ],
+          [
+            "v13",
+            "=",
+            "2",
+            "v12",
+            "-",
+            "1"
+          ],
+          [
+            "v14",
+            "v15",
+            "=",
+            "\\det",
+            "(",
+            "v15",
+            "v11",
+            "-",
+            "v1",
+            ")"
+          ],
+          [
+            "v16",
+            "v15",
+            "=",
+            "\\det",
+            "(",
+            "v15",
+            "v11",
+            "-",
+            "v2",
+            ")"
+          ],
+          [
+            "v12"
+          ],
+          [
+            "v17",
+            "=",
+            "v14",
+            "v16",
+            "=",
+            "v15",
+            "^",
+            "2",
+            "v12",
+            "+",
+            "v18",
+            "_",
+            "1",
+            "v15",
+            "^",
+            "2",
+            "v12",
+            "-",
+            "1",
+            "+",
+            "\\ldots",
+            "+",
+            "v18",
+            "_",
+            "2",
+            "v12"
+          ],
+          [
+            "v18",
+            "_",
+            "v19",
+            "\\in",
+            "\\mathbb",
+            "v20"
+          ],
+          [
+            "v14",
+            "v1",
+            "=",
+            "0"
+          ],
+          [
+            "v16",
+            "v2",
+            "=",
+            "0"
+          ],
+          [
+            "v17",
+            "v1",
+            "=",
+            "v17",
+            "v2",
+            "=",
+            "0"
+          ],
+          [
+            "v1",
+            "^",
+            "v7"
+          ],
+          [
+            "v2",
+            "^",
+            "v7"
+          ],
+          [
+            "v7",
+            "\\ge",
+            "0"
+          ],
+          [
+            "v9",
+            "v10",
+            "v1",
+            "^",
+            "v7",
+            "+",
+            "2",
+            "v12",
+            "+",
+            "v18",
+            "_",
+            "1",
+            "v9",
+            "v10",
+            "v1",
+            "^",
+            "v7",
+            "+",
+            "2",
+            "v12",
+            "-",
+            "1",
+            "+",
+            "\\ldots",
+            "+",
+            "v18",
+            "_",
+            "2",
+            "v12",
+            "v9",
+            "v10",
+            "v1",
+            "^",
+            "v7",
+            "=",
+            "0",
+            ","
+          ],
+          [
+            "v2"
+          ],
+          [
+            "v21",
+            "_",
+            "v7",
+            "=",
+            "v8",
+            "_",
+            "v7",
+            "v3",
+            "-",
+            "v8",
+            "_",
+            "v7",
+            "v4"
+          ],
+          [
+            "v7",
+            "\\ge",
+            "0"
+          ],
+          [
+            "v21",
+            "_",
+            "v7",
+            "+",
+            "2",
+            "v12",
+            "=",
+            "-",
+            "(",
+            "v18",
+            "_",
+            "1",
+            "v21",
+            "_",
+            "v7",
+            "+",
+            "2",
+            "v12",
+            "-",
+            "1",
+            "+",
+            "\\ldots",
+            "+",
+            "v18",
+            "_",
+            "2",
+            "v12",
+            "v21",
+            "_",
+            "v7",
+            ")",
+            "(",
+            "v7",
+            "\\ge",
+            "0",
+            ")",
+            "."
+          ],
+          [
+            "v21",
+            "_",
+            "0",
+            "=",
+            "v12",
+            "-",
+            "v12",
+            "=",
+            "0"
+          ],
+          [
+            "v21",
+            "_",
+            "1",
+            ",",
+            "\\ldots",
+            ",",
+            "v21",
+            "_",
+            "2",
+            "v12",
+            "-",
+            "1"
+          ],
+          [
+            "2",
+            "v12"
+          ],
+          [
+            "v21",
+            "_",
+            "0",
+            ",",
+            "\\ldots",
+            ",",
+            "v21",
+            "_",
+            "2",
+            "v12",
+            "-",
+            "1"
+          ],
+          [
+            "v7"
+          ],
+          [
+            "v21",
+            "_",
+            "v7"
+          ],
+          [
+            "v13",
+            "=",
+            "2",
+            "v12",
+            "-",
+            "2"
+          ],
+          [
+            "v3",
+            ",",
+            "v4"
+          ],
+          [
+            "v12"
+          ],
+          [
+            "v8",
+            "_",
+            "v7",
+            "v3",
+            "\\equiv",
+            "v8",
+            "_",
+            "v7",
+            "v4"
+          ],
+          [
+            "1",
+            "\\le",
+            "v7",
+            "\\le",
+            "2",
+            "v12",
+            "-",
+            "2"
+          ],
+          [
+            "v7",
+            "=",
+            "2",
+            "v12",
+            "-",
+            "1"
+          ],
+          [
+            "v13"
+          ],
+          [
+            "v12",
+            "=",
+            "1"
+          ],
+          [
+            "v13",
+            "\\ge",
+            "1"
+          ],
+          [
+            "v12",
+            "=",
+            "2"
+          ],
+          [
+            "v3"
+          ],
+          [
+            "1"
+          ],
+          [
+            "v8",
+            "_",
+            "v7",
+            "v3",
+            "=",
+            "1"
+          ],
+          [
+            "v7"
+          ],
+          [
+            "v4"
+          ],
+          [
+            "1",
+            "\\rightarrow",
+            "2"
+          ],
+          [
+            "2",
+            "\\rightarrow",
+            "1"
+          ],
+          [
+            "2",
+            "\\rightarrow",
+            "2"
+          ],
+          [
+            "v2",
+            "=",
+            "\\begin",
+            "v22",
+            "v13",
+            "v23",
+            "v9",
+            "v10",
+            "v19",
+            "v15",
+            "0",
+            "1",
+            "1",
+            "1",
+            "\\end",
+            "v22",
+            "v13",
+            "v23",
+            "v9",
+            "v10",
+            "v19",
+            "v15"
+          ],
+          [
+            "v9",
+            "v10",
+            "v2",
+            "=",
+            "1"
+          ],
+          [
+            "v9",
+            "v10",
+            "v2",
+            "^",
+            "2",
+            "=",
+            "3"
+          ],
+          [
+            "v9",
+            "v10",
+            "v2",
+            "^",
+            "3",
+            "=",
+            "4"
+          ],
+          [
+            "v7",
+            "=",
+            "1",
+            ",",
+            "2"
+          ],
+          [
+            "v7",
+            "=",
+            "3"
+          ],
+          [
+            "v12",
+            "\\ge",
+            "3"
+          ],
+          [
+            "v24",
+            "_",
+            "\\ell"
+          ],
+          [
+            "\\ell"
+          ],
+          [
+            "v24",
+            "_",
+            "\\ell"
+          ],
+          [
+            "\\ell",
+            "|",
+            "v7"
+          ],
+          [
+            "v8",
+            "_",
+            "v7",
+            "(",
+            "v24",
+            "_",
+            "\\ell",
+            ")",
+            "=",
+            "\\ell"
+          ],
+          [
+            "\\ell",
+            "|",
+            "v7"
+          ],
+          [
+            "0"
+          ],
+          [
+            "\\ell",
+            "\\in",
+            "\\{",
+            "v12",
+            "-",
+            "1",
+            ",",
+            "v12",
+            "\\}"
+          ],
+          [
+            "v3"
+          ],
+          [
+            "v24",
+            "_",
+            "\\ell"
+          ],
+          [
+            "v12",
+            "-",
+            "\\ell"
+          ],
+          [
+            "\\ell"
+          ],
+          [
+            "[",
+            "1",
+            ",",
+            "2",
+            "v12",
+            "-",
+            "1",
+            "]"
+          ],
+          [
+            "\\ell",
+            "=",
+            "v12"
+          ],
+          [
+            "v12"
+          ],
+          [
+            "\\ell",
+            "=",
+            "v12",
+            "-",
+            "1"
+          ],
+          [
+            "v12",
+            "-",
+            "1"
+          ],
+          [
+            "2",
+            "v12",
+            "-",
+            "2"
+          ],
+          [
+            "3",
+            "(",
+            "v12",
+            "-",
+            "1",
+            ")",
+            ">",
+            "2",
+            "v12",
+            "-",
+            "1"
+          ],
+          [
+            "v8",
+            "_",
+            "v7",
+            "v3",
+            "=",
+            "\\ell"
+          ],
+          [
+            "[",
+            "1",
+            ",",
+            "2",
+            "v12",
+            "-",
+            "1",
+            "]"
+          ],
+          [
+            "v8",
+            "_",
+            "v7",
+            "v3"
+          ],
+          [
+            "v7",
+            "\\in",
+            "\\{",
+            "v12",
+            "\\}"
+          ],
+          [
+            "v12"
+          ],
+          [
+            "v7",
+            "\\in",
+            "\\{",
+            "v12",
+            "-",
+            "1",
+            ",",
+            "2",
+            "v12",
+            "-",
+            "2",
+            "\\}"
+          ],
+          [
+            "v12"
+          ],
+          [
+            "v4"
+          ],
+          [
+            "1",
+            ",",
+            "\\ldots",
+            ",",
+            "v12"
+          ],
+          [
+            "v19",
+            "\\rightarrow",
+            "v19",
+            "+",
+            "1"
+          ],
+          [
+            "1",
+            "\\le",
+            "v19",
+            "\\le",
+            "v12",
+            "-",
+            "1"
+          ],
+          [
+            "v12",
+            "\\rightarrow",
+            "1"
+          ],
+          [
+            "v12",
+            "\\rightarrow",
+            "2"
+          ],
+          [
+            "v12"
+          ],
+          [
+            "1",
+            "\\rightarrow",
+            "2",
+            "\\rightarrow",
+            "\\ldots",
+            "\\rightarrow",
+            "v12",
+            "-",
+            "1"
+          ],
+          [
+            "v12"
+          ],
+          [
+            "v12"
+          ],
+          [
+            "v12"
+          ],
+          [
+            "v12"
+          ],
+          [
+            "\\mathsf",
+            "v2"
+          ],
+          [
+            "v12",
+            "\\rightarrow",
+            "1",
+            "\\rightarrow",
+            "2",
+            "\\rightarrow",
+            "\\ldots",
+            "\\rightarrow",
+            "v12"
+          ],
+          [
+            "v12"
+          ],
+          [
+            "\\mathsf",
+            "v25"
+          ],
+          [
+            "v12",
+            "\\rightarrow",
+            "2",
+            "\\rightarrow",
+            "\\ldots",
+            "\\rightarrow",
+            "v12"
+          ],
+          [
+            "v12",
+            "-",
+            "1"
+          ],
+          [
+            "v7",
+            "\\le",
+            "2",
+            "v12",
+            "-",
+            "1"
+          ],
+          [
+            "v10",
+            "\\ge",
+            "1"
+          ],
+          [
+            "v10",
+            "(",
+            "v12",
+            "-",
+            "1",
+            ")",
+            "\\le",
+            "v7",
+            "\\le",
+            "2",
+            "v12",
+            "-",
+            "1",
+            "<",
+            "3",
+            "(",
+            "v12",
+            "-",
+            "1",
+            ")"
+          ],
+          [
+            "v12",
+            "\\ge",
+            "3"
+          ],
+          [
+            "v10",
+            "\\le",
+            "2"
+          ],
+          [
+            "v7"
+          ],
+          [
+            "\\{",
+            "v12",
+            "-",
+            "1",
+            ",",
+            "v12",
+            "\\}"
+          ],
+          [
+            "2",
+            "v12",
+            "-",
+            "1"
+          ],
+          [
+            "v8",
+            "_",
+            "v7",
+            "v4",
+            "=",
+            "0"
+          ],
+          [
+            "v7",
+            "\\le",
+            "2",
+            "v12",
+            "-",
+            "1"
+          ],
+          [
+            "v7",
+            "\\in",
+            "\\{",
+            "v12",
+            "-",
+            "1",
+            ",",
+            "v12",
+            ",",
+            "2",
+            "v12",
+            "-",
+            "2",
+            ",",
+            "2",
+            "v12",
+            "-",
+            "1",
+            "\\}"
+          ],
+          [
+            "v12",
+            "\\ge",
+            "3"
+          ],
+          [
+            "v7",
+            "=",
+            "v12",
+            "-",
+            "1"
+          ],
+          [
+            "v7",
+            "=",
+            "2",
+            "v12",
+            "-",
+            "2"
+          ],
+          [
+            "\\mathsf",
+            "v25"
+          ],
+          [
+            "1"
+          ],
+          [
+            "2",
+            "\\rightarrow",
+            "\\ldots",
+            "\\rightarrow",
+            "v12",
+            "\\rightarrow",
+            "2"
+          ],
+          [
+            "v12",
+            "-",
+            "1"
+          ],
+          [
+            "v8",
+            "_",
+            "v12",
+            "-",
+            "1",
+            "v4",
+            "=",
+            "v8",
+            "_",
+            "2",
+            "v12",
+            "-",
+            "2",
+            "v4",
+            "=",
+            "v12",
+            "-",
+            "1"
+          ],
+          [
+            "v7",
+            "=",
+            "v12"
+          ],
+          [
+            "\\mathsf",
+            "v2"
+          ],
+          [
+            "v12",
+            "\\rightarrow",
+            "1"
+          ],
+          [
+            "v12"
+          ],
+          [
+            "v8",
+            "_",
+            "v12",
+            "v4",
+            "=",
+            "v12"
+          ],
+          [
+            "v7",
+            "=",
+            "2",
+            "v12",
+            "-",
+            "1"
+          ],
+          [
+            "\\mathsf",
+            "v2"
+          ],
+          [
+            "\\mathsf",
+            "v25"
+          ],
+          [
+            "v12",
+            "\\rightarrow",
+            "1"
+          ],
+          [
+            "v19",
+            "\\in",
+            "\\{",
+            "0",
+            ",",
+            "\\ldots",
+            ",",
+            "2",
+            "v12",
+            "-",
+            "2",
+            "\\}"
+          ],
+          [
+            "v12",
+            "\\rightarrow",
+            "1"
+          ],
+          [
+            "\\mathsf",
+            "v2"
+          ],
+          [
+            "v12"
+          ],
+          [
+            "\\mathsf",
+            "v25"
+          ],
+          [
+            "v8",
+            "_",
+            "2",
+            "v12",
+            "-",
+            "1",
+            "v4",
+            "=",
+            "2",
+            "v12",
+            "-",
+            "1"
+          ],
+          [
+            "[",
+            "1",
+            ",",
+            "2",
+            "v12",
+            "-",
+            "1",
+            "]"
+          ],
+          [
+            "v8",
+            "_",
+            "v7",
+            "v4"
+          ],
+          [
+            "v7",
+            "\\in",
+            "\\{",
+            "v12",
+            ",",
+            "2",
+            "v12",
+            "-",
+            "1",
+            "\\}"
+          ],
+          [
+            "v12"
+          ],
+          [
+            "v12",
+            "-",
+            "1"
+          ],
+          [
+            "v7",
+            "\\in",
+            "\\{",
+            "v12",
+            "-",
+            "1",
+            ",",
+            "2",
+            "v12",
+            "-",
+            "2",
+            ",",
+            "2",
+            "v12",
+            "-",
+            "1",
+            "\\}"
+          ],
+          [
+            "v12"
+          ],
+          [
+            "v12"
+          ],
+          [
+            "v3"
+          ],
+          [
+            "v8",
+            "_",
+            "v7",
+            "v3"
+          ],
+          [
+            "v8",
+            "_",
+            "v7",
+            "v4"
+          ],
+          [
+            "1",
+            "\\le",
+            "v7",
+            "\\le",
+            "2",
+            "v12",
+            "-",
+            "2"
+          ],
+          [
+            "v7",
+            "=",
+            "2",
+            "v12",
+            "-",
+            "1"
+          ],
+          [
+            "v13"
+          ],
+          [
+            "2",
+            "v12",
+            "-",
+            "1"
+          ],
+          [
+            "\\blacksquare"
+          ]
+        ],
+        "math_loose": [
+          [
+            "v1"
+          ],
+          [
+            "v2"
+          ],
+          [
+            "v3"
+          ],
+          [
+            "v4"
+          ],
+          [
+            "v1",
+            "_",
+            "v5",
+            "v6",
+            "=",
+            "#"
+          ],
+          [
+            "v5",
+            "\\rightarrow",
+            "v6"
+          ],
+          [
+            "#"
+          ],
+          [
+            "(",
+            "v1",
+            "^",
+            "v7",
+            ")",
+            "_",
+            "v6",
+            "v6"
+          ],
+          [
+            "v7"
+          ],
+          [
+            "v6"
+          ],
+          [
+            "v8",
+            "_",
+            "v7",
+            "v3",
+            "=",
+            "v9",
+            "v10",
+            "v1",
+            "^",
+            "v7"
+          ],
+          [
+            "v8",
+            "_",
+            "#",
+            "v3",
+            "=",
+            "v9",
+            "v10",
+            "v11",
+            "=",
+            "v12"
+          ],
+          [
+            "v4"
+          ],
+          [
+            "v13",
+            "=",
+            "#",
+            "v12",
+            "-",
+            "#"
+          ],
+          [
+            "v14",
+            "v15",
+            "=",
+            "\\det",
+            "(",
+            "v15",
+            "v11",
+            "-",
+            "v1",
+            ")"
+          ],
+          [
+            "v16",
+            "v15",
+            "=",
+            "\\det",
+            "(",
+            "v15",
+            "v11",
+            "-",
+            "v2",
+            ")"
+          ],
+          [
+            "v12"
+          ],
+          [
+            "v17",
+            "=",
+            "v14",
+            "v16",
+            "=",
+            "v15",
+            "^",
+            "#",
+            "v12",
+            "+",
+            "v18",
+            "_",
+            "#",
+            "v15",
+            "^",
+            "#",
+            "v12",
+            "-",
+            "#",
+            "+",
+            "\\ldots",
+            "+",
+            "v18",
+            "_",
+            "#",
+            "v12"
+          ],
+          [
+            "v18",
+            "_",
+            "v19",
+            "\\in",
+            "\\mathbb",
+            "v20"
+          ],
+          [
+            "v14",
+            "v1",
+            "=",
+            "#"
+          ],
+          [
+            "v16",
+            "v2",
+            "=",
+            "#"
+          ],
+          [
+            "v17",
+            "v1",
+            "=",
+            "v17",
+            "v2",
+            "=",
+            "#"
+          ],
+          [
+            "v1",
+            "^",
+            "v7"
+          ],
+          [
+            "v2",
+            "^",
+            "v7"
+          ],
+          [
+            "v7",
+            "\\ge",
+            "#"
+          ],
+          [
+            "v9",
+            "v10",
+            "v1",
+            "^",
+            "v7",
+            "+",
+            "#",
+            "v12",
+            "+",
+            "v18",
+            "_",
+            "#",
+            "v9",
+            "v10",
+            "v1",
+            "^",
+            "v7",
+            "+",
+            "#",
+            "v12",
+            "-",
+            "#",
+            "+",
+            "\\ldots",
+            "+",
+            "v18",
+            "_",
+            "#",
+            "v12",
+            "v9",
+            "v10",
+            "v1",
+            "^",
+            "v7",
+            "=",
+            "#",
+            ","
+          ],
+          [
+            "v2"
+          ],
+          [
+            "v21",
+            "_",
+            "v7",
+            "=",
+            "v8",
+            "_",
+            "v7",
+            "v3",
+            "-",
+            "v8",
+            "_",
+            "v7",
+            "v4"
+          ],
+          [
+            "v7",
+            "\\ge",
+            "#"
+          ],
+          [
+            "v21",
+            "_",
+            "v7",
+            "+",
+            "#",
+            "v12",
+            "=",
+            "-",
+            "(",
+            "v18",
+            "_",
+            "#",
+            "v21",
+            "_",
+            "v7",
+            "+",
+            "#",
+            "v12",
+            "-",
+            "#",
+            "+",
+            "\\ldots",
+            "+",
+            "v18",
+            "_",
+            "#",
+            "v12",
+            "v21",
+            "_",
+            "v7",
+            ")",
+            "(",
+            "v7",
+            "\\ge",
+            "#",
+            ")",
+            "."
+          ],
+          [
+            "v21",
+            "_",
+            "#",
+            "=",
+            "v12",
+            "-",
+            "v12",
+            "=",
+            "#"
+          ],
+          [
+            "v21",
+            "_",
+            "#",
+            ",",
+            "\\ldots",
+            ",",
+            "v21",
+            "_",
+            "#",
+            "v12",
+            "-",
+            "#"
+          ],
+          [
+            "#",
+            "v12"
+          ],
+          [
+            "v21",
+            "_",
+            "#",
+            ",",
+            "\\ldots",
+            ",",
+            "v21",
+            "_",
+            "#",
+            "v12",
+            "-",
+            "#"
+          ],
+          [
+            "v7"
+          ],
+          [
+            "v21",
+            "_",
+            "v7"
+          ],
+          [
+            "v13",
+            "=",
+            "#",
+            "v12",
+            "-",
+            "#"
+          ],
+          [
+            "v3",
+            ",",
+            "v4"
+          ],
+          [
+            "v12"
+          ],
+          [
+            "v8",
+            "_",
+            "v7",
+            "v3",
+            "\\equiv",
+            "v8",
+            "_",
+            "v7",
+            "v4"
+          ],
+          [
+            "#",
+            "\\le",
+            "v7",
+            "\\le",
+            "#",
+            "v12",
+            "-",
+            "#"
+          ],
+          [
+            "v7",
+            "=",
+            "#",
+            "v12",
+            "-",
+            "#"
+          ],
+          [
+            "v13"
+          ],
+          [
+            "v12",
+            "=",
+            "#"
+          ],
+          [
+            "v13",
+            "\\ge",
+            "#"
+          ],
+          [
+            "v12",
+            "=",
+            "#"
+          ],
+          [
+            "v3"
+          ],
+          [
+            "#"
+          ],
+          [
+            "v8",
+            "_",
+            "v7",
+            "v3",
+            "=",
+            "#"
+          ],
+          [
+            "v7"
+          ],
+          [
+            "v4"
+          ],
+          [
+            "#",
+            "\\rightarrow",
+            "#"
+          ],
+          [
+            "#",
+            "\\rightarrow",
+            "#"
+          ],
+          [
+            "#",
+            "\\rightarrow",
+            "#"
+          ],
+          [
+            "v2",
+            "=",
+            "\\begin",
+            "v22",
+            "v13",
+            "v23",
+            "v9",
+            "v10",
+            "v19",
+            "v15",
+            "#",
+            "#",
+            "#",
+            "#",
+            "\\end",
+            "v22",
+            "v13",
+            "v23",
+            "v9",
+            "v10",
+            "v19",
+            "v15"
+          ],
+          [
+            "v9",
+            "v10",
+            "v2",
+            "=",
+            "#"
+          ],
+          [
+            "v9",
+            "v10",
+            "v2",
+            "^",
+            "#",
+            "=",
+            "#"
+          ],
+          [
+            "v9",
+            "v10",
+            "v2",
+            "^",
+            "#",
+            "=",
+            "#"
+          ],
+          [
+            "v7",
+            "=",
+            "#",
+            ",",
+            "#"
+          ],
+          [
+            "v7",
+            "=",
+            "#"
+          ],
+          [
+            "v12",
+            "\\ge",
+            "#"
+          ],
+          [
+            "v24",
+            "_",
+            "\\ell"
+          ],
+          [
+            "\\ell"
+          ],
+          [
+            "v24",
+            "_",
+            "\\ell"
+          ],
+          [
+            "\\ell",
+            "|",
+            "v7"
+          ],
+          [
+            "v8",
+            "_",
+            "v7",
+            "(",
+            "v24",
+            "_",
+            "\\ell",
+            ")",
+            "=",
+            "\\ell"
+          ],
+          [
+            "\\ell",
+            "|",
+            "v7"
+          ],
+          [
+            "#"
+          ],
+          [
+            "\\ell",
+            "\\in",
+            "\\{",
+            "v12",
+            "-",
+            "#",
+            ",",
+            "v12",
+            "\\}"
+          ],
+          [
+            "v3"
+          ],
+          [
+            "v24",
+            "_",
+            "\\ell"
+          ],
+          [
+            "v12",
+            "-",
+            "\\ell"
+          ],
+          [
+            "\\ell"
+          ],
+          [
+            "[",
+            "#",
+            ",",
+            "#",
+            "v12",
+            "-",
+            "#",
+            "]"
+          ],
+          [
+            "\\ell",
+            "=",
+            "v12"
+          ],
+          [
+            "v12"
+          ],
+          [
+            "\\ell",
+            "=",
+            "v12",
+            "-",
+            "#"
+          ],
+          [
+            "v12",
+            "-",
+            "#"
+          ],
+          [
+            "#",
+            "v12",
+            "-",
+            "#"
+          ],
+          [
+            "#",
+            "(",
+            "v12",
+            "-",
+            "#",
+            ")",
+            ">",
+            "#",
+            "v12",
+            "-",
+            "#"
+          ],
+          [
+            "v8",
+            "_",
+            "v7",
+            "v3",
+            "=",
+            "\\ell"
+          ],
+          [
+            "[",
+            "#",
+            ",",
+            "#",
+            "v12",
+            "-",
+            "#",
+            "]"
+          ],
+          [
+            "v8",
+            "_",
+            "v7",
+            "v3"
+          ],
+          [
+            "v7",
+            "\\in",
+            "\\{",
+            "v12",
+            "\\}"
+          ],
+          [
+            "v12"
+          ],
+          [
+            "v7",
+            "\\in",
+            "\\{",
+            "v12",
+            "-",
+            "#",
+            ",",
+            "#",
+            "v12",
+            "-",
+            "#",
+            "\\}"
+          ],
+          [
+            "v12"
+          ],
+          [
+            "v4"
+          ],
+          [
+            "#",
+            ",",
+            "\\ldots",
+            ",",
+            "v12"
+          ],
+          [
+            "v19",
+            "\\rightarrow",
+            "v19",
+            "+",
+            "#"
+          ],
+          [
+            "#",
+            "\\le",
+            "v19",
+            "\\le",
+            "v12",
+            "-",
+            "#"
+          ],
+          [
+            "v12",
+            "\\rightarrow",
+            "#"
+          ],
+          [
+            "v12",
+            "\\rightarrow",
+            "#"
+          ],
+          [
+            "v12"
+          ],
+          [
+            "#",
+            "\\rightarrow",
+            "#",
+            "\\rightarrow",
+            "\\ldots",
+            "\\rightarrow",
+            "v12",
+            "-",
+            "#"
+          ],
+          [
+            "v12"
+          ],
+          [
+            "v12"
+          ],
+          [
+            "v12"
+          ],
+          [
+            "v12"
+          ],
+          [
+            "\\mathsf",
+            "v2"
+          ],
+          [
+            "v12",
+            "\\rightarrow",
+            "#",
+            "\\rightarrow",
+            "#",
+            "\\rightarrow",
+            "\\ldots",
+            "\\rightarrow",
+            "v12"
+          ],
+          [
+            "v12"
+          ],
+          [
+            "\\mathsf",
+            "v25"
+          ],
+          [
+            "v12",
+            "\\rightarrow",
+            "#",
+            "\\rightarrow",
+            "\\ldots",
+            "\\rightarrow",
+            "v12"
+          ],
+          [
+            "v12",
+            "-",
+            "#"
+          ],
+          [
+            "v7",
+            "\\le",
+            "#",
+            "v12",
+            "-",
+            "#"
+          ],
+          [
+            "v10",
+            "\\ge",
+            "#"
+          ],
+          [
+            "v10",
+            "(",
+            "v12",
+            "-",
+            "#",
+            ")",
+            "\\le",
+            "v7",
+            "\\le",
+            "#",
+            "v12",
+            "-",
+            "#",
+            "<",
+            "#",
+            "(",
+            "v12",
+            "-",
+            "#",
+            ")"
+          ],
+          [
+            "v12",
+            "\\ge",
+            "#"
+          ],
+          [
+            "v10",
+            "\\le",
+            "#"
+          ],
+          [
+            "v7"
+          ],
+          [
+            "\\{",
+            "v12",
+            "-",
+            "#",
+            ",",
+            "v12",
+            "\\}"
+          ],
+          [
+            "#",
+            "v12",
+            "-",
+            "#"
+          ],
+          [
+            "v8",
+            "_",
+            "v7",
+            "v4",
+            "=",
+            "#"
+          ],
+          [
+            "v7",
+            "\\le",
+            "#",
+            "v12",
+            "-",
+            "#"
+          ],
+          [
+            "v7",
+            "\\in",
+            "\\{",
+            "v12",
+            "-",
+            "#",
+            ",",
+            "v12",
+            ",",
+            "#",
+            "v12",
+            "-",
+            "#",
+            ",",
+            "#",
+            "v12",
+            "-",
+            "#",
+            "\\}"
+          ],
+          [
+            "v12",
+            "\\ge",
+            "#"
+          ],
+          [
+            "v7",
+            "=",
+            "v12",
+            "-",
+            "#"
+          ],
+          [
+            "v7",
+            "=",
+            "#",
+            "v12",
+            "-",
+            "#"
+          ],
+          [
+            "\\mathsf",
+            "v25"
+          ],
+          [
+            "#"
+          ],
+          [
+            "#",
+            "\\rightarrow",
+            "\\ldots",
+            "\\rightarrow",
+            "v12",
+            "\\rightarrow",
+            "#"
+          ],
+          [
+            "v12",
+            "-",
+            "#"
+          ],
+          [
+            "v8",
+            "_",
+            "v12",
+            "-",
+            "#",
+            "v4",
+            "=",
+            "v8",
+            "_",
+            "#",
+            "v12",
+            "-",
+            "#",
+            "v4",
+            "=",
+            "v12",
+            "-",
+            "#"
+          ],
+          [
+            "v7",
+            "=",
+            "v12"
+          ],
+          [
+            "\\mathsf",
+            "v2"
+          ],
+          [
+            "v12",
+            "\\rightarrow",
+            "#"
+          ],
+          [
+            "v12"
+          ],
+          [
+            "v8",
+            "_",
+            "v12",
+            "v4",
+            "=",
+            "v12"
+          ],
+          [
+            "v7",
+            "=",
+            "#",
+            "v12",
+            "-",
+            "#"
+          ],
+          [
+            "\\mathsf",
+            "v2"
+          ],
+          [
+            "\\mathsf",
+            "v25"
+          ],
+          [
+            "v12",
+            "\\rightarrow",
+            "#"
+          ],
+          [
+            "v19",
+            "\\in",
+            "\\{",
+            "#",
+            ",",
+            "\\ldots",
+            ",",
+            "#",
+            "v12",
+            "-",
+            "#",
+            "\\}"
+          ],
+          [
+            "v12",
+            "\\rightarrow",
+            "#"
+          ],
+          [
+            "\\mathsf",
+            "v2"
+          ],
+          [
+            "v12"
+          ],
+          [
+            "\\mathsf",
+            "v25"
+          ],
+          [
+            "v8",
+            "_",
+            "#",
+            "v12",
+            "-",
+            "#",
+            "v4",
+            "=",
+            "#",
+            "v12",
+            "-",
+            "#"
+          ],
+          [
+            "[",
+            "#",
+            ",",
+            "#",
+            "v12",
+            "-",
+            "#",
+            "]"
+          ],
+          [
+            "v8",
+            "_",
+            "v7",
+            "v4"
+          ],
+          [
+            "v7",
+            "\\in",
+            "\\{",
+            "v12",
+            ",",
+            "#",
+            "v12",
+            "-",
+            "#",
+            "\\}"
+          ],
+          [
+            "v12"
+          ],
+          [
+            "v12",
+            "-",
+            "#"
+          ],
+          [
+            "v7",
+            "\\in",
+            "\\{",
+            "v12",
+            "-",
+            "#",
+            ",",
+            "#",
+            "v12",
+            "-",
+            "#",
+            ",",
+            "#",
+            "v12",
+            "-",
+            "#",
+            "\\}"
+          ],
+          [
+            "v12"
+          ],
+          [
+            "v12"
+          ],
+          [
+            "v3"
+          ],
+          [
+            "v8",
+            "_",
+            "v7",
+            "v3"
+          ],
+          [
+            "v8",
+            "_",
+            "v7",
+            "v4"
+          ],
+          [
+            "#",
+            "\\le",
+            "v7",
+            "\\le",
+            "#",
+            "v12",
+            "-",
+            "#"
+          ],
+          [
+            "v7",
+            "=",
+            "#",
+            "v12",
+            "-",
+            "#"
+          ],
+          [
+            "v13"
+          ],
+          [
+            "#",
+            "v12",
+            "-",
+            "#"
+          ],
+          [
+            "\\blacksquare"
+          ]
+        ],
+        "n_math_tokens": 804,
+        "n_words": 327,
+        "prose": [
+          280165954039,
+          738059888355,
+          1099959600500,
+          1948225234840,
+          2629294084417,
+          2719636162122,
+          3362541632450,
+          4038841110895,
+          4833883384182,
+          5681356444306,
+          6365418561660,
+          6526906986574,
+          7667379292547,
+          9181537424978,
+          10165144471833,
+          10447327618254,
+          10460925038143,
+          10479688828974,
+          11024438392704,
+          12805268005777,
+          14361987290640,
+          14461194538059,
+          16999957637776,
+          17072143867449,
+          17133600220243,
+          20202853675216,
+          21801464996456,
+          21868508336939,
+          22907132630257,
+          23482884128987,
+          23599328433249,
+          23897407198739,
+          25031170258008,
+          25297951537484,
+          27098917920016,
+          28273123368423,
+          28447847404670,
+          28747361183108,
+          29039113531197,
+          29298035975086,
+          29583951294328,
+          30919988359575,
+          30982829258387,
+          32123309688515,
+          32662034774818,
+          32816352803913,
+          32958702306590,
+          33264082721950,
+          34117315936838,
+          35498044926758,
+          36580906090910,
+          37070744416424,
+          39871159444319,
+          40351370926725,
+          41479349730618,
+          42596099840118,
+          43809811206747,
+          44588920852368,
+          45397839292843,
+          47021053058057,
+          47447418434423,
+          48652989927077,
+          49711964617962,
+          52672601343488,
+          52794285701951,
+          57289787090808,
+          57703208234181,
+          58114947015707,
+          58341116330876,
+          60040874147559,
+          60595627183825,
+          60815439856248,
+          62257702186740,
+          64565628620085,
+          66766184873296,
+          66920620513378,
+          67927813454323,
+          68273060678530,
+          68432034855180,
+          69018999635196,
+          69708052353984,
+          73429586680787,
+          73609594743017,
+          73636726157026,
+          73675215409016,
+          74503613218601,
+          75150669682424,
+          75869683627198,
+          76714122261964,
+          77654898486752,
+          79568615140586,
+          81127401892884,
+          81150172214788,
+          81426575508411,
+          81596186921513,
+          84197400871558,
+          87005163733427,
+          87792080750558,
+          90000933643913,
+          90286365325511,
+          90595549327583,
+          90824243425928,
+          90905126498409,
+          91611564444402,
+          92063988941341,
+          94067799055385,
+          94494112041126,
+          96977272813135,
+          98048659851045,
+          99326265191842,
+          99425340401067,
+          99943601766320,
+          100244840111890,
+          101920171553159,
+          104905167798344,
+          105271158016422,
+          106413926036880,
+          108498418955274,
+          109639702843902,
+          111597805098718,
+          112162380832975,
+          112972521858823,
+          113366082803227,
+          113581878251948,
+          114806323786164,
+          118219681932512,
+          121983851643284,
+          123378596140041,
+          125098964116186,
+          125274098392038,
+          125338646166259,
+          128987751512245,
+          129034557106957,
+          129632245803615,
+          130291379611417,
+          130835563774859,
+          131712685189434,
+          134833731869882,
+          135104221254396,
+          136238972409850,
+          136769263105070,
+          136785677000109,
+          137704441227959,
+          138091899377142,
+          138561234518826,
+          139628435217818,
+          140292295304252,
+          140690736975775,
+          141479665538517,
+          143356074599534,
+          145190800908200,
+          145679316376234,
+          147910393665159,
+          148949558406342,
+          149545879395115,
+          149813299813706,
+          151394239011863,
+          151983574671650,
+          152367813678031,
+          153295699672614,
+          153356867106957,
+          155554521970042,
+          156861672488437,
+          157894133359088,
+          157906200033949,
+          158337694739016,
+          160724504749372,
+          161363015063044,
+          162633440751984,
+          162759342201160,
+          163055697230778,
+          163744650766805,
+          164321376099135,
+          164804643777164,
+          165151441252915,
+          165471342237736,
+          166559285671875,
+          167281716470653,
+          167590249915455,
+          168484752121052,
+          168860477143376,
+          171069368504555,
+          171213208084685,
+          172446989065375,
+          173751962309593,
+          174834474641683,
+          176847755298869,
+          176909349868597,
+          176999407584291,
+          177206370453897,
+          177452121999750,
+          179212108678187,
+          180699547246855,
+          182108831728120,
+          184973562375450,
+          185009291943834,
+          185674962128565,
+          187503563479787,
+          189059824109282,
+          189189163209630,
+          189245481148708,
+          189383228046603,
+          190403570476215,
+          190410346372489,
+          190795743136486,
+          192238112315728,
+          193241363197486,
+          193856009940671,
+          198300301471260,
+          198444324173732,
+          199849775752858,
+          200297441713718,
+          202171192521158,
+          202890145192978,
+          204504480855857,
+          205175709712571,
+          205449759353374,
+          205882716588737,
+          206209429196240,
+          207305678134758,
+          209024471544554,
+          210612885511957,
+          211802855155134,
+          213096318647722,
+          213676779860748,
+          215030810543288,
+          217590074300287,
+          217702215057360,
+          218177516753629,
+          218727888778171,
+          220470082279742,
+          220538937372189,
+          222997583694192,
+          223672822498045,
+          223697125125729,
+          223858116824139,
+          225403219344715,
+          225843245178409,
+          227802334039568,
+          229041520167112,
+          229757444377805,
+          230263166782550,
+          230723451207476,
+          231321917076958,
+          231744920624972,
+          234392894484111,
+          235187893891833,
+          237565342417729,
+          237911577969364,
+          238131815463658,
+          239375838802037,
+          239442085252963,
+          242426245667078,
+          243213014200097,
+          243364091004828,
+          244142259719980,
+          245038120607016,
+          246166695492192,
+          246556301372227,
+          246633904125984,
+          247959276599588,
+          248345748502244,
+          248513417049657,
+          254566202708181,
+          254685594809976,
+          254895426201708,
+          255059289379155,
+          258018111937766,
+          259131738587555,
+          261048442293789,
+          261215673520481,
+          262344082075099,
+          263936695494884,
+          264181924027719,
+          264736530027978,
+          270693234362443,
+          271919296342958,
+          272564165266638,
+          272850808687463,
+          274649697743217,
+          275267684986152,
+          276451786724177,
+          276867671152541,
+          279198545287826,
+          279870279328945
+        ]
+      },
+      "scripts": [
+        {
+          "cases_checked": 66104,
+          "counterexample": null,
+          "exhaustive": false,
+          "origin": "setter",
+          "ran": true,
+          "seconds": 1.209,
+          "stdout_tail": "{\"counterexample\": null, \"cases_checked\": 66104, \"exhaustive\": false}\n"
+        }
+      ],
+      "search_scope": {
+        "collection_problems": 2,
+        "corpus": {
+          "by_source": {
+            "imo-shortlist": 63,
+            "putnam-archive": 36,
+            "web-search": 2
+          },
+          "problems": 101
+        },
+        "earlier_candidates": 12
+      },
+      "sibling_suspects": [],
+      "statement_fp": {
+        "math": [
+          [
+            "v1"
+          ],
+          [
+            "v1"
+          ],
+          [
+            "v2",
+            "\\rightarrow",
+            "v2"
+          ],
+          [
+            "v3"
+          ],
+          [
+            "v4",
+            "\\ge",
+            "1"
+          ],
+          [
+            "v5",
+            "_",
+            "v4",
+            "v3"
+          ],
+          [
+            "v4"
+          ],
+          [
+            "v3"
+          ],
+          [
+            "(",
+            "v2",
+            "_",
+            "0",
+            ",",
+            "v2",
+            "_",
+            "1",
+            ",",
+            "\\ldots",
+            ",",
+            "v2",
+            "_",
+            "v4",
+            ")"
+          ],
+          [
+            "v2",
+            "_",
+            "v4",
+            "=",
+            "v2",
+            "_",
+            "0"
+          ],
+          [
+            "v2",
+            "_",
+            "v6",
+            "-",
+            "1",
+            "\\rightarrow",
+            "v2",
+            "_",
+            "v6"
+          ],
+          [
+            "v6",
+            "=",
+            "1",
+            ",",
+            "\\ldots",
+            ",",
+            "v4"
+          ],
+          [
+            "v7"
+          ],
+          [
+            "v3"
+          ],
+          [
+            "v8"
+          ],
+          [
+            "v1"
+          ],
+          [
+            "v5",
+            "_",
+            "v4",
+            "v3",
+            "\\equiv",
+            "v5",
+            "_",
+            "v4",
+            "v8",
+            "\\pmod",
+            "2",
+            "v9",
+            "v10",
+            "v11",
+            "v4",
+            "=",
+            "1",
+            ",",
+            "2",
+            ",",
+            "\\ldots",
+            ",",
+            "v7",
+            ","
+          ],
+          [
+            "v5",
+            "_",
+            "v4",
+            "v3",
+            "\\equiv",
+            "v5",
+            "_",
+            "v4",
+            "v8",
+            "\\pmod",
+            "2"
+          ],
+          [
+            "v4",
+            "\\ge",
+            "1"
+          ]
+        ],
+        "math_loose": [
+          [
+            "v1"
+          ],
+          [
+            "v1"
+          ],
+          [
+            "v2",
+            "\\rightarrow",
+            "v2"
+          ],
+          [
+            "v3"
+          ],
+          [
+            "v4",
+            "\\ge",
+            "#"
+          ],
+          [
+            "v5",
+            "_",
+            "v4",
+            "v3"
+          ],
+          [
+            "v4"
+          ],
+          [
+            "v3"
+          ],
+          [
+            "(",
+            "v2",
+            "_",
+            "#",
+            ",",
+            "v2",
+            "_",
+            "#",
+            ",",
+            "\\ldots",
+            ",",
+            "v2",
+            "_",
+            "v4",
+            ")"
+          ],
+          [
+            "v2",
+            "_",
+            "v4",
+            "=",
+            "v2",
+            "_",
+            "#"
+          ],
+          [
+            "v2",
+            "_",
+            "v6",
+            "-",
+            "#",
+            "\\rightarrow",
+            "v2",
+            "_",
+            "v6"
+          ],
+          [
+            "v6",
+            "=",
+            "#",
+            ",",
+            "\\ldots",
+            ",",
+            "v4"
+          ],
+          [
+            "v7"
+          ],
+          [
+            "v3"
+          ],
+          [
+            "v8"
+          ],
+          [
+            "v1"
+          ],
+          [
+            "v5",
+            "_",
+            "v4",
+            "v3",
+            "\\equiv",
+            "v5",
+            "_",
+            "v4",
+            "v8",
+            "\\pmod",
+            "#",
+            "v9",
+            "v10",
+            "v11",
+            "v4",
+            "=",
+            "#",
+            ",",
+            "#",
+            ",",
+            "\\ldots",
+            ",",
+            "v7",
+            ","
+          ],
+          [
+            "v5",
+            "_",
+            "v4",
+            "v3",
+            "\\equiv",
+            "v5",
+            "_",
+            "v4",
+            "v8",
+            "\\pmod",
+            "#"
+          ],
+          [
+            "v4",
+            "\\ge",
+            "#"
+          ]
+        ],
+        "n_math_tokens": 95,
+        "n_words": 46,
+        "prose": [
+          280165954039,
+          973482526983,
+          3055619194535,
+          5126889438944,
+          12551429644219,
+          12805268005777,
+          15278773811385,
+          28273123368423,
+          32662034774818,
+          32816352803913,
+          34117315936838,
+          35498044926758,
+          36580906090910,
+          41328064715522,
+          42161172936634,
+          49433939668199,
+          61844558858969,
+          64534834018331,
+          70361422006714,
+          79568615140586,
+          85515194940345,
+          90000933643913,
+          94494112041126,
+          97078378237763,
+          112162380832975,
+          112972521858823,
+          129632245803615,
+          130291379611417,
+          136036087832568,
+          151141982573327,
+          158337694739016,
+          163345412052301,
+          167243985348954,
+          182405992163957,
+          190410346372489,
+          206209429196240,
+          213068808419973,
+          213083944615509,
+          217590074300287,
+          219580532469262,
+          228279839790815,
+          231004789914186,
+          236830868896171,
+          242426245667078,
+          246633904125984,
+          247959276599588,
+          255139467573621,
+          275267684986152
+        ]
+      },
+      "statement_leaks": [],
+      "symbolic": {
+        "ran": false,
+        "skipped": "no symbolic claim"
+      }
     },
     "triage": {
       "band": "national-hard",
@@ -241,16 +3710,257 @@
       ],
       "session_id": "s-585bc848de",
       "sketch_id": "K01"
+    },
+    "verify": {
+      "report": {
+        "adversarial": {
+          "boundary_and_degenerate": "n = 1: m = 1 is trivially least, and part 1 shows it suffices. n = 2 is handled separately, because the general construction needs 3(n-1) > 2n-1. n = 3 has l = 3, which is consistent.",
+          "converse_or_completeness": "Both directions are covered. 2n-1 suffices, and 2n-2 (hence every smaller m) fails.",
+          "counterexample_search": "I brute-forced all digraphs with loops for n = 1, 2, 3 (see the script). For each pair of graphs with different parity sequences, I found the first index where they differ. The maximum of these should be 2n-1. I also checked the explicit construction for n up to 15.",
+          "equality_cases": "Not applicable. For sharpness, the construction gives first disagreement exactly at k = 2n-1.",
+          "extrema_attained": "The minimum m = 2n-1 is attained: part 1 gives sufficiency and part 2 gives a pair witnessing failure at 2n-2."
+        },
+        "check_script": "import itertools, json\ndef matmul(X,Y,n):\n    return [[sum(X[i][t]*Y[t][j] for t in range(n))%2 for j in range(n)] for i in range(n)]\ndef parvec(A,n,K):\n    P=[row[:] for row in A]; v=[]\n    for k in range(1,K+1):\n        v.append(sum(P[i][i] for i in range(n))%2)\n        P=matmul(P,A,n)\n    return tuple(v)\ncex=None; cases=0\nfor n in range(1,4):\n    K=6*n+6\n    vecs=set()\n    for bits in itertools.product([0,1],repeat=n*n):\n        A=[list(bits[i*n:(i+1)*n]) for i in range(n)]\n        vecs.add(parvec(A,n,K)); cases+=1\n    vecs=list(vecs); mx=0\n    for a in range(len(vecs)):\n        for b in range(a+1,len(vecs)):\n            u,w=vecs[a],vecs[b]\n            idx=next(i for i in range(K) if u[i]!=w[i])+1\n            mx=max(mx,idx)\n    m=max(mx,1)\n    if m!=2*n-1: cex='n=%d least m=%d'%(n,m)\n# check construction for larger n\nfor n in range(3,16):\n    G=[[0]*n for _ in range(n)]\n    l=n if n%2 else n-1\n    for i in range(l): G[i][(i+1)%l]=1\n    H=[[0]*n for _ in range(n)]\n    for i in range(n-1): H[i][i+1]=1\n    H[n-1][0]=1; H[n-1][1]=1\n    K=2*n-1\n    u=parvec(G,n,K); w=parvec(H,n,K); cases+=1\n    if u[:K-1]!=w[:K-1] or u[K-1]==w[K-1]: cex='construction fails n=%d'%n\nprint(json.dumps({'counterexample':cex,'cases_checked':cases,'exhaustive':False}))",
+        "confidence": 0.95,
+        "formalization_faithful": "not_applicable",
+        "issues": [],
+        "line_checks": [
+          {
+            "comment": "Standard fact; w_0 = n for both graphs, so d_0 = 0.",
+            "status": "ok",
+            "step": "Setup: w_k = tr A^k, w_0 = n"
+          },
+          {
+            "comment": "Cayley–Hamilton applies. Multiplying F(A)=0 by A^k and taking traces gives a monic integer recurrence of order 2n, satisfied by both sequences and hence by d_k.",
+            "status": "ok",
+            "step": "Part 1: F = fg annihilates A and B, giving a 2n-term integer recurrence for d_k"
+          },
+          {
+            "comment": "The recurrence is monic with integer coefficients, so evenness propagates by induction.",
+            "status": "ok",
+            "step": "Part 1: d_0..d_{2n-1} even implies all d_k even"
+          },
+          {
+            "comment": "The property is monotone in m, so one counterexample for m = 2n-2 rules out every smaller m. For n = 1, m = 1 is already the least positive integer.",
+            "status": "ok",
+            "step": "Part 2: reduction to showing m = 2n-2 fails; the case n = 1"
+          },
+          {
+            "comment": "tr B = 1, tr B^2 = 3, tr B^3 = 4 against w_k(G) = 1 for all k. Parities agree at k = 1, 2 and differ at k = 3.",
+            "status": "ok",
+            "step": "Case n = 2"
+          },
+          {
+            "comment": "l is the odd element of {n-1, n}. The multiples of l in [1, 2n-1] are listed correctly, using 3(n-1) > 2n-1 for n > 2.",
+            "status": "ok",
+            "step": "n >= 3: computation for G built from C_l"
+          },
+          {
+            "comment": "Every cycle passes through n, so a walk is a cyclic sequence of returns. Since r(n-1) <= 2n-1 < 3(n-1), we get r <= 2. The edges n->1 and n->2 are distinct, so there are no multiple edges.",
+            "status": "ok",
+            "step": "n >= 3: decomposition of closed walks of H into returns B and S"
+          },
+          {
+            "comment": "Confirmed independently from -tD'/D with D = 1 - t^{n-1} - t^n. The coefficients are n-1, n, n-1 and 2n-1.",
+            "status": "ok",
+            "step": "n >= 3: values w_{n-1}, w_n, w_{2n-2}, w_{2n-1} of H"
+          },
+          {
+            "comment": "n odd: both sequences are odd exactly at k = n within [1, 2n-2], and H is also odd at 2n-1. n even: both are odd at n-1 and 2n-2, and H is also odd at 2n-1.",
+            "status": "ok",
+            "step": "n >= 3: parity comparison"
+          },
+          {
+            "comment": "tD' equals the odd part of D in characteristic 2. The degree argument is valid, and the E computations check out.",
+            "status": "ok",
+            "step": "Second solution (generating functions over F_2)"
+          }
+        ],
+        "summary": "Part 1 is a correct Cayley–Hamilton argument: d_0 = 0 and a monic integer recurrence of order 2n carry evenness of d_0, ..., d_{2n-1} to every d_k. Part 2's constructions are correct. The n = 2 example works, and for n >= 3 the walk counts for H (n-1, n, n-1, 2n-1 at k = n-1, n, 2n-2, 2n-1) are confirmed via the characteristic polynomial. The parities match those of the cycle graph G up to 2n-2 and differ at 2n-1. The second solution is also correct. I found no gaps.",
+        "verdict": "verified"
+      },
+      "request": "rq-a600ef6df8f4d1b32adf",
+      "script_result": {
+        "cases_checked": 543,
+        "counterexample": null,
+        "exhaustive": false,
+        "origin": "verifier",
+        "ran": true,
+        "seconds": 0.115,
+        "stdout_tail": "{\"counterexample\": null, \"cases_checked\": 543, \"exhaustive\": false}\n"
+      }
     }
   },
   "band_target": "national-easy",
   "batch_id": "b-951fb8a6",
+  "closed": "2026-12-04T16:18:50Z",
   "created": "2026-12-04T15:57:46Z",
-  "decision": null,
+  "decision": {
+    "band_published": "national-hard",
+    "elegance_recorded_not_used": [
+      4,
+      4
+    ],
+    "fills_requested_slot": true,
+    "gates": {
+      "correctness": {
+        "notes": [
+          "proof verified line by line by a separate verifier; searches found no counterexample (a search is not a proof)"
+        ],
+        "reasons": [],
+        "status": "pass"
+      },
+      "difficulty": {
+        "assessed_band": "national-hard",
+        "confidence": 0.55,
+        "disagreement_bands": 0,
+        "evidence": [
+          {
+            "band": "national-hard",
+            "confidence": 0.6,
+            "detail": "Sufficiency: Cayley–Hamilton applied to the product fg gives an order-2n recurrence for d_k, and d_0 = 0, so d_1..d_{2n−1} even forces all d_k even. Necessity: compare the odd cycle C_ℓ (ℓ ∈ {n−1, n} ",
+            "source": "calibrator 1"
+          },
+          {
+            "band": "national-hard",
+            "detail": "known_trick: Use Newton's identity S = −tP'/P over F_2, the Frobenius identity F(t^2) = F(t)^2, and a Padé-type degree count on g = O/F.",
+            "source": "independent solver (judged sound)"
+          },
+          {
+            "band": "national-hard",
+            "confidence": 0.55,
+            "detail": "Upper bound: Cayley–Hamilton for fg gives an order-2n integer recurrence for d_k; d_0 = 0 plus d_1..d_{2n−1} even gives 2n consecutive even terms, and induction finishes. Lower bound: an explicit pair",
+            "source": "calibrator 2"
+          }
+        ],
+        "meets_target": true,
+        "no_credit_factors": [
+          "bookkeeping of walk positions in the chorded cycle",
+          "bookkeeping of walk positions when counting w_n(H) and w_{2n−1}(H)",
+          "parity casework on n (n odd vs even, n=2 separate) in the construction",
+          "parity-of-n casework in the construction",
+          "separate handling of n = 1 and n = 2"
+        ],
+        "notes": [],
+        "reasons": [],
+        "status": "pass"
+      },
+      "editorial": {
+        "dropped_ingredient_claims": [],
+        "notes": [
+          "artificial difficulty noted (no credit given): The sharpness construction needs a case split on the parity of n and a separate n=2 example, which is bookkeeping rather than a new idea.; The small-n edge cases (n=1, n=2) are handled separately."
+        ],
+        "reasons": [],
+        "status": "pass"
+      },
+      "interest": {
+        "notes": [
+          "triage: pooled interest 7.67/10 from 3 judges, spread 1.0, picked by 3"
+        ],
+        "reasons": [],
+        "status": "pass"
+      },
+      "originality": {
+        "notes": [
+          "possible relative recalled by the reviewer (unverified): Standard fact: two sequences satisfying a common linear recurrence of order d that agree on d consecutive terms agree forever (e.g. traces of powers via Cayley–Hamilton) - Supplies the upper-bound half of the proof. Sharpness and the d_0 trick are extra.",
+          "possible relative recalled by the reviewer (unverified): Standard linear algebra exercise: over characteristic 0, tr A^k = tr B^k for k=1..n implies equal characteristic polynomials (Newton's identities) - Characteristic-zero analogue. Its proof fails mod 2, which is why the answer is 2n-1 rather than n.",
+          "no close match found in 4 web searches on 2026-12-04 (0 pages read)",
+          "no close match found in the searched corpus"
+        ],
+        "reasons": [],
+        "status": "pass"
+      }
+    },
+    "outcome": "accepted",
+    "reasons": []
+  },
   "fixture": false,
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-04T16:14:44Z",
+      "outcome": "proposed",
+      "requests": [
+        "rq-e4eed28b09822ba3e454"
+      ],
+      "stage": "develop"
+    },
+    {
+      "at": "2026-12-04T16:14:47Z",
+      "outcome": "clear",
+      "requests": [],
+      "stage": "static"
+    },
+    {
+      "at": "2026-12-04T16:15:15Z",
+      "outcome": "no_close_match",
+      "requests": [
+        "rq-af9af35a21c58b21381d"
+      ],
+      "stage": "originality"
+    },
+    {
+      "at": "2026-12-04T16:16:11Z",
+      "outcome": "verified",
+      "requests": [
+        "rq-a600ef6df8f4d1b32adf"
+      ],
+      "stage": "verify"
+    },
+    {
+      "at": "2026-12-04T16:17:12Z",
+      "outcome": "known_trick",
+      "requests": [
+        "rq-55dd69b5908afaa99c56"
+      ],
+      "stage": "solve"
+    },
+    {
+      "at": "2026-12-04T16:17:37Z",
+      "outcome": "no_match_found",
+      "requests": [
+        "rq-78d4569e8bfcbe19afbb",
+        "rq-64067074b8b29d8dadee"
+      ],
+      "stage": "prior_art"
+    },
+    {
+      "at": "2026-12-04T16:18:12Z",
+      "outcome": "clean",
+      "requests": [
+        "rq-1b1c809d6a2f583b713e"
+      ],
+      "stage": "ablation"
+    },
+    {
+      "at": "2026-12-04T16:18:50Z",
+      "outcome": "national-hard, national-hard",
+      "requests": [
+        "rq-f01a70ecd57f8e3d26c4",
+        "rq-6ccbacfb57d204b27743"
+      ],
+      "stage": "difficulty"
+    },
+    {
+      "at": "2026-12-04T16:18:50Z",
+      "outcome": "accepted",
+      "requests": [],
+      "stage": "decide"
+    },
+    {
+      "at": "2026-12-04T16:18:50Z",
+      "outcome": "written",
+      "requests": [],
+      "stage": "publish"
+    }
+  ],
   "id": "c-4d5f0f8489",
   "parent": "",
+  "published": {
+    "band": "national-hard",
+    "created": true,
+    "index_entry_added": true,
+    "path": "problems/national-hard/c-4d5f0f8489"
+  },
   "route": "combination",
   "run_id": "run-20261204T154619533037Z-367b",
   "seed": {
@@ -306,9 +4016,9 @@
       "why_interesting": "Comparing two graphs reduces to a single graph of double size. The extremal pair is strikingly small: the n-cycle and the same cycle with one shortcut chord agree in parity up to length 2n-2."
     }
   },
-  "stage": "develop",
-  "status": "pending",
+  "stage": "done",
+  "status": "accepted",
   "subject": "algebra",
   "transcript": "",
-  "updated": "2026-12-04T16:05:46Z"
+  "updated": "2026-12-04T16:18:50Z"
 }

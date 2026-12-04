@@ -9,5 +9,27 @@
     "path": "national-easy/c-0149ec5331",
     "statement_form": "exact enumeration with closed form",
     "subject": "combinatorics"
+  },
+  {
+    "accepted": "2026-12-04T16:09:44Z",
+    "band": "national-easy",
+    "band_target": "national-easy",
+    "fixture": false,
+    "id": "c-ea6001e342",
+    "idea_family": "lcm of orders, exceptional set from Zsigmondy exception",
+    "path": "national-easy/c-ea6001e342",
+    "statement_form": "determine all integers c (finite exceptional set)",
+    "subject": "number_theory"
+  },
+  {
+    "accepted": "2026-12-04T16:18:50Z",
+    "band": "national-hard",
+    "band_target": "national-easy",
+    "fixture": false,
+    "id": "c-4d5f0f8489",
+    "idea_family": "parity of closed-walk counts / power sums in characteristic 2",
+    "path": "national-hard/c-4d5f0f8489",
+    "statement_form": "find the least number of checks forcing agreement for all k",
+    "subject": "algebra"
   }
 ]

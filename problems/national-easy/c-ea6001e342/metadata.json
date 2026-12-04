@@ -1,0 +1,328 @@
+{
+  "accepted": "2026-12-04T16:09:44Z",
+  "batch_id": "b-951fb8a6",
+  "difficulty": {
+    "assessed": "national-easy",
+    "calibrator_disagreement_bands": 0,
+    "confidence": 0.75,
+    "evidence": [
+      {
+        "band": "national-easy",
+        "confidence": 0.75,
+        "detail": "Use ord_{pq}(2) = lcm(a,b) and the gcd parametrization c = g((x-1)(y-1) - 1). Casework rules out c = 0, c = -1, c = -6 and c = 2 (the last via g | 2, using the missing order 6). Bang's theorem gives p",
+        "source": "calibrator 1"
+      },
+      {
+        "band": "national-easy",
+        "detail": "standard_theorem: Reduce to lcm(a,b) - a - b with gcd parametrization, then use Zsigmondy/Bang to know exactly which integers occur as ord_p(2).",
+        "source": "independent solver (judged sound)"
+      },
+      {
+        "band": "national-easy",
+        "confidence": 0.75,
+        "detail": "1. ord_{pq}(2) = lcm(a,b), which gives c = g((x-1)(y-1) - 1).\n2. c < 0 forces c = -a. Since a >= 2 and no prime has order 6, c != -1 and c != -6.\n3. c = 0 and c = 2 are excluded by small factor checks",
+        "source": "calibrator 2"
+      }
+    ],
+    "fills_requested_slot": true,
+    "no_credit_factors": [
+      "Reliance on Zsigmondy/Bang as a black box citation",
+      "Small hand-checked special cases (c = 1, 3, -2, -3) that are just verification",
+      "exceptional set comes solely from the k=6 Zsigmondy exception",
+      "reliance on Zsigmondy/Bang as a black box",
+      "small-case witnesses (c=-3, 1, 3) are hand-picked computations"
+    ],
+    "target": "national-easy"
+  },
+  "editorial": {
+    "ablation_verdict": "clean",
+    "notes": [
+      "artificial difficulty noted (no credit given): The existence half depends on citing Bang's theorem as a black box. A contestant who does not know it has no easy substitute.; The answer is a small set of exceptions {-6,-1,0,2}, so part of the work is checking small cases such as c=-3 and c=3 by hand.; The case c=-3 needs a separate explicit examp"
+    ]
+  },
+  "elegance_recorded_not_used": [
+    3,
+    3
+  ],
+  "fixture": false,
+  "id": "c-ea6001e342",
+  "interest": {
+    "band": "national-hard",
+    "interest": 7.0,
+    "interest_spread": 0.0,
+    "judges": 3,
+    "objections": [
+      "Existence for all other c needs primes of exact order, a Zsigmondy/Bang citation, which is heavy machinery and may be unacceptable for an olympiad.",
+      "Existence for all other c needs Zsigmondy or Bang, which is heavy machinery, and the case analysis is long.",
+      "Existence for all other c needs Zsigmondy/Bang, which is heavy machinery, and the case analysis is long."
+    ],
+    "picks": 3,
+    "reasons": [
+      "The find-all-c question has a surprising asymmetric exceptional set {-6,-1,0,2}, with two sources (Zsigmondy exception 63 and arithmetic), and the lcm reduction does real work.",
+      "The asymmetric exceptional set {-6,-1,0,2} is surprising, and the gcd reduction is a nice decisive idea. The two sources of exceptions (c=0 arithmetic, others via order 6) make the find-all content meaningful.",
+      "The asymmetric exceptional set {-6,-1,0,2} is surprising and has two different sources, including the 2^6-1 Zsigmondy exception. The full answer takes real thought."
+    ],
+    "recognized": [
+      "Standard lcm=a+b+c reduction with gcd parametrization; Zsigmondy/Bang on 2^n-1 (0.4)"
+    ],
+    "session_id": "s-c063ca8537",
+    "sketch_id": "K01"
+  },
+  "interest_gate_notes": [
+    "triage: pooled interest 7.0/10 from 3 judges, spread 0.0, picked by 3"
+  ],
+  "models": {
+    "provider": "openrouter",
+    "roles": {
+      "ablation": "claude-sonnet-5-5",
+      "calibrator": "claude-opus-5-5",
+      "online_judge": "claude-sonnet-5-5",
+      "originality": "claude-opus-5-5",
+      "searcher": "claude-sonnet-5-5",
+      "setter": "claude-opus-5-5",
+      "solver": "claude-opus-5-5",
+      "verifier": "claude-opus-5-5"
+    }
+  },
+  "nearest_relatives": [
+    {
+      "id": "p-e4175484a65e",
+      "kind": "corpus",
+      "links": [
+        "https://kskedlaya.org/putnam-archive/2021.tex"
+      ],
+      "name": "Putnam 2021 B3",
+      "proof_similarity": 0.0854,
+      "statement_similarity": 0.3529
+    },
+    {
+      "id": "p-b744bdcb0971",
+      "kind": "corpus",
+      "links": [
+        "https://kskedlaya.org/putnam-archive/2023.tex"
+      ],
+      "name": "Putnam 2023 A5",
+      "proof_similarity": 0.0526,
+      "statement_similarity": 0.3111
+    },
+    {
+      "id": "p-02bec94ef2f6",
+      "kind": "corpus",
+      "links": [
+        "https://kskedlaya.org/putnam-archive/2023.tex"
+      ],
+      "name": "Putnam 2023 B1",
+      "proof_similarity": 0.0901,
+      "statement_similarity": 0.2994
+    },
+    {
+      "id": "p-625dd2a90be4",
+      "kind": "corpus",
+      "links": [
+        "https://kskedlaya.org/putnam-archive/2023.tex"
+      ],
+      "name": "Putnam 2023 A6",
+      "proof_similarity": 0.0888,
+      "statement_similarity": 0.2857
+    },
+    {
+      "id": "p-47a3430858fc",
+      "kind": "corpus",
+      "links": [
+        "https://kskedlaya.org/putnam-archive/2022.tex"
+      ],
+      "name": "Putnam 2022 B2",
+      "proof_similarity": 0.1023,
+      "statement_similarity": 0.2824
+    },
+    {
+      "id": "c-0149ec5331",
+      "kind": "output",
+      "links": [],
+      "name": "collection national-easy/c-0149ec5331",
+      "proof_similarity": 0.1195,
+      "statement_similarity": 0.0435
+    }
+  ],
+  "originality": {
+    "claim": "no close match found in the searched corpus or in 5 web searches on 2026-12-04",
+    "comparisons": [
+      {
+        "independent_step": "The whole number-theoretic argument: reducing to lcm(a,b), the gcd parametrisation, and applying Zsigmondy/Bang with the order-6 exception.",
+        "neighbor_id": "p-e4175484a65e",
+        "relation": "unrelated",
+        "translatable": false,
+        "what_differs": "This is a multivariable calculus problem about integrals of yh_x - xh_y over circles. It has no number theory content."
+      },
+      {
+        "independent_step": "Showing that ord_{pq}(2) = lcm, rewriting as c = g((x-1)(y-1)-1), and constructing examples with Bang's theorem.",
+        "neighbor_id": "p-b744bdcb0971",
+        "relation": "unrelated",
+        "translatable": false,
+        "what_differs": "This concerns roots of a polynomial built from base-3 digit weights via shift operators. It has nothing to do with multiplicative orders."
+      },
+      {
+        "independent_step": "All steps of the new solution.",
+        "neighbor_id": "p-02bec94ef2f6",
+        "relation": "unrelated",
+        "translatable": false,
+        "what_differs": "This counts reachable coin configurations by a bijection with lattice paths. It is combinatorics, not number theory."
+      },
+      {
+        "independent_step": "All steps of the new solution.",
+        "neighbor_id": "p-625dd2a90be4",
+        "relation": "unrelated",
+        "translatable": false,
+        "what_differs": "This is a game on fixed points of permutations with a pairing strategy."
+      },
+      {
+        "independent_step": "All steps of the new solution.",
+        "neighbor_id": "p-47a3430858fc",
+        "relation": "unrelated",
+        "translatable": false,
+        "what_differs": "This classifies finite sets in R^3 closed under the cross product. It is linear algebra and geometry."
+      },
+      {
+        "independent_step": "The observation that no prime has order 6 modulo 2, which rules out both negative c and c = 2, together with constructions from primitive prime divisors.",
+        "neighbor_id": "c-0149ec5331",
+        "relation": "unrelated",
+        "translatable": false,
+        "what_differs": "This is a collection problem counting monotone grid colourings via staircase wall paths. Its key discovery is unrelated to orders of 2 or lcm identities."
+      }
+    ],
+    "notes": [
+      "possible relative recalled by the reviewer (unverified): Bang's theorem / Zsigmondy's theorem (standard exercise: for every m≠1,6 there is a prime p with ord_p(2)=m) - Standard tool used in the existence part of the solution. It is not a problem with the same statement.",
+      "no close match found in 5 web searches on 2026-12-04 (0 pages read)",
+      "no close match found in the searched corpus"
+    ],
+    "online_search": {
+      "checked_on": "2026-12-04",
+      "pages_read": 0,
+      "performed": true,
+      "queries": [],
+      "related_public_problems": [
+        {
+          "relation": "shares_technique",
+          "title": "Pure math: Order question | Physics Forums",
+          "url": "https://www.physicsforums.com/threads/pure-math-order-question.289406/",
+          "url_retrieved": false,
+          "what_differs": "Only the standard lcm lemma, which is the first step of the solution. It does not ask for the values of c in the additive relation. The page was not in the retrieved list (none were fetched); it was seen only as a search snippet."
+        },
+        {
+          "relation": "shares_technique",
+          "title": "GCD and LCM Properties in Olympiad Math | PDF | Arithmetic | Abstract Algebra",
+          "url": "https://www.scribd.com/document/666079413/IOQM-2029-Properties-of-GCD-LCM",
+          "url_retrieved": false,
+          "what_differs": "Only the gcd parametrisation a=dx, b=dy. Nothing about orders modulo primes or the equation lcm=a+b+c. The page was not in the retrieved list (seen only as a snippet)."
+        },
+        {
+          "relation": "unrelated",
+          "title": "Orders Modulo A Prime",
+          "url": "https://web.evanchen.cc/handouts/ORPR/ORPR.pdf",
+          "url_retrieved": false,
+          "what_differs": "Same topic of orders modulo a prime, but a different problem. No ord_{pq}(2) lcm equation was seen. The page was not in the retrieved list (snippet only)."
+        },
+        {
+          "relation": "shares_technique",
+          "title": "Number Theory Naoki Sato",
+          "url": "https://artofproblemsolving.com/articles/files/SatoNT.pdf",
+          "url_retrieved": false,
+          "what_differs": "Contains the observation that no prime has order 6 for 2, used in a different problem (n | 2^n+1). Only a small sub-fact is shared. The page was not in the retrieved list (snippet only)."
+        }
+      ],
+      "results_seen": 0,
+      "searches_executed": 5,
+      "verdict": "related_work_only"
+    },
+    "recalled_relatives_unverified": [
+      {
+        "confidence": 0.9,
+        "name": "Bang's theorem / Zsigmondy's theorem (standard exercise: for every m≠1,6 there is a prime p with ord_p(2)=m)",
+        "relation": "Standard tool used in the existence part of the solution. It is not a problem with the same statement.",
+        "translatable": false
+      },
+      {
+        "confidence": 0.3,
+        "name": "Generic olympiad exercises on the Diophantine equation lcm(a,b) = a+b+c, solved via the gcd parametrisation a=gx, b=gy",
+        "relation": "Shares the reduction c = g(xy-x-y). The restriction that a and b be orders of 2 modulo primes, with the order-6 exception, is an extra independent layer. I cannot name a specific source.",
+        "translatable": false
+      }
+    ],
+    "search_scope": {
+      "collection_problems": 1,
+      "corpus": {
+        "by_source": {
+          "imo-shortlist": 63,
+          "putnam-archive": 36,
+          "web-search": 2
+        },
+        "problems": 101
+      },
+      "earlier_candidates": 12
+    },
+    "verdict": "no_close_match"
+  },
+  "parent": "",
+  "patterns": {
+    "extremal_example": "c=2 forces orders {4,6}; c=-6 forces order 6; both fail because 2^6-1=3^2*7",
+    "idea_family": "lcm of orders, exceptional set from Zsigmondy exception",
+    "proof_pattern": "gcd parametrisation then factorisation, plus explicit constructions",
+    "statement_form": "determine all integers c (finite exceptional set)"
+  },
+  "provenance": [],
+  "requests": [
+    "rq-25a79263806599d75432",
+    "rq-6015b2adcc57fc8c46f7",
+    "rq-56162c7698457349a7b6",
+    "rq-7d52c43b1463c64d7e88",
+    "rq-03842e71f5796b2ac13e",
+    "rq-864c24ccc72dcb25c655",
+    "rq-910dc82c78a0f6a58feb",
+    "rq-3444bd65051d66e0cfaf",
+    "rq-26bb1d16423833142710",
+    "rq-03842e71f5796b2ac13e",
+    "rq-a505aa1436a3e148e8d0",
+    "rq-910dc82c78a0f6a58feb",
+    "rq-3444bd65051d66e0cfaf",
+    "rq-26bb1d16423833142710"
+  ],
+  "route": "exploration",
+  "run_id": "run-20261204T154619533037Z-367b",
+  "seed_object": "the multiplicative order of a small base modulo products of two primes",
+  "subject": "number_theory",
+  "verification": {
+    "computational_checks": {
+      "scripts": [
+        {
+          "cases_checked": 59340,
+          "counterexample": null,
+          "exhaustive": false,
+          "origin": "setter",
+          "ran": true
+        },
+        {
+          "cases_checked": 66795,
+          "counterexample": null,
+          "exhaustive": false,
+          "origin": "verifier",
+          "ran": true
+        }
+      ],
+      "symbolic": {
+        "counterexample": null,
+        "evaluated": null,
+        "ran": false,
+        "skipped": "no symbolic claim"
+      }
+    },
+    "human_review": "pending",
+    "independent_solver": {
+      "band_estimate": "national-easy",
+      "route": "standard_theorem",
+      "solved": true
+    },
+    "status": "proof verified by a separate model verifier; human review pending",
+    "verifier_confidence": 0.96,
+    "verifier_verdict": "verified"
+  }
+}

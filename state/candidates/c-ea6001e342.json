@@ -1,5 +1,79 @@
 {
+  "accepted_at": "2026-12-04T16:09:44Z",
   "artifacts": {
+    "ablation": {
+      "report": {
+        "artificial_difficulty": [
+          "The existence half depends on citing Bang's theorem as a black box. A contestant who does not know it has no easy substitute.",
+          "The answer is a small set of exceptions {-6,-1,0,2}, so part of the work is checking small cases such as c=-3 and c=3 by hand.",
+          "The case c=-3 needs a separate explicit example (7 and 13) because the generic pair (m,2m) hits the forbidden order 6.",
+          "The standard lcm and gcd bookkeeping is routine and not a hidden idea."
+        ],
+        "decorative_elements": [],
+        "hypothesis_tests": [
+          {
+            "item": "p and q odd",
+            "kind": "hypothesis",
+            "needed": true,
+            "what_happens_if_removed": "ord_n(2) is undefined for even n, so the statement has no meaning. The condition is part of the definition and not decoration."
+          },
+          {
+            "item": "p and q distinct",
+            "kind": "hypothesis",
+            "needed": true,
+            "what_happens_if_removed": "If p=q the modulus is p^2 and the lcm formula fails. The problem would change, and the construction of c=-m with equal orders would need separate handling."
+          },
+          {
+            "item": "base 2",
+            "kind": "constant",
+            "needed": true,
+            "what_happens_if_removed": "The exceptional order 6 (Zsigmondy's exception 2^6-1) comes from base 2. Another base gives a different exception set and a different answer. The constant is the source of the exceptions {-6,2}, not decoration."
+          },
+          {
+            "item": "definition of ord_n(2) for odd n>1",
+            "kind": "definition",
+            "needed": true,
+            "what_happens_if_removed": "The statement cannot be read. It is standard and not padding."
+          },
+          {
+            "item": "'integers c' with the equation ord_{pq}=ord_p+ord_q+c",
+            "kind": "hypothesis",
+            "needed": true,
+            "what_happens_if_removed": "This is the core question. Changing the shift to a fixed constant would trivialise the problem."
+          }
+        ],
+        "independent_exercises_joined": false,
+        "ingredient_tests": [
+          {
+            "explanation": "Without ord_{pq}(2)=lcm(a,b) the condition is not an equation in a and b. The step is short and standard, but everything else rests on it. It also uses that p and q are distinct, because for p=q the modulus is p^2, not a product of two coprime primes.",
+            "ingredient": "order modulo pq is the lcm of orders",
+            "proof_survives_without_it": false
+          },
+          {
+            "explanation": "The factorised form c=g((x-1)(y-1)-1) drives both impossibility arguments. It forces x=1 or y=1 when c<0, gives (x-1)(y-1)=1 for c=0, and gives the finite case check for c=2. An equivalent route uses L=lcm and the coprime quotients L/a, L/b, but that is the same idea in other notation, not a different proof.",
+            "ingredient": "gcd parametrisation a=gx, b=gy",
+            "proof_survives_without_it": false
+          },
+          {
+            "explanation": "If order 6 were allowed, c=-6 would be realised by orders 6 and 12, and c=2 by orders 4 and 6 (lcm 12 = 4+6+2). Both values would then be wrongly included, so the fact is needed. It is the non-existence half of the exceptional case in Bang's theorem, so it overlaps with that ingredient.",
+            "ingredient": "no prime has order 6 (63=3^2*7)",
+            "proof_survives_without_it": false
+          },
+          {
+            "explanation": "The constructions need primes of order c, 2c, 3c, m or 2m for arbitrary integers. The negative values -m are realisable exactly when m is an order, so the full list of possible orders is needed. Elementary substitutes such as prime exponents only give sporadic values of c, not all of them.",
+            "ingredient": "Bang's theorem (Zsigmondy for base 2)",
+            "proof_survives_without_it": false
+          }
+        ],
+        "interaction_line": "If g=2, then (x-1)(y-1)=2, so {x,y}={2,3} and {a,b}={4,6}. This is impossible because no prime has order 6.",
+        "natural_statement": "Determine all integers c such that lcm(a,b)-a-b=c for some orders a=ord_p(2), b=ord_q(2) of two distinct odd primes. Equivalently, determine all c for which there are distinct odd primes p,q with ord_{pq}(2)-ord_p(2)-ord_q(2)=c. This is the original statement, and the answer is every integer except -6, -1, 0, 2.",
+        "simplification_available": false,
+        "simplified_statement": "For an odd integer n>1 let ord_n(2) denote the least positive integer k with n | 2^k-1. Determine all integers c for which there exist two distinct odd primes p and q such that ord_{pq}(2)=ord_p(2)+ord_q(2)+c. (No simpler statement preserves the mathematics.)",
+        "summary": "The solution is correct. The set of exceptional c is exactly {-6,-1,0,2}, and I checked the constructions, including c=-3, c=3 and c=-4. The problem is not two independent exercises. The arithmetic reduction (*) shows that the answer depends on which integers are orders of 2 modulo a prime. The unique exception 6 then removes both c=-6 and c=2, and without it the answer would differ. Each hypothesis and constant is needed and nothing is decorative. The main blemish is the heavy black-box use of Bang's theorem for existence. That is inherent to the problem, not a flaw of the statement, so no simplification is warranted.",
+        "verdict": "clean"
+      },
+      "request": "rq-910dc82c78a0f6a58feb"
+    },
     "develop": {
       "brief": {
         "calibration": [
@@ -324,6 +398,88 @@
         "Existence for general c in sketch 1 needs primes of exact order 2c and 3c (Bang/Zsigmondy, or a cyclotomic argument). That pushes sketch 1 above national-easy unless Zsigmondy may be cited."
       ]
     },
+    "difficulty": {
+      "reports": [
+        {
+          "anchor_comparisons": [
+            {
+              "anchor": "IMO 1972 Problem 1",
+              "reason": "Both turn on one standard tool (pigeonhole there, Zsigmondy here) plus a modest amount of careful execution. Here the execution is a few cases and explicit constructions.",
+              "relation": "comparable"
+            },
+            {
+              "anchor": "Erdos divisibility folklore",
+              "reason": "Both need one structural decomposition (odd part there, gcd/coprime parts here) and then a standard principle. The present problem needs a heavier citation and slightly more casework.",
+              "relation": "comparable"
+            },
+            {
+              "anchor": "IMO 1964 Problem 1",
+              "reason": "That problem is a single period-3 check. Here one must reduce to lcm, parametrize, know Zsigmondy with its exception, and build constructions for all c.",
+              "relation": "harder"
+            },
+            {
+              "anchor": "IMO 2017 Problem 1",
+              "reason": "IMO 2017/1 demands a genuine invariant analysis of a dynamical process. Here, once Zsigmondy is invoked, everything is mechanical.",
+              "relation": "easier"
+            }
+          ],
+          "answers_agree": "yes",
+          "assessed_band": "national-easy",
+          "confidence": 0.75,
+          "decisive_observation": "ord_{pq}(2) = lcm(a,b). Writing a = gx and b = gy with gcd(x,y) = 1 turns the condition into c = g((x-1)(y-1) - 1). By Bang/Zsigmondy, the set of attainable orders is exactly {k ≥ 2 : k ≠ 6}. The four exceptions -6, -1, 0, 2 all come from three facts: an order is at least 2, the order 6 is missing, and the cofactors must be coprime.",
+          "easiest_route_kind": "standard_theorem",
+          "easiest_sound_route": "Use ord_{pq}(2) = lcm(a,b) and the gcd parametrization c = g((x-1)(y-1) - 1). Casework rules out c = 0, c = -1, c = -6 and c = 2 (the last via g | 2, using the missing order 6). Bang's theorem gives primes of orders 2c and 3c (for c = 1 or c ≥ 4) and of orders m and 2m (for c = -m with m ≠ 3, 6). Small cases: (2,5) gives c = 3, and (3,9) or (3,12) gives c = -3.",
+          "elegance": 3,
+          "how_a_contestant_finds_it": "The lcm identity follows immediately from the definition of order via CRT. The gcd parametrization is the reflex move for lcm(a,b) - a - b, and it shows at once that c < 0 forces one order to divide the other, giving c = -ord_p(2). The next question is which integers are orders of 2. A contestant who knows Zsigmondy recalls the 2^6 - 1 exception, and the exceptions then fall out by short casework. Constructions use the families (2d,3d) and (d,2d), plus a few small hand cases.",
+          "no_credit_factors": [
+            "Reliance on Zsigmondy/Bang as a black box citation",
+            "Small hand-checked special cases (c = 1, 3, -2, -3) that are just verification"
+          ],
+          "select_recommendation": "borderline",
+          "solver_solution_sound": "yes",
+          "strongest_objection": "All the depth sits in citing Zsigmondy/Bang as a black box. Without it the constructions for general c are out of reach. With it the problem is a routine parametrization plus casework, and the 'interesting' exceptional set is just an artifact of the single Zsigmondy exception k = 6. Contestants who don't know Zsigmondy are shut out rather than challenged, and those who do find it mechanical."
+        },
+        {
+          "anchor_comparisons": [
+            {
+              "anchor": "IMO 1972 Problem 1",
+              "reason": "Each has one key tool (pigeonhole there, Zsigmondy here) plus a short tidy-up. Here there is a little more casework from the 6-exception, but no deeper idea.",
+              "relation": "comparable"
+            },
+            {
+              "anchor": "IMO 1964 Problem 1",
+              "reason": "This problem needs the lcm/gcd parametrisation, a nontrivial existence theorem and careful exception handling, not just a period-3 check.",
+              "relation": "harder"
+            },
+            {
+              "anchor": "IMO 2017 Problem 1",
+              "reason": "IMO 2017/1 requires discovering mod-3 dynamics and an eventual-behaviour argument. Here the structure is forced once Zsigmondy is cited.",
+              "relation": "easier"
+            }
+          ],
+          "answers_agree": "yes",
+          "assessed_band": "national-easy",
+          "confidence": 0.75,
+          "decisive_observation": "ord_{pq}(2) = lcm(a,b). With a = gx, b = gy and gcd(x,y) = 1, this gives c = g((x-1)(y-1) - 1). By Zsigmondy/Bang, the possible values of ord_p(2) are exactly the integers k >= 2 with k != 6. The sign of c then splits the analysis: c < 0 forces x = 1 and c = -a, and the k = 6 gap rules out -6 and also 2 (via {a,b} = {4,6}).",
+          "easiest_route_kind": "standard_theorem",
+          "easiest_sound_route": "1. ord_{pq}(2) = lcm(a,b), which gives c = g((x-1)(y-1) - 1).\n2. c < 0 forces c = -a. Since a >= 2 and no prime has order 6, c != -1 and c != -6.\n3. c = 0 and c = 2 are excluded by small factor checks; for c = 2 this again uses the missing order 6.\n4. Constructions from Zsigmondy: orders (m, 2m) give c = -m, and orders (2c, 3c) give c >= 4. The remaining small cases have explicit witnesses: -2 from primes 3, 5; -3 from 7, 73 or 7, 13; 1 from 3, 7; 3 from 3, 31.",
+          "elegance": 3,
+          "how_a_contestant_finds_it": "The lcm identity follows at once from the CRT characterisation of the order. Subtracting a + b from an lcm naturally suggests the gcd parametrisation, and factoring xy - x - y as (x-1)(y-1) - 1 is the standard move. A contestant then needs to know which integers are orders of 2 modulo primes. That calls for Zsigmondy. Checking 63 = 9·7 reveals that 6 is the lone exception, and this explains the odd excluded values.",
+          "no_credit_factors": [
+            "reliance on Zsigmondy/Bang as a black box",
+            "small-case witnesses (c=-3, 1, 3) are hand-picked computations",
+            "exceptional set comes solely from the k=6 Zsigmondy exception"
+          ],
+          "select_recommendation": "borderline",
+          "solver_solution_sound": "yes",
+          "strongest_objection": "The problem's content is essentially Zsigmondy's theorem applied as a black box, followed by short casework. Once that theorem is invoked, little original insight remains. Some competitions also frown on Zsigmondy as heavy machinery, and without it the existence constructions (a prime with prescribed order 2c, 3c, m, 2m) are much harder. Either the problem is routine or it depends on a citation."
+        }
+      ],
+      "requests": [
+        "rq-3444bd65051d66e0cfaf",
+        "rq-26bb1d16423833142710"
+      ]
+    },
     "originality": {
       "neighbors_with_text": [
         "p-e4175484a65e",
@@ -399,6 +555,115 @@
         "verdict": "no_close_match"
       },
       "request": "rq-6015b2adcc57fc8c46f7"
+    },
+    "prior_art": {
+      "assessment": {
+        "checked_on": "2026-12-04",
+        "matches": [
+          {
+            "confidence": 0.9,
+            "quote_similarity": 0.1562,
+            "quoted_statement": "Prove that if p and q are distinct odd primes, and a is not divisible by either p or q, we have ordpq(a) = lcm(ordp(a); ordq(a))",
+            "relation": "shares_technique",
+            "title": "Pure math: Order question | Physics Forums",
+            "translatable": false,
+            "url": "https://www.physicsforums.com/threads/pure-math-order-question.289406/",
+            "url_retrieved": false,
+            "what_differs": "Only the standard lcm lemma, which is the first step of the solution. It does not ask for the values of c in the additive relation. The page was not in the retrieved list (none were fetched); it was seen only as a search snippet."
+          },
+          {
+            "confidence": 0.9,
+            "quote_similarity": 0.0,
+            "quoted_statement": "a.b +63 = lcm(a,b) + gcd(a,b)",
+            "relation": "shares_technique",
+            "title": "GCD and LCM Properties in Olympiad Math | PDF | Arithmetic | Abstract Algebra",
+            "translatable": false,
+            "url": "https://www.scribd.com/document/666079413/IOQM-2029-Properties-of-GCD-LCM",
+            "url_retrieved": false,
+            "what_differs": "Only the gcd parametrisation a=dx, b=dy. Nothing about orders modulo primes or the equation lcm=a+b+c. The page was not in the retrieved list (seen only as a snippet)."
+          },
+          {
+            "confidence": 0.85,
+            "quote_similarity": 0.1304,
+            "quoted_statement": "Find all positive integers n such that n divides 2^n − 1",
+            "relation": "unrelated",
+            "title": "Orders Modulo A Prime",
+            "translatable": false,
+            "url": "https://web.evanchen.cc/handouts/ORPR/ORPR.pdf",
+            "url_retrieved": false,
+            "what_differs": "Same topic of orders modulo a prime, but a different problem. No ord_{pq}(2) lcm equation was seen. The page was not in the retrieved list (snippet only)."
+          },
+          {
+            "confidence": 0.85,
+            "quote_similarity": 0.0,
+            "quoted_statement": "",
+            "relation": "shares_technique",
+            "title": "Number Theory Naoki Sato",
+            "translatable": false,
+            "url": "https://artofproblemsolving.com/articles/files/SatoNT.pdf",
+            "url_retrieved": false,
+            "what_differs": "Contains the observation that no prime has order 6 for 2, used in a different problem (n | 2^n+1). Only a small sub-fact is shared. The page was not in the retrieved list (snippet only)."
+          }
+        ],
+        "page_similarity": [],
+        "pages_read": 0,
+        "queries": [],
+        "results_seen": 0,
+        "searches_billed": 5,
+        "searches_executed": 5,
+        "tool_errors": []
+      },
+      "enabled": true,
+      "judgment": {
+        "matches": [
+          {
+            "confidence": 0.9,
+            "quoted_statement": "Prove that if p and q are distinct odd primes, and a is not divisible by either p or q, we have ordpq(a) = lcm(ordp(a); ordq(a))",
+            "relation": "shares_technique",
+            "title": "Pure math: Order question | Physics Forums",
+            "translatable": false,
+            "url": "https://www.physicsforums.com/threads/pure-math-order-question.289406/",
+            "what_differs": "Only the standard lcm lemma, which is the first step of the solution. It does not ask for the values of c in the additive relation. The page was not in the retrieved list (none were fetched); it was seen only as a search snippet."
+          },
+          {
+            "confidence": 0.9,
+            "quoted_statement": "a.b +63 = lcm(a,b) + gcd(a,b)",
+            "relation": "shares_technique",
+            "title": "GCD and LCM Properties in Olympiad Math | PDF | Arithmetic | Abstract Algebra",
+            "translatable": false,
+            "url": "https://www.scribd.com/document/666079413/IOQM-2029-Properties-of-GCD-LCM",
+            "what_differs": "Only the gcd parametrisation a=dx, b=dy. Nothing about orders modulo primes or the equation lcm=a+b+c. The page was not in the retrieved list (seen only as a snippet)."
+          },
+          {
+            "confidence": 0.85,
+            "quoted_statement": "Find all positive integers n such that n divides 2^n − 1",
+            "relation": "unrelated",
+            "title": "Orders Modulo A Prime",
+            "translatable": false,
+            "url": "https://web.evanchen.cc/handouts/ORPR/ORPR.pdf",
+            "what_differs": "Same topic of orders modulo a prime, but a different problem. No ord_{pq}(2) lcm equation was seen. The page was not in the retrieved list (snippet only)."
+          },
+          {
+            "confidence": 0.85,
+            "quoted_statement": "",
+            "relation": "shares_technique",
+            "title": "Number Theory Naoki Sato",
+            "translatable": false,
+            "url": "https://artofproblemsolving.com/articles/files/SatoNT.pdf",
+            "what_differs": "Contains the observation that no prime has order 6 for 2, used in a different problem (n | 2^n+1). Only a small sub-fact is shared. The page was not in the retrieved list (snippet only)."
+          }
+        ],
+        "search_gaps": "No pages could be opened, so judgments rest on snippets. Search 5 (quoted phrase) returned nothing. Zsigmondy/Bang, MathStackExchange, MathOverflow, AoPS contest collections, journal problem columns, books and non-English sources were not searched directly. Small-case angles such as orders {4,6} or c=-6 were not tried as separate queries. The exercise lists in the Evan Chen handout were not read in full.",
+        "searched_adequately": true,
+        "summary": "Five distinct searches covered the core condition, the lcm lemma, the order-6 key observation, and the gcd parametrisation, which gives at least three angles. No snippet suggested the same problem, so not opening pages is justified. Only shared techniques were found: the lcm lemma, the gcd parametrisation, and the no-prime-of-order-6 fact. No same problem, disguised copy or close variant was found. Gaps are listed for a human reviewer.",
+        "verdict": "related_work_only"
+      },
+      "registered_relatives": [],
+      "report": "Report\n\n**1. Searches** (5 of 6 used; no page fetches, because no result looked close enough to warrant one)\n1. order of 2 modulo pq equals ord_p(2)+ord_q(2)+c primes find all integers c\n2. olympiad primes p q ord_{pq}(2) = ord_p(2) + ord_q(2) lcm of orders\n3. no prime has multiplicative order 6 of 2, 2^6-1=63; lcm(a,b)=a+b+c orders of 2 modulo primes\n4. lcm(a,b) = a + b + c for which integers c solutions gcd parametrisation a=gx b=gy olympiad\n5. \"order of 2 modulo pq\" equals sum of orders modulo p and modulo q, distinct odd primes, determine all (the search returned no output)\n\n**2. Findings**\n\nI found no page that states this problem or a disguised copy of it. These are the pages that were at all close, judged from search snippets only.\n\n- https://www.physicsforums.com/threads/pure-math-order-question.289406/ (\"Pure math: Order question | Physics Forums\"). The statement, as retrieved: \"Prove that if p and q are distinct odd primes, and a is not divisible by either p or q, we have ordpq(a) = lcm(ordp(a); ordq(a))\". This is the standard lemma used in the first step of the solution. It is not the new problem. Classification: shares a technique (a lemma only).\n- https://www.scribd.com/document/666079413/IOQM-2029-Properties-of-GCD-LCM (\"GCD and LCM Properties in Olympiad Math | PDF | Arithmetic | Abstract Algebra\"). It states the standard fact that gcd(a,b)=d gives a=dx, b=dy with x, y coprime and lcm = dxy. It also has gcd/lcm exercises such as AMC 10 2018: \"a.b +63 = lcm(a,b) + gcd(a,b)\". Nothing in it concerns orders modulo primes, or the equation lcm = a+b+c with a, b restricted to orders of 2. Classification: shares a technique (the gcd parametrisation only).\n- https://web.evanchen.cc/handouts/ORPR/ORPR.pdf (\"Orders Modulo A Prime\"). This is a handout of problems about orders modulo a prime, including the problem \"Find all positive integers n such that n divides 2^n − 1\". I saw no problem there about ord_{pq}(2) or an lcm equation. Classification: unrelated apart from the topic.\n- https://artofproblemsolving.com/articles/files/SatoNT.pdf (\"Number Theory Naoki Sato\"). One worked solution shows that 2^6 ≡ 1 (mod p) forces p | 63, hence p = 7, and that the order of 2 mod 7 is 3. This is the same \"no prime has order 6\" observation, used inside a different problem (finding n with n | 2^n + 1). Classification: shares a technique (the order-6 fact only).\n- https://nyjm.albany.edu/j/2021/27-23p.pdf and https://arxiv.org/html/1912.02554v2. Both are research papers comparing orders ord_p(α) and ord_p(β) as p varies. They are unrelated to an additive relation between ord_{pq}, ord_p and ord_q.\n\nNothing turned up for the two other angles. I found no source for the answer set (all integers except −6, −1, 0, 2). I also found no source for the identity c = g((x−1)(y−1)−1) with the order restriction.\n\n**3. Gaps**\n- I fetched no pages. All judgements come from search snippets, so a full text I never saw might still contain something relevant, for example the exercise lists in the Evan Chen handout or the Stevens/Altizio notes.\n- Search 5 returned nothing, so the quoted-phrase angle was effectively untested.\n- I did not search the Zsigmondy/Bang lead specifically. It is a known tool and not a problem with the same statement.\n- I did not search Mathematics Stack Exchange, MathOverflow, AoPS contest collections, or journal problem columns directly. The queries were general, and none of them returned a hit from those sites on this topic.\n- I did not try the small-case or extremal-example angles, such as \"orders {4,6}\" or specific values like c = −6, as separate queries.\n\nOverall: nothing found in these searches that matches the problem or a routine renaming of it. The sources found supply only standard tools: the lcm lemma, the gcd parametrisation, and the order-6 fact.",
+      "requests": [
+        "rq-03842e71f5796b2ac13e",
+        "rq-a505aa1436a3e148e8d0"
+      ]
     },
     "solve": {
       "report": {
@@ -2604,8 +2869,86 @@
   },
   "band_target": "national-easy",
   "batch_id": "b-951fb8a6",
+  "closed": "2026-12-04T16:09:44Z",
   "created": "2026-12-04T15:51:19Z",
-  "decision": null,
+  "decision": {
+    "band_published": "national-easy",
+    "elegance_recorded_not_used": [
+      3,
+      3
+    ],
+    "fills_requested_slot": true,
+    "gates": {
+      "correctness": {
+        "notes": [
+          "proof verified line by line by a separate verifier; searches found no counterexample (a search is not a proof)"
+        ],
+        "reasons": [],
+        "status": "pass"
+      },
+      "difficulty": {
+        "assessed_band": "national-easy",
+        "confidence": 0.75,
+        "disagreement_bands": 0,
+        "evidence": [
+          {
+            "band": "national-easy",
+            "confidence": 0.75,
+            "detail": "Use ord_{pq}(2) = lcm(a,b) and the gcd parametrization c = g((x-1)(y-1) - 1). Casework rules out c = 0, c = -1, c = -6 and c = 2 (the last via g | 2, using the missing order 6). Bang's theorem gives p",
+            "source": "calibrator 1"
+          },
+          {
+            "band": "national-easy",
+            "detail": "standard_theorem: Reduce to lcm(a,b) - a - b with gcd parametrization, then use Zsigmondy/Bang to know exactly which integers occur as ord_p(2).",
+            "source": "independent solver (judged sound)"
+          },
+          {
+            "band": "national-easy",
+            "confidence": 0.75,
+            "detail": "1. ord_{pq}(2) = lcm(a,b), which gives c = g((x-1)(y-1) - 1).\n2. c < 0 forces c = -a. Since a >= 2 and no prime has order 6, c != -1 and c != -6.\n3. c = 0 and c = 2 are excluded by small factor checks",
+            "source": "calibrator 2"
+          }
+        ],
+        "meets_target": true,
+        "no_credit_factors": [
+          "Reliance on Zsigmondy/Bang as a black box citation",
+          "Small hand-checked special cases (c = 1, 3, -2, -3) that are just verification",
+          "exceptional set comes solely from the k=6 Zsigmondy exception",
+          "reliance on Zsigmondy/Bang as a black box",
+          "small-case witnesses (c=-3, 1, 3) are hand-picked computations"
+        ],
+        "notes": [],
+        "reasons": [],
+        "status": "pass"
+      },
+      "editorial": {
+        "dropped_ingredient_claims": [],
+        "notes": [
+          "artificial difficulty noted (no credit given): The existence half depends on citing Bang's theorem as a black box. A contestant who does not know it has no easy substitute.; The answer is a small set of exceptions {-6,-1,0,2}, so part of the work is checking small cases such as c=-3 and c=3 by hand.; The case c=-3 needs a separate explicit examp"
+        ],
+        "reasons": [],
+        "status": "pass"
+      },
+      "interest": {
+        "notes": [
+          "triage: pooled interest 7.0/10 from 3 judges, spread 0.0, picked by 3"
+        ],
+        "reasons": [],
+        "status": "pass"
+      },
+      "originality": {
+        "notes": [
+          "possible relative recalled by the reviewer (unverified): Bang's theorem / Zsigmondy's theorem (standard exercise: for every m≠1,6 there is a prime p with ord_p(2)=m) - Standard tool used in the existence part of the solution. It is not a problem with the same statement.",
+          "no close match found in 5 web searches on 2026-12-04 (0 pages read)",
+          "no close match found in the searched corpus"
+        ],
+        "reasons": [],
+        "status": "pass"
+      }
+    },
+    "outcome": "accepted",
+    "reasons": []
+  },
   "fixture": false,
   "history": [
     {
@@ -2683,10 +3026,54 @@
       "outcome": "reopened at prior_art: search judge now told that OpenRouter search cannot open pages (was quarantined: originality: online search judged inadequate: No pages were fetched, so every judgement rests on snippets. The report says nothing looked close, but the Evan Ch)",
       "requests": [],
       "stage": "reopen"
+    },
+    {
+      "at": "2026-12-04T16:09:44Z",
+      "outcome": "related_work_only",
+      "requests": [
+        "rq-03842e71f5796b2ac13e",
+        "rq-a505aa1436a3e148e8d0"
+      ],
+      "stage": "prior_art"
+    },
+    {
+      "at": "2026-12-04T16:09:44Z",
+      "outcome": "clean",
+      "requests": [
+        "rq-910dc82c78a0f6a58feb"
+      ],
+      "stage": "ablation"
+    },
+    {
+      "at": "2026-12-04T16:09:44Z",
+      "outcome": "national-easy, national-easy",
+      "requests": [
+        "rq-3444bd65051d66e0cfaf",
+        "rq-26bb1d16423833142710"
+      ],
+      "stage": "difficulty"
+    },
+    {
+      "at": "2026-12-04T16:09:44Z",
+      "outcome": "accepted",
+      "requests": [],
+      "stage": "decide"
+    },
+    {
+      "at": "2026-12-04T16:09:44Z",
+      "outcome": "written",
+      "requests": [],
+      "stage": "publish"
     }
   ],
   "id": "c-ea6001e342",
   "parent": "",
+  "published": {
+    "band": "national-easy",
+    "created": true,
+    "index_entry_added": true,
+    "path": "problems/national-easy/c-ea6001e342"
+  },
   "route": "exploration",
   "run_id": "run-20261204T154619533037Z-367b",
   "seed": {
@@ -2739,9 +3126,9 @@
       "why_interesting": "The answer's exceptions come from two different sources. Some ($c=0$) are arithmetic; the others ($c=-6$, $c=2$) are the Zsigmondy exception $2^6-1=3^2\\cdot7$ showing up in disguise."
     }
   },
-  "stage": "prior_art",
-  "status": "pending",
+  "stage": "done",
+  "status": "accepted",
   "subject": "number_theory",
   "transcript": "",
-  "updated": "2026-12-04T16:08:36Z"
+  "updated": "2026-12-04T16:09:44Z"
 }

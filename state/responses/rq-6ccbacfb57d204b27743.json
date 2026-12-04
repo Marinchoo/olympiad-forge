@@ -1,0 +1,64 @@
+{
+  "at": "2026-12-04T16:18:50Z",
+  "candidate_id": "c-4d5f0f8489",
+  "cost_usd": 0.085188,
+  "effort": "high",
+  "evidence": {},
+  "input_sha256": "b7534916de85a13e6557744b73e4c0695bb349a0dd49350d748f78e71d18cfb5",
+  "model": "claude-opus-5-5",
+  "model_served": "anthropic/claude-opus-5.5",
+  "output": {
+    "anchor_comparisons": [
+      {
+        "anchor": "IMO 1975 Problem 1",
+        "reason": "Both upper bounds reduce to a standard tool (rearrangement there, Cayley–Hamilton here). But this problem also needs a sharpness construction with nontrivial walk counting, which has no analogue in 1975/1.",
+        "relation": "harder"
+      },
+      {
+        "anchor": "Erdos divisibility folklore",
+        "reason": "That problem is a single pigeonhole idea. Here one needs the recurrence argument with the d_0 trick and a separately discovered extremal example.",
+        "relation": "harder"
+      },
+      {
+        "anchor": "IMO 2017 Problem 1",
+        "reason": "Both need one structural reduction (mod 3 classes there, an order-2n recurrence here) plus careful casework to settle all cases. The sharpness construction here is about as demanding as the residue-1 analysis.",
+        "relation": "comparable"
+      },
+      {
+        "anchor": "IMO 2014 Problem 1",
+        "reason": "Both have one key reformulation followed by clean verification. This one is slightly heavier because of the explicit extremal construction and its verification.",
+        "relation": "comparable"
+      }
+    ],
+    "answers_agree": "yes",
+    "assessed_band": "national-hard",
+    "confidence": 0.55,
+    "decisive_observation": "Write w_k = tr A^k. The product of the two characteristic polynomials, f·g, has degree 2n and kills both A and B. So d_k = w_k(G) − w_k(H) satisfies a monic integer recurrence of order 2n. Since d_0 = n − n = 0 for free, only d_1..d_{2n−1} need checking. Sharpness comes from comparing the odd cycle C_ℓ (ℓ ∈ {n−1, n}) with a 'cycle plus chord' digraph. Over F_2 this digraph has characteristic polynomial 1 + t^{n−1} + t^n, and the two trace sequences first differ in parity at k = 2n−1.",
+    "easiest_route_kind": "standard_theorem",
+    "easiest_sound_route": "Upper bound: Cayley–Hamilton for fg gives an order-2n integer recurrence for d_k; d_0 = 0 plus d_1..d_{2n−1} even gives 2n consecutive even terms, and induction finishes. Lower bound: an explicit pair, either the setter's C_ℓ versus the cycle-with-chord H counted by decomposing walks into returns of lengths n and n−1, or the solver's companion matrices of 1 + t^{2b+1} and 1 + t^{n−1} + t^n, checked through the F_2 generating function identity.",
+    "elegance": 4,
+    "how_a_contestant_finds_it": "Translating closed walks into traces of A^k is standard. A contestant who knows Cayley–Hamilton will look for one linear recurrence satisfied by both trace sequences, and the product f·g is the obvious choice. The off-by-one to 2n−1 comes from noticing that the k = 0 term is automatically equal. For sharpness, small cases help. For n = 2, a loop versus the Fibonacci matrix first differs at k = 3. A natural generalisation is a long cycle versus the same cycle with one extra chord, whose returns have lengths n and n−1. The solver's alternative is over F_2: Frobenius gives P = F(t^2) + tO(t^2), and a Padé-style degree count (deg O + deg F ≤ n−1) yields both bounds at once and gives the extremal polynomials directly.",
+    "no_credit_factors": [
+      "parity-of-n casework in the construction",
+      "separate handling of n = 1 and n = 2",
+      "bookkeeping of walk positions when counting w_n(H) and w_{2n−1}(H)"
+    ],
+    "select_recommendation": "borderline",
+    "solver_solution_sound": "yes",
+    "strongest_objection": "The upper bound is a routine Cayley–Hamilton/recurrence argument, essentially textbook once traces appear. Its only twist is using d_0 = 0. All the real content is in the sharpness construction, which requires splitting n by parity and checking n = 2 separately. The problem also leans on linear algebra (characteristic polynomials, Cayley–Hamilton) that is not in the standard olympiad syllabus, which advantages contestants with university background."
+  },
+  "prompt_version": "calibrator/1",
+  "provider": "openrouter",
+  "provider_request_id": "gen-1796401092-x4XlLAYpVlE42CiGQy7z",
+  "request_id": "rq-6ccbacfb57d204b27743",
+  "role": "calibrator",
+  "stage": "difficulty",
+  "status": "completed",
+  "step": "calibrator-2",
+  "usage": {
+    "cost_usd_micros": 85188,
+    "input_tokens": 6917,
+    "output_tokens": 2876,
+    "reasoning_tokens": 1461
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "at": "2026-12-04T16:17:30Z",
+  "candidate_id": "c-4d5f0f8489",
+  "cost_usd": 0.419834,
+  "effort": "medium",
+  "evidence": {
+    "cited": [],
+    "errors": [],
+    "fetched": [],
+    "queries": [],
+    "results": [],
+    "searches_billed": 4
+  },
+  "input_sha256": "d86a667badfdc09f10ee4581495098f199cda47d439337fe6c86a47b67fa0219",
+  "model": "claude-sonnet-5-5",
+  "model_served": "anthropic/claude-sonnet-5.5",
+  "output": {
+    "text": "**Searches** (4 of 6 used, no fetches)\n1. `number of closed walks of length k mod 2 directed graphs n vertices equal for k up to 2n-1 then all k`\n2. `trace of A^k parity same for k=1..m implies all k, adjacency matrices mod 2, olympiad closed walks directed graph loops`\n3. `tr(A^k) ≡ tr(B^k) mod 2 for all k 0-1 matrices n×n how many k suffice 2n-1`\n4. `traces of powers mod 2 of 0-1 matrices, closed walk counts parity determine for all k, first 2n-1 terms, cycles of length n and n-1 sharing vertex`\n\n**Findings**\n\nI fetched no pages, so everything below comes from search-result snippets. No result stated this problem or a renamed version of it. These are the closest results, none of them close:\n\n- https://arxiv.org/pdf/2511.08333, \"Characteristic polynomials of {±1}-matrices modulo a power of 2\" (also at https://arxiv.org/html/2511.08333).\n  - The snippets show it treats walks in digraphs and traces of powers of adjacency matrices.\n  - Proposition 2.6 there says that for an undirected simple graph, 1ᵀA^k1 is even.\n  - It also uses path and cycle constructions mod 2^e.\n  - It is about characteristic-polynomial congruence classes of ±1 matrices, not about how many initial parities of closed-walk counts determine all of them.\n  - Relation: unrelated, apart from sharing the tools of traces mod 2 and cycle and path graphs.\n- https://en.wikipedia.org/wiki/Trace_(linear_algebra), \"Trace (linear algebra) - Wikipedia\".\n  - It notes that in characteristic zero, tr(A^k)=0 for all k implies A is nilpotent, and that this fails in positive characteristic (the identity matrix is a counterexample).\n  - Relation: background for the reviewer's characteristic-zero lead, and not the same statement.\n- https://www.d.umn.edu/~jgreene/papers/Lucas_Traces.pdf, \"Lucas sequences and traces of matrix products\". Unrelated.\n- The remaining hits are generic closed-walk and adjacency-matrix material: UCSD, MIT 6.042, Hopkins and Reiner lecture notes, Dsouza–Krebs, Hemmecke–Kosub, and others. All are unrelated.\n\nFor the two reviewer leads:\n- **Common-recurrence fact (Cayley–Hamilton on traces):** I found no page stating it in this form. I did not look for a page that proves it.\n- **Characteristic-zero Newton-identities exercise:** I found no specific page. The Wikipedia trace snippet only touches the failure in positive characteristic.\n\nNothing found in these searches matches the problem, its answer 2n−1, or the sharpness construction. That construction is the digraph with edges i→i+1, n→1 and n→2, compared against C_n or C_{n−1}. These searches would not detect it if it appeared under different wording.\n\n**Gaps**\n- I stopped after 4 searches and did not use the last 2.\n- I fetched no pages, so I did not read the statements of any near hits in full.\n- Angles not tried:\n  - Searching for the extremal example in words.\n  - Searching for the special case n=2 or small n, such as 2×2 0-1 matrices with equal trace parities.\n  - Searching Math StackExchange or AoPS for \"traces of powers mod 2\", \"Newton identities fail mod 2\", or \"Cayley–Hamilton trace sequence period\".\n  - Searching for combinatorial-species or zeta-function results about closed-walk counts mod p, such as the Ihara or Artin–Mazur zeta function mod 2.\n  - Searching the research literature on \"linear recurrence mod 2, number of terms determine sequence\" for adjacency matrices.\n- The search tool returned no AoPS or Math StackExchange results in these queries, so those sites are effectively unchecked."
+  },
+  "prompt_version": "prior-art-search/2",
+  "provider": "openrouter",
+  "provider_request_id": "gen-1796401032-B03dFmcUJjYlarKbTVxT",
+  "request_id": "rq-78d4569e8bfcbe19afbb",
+  "role": "searcher",
+  "stage": "prior_art",
+  "status": "completed",
+  "step": "prior-art-search",
+  "usage": {
+    "cost_usd_micros": 419834,
+    "input_tokens": 180817,
+    "output_tokens": 1820,
+    "reasoning_tokens": 81,
+    "web_search_requests": 4
+  }
+}

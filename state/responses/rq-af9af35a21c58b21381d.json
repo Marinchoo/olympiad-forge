@@ -1,0 +1,103 @@
+{
+  "at": "2026-12-04T16:15:15Z",
+  "candidate_id": "c-4d5f0f8489",
+  "cost_usd": 0.115292,
+  "effort": "high",
+  "evidence": {},
+  "input_sha256": "bf5d379a96424b0e031268d0badf9ad217d992530e7da823f4280d1f843240da",
+  "model": "claude-opus-5-5",
+  "model_served": "anthropic/claude-opus-5.5",
+  "output": {
+    "comparisons": [
+      {
+        "independent_step": "Cayley–Hamilton applied to the product of the two characteristic polynomials gives an order-2n recurrence for d_k, with d_0=0 for free. Sharpness needs a two-cycle digraph built for the purpose.",
+        "neighbor_id": "p-09c7b9c3c587",
+        "relation": "unrelated",
+        "translatable": false,
+        "what_differs": "Putnam 2021 B5 works with matrices over F_2 and the associated digraph, but it proves that the property 'all principal minors odd' survives taking powers. It does this via acyclicity and a triangular form. The new problem asks for the sharp number of trace parities (closed-walk counts mod 2) needed to determine all of them. The new problem is not that problem again, nor a special case, generalisation or re-parametrisation of it; the overlap is only the matrix/digraph-over-F_2 setting."
+      },
+      {
+        "independent_step": "The whole argument.",
+        "neighbor_id": "p-927dae3cea6a",
+        "relation": "unrelated",
+        "translatable": false,
+        "what_differs": "Fibonacci numbers, Wilson's theorem and Cassini's identity; there is no matrix-trace or closed-walk content."
+      },
+      {
+        "independent_step": "The whole argument.",
+        "neighbor_id": "p-df2523703e71",
+        "relation": "unrelated",
+        "translatable": false,
+        "what_differs": "Counts periodic sequences given by a rational recurrence mod p. It shares only the general theme of recurrences and congruences."
+      },
+      {
+        "independent_step": "The whole argument.",
+        "neighbor_id": "p-5cfae4f5bc06",
+        "relation": "unrelated",
+        "translatable": false,
+        "what_differs": "A real-analysis optimisation problem with no connection."
+      },
+      {
+        "independent_step": "The whole argument.",
+        "neighbor_id": "p-0f197b827982",
+        "relation": "unrelated",
+        "translatable": false,
+        "what_differs": "Cyclic arithmetic-progression sequences; no connection."
+      },
+      {
+        "independent_step": "Using d_0=0 together with the order-2n recurrence from f·g. The sharpness construction H, with returns B and S whose single primitive closed walk BS first breaks parity agreement at length 2n-1.",
+        "neighbor_id": "p-03f19e0e9a28",
+        "relation": "shares_technique",
+        "translatable": false,
+        "what_differs": "Putnam 2022 A6 also asks for the extremal number of power-sum equalities that forces equality, and it uses a rational-function / pole-order or Newton-identity argument over the reals. The new problem is not that problem again, nor a special case, generalisation or re-parametrisation. It works mod 2, where Newton's identities break down because of division by k. It needs the extra observation that d_0=n-n=0 gives one term for free, so the bound is 2n-1 rather than 2n. It also needs an explicit digraph pair (cycles of lengths n and n-1 sharing a vertex) realising the first discrepancy at 2n-1. That construction has no analogue in A6, whose extremal example uses Chebyshev/cosine points."
+      },
+      {
+        "independent_step": "The whole argument.",
+        "neighbor_id": "c-ea6001e342",
+        "relation": "unrelated",
+        "translatable": false,
+        "what_differs": "Multiplicative orders of 2 modulo primes, Zsigmondy; no matrix or walk structure. It is a different discovery."
+      },
+      {
+        "independent_step": "The whole argument.",
+        "neighbor_id": "c-0149ec5331",
+        "relation": "unrelated",
+        "translatable": false,
+        "what_differs": "Counting board colourings via staircase wall paths; unrelated. It is a different discovery."
+      }
+    ],
+    "confidence": 0.8,
+    "recalled_relatives": [
+      {
+        "confidence": 0.8,
+        "name": "Standard fact: two sequences satisfying a common linear recurrence of order d that agree on d consecutive terms agree forever (e.g. traces of powers via Cayley–Hamilton)",
+        "relation": "Supplies the upper-bound half of the proof. Sharpness and the d_0 trick are extra.",
+        "translatable": false
+      },
+      {
+        "confidence": 0.7,
+        "name": "Standard linear algebra exercise: over characteristic 0, tr A^k = tr B^k for k=1..n implies equal characteristic polynomials (Newton's identities)",
+        "relation": "Characteristic-zero analogue. Its proof fails mod 2, which is why the answer is 2n-1 rather than n.",
+        "translatable": false
+      }
+    ],
+    "same_discovery": false,
+    "sibling_of_output": "",
+    "summary": "The new problem asks for the sharp number of parity agreements of closed-walk counts that forces agreement for all lengths; the answer is 2n-1. The upper bound uses the standard recurrence-from-Cayley–Hamilton idea applied to f·g, with the free term d_0=0. The lower bound needs a digraph construction built for the purpose. Putnam 2022 A6, the source of the idea card, shares the theme 'how many power-sum equalities force equality' but works over the reals with different tools and examples, so no proof translates. Putnam 2021 B5 shares only the F_2 matrix/digraph setting. The other corpus and collection neighbours are unrelated, and neither collection problem rests on the same discovery.",
+    "verdict": "no_close_match"
+  },
+  "prompt_version": "originality/1",
+  "provider": "openrouter",
+  "provider_request_id": "gen-1796400887-tE2LaqqxpPlA3Fnf2Swy",
+  "request_id": "rq-af9af35a21c58b21381d",
+  "role": "originality",
+  "stage": "originality",
+  "status": "completed",
+  "step": "originality",
+  "usage": {
+    "cost_usd_micros": 115292,
+    "input_tokens": 17668,
+    "output_tokens": 2231,
+    "reasoning_tokens": 499
+  }
+}

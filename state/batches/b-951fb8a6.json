@@ -1,5 +1,8 @@
 {
-  "accepted": [],
+  "accepted": [
+    "c-ea6001e342",
+    "c-4d5f0f8489"
+  ],
   "accepted_other_band": [],
   "band": "national-easy",
   "candidates_started": 3,
@@ -7,5 +10,5 @@
   "created": "2026-12-04T15:13:22Z",
   "id": "b-951fb8a6",
   "sessions_started": 2,
-  "status": "open"
+  "status": "filled"
 }

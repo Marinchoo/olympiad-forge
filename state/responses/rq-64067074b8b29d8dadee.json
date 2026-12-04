@@ -1,0 +1,50 @@
+{
+  "at": "2026-12-04T16:17:37Z",
+  "candidate_id": "c-4d5f0f8489",
+  "cost_usd": 0.019856,
+  "effort": "medium",
+  "evidence": {},
+  "input_sha256": "0e2d01aa55dcc3f4f1a8473d48a1916058ed696b66be6d925df74d71291f7f62",
+  "model": "claude-sonnet-5-5",
+  "model_served": "anthropic/claude-sonnet-5.5",
+  "output": {
+    "matches": [
+      {
+        "confidence": 0.85,
+        "quoted_statement": "Proposition 2.6 there says that for an undirected simple graph, 1ᵀA^k1 is even.",
+        "relation": "unrelated",
+        "title": "Characteristic polynomials of {±1}-matrices modulo a power of 2",
+        "translatable": false,
+        "url": "https://arxiv.org/pdf/2511.08333",
+        "what_differs": "It studies characteristic polynomial congruence classes of ±1 matrices mod 2^e. It does not ask how many initial parities of closed-walk counts determine all of them. It shares only the tools of traces mod 2 and cycle/path graphs. The page is not in the list of retrieved pages (none were retrieved); it was judged from a snippet only."
+      },
+      {
+        "confidence": 0.9,
+        "quoted_statement": "in characteristic zero, tr(A^k)=0 for all k implies A is nilpotent, and that this fails in positive characteristic (the identity matrix is a counterexample).",
+        "relation": "unrelated",
+        "title": "Trace (linear algebra) - Wikipedia",
+        "translatable": false,
+        "url": "https://en.wikipedia.org/wiki/Trace_(linear_algebra)",
+        "what_differs": "Background fact only. It has no closed-walk parity statement, no bound on k, and no sharpness construction. The page is not in the list of retrieved pages; it was judged from a snippet only."
+      }
+    ],
+    "search_gaps": "No page was opened, because the tool returns only titles and excerpts. No excerpt suggested the same problem, so none required follow-up. Untried angles: searching for the extremal construction in words, the small case n=2, and AoPS and Math StackExchange for traces of powers mod 2, Newton identities failing mod 2, or Cayley–Hamilton trace recurrences. Other gaps: the Ihara and Artin–Mazur zeta function mod 2 literature, the research literature on linear recurrences mod 2 and how many terms determine a sequence, other languages, and books. The tool returned no AoPS or MSE results at all, so those sites are effectively unchecked.",
+    "searched_adequately": true,
+    "summary": "Four distinct searches from the angles of core condition, answer, key lemma and reviewer leads found no page stating this problem or a variant. The closest hits (an arXiv paper on ±1 matrices mod 2^e, and the Wikipedia trace article) share only background tools such as traces mod 2. Neither is a match. The search was adequate by the fixed standard, but AoPS and MSE were not effectively reached, so a human reviewer may want to check them.",
+    "verdict": "no_match_found"
+  },
+  "prompt_version": "prior-art-judge/3",
+  "provider": "openrouter",
+  "provider_request_id": "gen-1796401050-FQbSBcbbBSsvXaZmmD6r",
+  "request_id": "rq-64067074b8b29d8dadee",
+  "role": "online_judge",
+  "stage": "prior_art",
+  "status": "completed",
+  "step": "prior-art-judge",
+  "usage": {
+    "cost_usd_micros": 19856,
+    "input_tokens": 5593,
+    "output_tokens": 867,
+    "reasoning_tokens": 0
+  }
+}

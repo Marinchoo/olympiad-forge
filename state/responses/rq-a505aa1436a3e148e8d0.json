@@ -1,0 +1,68 @@
+{
+  "at": "2026-12-04T16:09:44Z",
+  "candidate_id": "c-ea6001e342",
+  "cost_usd": 0.020504,
+  "effort": "medium",
+  "evidence": {},
+  "input_sha256": "ef9e71b7f3c135bcac7b3993ee4450d01cb4ee67875248f8cebc0b872de4d3e3",
+  "model": "claude-sonnet-5-5",
+  "model_served": "anthropic/claude-sonnet-5.5",
+  "output": {
+    "matches": [
+      {
+        "confidence": 0.9,
+        "quoted_statement": "Prove that if p and q are distinct odd primes, and a is not divisible by either p or q, we have ordpq(a) = lcm(ordp(a); ordq(a))",
+        "relation": "shares_technique",
+        "title": "Pure math: Order question | Physics Forums",
+        "translatable": false,
+        "url": "https://www.physicsforums.com/threads/pure-math-order-question.289406/",
+        "what_differs": "Only the standard lcm lemma, which is the first step of the solution. It does not ask for the values of c in the additive relation. The page was not in the retrieved list (none were fetched); it was seen only as a search snippet."
+      },
+      {
+        "confidence": 0.9,
+        "quoted_statement": "a.b +63 = lcm(a,b) + gcd(a,b)",
+        "relation": "shares_technique",
+        "title": "GCD and LCM Properties in Olympiad Math | PDF | Arithmetic | Abstract Algebra",
+        "translatable": false,
+        "url": "https://www.scribd.com/document/666079413/IOQM-2029-Properties-of-GCD-LCM",
+        "what_differs": "Only the gcd parametrisation a=dx, b=dy. Nothing about orders modulo primes or the equation lcm=a+b+c. The page was not in the retrieved list (seen only as a snippet)."
+      },
+      {
+        "confidence": 0.85,
+        "quoted_statement": "Find all positive integers n such that n divides 2^n − 1",
+        "relation": "unrelated",
+        "title": "Orders Modulo A Prime",
+        "translatable": false,
+        "url": "https://web.evanchen.cc/handouts/ORPR/ORPR.pdf",
+        "what_differs": "Same topic of orders modulo a prime, but a different problem. No ord_{pq}(2) lcm equation was seen. The page was not in the retrieved list (snippet only)."
+      },
+      {
+        "confidence": 0.85,
+        "quoted_statement": "",
+        "relation": "shares_technique",
+        "title": "Number Theory Naoki Sato",
+        "translatable": false,
+        "url": "https://artofproblemsolving.com/articles/files/SatoNT.pdf",
+        "what_differs": "Contains the observation that no prime has order 6 for 2, used in a different problem (n | 2^n+1). Only a small sub-fact is shared. The page was not in the retrieved list (snippet only)."
+      }
+    ],
+    "search_gaps": "No pages could be opened, so judgments rest on snippets. Search 5 (quoted phrase) returned nothing. Zsigmondy/Bang, MathStackExchange, MathOverflow, AoPS contest collections, journal problem columns, books and non-English sources were not searched directly. Small-case angles such as orders {4,6} or c=-6 were not tried as separate queries. The exercise lists in the Evan Chen handout were not read in full.",
+    "searched_adequately": true,
+    "summary": "Five distinct searches covered the core condition, the lcm lemma, the order-6 key observation, and the gcd parametrisation, which gives at least three angles. No snippet suggested the same problem, so not opening pages is justified. Only shared techniques were found: the lcm lemma, the gcd parametrisation, and the no-prime-of-order-6 fact. No same problem, disguised copy or close variant was found. Gaps are listed for a human reviewer.",
+    "verdict": "related_work_only"
+  },
+  "prompt_version": "prior-art-judge/3",
+  "provider": "openrouter",
+  "provider_request_id": "gen-1796400576-bjqdMIGobisPDlhDvr35",
+  "request_id": "rq-a505aa1436a3e148e8d0",
+  "role": "online_judge",
+  "stage": "prior_art",
+  "status": "completed",
+  "step": "prior-art-judge",
+  "usage": {
+    "cost_usd_micros": 20504,
+    "input_tokens": 4757,
+    "output_tokens": 1099,
+    "reasoning_tokens": 0
+  }
+}
