@@ -257,3 +257,65 @@ def test_probe_verdict_parsing():
     assert _parse_probe("VERDICT: none") == ("none", "")
     assert _parse_probe("VERDICT: close|https://b.org") == ("close", "https://b.org")
     assert _parse_probe("no verdict line at all") == ("unclear", "")
+
+
+def test_cut_off_sketch_call_is_retried_once_with_more_room(workdir):
+    calls = []
+    inner = scripted(workdir, calls)
+    first = {"done": False}
+
+    def script(req, n):
+        if req.meta.get("step", "").startswith("ideate-sketches") and not first["done"]:
+            first["done"] = True
+            calls.append((req.role, req.meta["step"], req.user, req.max_tokens))
+            return LLMResponse(text='{"more_experiments": [], "notes": [], "sket', stop_reason="max_tokens",
+                               usage={"input_tokens": 9000, "output_tokens": req.max_tokens})
+        if req.meta.get("step", "").startswith("ideate-sketches"):
+            calls.append((req.role, req.meta["step"], req.user, req.max_tokens))
+        return inner(req, n)
+
+    cfg = load_config(workdir, overrides={
+        "paths": {"state": "live/state", "collection": "live/problems", "cache": "live/.cache", "failed": "live/failed_attempts"},
+        "model": {"provider": "replay"}, "subjects": {"algebra": 0, "combinatorics": 0, "geometry": 0, "number_theory": 1.0},
+        "routes": {"single_idea": 0, "combination": 0, "exploration": 1.0}, "ideation": {"max_sessions_per_slot": 1}})
+    run = Run(cfg, kind="generate", max_cost_usd=25.0, provider=ReplayProvider(workdir, script=script), log=lambda s: None)
+
+    def body(r):
+        prepare(r)
+        return generate_body("regional", 1)(r)
+
+    rec = execute(run, body)
+    sketch_calls = [c for c in calls if len(c) == 4]
+    assert [(s, m) for _, s, _, m in sketch_calls] == [("ideate-sketches-1", 64000), ("ideate-sketches-1-retry", 80000)]
+    assert "ran out of room" in sketch_calls[1][2] and "at most 6 sketches" in sketch_calls[1][2]
+    [session] = SessionStore(workdir / "live" / "state").all()
+    assert session["truncations"][0]["max_tokens"] == 64000 and session["status"] == "done"
+    assert rec["outcome"] == "completed"
+    ledger = [e for f in sorted((workdir / "live" / "state" / "ledger").glob("*.jsonl")) for e in read_jsonl(f)]
+    assert any(e["event"] == "failed" and "truncated" in e.get("reason", "") for e in ledger)
+
+
+def test_a_failed_session_stops_the_run_instead_of_opening_another(workdir):
+    calls = []
+    inner = scripted(workdir, calls)
+
+    def script(req, n):
+        if req.meta.get("step", "").startswith("ideate-sketches"):
+            return LLMResponse(text='{"cut', stop_reason="max_tokens", usage={"input_tokens": 9000, "output_tokens": 10})
+        return inner(req, n)
+
+    cfg = load_config(workdir, overrides={
+        "paths": {"state": "live/state", "collection": "live/problems", "cache": "live/.cache", "failed": "live/failed_attempts"},
+        "model": {"provider": "replay"}, "subjects": {"algebra": 0, "combinatorics": 0, "geometry": 0, "number_theory": 1.0},
+        "routes": {"single_idea": 0, "combination": 0, "exploration": 1.0}, "ideation": {"max_sessions_per_slot": 3}})
+    run = Run(cfg, kind="generate", max_cost_usd=25.0, provider=ReplayProvider(workdir, script=script), log=lambda s: None)
+
+    def body(r):
+        prepare(r)
+        return generate_body("regional", 1)(r)
+
+    rec = execute(run, body)
+    assert rec["outcome"] == "session_failed" and "failed at sketch" in rec["detail"]
+    sessions = SessionStore(workdir / "live" / "state").all()
+    assert len(sessions) == 1 and sessions[0]["status"] == "sketch"           # open, resumable, no second session
+    assert len([c for c in calls if c[1] == "ideate-plan"]) == 1

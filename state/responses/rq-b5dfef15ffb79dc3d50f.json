@@ -1,0 +1,54 @@
+{
+  "at": "2026-12-04T15:18:22Z",
+  "candidate_id": "s-c063ca8537",
+  "cost_usd": 0.401016,
+  "effort": "high",
+  "evidence": {},
+  "input_sha256": "8905de294b05570e05f26d46f54a1afdfa0ff42fa3de4a6b0f06de583bc76bc3",
+  "model": "claude-opus-5-5",
+  "model_served": "anthropic/claude-opus-5.5",
+  "output": {
+    "more_experiments": [
+      {
+        "code": "from sympy import primerange, n_order\nP=list(primerange(7,6000))\nB=[2,3,5]\no={b:{p:n_order(b,p) for p in P} for b in B}\nfor b1,b2 in [(2,3),(2,5),(3,5)]:\n D={}\n for p in P:D.setdefault((o[b1][p],o[b2][p]),[]).append(p)\n sols=[]\n for p in P:\n  for q in D.get((o[b2][p],o[b1][p]),[]):\n   if q>p:sols.append((p,q,o[b1][p],o[b2][p]))\n print(b1,b2,len(sols),sols[:20])",
+        "purpose": "Swapped orders: primes p != q with ord_p(b1) = ord_q(b2) and ord_q(b1) = ord_p(b2), for base pairs (2,3), (2,5), (3,5). If the solution set is sporadic, this could give a 'find all' problem in which the lcm makes the two bases look alike modulo pq."
+      },
+      {
+        "code": "from sympy import primerange, n_order\nP=list(primerange(5,8000))\no2={p:n_order(2,p) for p in P};o3={p:n_order(3,p) for p in P};o5={p:n_order(5,p) for p in P if p!=5}\nD={};E={}\nfor p in P:\n D.setdefault((o2[p],o3[p]),[]).append(p)\n if p!=5:E.setdefault((o2[p],o3[p],o5[p]),[]).append(p)\ng=[(k,v) for k,v in D.items() if len(v)>1]\nprint(len(g),sorted(g,key=lambda t:t[1][0])[:25])\nh=[(k,v) for k,v in E.items() if len(v)>1]\nprint(len(h),h[:10])",
+        "purpose": "Primes that the orders of 2 and 3 (and 5) cannot tell apart: groups of primes with the same (ord_p 2, ord_p 3) pair, and the same for (ord_p 2, ord_p 3, ord_p 5). Sporadic coincidences would be candidate problems."
+      },
+      {
+        "code": "from sympy import primerange, n_order, isprime\nP=list(primerange(3,20000))\nS=set(P)\no={p:n_order(2,p) for p in P}\nsols=[]\nfor p in P:\n for a in range(1,7):\n  q=a*o[p]+1\n  if q in S and q!=p and (p-1)%o[q]==0:\n   b=(p-1)//o[q]\n   if b<=6:sols.append((p,q,a,b,o[p],o[q]))\nprint(len(sols),sols[:40])",
+        "purpose": "Cross relations ord_p(2) = (q-1)/a and ord_q(2) = (p-1)/b with small a, b, for p != q < 20000. Each prime's order is tied to the other prime; check whether the solution set is finite or sporadic."
+      },
+      {
+        "code": "from math import gcd\nfrom sympy import primerange, n_order\nP=list(primerange(3,4000))\no={p:n_order(2,p) for p in P}\nl=lambda a,b:a*b//gcd(a,b)\nsol=[]\nfor i,p in enumerate(P):\n for q in P[i+1:]:\n  L=l(o[p],o[q])\n  if L==p+q:sol.append((p,q,o[p],o[q],(p+q)%8,p%8,q%8,(p*p-1)//(p+q) if (p*p-1)%(p+q)==0 else None))\nprint(len(sol),sol)\nP2=[p for p in P if p<3000]\nfor c in range(-3,11):\n s=[]\n for i,p in enumerate(P2):\n  for q in P2[i+1:]:\n   if l(o[p],o[q])==o[p]+o[q]+c:s.append((p,q,o[p],o[q]))\n print(c,len(s),s[:8])",
+        "purpose": "ord_{pq}(2) = p+q extended to primes below 4000: list the solutions with o_p, o_q and residues, to look for a provable structural property such as 4 | p+q. Also list pairs with ord_{pq}(2) = o_p + o_q + c for c in -3..10 below 3000 (lcm-sum equations)."
+      },
+      {
+        "code": "from math import gcd\nfrom sympy import primerange, n_order\nP=list(primerange(5,1500))\no2={p:n_order(2,p) for p in P};o3={p:n_order(3,p) for p in P}\nl=lambda a,b:a*b//gcd(a,b)\nA=[];Bs=[];C=[]\nfor i,p in enumerate(P):\n for q in P[i+1:]:\n  a=l(o2[p],o2[q]);b=l(o3[p],o3[q])\n  if a*b==(p-1)*(q-1):Bs.append((p,q,a,b))\n  if a+b==p+q:C.append((p,q,a,b))\n  if a+b==p+q-2:A.append((p,q,a,b))\nprint('prod',len(Bs),Bs[:15]);print('sum p+q',len(C),C[:15]);print('sum p+q-2',len(A),A[:15])",
+        "purpose": "Relation between orders of 2 and 3 modulo pq: pairs with ord_{pq}(3) = 2*ord_{pq}(2), ord_{pq}(2)*ord_{pq}(3) = (p-1)(q-1), and ord_{pq}(2)+ord_{pq}(3) = p+q. Looking for sporadic sets."
+      }
+    ],
+    "notes": [
+      "Findings so far. Exact linear relations ord_{pq}(2) = Ap + C have finitely many solutions, but the reason is trivial: o_p | (A+C) fixes p, so that version is regional at best. Relations that involve both p and q either form families (q = 2p-1, p = 3) or look sporadic with no proof in sight, e.g. ord = p+q gives (5,7), (7,17), (23,241), (257,431).",
+      "2^{pq+1} = 1 and 2^{p+q} = 1 (mod pq) are equivalent by Fermat, and so are 2^{q-p} = 1 and 2^{p+q-2} = 1 (mod pq). 2^{pq-p-q} = 1 (mod pq) is impossible, which is trivial.",
+      "Possible hidden twist: no prime has ord_p(2) = 6, since 2^6 - 1 = 63 is the Zsigmondy exception. An lcm-sum equation whose natural candidate needs order 6 then has an empty or unexpected answer. The last round tests the lcm-sum equations and swapped-order coincidences."
+    ],
+    "sketches": []
+  },
+  "prompt_version": "ideate-sketches/1",
+  "provider": "openrouter",
+  "provider_request_id": "gen-1796397279-jOQ3W1FuLG3NeluI0Crc",
+  "request_id": "rq-b5dfef15ffb79dc3d50f",
+  "role": "setter",
+  "stage": "ideate",
+  "status": "completed",
+  "step": "ideate-sketches-1",
+  "usage": {
+    "cost_usd_micros": 401016,
+    "input_tokens": 11269,
+    "output_tokens": 17797,
+    "reasoning_tokens": 15485
+  }
+}

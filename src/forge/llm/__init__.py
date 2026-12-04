@@ -1,6 +1,6 @@
 from .base import (LLMRequest, LLMResponse, Provider, ProviderError, ProviderRefusal,  # noqa: F401
                    ProviderUncertain)
-from .calls import ModelClient, ProviderUnavailable, RequestFailed, RequestUnresolved  # noqa: F401
+from .calls import ModelClient, ProviderUnavailable, RequestFailed, RequestTruncated, RequestUnresolved  # noqa: F401
 
 
 def make_provider(cfg, **kwargs):

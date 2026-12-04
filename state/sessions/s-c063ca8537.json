@@ -1,0 +1,249 @@
+{
+  "band": "national-easy",
+  "batch_id": "b-951fb8a6",
+  "brief": {
+    "calibration": [
+      {
+        "committee_rated": "regional",
+        "easiest_route": "direct_computation",
+        "objection": "The problem is too easy for a national final. Once the conclusion is restated as a power-of-a-point statement, which the wording invites, a three-line coordinate computation finishes it with no case analysis. It works in every configuration. There is no real ...",
+        "problem": "Circles $\\omega_1$ and $\\omega_2$ touch each other externally at $T$. Both lie on the same side of a line $\\ell$ and touch $\\ell$ at $A$ and $B$ respectively. A circle $\\omega_3$ lies on the same ...",
+        "setter_rated": "national-easy"
+      },
+      {
+        "committee_rated": "regional",
+        "easiest_route": "direct_computation",
+        "objection": "Essentially the whole problem is a mechanical Newton-identity computation plus a discriminant bound. The only 'difficulty' is that q_3 through q_5 give just 3t ∈ Z and one must compute q_6. That is a hidden trap rather than an idea. Sufficiency is immediate ...",
+        "problem": "Real numbers $a,b,c$ satisfy $$a+b+c=0\\qquad\\text{and}\\qquad a^2+b^2+c^2=6 .$$ Suppose that $a^{2n}+b^{2n}+c^{2n}$ is an integer for every positive integer $n$. Determine all possible values of $abc$.",
+        "setter_rated": "national-easy"
+      },
+      {
+        "committee_rated": "national-easy",
+        "easiest_route": "genuine_insight",
+        "objection": "After the single natural idea, most of the work is bookkeeping. One must handle degree-4 vertices, not double count straight lines (H/V vs corner paths), exclude touching pairs in exactly one of the two opposite-corner orientations, and grind double ...",
+        "problem": "Let $m,n$ be positive integers. Each cell of a board with $n$ rows and $m$ columns is coloured black or white so that, reading along any row or any column, the colour changes at most once. In other ...",
+        "setter_rated": "national-hard"
+      }
+    ],
+    "cards": [],
+    "earlier_attempts": []
+  },
+  "candidates": [],
+  "created": "2026-12-04T15:13:22Z",
+  "dropped": [],
+  "experiments": [
+    {
+      "code": "from math import gcd\nfrom sympy import primerange, n_order\nfrom collections import Counter\nP=list(primerange(3,200))\no={p:n_order(2,p) for p in P}\nC=Counter();best=[]\nfor i,p in enumerate(P):\n for q in P[i+1:]:\n  L=o[p]*o[q]//gcd(o[p],o[q]);r=(p-1)*(q-1)//L\n  C[r]+=1\n  if r==2:best.append((p,q,L))\nprint(sorted(C.items())[:25])\nmissing=[r for r in range(1,40) if C[r]==0]\nprint('r never attained (<40):',missing)\nprint(len(best),best[:30])",
+      "purpose": "Distribution of the index r = (p-1)(q-1)/ord_{pq}(2), and the list of pairs attaining the maximal possible order (r = 2). This shows how often the maximum is reached and which small r never occur.",
+      "ran_at": "2026-12-04T15:14:38Z",
+      "result": {
+        "ok": true,
+        "rejected": "",
+        "seconds": 0.249,
+        "stderr": "",
+        "stdout": "[(2, 296), (4, 153), (6, 119), (8, 98), (10, 28), (12, 59), (14, 2), (16, 36), (18, 39), (20, 12), (22, 1), (24, 26), (26, 3), (28, 1), (30, 13), (32, 9), (36, 17), (40, 4), (42, 3), (44, 1), (46, 1), (48, 9), (50, 3), (54, 5), (56, 1)]\nr never attained (<40): [1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31, 33, 34, 35, 37, 38, 39]\n296 [(3, 5, 4), (3, 7, 6), (3, 11, 10), (3, 13, 12), (3, 19, 18), (3, 23, 22), (3, 29, 28), (3, 37, 36), (3, 47, 46), (3, 53, 52), (3, 59, 58), (3, 61, 60), (3, 67, 66), (3, 71, 70), (3, 79, 78), (3, 83, 82), (3, 101, 100), (3, 103, 102), (3, 107, 106), (3, 131, 130), (3, 139, 138), (3, 149, 148), (3, 163, 162), (3, 167, 166), (3, 173, 172), (3, 179, 178), (3, 181, 180), (3, 191, 190), (3, 197, 196), (3, 199, 198)]\n",
+        "timed_out": false
+      },
+      "round": 0
+    },
+    {
+      "code": "from math import gcd\nfrom sympy import primerange, n_order\nfrom itertools import product\nP=list(primerange(3,600))\no={p:n_order(2,p) for p in P}\npairs=[]\nfor i,p in enumerate(P):\n for q in P[i+1:]:\n  pairs.append((p,q,o[p]*o[q]//gcd(o[p],o[q])))\nres={}\nfor A,B,C in product(range(-2,3),range(-2,3),range(-4,5)):\n if A==0 and B==0:continue\n s=[(p,q) for p,q,L in pairs if L==A*p+B*q+C]\n if s:res[(A,B,C)]=s\nfor k,v in sorted(res.items(),key=lambda t:len(t[1])):print(k,len(v),v[:8])",
+      "purpose": "Search all small linear relations ord_{pq}(2) = A p + B q + C over pairs below 600. Print the relations with few solutions (candidate sporadic olympiad equations) and the ones with many (families).",
+      "ran_at": "2026-12-04T15:14:38Z",
+      "result": {
+        "ok": true,
+        "rejected": "",
+        "seconds": 0.193,
+        "stderr": "",
+        "stdout": "(-2, 1, -4) 1 [(23, 127)]\n(-2, 1, -2) 1 [(7, 31)]\n(-2, 1, -1) 1 [(5, 31)]\n(-2, 1, 3) 1 [(17, 151)]\n(-2, 2, -2) 1 [(3, 7)]\n(-2, 2, -1) 1 [(23, 73)]\n(-1, 1, 3) 1 [(31, 73)]\n(1, 0, 1) 1 [(3, 5)]\n(1, 0, 2) 1 [(7, 73)]\n(1, 1, -3) 1 [(89, 233)]\n(1, 2, -4) 1 [(47, 151)]\n(2, -1, 2) 1 [(127, 151)]\n(2, -1, 3) 1 [(3, 5)]\n(2, 0, 0) 1 [(3, 7)]\n(2, 1, 3) 1 [(13, 31)]\n(-1, 1, -4) 2 [(5, 17), (109, 257)]\n(-1, 1, -3) 2 [(31, 89), (127, 431)]\n(-1, 2, -3) 2 [(3, 5), (7, 17)]\n(1, 0, 3) 2 [(3, 7), (5, 17)]\n(1, 0, 4) 2 [(31, 71), (31, 127)]\n(1, 1, 1) 2 [(23, 31), (103, 151)]\n(1, 2, 0) 2 [(103, 127), (271, 337)]\n(1, 2, 3) 2 [(151, 313), (163, 241)]\n(2, 0, 1) 2 [(7, 31), (7, 151)]\n(2, 1, -4) 2 [(7, 23), (23, 431)]\n(2, 1, -1) 2 [(5, 11), (11, 89)]\n(-2, 2, -4) 3 [(5, 13), (41, 113), (43, 353)]\n(-2, 2, 1) 3 [(7, 23), (47, 127), (89, 127)]\n(1, 1, 3) 3 [(7, 23), (23, 73), (151, 311)]\n(1, 1, 4) 3 [(5, 11), (13, 19), (109, 571)]\n(2, -1, -1) 3 [(31, 41), (73, 109), (307, 409)]\n(2, 0, 2) 3 [(3, 17), (5, 7), (5, 13)]\n(2, 0, 4) 3 [(3, 11), (3, 31), (7, 19)]\n(2, 1, 1) 3 [(11, 17), (17, 37), (41, 337)]\n(2, 2, 2) 3 [(19, 43), (23, 251), (223, 331)]\n(2, 2, 4) 3 [(31, 137), (43, 277), (53, 127)]\n(-2, 1, -3) 4 [(3, 17), (13, 113), (17, 109), (43, 397)]\n(-2, 2, 4) 4 [(7, 17), (13, 41), (17, 43), (41, 229)]\n(1, 1, 0) 4 [(5, 7), (7, 17), (23, 241), (257, 431)]\n(1, 2, 1) 4 [(7, 11), (19, 89), (41, 89), (173, 257)]\n(-1, 1, 0) 5 [(37, 73), (73, 109), (97, 193), (157, 313), (433, 577)]\n(2, 2, 0) 5 [(13, 29), (17, 19), (29, 41), (73, 593), (89, 109)]\n(-2, 1, 1) 17 [(5, 17), (11, 31), (11, 41), (37, 109), (43, 113), (53, 157), (61, 241), (79, 313)]\n(-2, 2, 0) 18 [(3, 5), (7, 13), (19, 37), (29, 43), (31, 41), (31, 61), (79, 157), (113, 127)]\n(-1, 1, 4) 22 [(5, 13), (5, 29), (5, 37), (5, 53), (5, 61), (5, 101), (5, 149), (5, 173)]\n(1, 0, -1) 36 [(11, 31), (17, 257), (19, 73), (29, 43), (29, 113), (29, 127), (31, 331), (37, 73)]\n(-1, 2, 3) 45 [(5, 7), (5, 11), (5, 19), (5, 23), (5, 47), (5, 59), (5, 67), (5, 71)]\n(2, 0, -2) 45 [(3, 5), (5, 17), (7, 13), (11, 41), (13, 17), (13, 241), (19, 37), (19, 109)]\n(-1, 1, 2) 65 [(3, 5), (3, 7), (3, 11), (3, 13), (3, 19), (3, 23), (3, 29), (3, 37)]\n(1, 1, -4) 68 [(3, 5), (3, 7), (3, 11), (3, 13), (3, 19), (3, 23), (3, 29), (3, 37)]\n(0, 2, -2) 159 [(5, 7), (5, 11), (5, 19), (5, 23), (5, 47), (5, 59), (5, 67), (5, 71)]\n(0, 1, -1) 253 [(3, 5), (3, 7), (3, 11), (3, 13), (3, 19), (3, 23), (3, 29), (3, 37)]\n",
+        "timed_out": false
+      },
+      "round": 0
+    },
+    {
+      "code": "from math import gcd\nfrom sympy import primerange, n_order\nP=list(primerange(5,400))\no2={p:n_order(2,p) for p in P};o3={p:n_order(3,p) for p in P};o6={p:n_order(6,p) for p in P}\nl=lambda a,b:a*b//gcd(a,b)\neq=[];hidden=[];triple=[]\nfor i,p in enumerate(P):\n for q in P[i+1:]:\n  a=l(o2[p],o2[q]);b=l(o3[p],o3[q]);c=l(o6[p],o6[q])\n  if a==b:\n   eq.append((p,q))\n   if o2[p]!=o3[p] or o2[q]!=o3[q]:hidden.append((p,q,o2[p],o3[p],o2[q],o3[q],a))\n   if c==a:triple.append((p,q))\nprint(len(eq),len(hidden),len(triple))\nprint(hidden[:25])\nprint([t for t in eq if t not in triple][:20])",
+      "purpose": "Pairs where ord_{pq}(2) = ord_{pq}(3) although ord_p 2 != ord_p 3 or ord_q 2 != ord_q 3, i.e. the lcm hides the difference. Also check whether 6 shares the same order.",
+      "ran_at": "2026-12-04T15:14:38Z",
+      "result": {
+        "ok": true,
+        "rejected": "",
+        "seconds": 0.134,
+        "stderr": "",
+        "stdout": "740 389 112\n[(5, 7, 4, 4, 3, 6, 12), (5, 11, 4, 4, 10, 5, 20), (5, 13, 4, 4, 12, 3, 12), (5, 37, 4, 4, 36, 18, 36), (5, 59, 4, 4, 58, 29, 116), (5, 79, 4, 4, 39, 78, 156), (5, 83, 4, 4, 82, 41, 164), (5, 107, 4, 4, 106, 53, 212), (5, 131, 4, 4, 130, 65, 260), (5, 179, 4, 4, 178, 89, 356), (5, 181, 4, 4, 180, 45, 180), (5, 199, 4, 4, 99, 198, 396), (5, 227, 4, 4, 226, 113, 452), (5, 313, 4, 4, 156, 39, 156), (5, 347, 4, 4, 346, 173, 692), (5, 349, 4, 4, 348, 174, 348), (5, 373, 4, 4, 372, 186, 372), (7, 11, 3, 6, 10, 5, 30), (7, 19, 3, 6, 18, 18, 18), (7, 29, 3, 6, 28, 28, 84), (7, 43, 3, 6, 14, 42, 42), (7, 53, 3, 6, 52, 52, 156), (7, 59, 3, 6, 58, 29, 174), (7, 67, 3, 6, 66, 22, 66), (7, 83, 3, 6, 82, 41, 246)]\n[(5, 7), (5, 11), (5, 19), (5, 23), (5, 29), (5, 37), (5, 47), (5, 53), (5, 59), (5, 71), (5, 79), (5, 83), (5, 97), (5, 101), (5, 107), (5, 131), (5, 139), (5, 149), (5, 163), (5, 167)]\n",
+        "timed_out": false
+      },
+      "round": 0
+    },
+    {
+      "code": "from sympy import primerange\nP=list(primerange(3,1000))\nF={'n+1':lambda p,q:p*q+1,'p+q':lambda p,q:p+q,'p+q-2':lambda p,q:p+q-2,'p+q+2':lambda p,q:p+q+2,'q-p':lambda p,q:q-p,'n-p-q':lambda p,q:p*q-p-q,'(p+1)(q+1)':lambda p,q:(p+1)*(q+1)}\nfor name,f in F.items():\n s=[]\n for i,p in enumerate(P):\n  for q in P[i+1:]:\n   e=f(p,q)\n   if e>0 and pow(2,e,p*q)==1:s.append((p,q))\n print(name,len(s),s[:12])",
+      "purpose": "Test divisibility-type conditions 2^e = 1 mod pq for exponents e in {pq+1, p+q, p+q-2, p+q+2, q-p, pq-p-q, (p+1)(q+1)}, looking for sporadic versus infinite behaviour.",
+      "ran_at": "2026-12-04T15:14:39Z",
+      "result": {
+        "ok": true,
+        "rejected": "",
+        "seconds": 0.172,
+        "stderr": "",
+        "stdout": "n+1 7 [(3, 5), (5, 7), (7, 17), (23, 241), (109, 683), (257, 431), (571, 683)]\np+q 7 [(3, 5), (5, 7), (7, 17), (23, 241), (109, 683), (257, 431), (571, 683)]\np+q-2 42 [(11, 31), (17, 257), (19, 73), (23, 89), (23, 683), (29, 113), (31, 151), (31, 331), (37, 73), (37, 109), (43, 127), (43, 337)]\np+q+2 5 [(3, 7), (5, 17), (11, 127), (41, 397), (157, 257)]\nq-p 42 [(11, 31), (17, 257), (19, 73), (23, 89), (23, 683), (29, 113), (31, 151), (31, 331), (37, 73), (37, 109), (43, 127), (43, 337)]\nn-p-q 0 []\n(p+1)(q+1) 18 [(3, 5), (3, 17), (5, 7), (5, 13), (7, 17), (7, 257), (13, 29), (13, 113), (17, 19), (23, 241), (29, 41), (73, 593)]\n",
+        "timed_out": false
+      },
+      "round": 0
+    },
+    {
+      "code": "from math import gcd,isqrt\nfrom sympy import primerange, n_order\nP=list(primerange(3,300))\nl=lambda a,b:a*b//gcd(a,b)\nfor b in range(2,13):\n Q=[p for p in P if b%p]\n o={p:n_order(b,p) for p in Q}\n tot=full=0;small=[]\n for i,p in enumerate(Q):\n  for q in Q[i+1:]:\n   L=l(o[p],o[q]);tot+=1\n   if L==l(p-1,q-1):full+=1\n   small.append((L/(p*q)**0.5,p,q,L))\n small.sort()\n print(b,round(full/tot,3),[(p,q,L) for _,p,q,L in small[:4]])",
+      "purpose": "Compare bases 2..12: the fraction of pairs where ord_{pq}(b) equals lambda(pq) = lcm(p-1,q-1), and the smallest value of ord_{pq}(b)/sqrt(pq). This checks whether base 2 is special and whether orders can be abnormally small.",
+      "ran_at": "2026-12-04T15:14:39Z",
+      "result": {
+        "ok": true,
+        "rejected": "",
+        "seconds": 0.143,
+        "stderr": "",
+        "stdout": "2 0.4 [(43, 127, 14), (241, 257, 48), (31, 151, 15), (113, 127, 28)]\n3 0.543 [(41, 193, 16), (61, 271, 30), (17, 193, 16), (31, 271, 30)]\n4 0.0 [(43, 127, 7), (241, 257, 24), (113, 127, 14), (17, 257, 8)]\n5 0.46 [(71, 181, 15), (101, 251, 25), (109, 271, 27), (11, 71, 5)]\n6 0.451 [(101, 241, 20), (31, 43, 6), (29, 197, 14), (43, 97, 12)]\n7 0.502 [(191, 281, 20), (181, 193, 24), (43, 181, 12), (73, 193, 24)]\n8 0.139 [(241, 257, 16), (31, 151, 5), (97, 257, 16), (97, 241, 16)]\n9 0.0 [(41, 193, 8), (61, 271, 15), (17, 193, 8), (31, 271, 15)]\n10 0.41 [(41, 271, 5), (101, 137, 8), (73, 137, 8), (73, 101, 8)]\n11 0.477 [(89, 199, 22), (191, 229, 38), (19, 37, 6), (5, 61, 4)]\n12 0.444 [(89, 233, 8), (11, 157, 3), (29, 233, 8), (97, 233, 16)]\n",
+        "timed_out": false
+      },
+      "round": 0
+    },
+    {
+      "code": "from sympy import primerange, n_order\nP=list(primerange(7,6000))\nB=[2,3,5]\no={b:{p:n_order(b,p) for p in P} for b in B}\nfor b1,b2 in [(2,3),(2,5),(3,5)]:\n D={}\n for p in P:D.setdefault((o[b1][p],o[b2][p]),[]).append(p)\n sols=[]\n for p in P:\n  for q in D.get((o[b2][p],o[b1][p]),[]):\n   if q>p:sols.append((p,q,o[b1][p],o[b2][p]))\n print(b1,b2,len(sols),sols[:20])",
+      "purpose": "Swapped orders: primes p != q with ord_p(b1) = ord_q(b2) and ord_q(b1) = ord_p(b2), for base pairs (2,3), (2,5), (3,5). If the solution set is sporadic, this could give a 'find all' problem in which the lcm makes the two bases look alike modulo pq.",
+      "ran_at": "2026-12-04T15:18:22Z",
+      "result": {
+        "ok": true,
+        "rejected": "",
+        "seconds": 0.255,
+        "stderr": "",
+        "stdout": "2 3 2 [(467, 1399, 466, 233), (2593, 3889, 81, 648)]\n2 5 2 [(1733, 5197, 1732, 1732), (1831, 2441, 305, 305)]\n3 5 1 [(587, 1759, 293, 586)]\n",
+        "timed_out": false
+      },
+      "round": 1
+    },
+    {
+      "code": "from sympy import primerange, n_order\nP=list(primerange(5,8000))\no2={p:n_order(2,p) for p in P};o3={p:n_order(3,p) for p in P};o5={p:n_order(5,p) for p in P if p!=5}\nD={};E={}\nfor p in P:\n D.setdefault((o2[p],o3[p]),[]).append(p)\n if p!=5:E.setdefault((o2[p],o3[p],o5[p]),[]).append(p)\ng=[(k,v) for k,v in D.items() if len(v)>1]\nprint(len(g),sorted(g,key=lambda t:t[1][0])[:25])\nh=[(k,v) for k,v in E.items() if len(v)>1]\nprint(len(h),h[:10])",
+      "purpose": "Primes that the orders of 2 and 3 (and 5) cannot tell apart: groups of primes with the same (ord_p 2, ord_p 3) pair, and the same for (ord_p 2, ord_p 3, ord_p 5). Sporadic coincidences would be candidate problems.",
+      "ran_at": "2026-12-04T15:18:22Z",
+      "result": {
+        "ok": true,
+        "rejected": "",
+        "seconds": 0.146,
+        "stderr": "",
+        "stdout": "3 [((464, 928), [929, 5569]), ((1308, 436), [2617, 5233]), ((3708, 1854), [3709, 7417])]\n0 []\n",
+        "timed_out": false
+      },
+      "round": 1
+    },
+    {
+      "code": "from sympy import primerange, n_order, isprime\nP=list(primerange(3,20000))\nS=set(P)\no={p:n_order(2,p) for p in P}\nsols=[]\nfor p in P:\n for a in range(1,7):\n  q=a*o[p]+1\n  if q in S and q!=p and (p-1)%o[q]==0:\n   b=(p-1)//o[q]\n   if b<=6:sols.append((p,q,a,b,o[p],o[q]))\nprint(len(sols),sols[:40])",
+      "purpose": "Cross relations ord_p(2) = (q-1)/a and ord_q(2) = (p-1)/b with small a, b, for p != q < 20000. Each prime's order is tied to the other prime; check whether the solution set is finite or sporadic.",
+      "ran_at": "2026-12-04T15:18:22Z",
+      "result": {
+        "ok": true,
+        "rejected": "",
+        "seconds": 0.146,
+        "stderr": "",
+        "stdout": "344 [(11, 31, 3, 2, 10, 5), (19, 73, 4, 2, 18, 9), (29, 113, 4, 1, 28, 28), (31, 11, 2, 3, 5, 10), (37, 73, 2, 4, 36, 9), (37, 109, 3, 1, 36, 36), (53, 157, 3, 1, 52, 52), (59, 233, 4, 2, 58, 29), (73, 19, 2, 4, 9, 18), (73, 37, 4, 2, 9, 36), (97, 193, 4, 1, 48, 96), (97, 241, 5, 4, 48, 24), (101, 601, 6, 4, 100, 25), (103, 307, 6, 1, 51, 102), (109, 37, 1, 3, 36, 36), (113, 29, 1, 4, 28, 28), (149, 593, 4, 1, 148, 148), (157, 53, 1, 3, 52, 52), (157, 313, 6, 1, 52, 156), (167, 499, 6, 1, 83, 166), (193, 97, 1, 4, 96, 48), (229, 457, 6, 3, 76, 76), (233, 59, 2, 4, 29, 58), (241, 97, 4, 5, 24, 48), (271, 811, 6, 1, 135, 270), (293, 1753, 6, 2, 292, 146), (307, 103, 1, 6, 102, 51), (313, 157, 1, 6, 156, 52), (389, 1553, 4, 2, 388, 194), (443, 1327, 3, 2, 442, 221), (457, 229, 3, 6, 76, 76), (467, 1399, 3, 2, 466, 233), (487, 1459, 6, 1, 243, 486), (491, 1471, 3, 2, 490, 245), (499, 167, 1, 6, 166, 83), (593, 149, 1, 4, 148, 148), (601, 101, 4, 6, 25, 100), (613, 3061, 5, 3, 612, 204), (619, 2473, 4, 1, 618, 618), (661, 3301, 5, 1, 660, 660)]\n",
+        "timed_out": false
+      },
+      "round": 1
+    },
+    {
+      "code": "from math import gcd\nfrom sympy import primerange, n_order\nP=list(primerange(3,4000))\no={p:n_order(2,p) for p in P}\nl=lambda a,b:a*b//gcd(a,b)\nsol=[]\nfor i,p in enumerate(P):\n for q in P[i+1:]:\n  L=l(o[p],o[q])\n  if L==p+q:sol.append((p,q,o[p],o[q],(p+q)%8,p%8,q%8,(p*p-1)//(p+q) if (p*p-1)%(p+q)==0 else None))\nprint(len(sol),sol)\nP2=[p for p in P if p<3000]\nfor c in range(-3,11):\n s=[]\n for i,p in enumerate(P2):\n  for q in P2[i+1:]:\n   if l(o[p],o[q])==o[p]+o[q]+c:s.append((p,q,o[p],o[q]))\n print(c,len(s),s[:8])",
+      "purpose": "ord_{pq}(2) = p+q extended to primes below 4000: list the solutions with o_p, o_q and residues, to look for a provable structural property such as 4 | p+q. Also list pairs with ord_{pq}(2) = o_p + o_q + c for c in -3..10 below 3000 (lcm-sum equations).",
+      "ran_at": "2026-12-04T15:18:23Z",
+      "result": {
+        "ok": true,
+        "rejected": "",
+        "seconds": 0.352,
+        "stderr": "",
+        "stdout": "6 [(5, 7, 4, 3, 4, 5, 7, 2), (7, 17, 3, 8, 0, 7, 1, 2), (23, 241, 11, 24, 0, 7, 1, 2), (257, 431, 16, 43, 0, 1, 7, 96), (571, 683, 114, 22, 6, 3, 3, 260), (1429, 3191, 84, 55, 4, 5, 7, 442)]\n-3 156 [(7, 13, 3, 12), (7, 19, 3, 18), (7, 37, 3, 36), (7, 61, 3, 60), (7, 67, 3, 66), (7, 73, 3, 9), (7, 79, 3, 39), (7, 97, 3, 48)]\n-2 302 [(3, 5, 2, 4), (3, 11, 2, 10), (3, 13, 2, 12), (3, 17, 2, 8), (3, 19, 2, 18), (3, 29, 2, 28), (3, 37, 2, 36), (3, 41, 2, 20)]\n-1 0 []\n0 0 []\n1 1 [(3, 7, 2, 3)]\n2 0 []\n3 1 [(3, 31, 2, 5)]\n4 1 [(13, 17, 12, 8)]\n5 3 [(3, 127, 2, 7), (5, 7, 4, 3), (11, 151, 10, 15)]\n6 2 [(5, 11, 4, 10), (13, 19, 12, 18)]\n7 3 [(3, 73, 2, 9), (7, 31, 3, 5), (43, 337, 14, 21)]\n8 1 [(241, 257, 24, 16)]\n9 2 [(3, 23, 2, 11), (3, 89, 2, 11)]\n10 2 [(5, 43, 4, 14), (41, 331, 20, 30)]\n",
+        "timed_out": false
+      },
+      "round": 1
+    },
+    {
+      "code": "from math import gcd\nfrom sympy import primerange, n_order\nP=list(primerange(5,1500))\no2={p:n_order(2,p) for p in P};o3={p:n_order(3,p) for p in P}\nl=lambda a,b:a*b//gcd(a,b)\nA=[];Bs=[];C=[]\nfor i,p in enumerate(P):\n for q in P[i+1:]:\n  a=l(o2[p],o2[q]);b=l(o3[p],o3[q])\n  if a*b==(p-1)*(q-1):Bs.append((p,q,a,b))\n  if a+b==p+q:C.append((p,q,a,b))\n  if a+b==p+q-2:A.append((p,q,a,b))\nprint('prod',len(Bs),Bs[:15]);print('sum p+q',len(C),C[:15]);print('sum p+q-2',len(A),A[:15])",
+      "purpose": "Relation between orders of 2 and 3 modulo pq: pairs with ord_{pq}(3) = 2*ord_{pq}(2), ord_{pq}(2)*ord_{pq}(3) = (p-1)(q-1), and ord_{pq}(2)+ord_{pq}(3) = p+q. Looking for sporadic sets.",
+      "ran_at": "2026-12-04T15:18:23Z",
+      "result": {
+        "ok": true,
+        "rejected": "",
+        "seconds": 0.144,
+        "stderr": "",
+        "stdout": "prod 118 [(5, 41, 20, 8), (5, 1181, 236, 20), (7, 13, 12, 6), (11, 31, 10, 30), (11, 61, 60, 10), (11, 151, 30, 50), (13, 241, 24, 120), (13, 577, 144, 48), (13, 673, 48, 168), (17, 41, 40, 16), (17, 257, 16, 256), (19, 37, 36, 18), (19, 109, 36, 54), (19, 757, 756, 18), (23, 67, 66, 22)]\nsum p+q 0 []\nsum p+q-2 65 [(7, 13, 12, 6), (11, 31, 10, 30), (11, 61, 60, 10), (17, 41, 40, 16), (17, 257, 16, 256), (19, 37, 36, 18), (19, 757, 756, 18), (23, 67, 66, 22), (23, 661, 660, 22), (29, 113, 28, 112), (31, 61, 60, 30), (31, 331, 30, 330), (41, 61, 60, 40), (41, 1181, 1180, 40), (43, 547, 546, 42)]\n",
+        "timed_out": false
+      },
+      "round": 1
+    }
+  ],
+  "failures": [
+    {
+      "at": "2026-12-04T15:26:45Z",
+      "reason": "setter output truncated at max_tokens (40000)",
+      "step": "sketch"
+    }
+  ],
+  "id": "s-c063ca8537",
+  "notes": [
+    "Starting from ord_{pq}(b) = lcm(ord_p b, ord_q b). In the scripts I compute it from orders modulo the primes, not by brute force modulo pq, so the searches stay fast up to p, q < 600-1000.",
+    "Set aside as known/textbook: the bound ord_{pq}(2) <= (p-1)(q-1)/2, Fermat pseudoprimes 2^{pq-1} = 1 (mod pq), and Zsigmondy-type questions about which orders occur.",
+    "Main bet: some rigid linear relation ord_{pq}(2) = Ap+Bq+C, or 2^{p+q} = 1 (mod pq), has a small sporadic solution set. That would give a 'find all pairs' problem whose proof is divisibility plus a size squeeze. Experiments 2 and 4 are designed to show which relations behave this way.",
+    "Experiment 3 is a side bet on a less standard angle: two bases have equal order modulo pq without having equal order modulo each prime.",
+    "Given the owner's wish for unexpected ideas and the committee's dislike of mechanical computation, I will discard any relation whose solution set is an obvious infinite family or whose proof is pure case-bashing.",
+    "Findings so far. Exact linear relations ord_{pq}(2) = Ap + C have finitely many solutions, but the reason is trivial: o_p | (A+C) fixes p, so that version is regional at best. Relations that involve both p and q either form families (q = 2p-1, p = 3) or look sporadic with no proof in sight, e.g. ord = p+q gives (5,7), (7,17), (23,241), (257,431).",
+    "2^{pq+1} = 1 and 2^{p+q} = 1 (mod pq) are equivalent by Fermat, and so are 2^{q-p} = 1 and 2^{p+q-2} = 1 (mod pq). 2^{pq-p-q} = 1 (mod pq) is impossible, which is trivial.",
+    "Possible hidden twist: no prime has ord_p(2) = 6, since 2^6 - 1 = 63 is the Zsigmondy exception. An lcm-sum equation whose natural candidate needs order 6 then has an empty or unexpected answer. The last round tests the lcm-sum equations and swapped-order coincidences."
+  ],
+  "plan": {
+    "experiments": [
+      {
+        "code": "from math import gcd\nfrom sympy import primerange, n_order\nfrom collections import Counter\nP=list(primerange(3,200))\no={p:n_order(2,p) for p in P}\nC=Counter();best=[]\nfor i,p in enumerate(P):\n for q in P[i+1:]:\n  L=o[p]*o[q]//gcd(o[p],o[q]);r=(p-1)*(q-1)//L\n  C[r]+=1\n  if r==2:best.append((p,q,L))\nprint(sorted(C.items())[:25])\nmissing=[r for r in range(1,40) if C[r]==0]\nprint('r never attained (<40):',missing)\nprint(len(best),best[:30])",
+        "purpose": "Distribution of the index r = (p-1)(q-1)/ord_{pq}(2), and the list of pairs attaining the maximal possible order (r = 2). This shows how often the maximum is reached and which small r never occur."
+      },
+      {
+        "code": "from math import gcd\nfrom sympy import primerange, n_order\nfrom itertools import product\nP=list(primerange(3,600))\no={p:n_order(2,p) for p in P}\npairs=[]\nfor i,p in enumerate(P):\n for q in P[i+1:]:\n  pairs.append((p,q,o[p]*o[q]//gcd(o[p],o[q])))\nres={}\nfor A,B,C in product(range(-2,3),range(-2,3),range(-4,5)):\n if A==0 and B==0:continue\n s=[(p,q) for p,q,L in pairs if L==A*p+B*q+C]\n if s:res[(A,B,C)]=s\nfor k,v in sorted(res.items(),key=lambda t:len(t[1])):print(k,len(v),v[:8])",
+        "purpose": "Search all small linear relations ord_{pq}(2) = A p + B q + C over pairs below 600. Print the relations with few solutions (candidate sporadic olympiad equations) and the ones with many (families)."
+      },
+      {
+        "code": "from math import gcd\nfrom sympy import primerange, n_order\nP=list(primerange(5,400))\no2={p:n_order(2,p) for p in P};o3={p:n_order(3,p) for p in P};o6={p:n_order(6,p) for p in P}\nl=lambda a,b:a*b//gcd(a,b)\neq=[];hidden=[];triple=[]\nfor i,p in enumerate(P):\n for q in P[i+1:]:\n  a=l(o2[p],o2[q]);b=l(o3[p],o3[q]);c=l(o6[p],o6[q])\n  if a==b:\n   eq.append((p,q))\n   if o2[p]!=o3[p] or o2[q]!=o3[q]:hidden.append((p,q,o2[p],o3[p],o2[q],o3[q],a))\n   if c==a:triple.append((p,q))\nprint(len(eq),len(hidden),len(triple))\nprint(hidden[:25])\nprint([t for t in eq if t not in triple][:20])",
+        "purpose": "Pairs where ord_{pq}(2) = ord_{pq}(3) although ord_p 2 != ord_p 3 or ord_q 2 != ord_q 3, i.e. the lcm hides the difference. Also check whether 6 shares the same order."
+      },
+      {
+        "code": "from sympy import primerange\nP=list(primerange(3,1000))\nF={'n+1':lambda p,q:p*q+1,'p+q':lambda p,q:p+q,'p+q-2':lambda p,q:p+q-2,'p+q+2':lambda p,q:p+q+2,'q-p':lambda p,q:q-p,'n-p-q':lambda p,q:p*q-p-q,'(p+1)(q+1)':lambda p,q:(p+1)*(q+1)}\nfor name,f in F.items():\n s=[]\n for i,p in enumerate(P):\n  for q in P[i+1:]:\n   e=f(p,q)\n   if e>0 and pow(2,e,p*q)==1:s.append((p,q))\n print(name,len(s),s[:12])",
+        "purpose": "Test divisibility-type conditions 2^e = 1 mod pq for exponents e in {pq+1, p+q, p+q-2, p+q+2, q-p, pq-p-q, (p+1)(q+1)}, looking for sporadic versus infinite behaviour."
+      },
+      {
+        "code": "from math import gcd,isqrt\nfrom sympy import primerange, n_order\nP=list(primerange(3,300))\nl=lambda a,b:a*b//gcd(a,b)\nfor b in range(2,13):\n Q=[p for p in P if b%p]\n o={p:n_order(b,p) for p in Q}\n tot=full=0;small=[]\n for i,p in enumerate(Q):\n  for q in Q[i+1:]:\n   L=l(o[p],o[q]);tot+=1\n   if L==l(p-1,q-1):full+=1\n   small.append((L/(p*q)**0.5,p,q,L))\n small.sort()\n print(b,round(full/tot,3),[(p,q,L) for _,p,q,L in small[:4]])",
+        "purpose": "Compare bases 2..12: the fraction of pairs where ord_{pq}(b) equals lambda(pq) = lcm(p-1,q-1), and the smallest value of ord_{pq}(b)/sqrt(pq). This checks whether base 2 is special and whether orders can be abnormally small."
+      }
+    ],
+    "notes": [
+      "Starting from ord_{pq}(b) = lcm(ord_p b, ord_q b). In the scripts I compute it from orders modulo the primes, not by brute force modulo pq, so the searches stay fast up to p, q < 600-1000.",
+      "Set aside as known/textbook: the bound ord_{pq}(2) <= (p-1)(q-1)/2, Fermat pseudoprimes 2^{pq-1} = 1 (mod pq), and Zsigmondy-type questions about which orders occur.",
+      "Main bet: some rigid linear relation ord_{pq}(2) = Ap+Bq+C, or 2^{p+q} = 1 (mod pq), has a small sporadic solution set. That would give a 'find all pairs' problem whose proof is divisibility plus a size squeeze. Experiments 2 and 4 are designed to show which relations behave this way.",
+      "Experiment 3 is a side bet on a less standard angle: two bases have equal order modulo pq without having equal order modulo each prime.",
+      "Given the owner's wish for unexpected ideas and the committee's dislike of mechanical computation, I will discard any relation whose solution set is an obvious infinite family or whose proof is pure case-bashing."
+    ],
+    "question": "For n = pq, a product of two distinct odd primes, how does the multiplicative order of a small base (mainly 2) relate to simple expressions in p and q? Which linear identities such as ord_{pq}(2) = Ap + Bq + C have only finitely many or sporadic solutions? When do two bases have the same order modulo pq even though they have different orders modulo p or modulo q?",
+    "tempting_claim": "ord_{pq}(2) = p+q has no solutions with p<q odd primes. Any exact linear identity ord_{pq}(2) = Ap+Bq+C with small coefficients has at most a handful of solutions, all with tiny p.",
+    "why_worth_answering": "The standard facts here are textbook material: ord_{pq}(b) = lcm(ord_p b, ord_q b), the bound by the Carmichael function, and Fermat pseudoprimes. A question built on them alone would be rejected as known. A rigid equation such as ord_{pq}(2) = p+q, or ord_{pq}(2) dividing p+q, could have a short list of sporadic solutions. Pinning that list down would use the divisibilities ord_p 2 | p-1 and ord_p 2 | (the target), and then a size squeeze. That is one real idea plus careful execution, which fits national-easy. The surprise would be in which relations actually have solutions, and I can't predict that without computing."
+  },
+  "requests": [
+    "rq-17f820396fdf1b0a0e82",
+    "rq-b5dfef15ffb79dc3d50f"
+  ],
+  "round": 2,
+  "route": "exploration",
+  "run_id": "run-20261204T151322055458Z-608e",
+  "seed": {
+    "avoid": {
+      "idea_families": [],
+      "proof_patterns": [],
+      "statement_forms": []
+    },
+    "card_ids": [],
+    "object": "the multiplicative order of a small base modulo products of two primes"
+  },
+  "selected": [],
+  "sketches": [],
+  "status": "sketch",
+  "subject": "number_theory",
+  "updated": "2026-12-04T15:26:45Z"
+}

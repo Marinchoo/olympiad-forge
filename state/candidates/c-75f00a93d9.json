@@ -2943,8 +2943,15 @@
   },
   "band_target": "national-easy",
   "batch_id": "b-6e957edd",
+  "closed": "2026-12-04T15:11:58Z",
   "created": "2026-11-10T20:07:55Z",
-  "decision": null,
+  "decision": {
+    "gates": {},
+    "outcome": "quarantined",
+    "reasons": [
+      "shelved by the owner: set aside to save credits"
+    ]
+  },
   "fixture": false,
   "history": [
     {
@@ -2987,6 +2994,12 @@
         "rq-d2772e541999f436fb8d"
       ],
       "stage": "solve"
+    },
+    {
+      "at": "2026-12-04T15:11:58Z",
+      "outcome": "set aside to save credits",
+      "requests": [],
+      "stage": "shelve"
     }
   ],
   "id": "c-75f00a93d9",
@@ -3003,9 +3016,10 @@
     "card_ids": [],
     "object": "two circles tangent to a common line and to each other, and a third object built from them"
   },
-  "stage": "prior_art",
-  "status": "pending",
+  "shelved_stage": "prior_art",
+  "stage": "done",
+  "status": "quarantined",
   "subject": "geometry",
   "transcript": "",
-  "updated": "2026-12-04T14:56:18Z"
+  "updated": "2026-12-04T15:11:58Z"
 }

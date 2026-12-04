@@ -83,7 +83,10 @@ mode = "sessions"            # "sessions": many sketches per session, best few r
 
 # Ideation sessions: generate many sketches, keep few (see src/forge/ideation.py).
 [ideation]
-max_sketches = 20            # sketches the setter may propose in one session
+max_sketches = 20            # most sketches kept from one reply (the prompt asks for 8-12)
+sketch_max_tokens = 64000    # output limit of the sketch call; the model's reasoning counts against it
+sketch_retry_max_tokens = 80000   # one retry with this limit if the sketch call is still cut off
+sketches_after_truncation = 6     # and with a request for this many short sketches
 judges = 3                   # triage judges; each scores every sketch for interest and difficulty
 min_interest = 6.0           # pooled interest (1-10) a sketch needs to be developed
 recognized_confidence = 0.5  # a judge who recognises a sketch with at least this confidence drops it

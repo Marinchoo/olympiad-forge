@@ -49,7 +49,7 @@ class OpenRouterProvider:
     name = "openrouter"
     supports_idempotency = False
 
-    def __init__(self, settings: dict | None = None, api_key: str | None = None, session=None, timeout_s: float = 900.0):
+    def __init__(self, settings: dict | None = None, api_key: str | None = None, session=None, timeout_s: float = 1800.0):
         self.settings = settings or {}
         self.api_key = api_key if api_key is not None else os.environ.get("OPENROUTER_API_KEY", "")
         if not self.api_key:

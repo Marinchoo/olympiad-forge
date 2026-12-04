@@ -1,0 +1,47 @@
+{
+  "at": "2026-12-04T15:35:45Z",
+  "candidate_id": "s-585bc848de",
+  "cost_usd": 0.712152,
+  "effort": "high",
+  "evidence": {},
+  "input_sha256": "ee956c96a0cbde7424512eaa9f4cd377f9446e6e2598db6ba86a10e7b9d0fc3d",
+  "model": "claude-opus-5-5",
+  "model_served": "anthropic/claude-opus-5.5",
+  "output": {
+    "more_experiments": [
+      {
+        "code": "import itertools\nfrom itertools import combinations\ndef ps(e,K,M):\n    n=len(e)-1; s=[0]*(K+1)\n    for k in range(1,K+1):\n        v=0\n        for i in range(1,min(k-1,n)+1): v+=(-1)**(i-1)*e[i]*s[k-i]\n        if k<=n: v+=(-1)**(k-1)*k*e[k]\n        s[k]=v%M\n    return s\ndef first(s,tf):\n    for k,v in enumerate(s,1):\n        if v!=tf(k): return k\n    return None\nS={}\nfor n in range(1,11):\n    K=4*n+10\n    seqs=[(t,tuple(ps((1,)+t,K,2)[1:])) for t in itertools.product(range(2),repeat=n)]\n    S[n]=seqs\n    fz=[first(s,lambda k:0) for t,s in seqs]; fo=[first(s,lambda k:1) for t,s in seqs]\n    mz=max(f for f in fz if f); mo=max(f for f in fo if f)\n    exo=[t for (t,s),f in zip(seqs,fo) if f==mo][:2]\n    print('n',n,'maxFirstOddIdx(zero target)',mz,'maxFirstEvenIdx(one target)',mo,'example e for one-target',exo)\nfor n in range(1,9):\n    u=sorted(set(s for t,s in S[n])); md=0; ex=None\n    for a,b in combinations(u,2):\n        k=next(i for i in range(len(a)) if a[i]!=b[i])+1\n        if k>md: md=k; ex=(a[:md],b[:md])\n    print('pairs same degree n',n,'max first diff',md)\nfor a in range(1,7):\n    for b in range(a+1,7):\n        ua=set(s for t,s in S[a]); ub=set(s for t,s in S[b]); md=0\n        for x in ua:\n            for y in ub:\n                L=min(len(x),len(y))\n                ks=[i for i in range(L) if x[i]!=y[i]]\n                if ks and ks[0]+1>md: md=ks[0]+1\n        print('degrees',a,b,'max first diff',md)",
+        "purpose": "Over F_2, using Newton's identities on all monic polynomials of degree n (each is the characteristic polynomial of a 0/1 companion matrix, i.e. of a digraph). Three thresholds: (A) the largest first index where s_k is odd, given s not all even (expect the largest odd number <= n); (B) the largest first index where s_k is even, given s not all odd (expect n for odd n, n+1 for even n); (C) for pairs of polynomials with different parity sequences, the largest first index of difference (conjecture 2n-1, and a+b-1 for degrees a,b)."
+      },
+      {
+        "code": "import itertools\nfrom math import gcd\ndef ps(e,K,M):\n    n=len(e)-1; s=[0]*(K+1)\n    for k in range(1,K+1):\n        v=0\n        for i in range(1,min(k-1,n)+1): v+=(-1)**(i-1)*e[i]*s[k-i]\n        if k<=n: v+=(-1)**(k-1)*k*e[k]\n        s[k]=v%M\n    return s\nfor M in (3,5,7,9,4,8,6,15):\n    n=1\n    while M**n<=60000 and n<=7:\n        K=6*n+14; oddfail=0; ex=None; mf=0; copfail=0\n        for t in itertools.product(range(M),repeat=n):\n            s=ps((1,)+t,K,M)\n            if all(s[k]==0 for k in range(1,n+1,2)) and any(s[k] for k in range(1,K+1,2)):\n                oddfail+=1\n                if ex is None: ex=(t,[k for k in range(1,K+1,2) if s[k]][:1])\n            nz=[k for k in range(1,K+1) if s[k]]\n            if nz: mf=max(mf,nz[0])\n            if all(s[k]==0 for k in range(1,n+1) if gcd(k,M)==1) and any(s[k] for k in range(1,K+1)): copfail+=1\n        print('M',M,'n',n,'oddVersionFailures',oddfail,'ex',ex,'maxFirstNonzero',mf,'coprimeVersionFailures',copfail)\n        n+=1\nfor p in (3,5,7,11):\n    e=[1]+[0]*(p-2)+[(-1)%p,1]\n    s=ps(e,2*p+2,p)\n    print('p',p,'x^p-x-1 power sums mod p k=1..2p+1:',s[1:2*p+2])",
+        "purpose": "Mod M analogues. For each M and n, over all monic polynomials mod M of degree n: (odd version) does M | s_k for all odd k <= n force M | s_k for all odd k? (coprime version) the maximum first index with s_k nonzero mod M, to compare with the largest integer <= n coprime to p. Also check the Artin–Schreier counterexample x^p - x - 1 for odd p."
+      },
+      {
+        "code": "from collections import Counter\nfrom itertools import combinations\ndef mul(A,B,n):\n    C=[]\n    for i in range(n):\n        r=0;a=A[i];j=0\n        while a:\n            if a&1: r^=B[j]\n            a>>=1;j+=1\n        C.append(r)\n    return C\ndef tr(A,n): return sum((A[i]>>i)&1 for i in range(n))&1\nfor n in range(3,7):\n    pairs=list(combinations(range(n),2)); K=2*n+3; cnt=Counter()\n    for mask in range(1<<len(pairs)):\n        A=[0]*n\n        for b,(i,j) in enumerate(pairs):\n            if mask>>b&1: A[i]|=1<<j\n            else: A[j]|=1<<i\n        outd=[bin(r).count('1') for r in A]\n        c3=n*(n-1)*(n-2)//6-sum(d*(d-1)//2 for d in outd)\n        P=A;seq=[]\n        for k in range(1,K+1):\n            seq.append(tr(P,n)); P=mul(P,A,n)\n        cnt[(c3%2,tuple(seq))]+=1\n    print('n',n)\n    for key,v in sorted(cnt.items()): print('  c3 parity',key[0],'seq',''.join(map(str,key[1])),v)",
+        "purpose": "Tournaments: for n<=6, tabulate the parity sequence of closed-walk counts w_1..w_{2n+3} jointly with the parity of the number of cyclic triangles. The aim is to see whether the parity of all closed walks in a tournament is determined by a simple invariant."
+      }
+    ],
+    "notes": [
+      "Proven so far, to be checked computationally: (i) mod p, if p | tr(A^k) for every k<=n with p∤k, then p | tr(A^k) for all k. The proof is a Newton induction that skips multiples of p, followed by Cayley–Hamilton (or the log-derivative f'≡0). Sharpness comes from the directed L-cycle, where L is the largest integer <=n coprime to p.",
+      "New idea from card 1's 'add a root at 1' trick. With target 'all closed-walk counts odd', the threshold should be n+1 when n is even, which exceeds the number of vertices. The n=2 Fibonacci digraph (loop at 1, edges 1<->2) has w_1 and w_2 odd and w_3=4 even.",
+      "Two-digraph version: if A and A' have equal walk parities for k<=m, then A⊕A' has all even walk parities, so m=2n-1 suffices. Sharpness needs a splitting of a degree-2n polynomial over F_2. Testing whether 2n-1 is always attained.",
+      "Classification idea: for which primes p does checking only odd k suffice? Conjecture: only p=2. The counterexample is the companion of x^p-x-1, whose root set is invariant under +1, so s_{2p-1} = -1 mod p. Also testing composite moduli such as 9 and 15."
+    ],
+    "sketches": []
+  },
+  "prompt_version": "ideate-sketches/1",
+  "provider": "openrouter",
+  "provider_request_id": "gen-1796398122-cB1t0OdvjwaPqPe3Rk7s",
+  "request_id": "rq-6ce1d7b2c25d9c78d348",
+  "role": "setter",
+  "stage": "ideate",
+  "status": "completed",
+  "step": "ideate-sketches-1",
+  "usage": {
+    "cost_usd_micros": 712152,
+    "input_tokens": 11053,
+    "output_tokens": 33397,
+    "reasoning_tokens": 30533
+  }
+}

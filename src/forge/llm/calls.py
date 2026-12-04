@@ -24,6 +24,14 @@ class RequestFailed(Exception):
     """The call produced no usable result for a reason that will not go away by itself."""
 
 
+class RequestTruncated(RequestFailed):
+    """The reply hit its output limit before it was complete (billed, unusable)."""
+
+    def __init__(self, message: str, max_tokens: int):
+        super().__init__(message)
+        self.max_tokens = max_tokens
+
+
 class ProviderUnavailable(Exception):
     """Credentials, permissions or credit are missing: the run must stop; candidates are not at fault."""
 
@@ -91,7 +99,8 @@ class ModelClient:
     def call(self, *, role: str, prompt_version: str, system: str, user: str, schema: dict | None,
              meta: dict | None = None, sanitize: Callable[[dict], dict] | None = None,
              tools: list | None = None, tool_reserve: dict | None = None,
-             sanitize_evidence: Callable[[dict], dict] | None = None, key_salt: str = "") -> dict:
+             sanitize_evidence: Callable[[dict], dict] | None = None, key_salt: str = "",
+             max_tokens: int | None = None) -> dict:
         """Return {"output": parsed JSON (or {"text": ...} when schema is None), "evidence": {...},
         "request_id": ..., "reused": bool, "cost_usd": float}.
 
@@ -104,7 +113,9 @@ class ModelClient:
         `tool_reserve` = {"input_tokens": n, "searches": k}: the most the provider-side tools may add
         to this request, reserved up front like everything else."""
         meta = dict(meta or {})
-        settings = self.cfg.role_settings(role)
+        settings = dict(self.cfg.role_settings(role))
+        if max_tokens:
+            settings["max_output_tokens"] = int(max_tokens)
         rid = self.request_id(role, settings, prompt_version, system, user, schema, tools, key_salt)
         hit = self.saved(rid)
         if hit is not None:
@@ -160,7 +171,8 @@ class ModelClient:
             spent = cost_usd(resp.usage, served_price)
             if resp.stop_reason == "max_tokens":
                 self.ledger.fail(rid, "output truncated at max_tokens", cost_usd=spent)
-                raise RequestFailed(f"{role} output truncated at max_tokens ({settings['max_output_tokens']})")
+                raise RequestTruncated(f"{role} output truncated at max_tokens ({settings['max_output_tokens']})",
+                                       settings["max_output_tokens"])
             if schema is None:
                 output = {"text": resp.text}
             else:

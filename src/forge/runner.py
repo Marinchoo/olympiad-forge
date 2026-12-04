@@ -276,10 +276,10 @@ class Run:
                 session["status"] = "failed"
             self.store.save_session(session)
             self.record["errors"].append({"session": session["id"], "error": str(e)[:400]})
-            self.consecutive_failures += 1
-            if self.consecutive_failures >= 3:
-                raise RepeatedFailures(str(e))
-            return []
+            # Stop rather than open another session: a failure here is usually a setup problem (in the
+            # first live pilot a too-small output limit), and a fresh session would hit it again and pay
+            # again. The session stays open (until its second failure) and the next run resumes it.
+            raise SessionFailed(f"ideation session {session['id']} failed at {session['failures'][-1]['step']}: {e}")
         self.consecutive_failures = 0
         self.record.setdefault("sessions", []).append(
             {"id": session["id"], "sketches": len(session["sketches"]), "dropped": len(session["dropped"]),
@@ -334,6 +334,10 @@ class RepeatedFailures(Exception):
     pass
 
 
+class SessionFailed(Exception):
+    pass
+
+
 def execute(run: Run, body: Callable[[Run], tuple[str, str, dict | None]]) -> dict:
     """Run `body` and always close the run with a truthful outcome."""
     batch = None
@@ -347,6 +351,8 @@ def execute(run: Run, body: Callable[[Run], tuple[str, str, dict | None]]) -> di
         outcome, detail, batch = "shortfall", f"candidate limit reached without filling the batch: {e}", getattr(run, "current_batch", None)
     except ProviderUnavailable as e:
         outcome, detail, batch = "provider_unavailable", str(e), getattr(run, "current_batch", None)
+    except SessionFailed as e:
+        outcome, detail, batch = "session_failed", str(e), getattr(run, "current_batch", None)
     except RepeatedFailures as e:
         outcome, detail, batch = "error", f"three consecutive request failures, last: {e}", getattr(run, "current_batch", None)
     except NoSeeds as e:

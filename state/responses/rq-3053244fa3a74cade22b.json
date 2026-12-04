@@ -1,0 +1,53 @@
+{
+  "at": "2026-12-04T15:28:39Z",
+  "candidate_id": "s-585bc848de",
+  "cost_usd": 0.200992,
+  "effort": "high",
+  "evidence": {},
+  "input_sha256": "838f22e543c2c2f6b7a80549ebc6171f2c0265a325f4942e619f3c8eecc4e101",
+  "model": "claude-opus-5-5",
+  "model_served": "anthropic/claude-opus-5.5",
+  "output": {
+    "experiments": [
+      {
+        "code": "import random\nfrom sympy import Matrix\nrandom.seed(1)\nbad=0;hits=0;tot=0\nfor trial in range(400):\n    n=random.randint(2,6)\n    A=Matrix(n,n,lambda i,j:random.randint(0,1) if trial%2 else random.randint(-3,3))\n    cp=A.charpoly().all_coeffs()\n    e=[(-1)**k*cp[k] for k in range(n+1)]\n    tr=[None]; P=A\n    for k in range(1,2*n+2):\n        tr.append(P.trace()); P=P*A\n    for m in range(1,(n+1)//2+1):\n        lhs=all(tr[2*i-1]%2==0 for i in range(1,m+1))\n        rhs=all(e[2*i-1]%2==0 for i in range(1,m+1) if 2*i-1<=n)\n        tot+=1; hits+=lhs\n        if lhs!=rhs: bad+=1\nprint('checks',tot,'lhs true',hits,'mismatches',bad)",
+        "purpose": "Sanity-check the mod-2 odd Newton equivalence on random 0/1 and integer matrices: the prefix tr(A^1),tr(A^3),...,tr(A^{2m-1}) all even iff e_1,e_3,...,e_{2m-1} all even. Count how often the hypothesis is non-trivially satisfied."
+      },
+      {
+        "code": "def mul(A,B,n):\n    C=[]\n    for i in range(n):\n        r=0;a=A[i];j=0\n        while a:\n            if a&1: r^=B[j]\n            a>>=1;j+=1\n        C.append(r)\n    return C\ndef tr(A,n): return sum((A[i]>>i)&1 for i in range(n))&1\nfor n in range(1,5):\n    for loops in (False,True):\n        pos=[(i,j) for i in range(n) for j in range(n) if loops or i!=j]\n        K=2*n+5; hist={}\n        for mask in range(1<<len(pos)):\n            A=[0]*n\n            for b,(i,j) in enumerate(pos):\n                if mask>>b&1: A[i]|=1<<j\n            A2=mul(A,A,n);P=A;f=None\n            for idx,k in enumerate(range(1,K+1,2)):\n                if tr(P,n): f=2*idx+1;break\n                P=mul(P,A2,n)\n            hist[f]=hist.get(f,0)+1\n        items=sorted(hist.items(),key=lambda t:(t[0] is None,t[0] or 0))\n        print('n',n,'loops',loops,'firstOddK->count',items)",
+        "purpose": "Exhaust digraphs over F_2 (loopless, and with loops) for n<=4. For each, find the first odd k with tr(A^k) odd. The histogram shows how many odd-length conditions are really needed before 'all odd traces even' is forced, and how many digraphs have all odd traces even."
+      },
+      {
+        "code": "from itertools import combinations\ndef det2(rows,s):\n    rows=rows[:]\n    for c in range(s):\n        p=next((r for r in range(c,s) if rows[r]>>c&1),None)\n        if p is None: return 0\n        rows[c],rows[p]=rows[p],rows[c]\n        for r in range(s):\n            if r!=c and rows[r]>>c&1: rows[r]^=rows[c]\n    return 1\ndef sub(A,S):\n    return [sum(((A[i]>>S[b])&1)<<b for b in range(len(S))) for i in S]\nfor n in range(1,5):\n    subs={k:list(combinations(range(n),k)) for k in range(1,n+1)}\n    c1=c2=c4=c5=0\n    for mask in range(1<<(n*n)):\n        A=[(mask>>(n*i))&((1<<n)-1) for i in range(n)]\n        m={k:[det2(sub(A,S),k) for S in subs[k]] for k in subs}\n        odd=[k for k in subs if k%2]\n        if all(v==0 for k in odd for v in m[k]): c1+=1\n        if all(sum(m[k])%2==0 for k in odd): c2+=1\n        if all(v==1 for k in odd for v in m[k]): c4+=1\n        if all(v==1 for k in subs for v in m[k]): c5+=1\n    print('n',n,'C1 oddMinorsEven',c1,'C2 oddSumsEven',c2,'C4 oddMinorsOdd',c4,'C5 allMinorsOdd',c5)",
+        "purpose": "Compare principal-minor parity conditions over F_2 for n<=4: C1 = all odd-order principal minors even; C2 = all odd e_k even (equivalently all odd traces even); C4 = all odd-order principal minors odd; C5 = all principal minors odd (should be the DAG-with-unit-diagonal count 1,3,25,543). The point is to see whether C4 is strictly bigger than C5 and by how much."
+      },
+      {
+        "code": "from itertools import product\nfrom collections import Counter\np=3\ndef mm(A,B,n): return [[sum(A[i][t]*B[t][j] for t in range(n))%p for j in range(n)] for i in range(n)]\ndef det(M):\n    n=len(M)\n    if n==1: return M[0][0]\n    return sum((-1)**j*M[0][j]*det([r[:j]+r[j+1:] for r in M[1:]]) for j in range(n))\nfor n in (2,3):\n    cnt=Counter();tot=0\n    for ent in product(range(p),repeat=n*n):\n        A=[list(ent[i*n:(i+1)*n]) for i in range(n)]\n        P=A;ok=True\n        for k in range(1,3*n+2):\n            if k%p and sum(P[i][i] for i in range(n))%p: ok=False;break\n            P=mm(P,A,n)\n        if not ok: continue\n        tot+=1\n        e=[1]\n        from itertools import combinations\n        for k in range(1,n+1):\n            e.append(sum(det([[A[i][j] for j in S] for i in S]) for S in combinations(range(n),k))%p)\n        cp=tuple(((-1)**k*e[k])%p for k in range(n+1))\n        cnt[cp]+=1\n    print('n',n,'count',tot,'charpolys (coeffs x^n..x^0):',dict(cnt))",
+        "purpose": "Test the mod-p analogue. Over F_3, take matrices with tr(A^k)=0 for all k not divisible by 3, up to some bound. Tabulate their characteristic polynomials to see whether they are forced to be x^r·(cube), mirroring q(x^2)=q~(x)^2 in characteristic 2. This checks whether a mod-p statement is the more surprising one."
+      }
+    ],
+    "notes": [
+      "Chosen combination: card 1's odd-index Newton induction, run over F_2 where 2k-1 is invertible. Card 2's link between principal minors and digraph structure turns e_k mod 2 into counts of cycle covers and tr(A^k) into counts of closed walks.",
+      "Observed while planning: tr(B^2)=tr(B)^2 over F_2, so even-length closed-walk parities follow from shorter ones. The statement 'odd traces even implies all traces even' is therefore trivial and is not the problem. The content must lie in the odd-k threshold or in the cycle-cover reformulation.",
+      "Added the odd-order-only principal-minor condition (C4) as a separate possibly-new question beside card 2's acyclicity characterisation. Its n<=4 counts will be compared against the DAG numbers 1,3,25,543.",
+      "Added a mod-3 experiment to see whether the char-p Frobenius phenomenon (char poly becoming x^r times a p-th power) generalises. If it does, that might be the more surprising statement."
+    ],
+    "question": "Combine the two cards through the facts that tr(A^k) is the k-th power sum of the eigenvalues and the sum of k×k principal minors is e_k. Over F_2, (2k-1) is invertible, so the odd-index Newton identities still work. Does this give a clean parity statement for digraphs? For example: 'the number of closed walks of every odd length is even' iff 'for every odd k, the number of vertex-disjoint cycle collections covering exactly k vertices is even'. How many odd lengths must one check? Separately: what do the digraphs look like in which only the ODD-order principal minors are odd, the odd-order analogue of the very-odd / acyclic card?",
+    "tempting_claim": "For a digraph on n vertices (loops allowed), the following hold. If the number of closed walks of length k is even for k=1,3,...,2⌈n/2⌉-1, it is even for all k. Fewer conditions do not suffice. Also, 'all odd-order principal minors odd' forces the same acyclic structure as 'all principal minors odd'.",
+    "why_worth_answering": "The mod-2 survival of odd Newton identities is a genuine idea, not a computation. A digraph/closed-walk wording hides the linear algebra. The odd-order-only version of the principal-minor characterisation might give an unexpected structure: a strictly larger class than DAGs with a describable shape, or a surprising count. Either could carry a national-easy problem with one real idea."
+  },
+  "prompt_version": "ideate-plan/1",
+  "provider": "openrouter",
+  "provider_request_id": "gen-1796398005-FQekWZ7KtcmRjwrSIhYk",
+  "request_id": "rq-3053244fa3a74cade22b",
+  "role": "setter",
+  "stage": "ideate",
+  "status": "completed",
+  "step": "ideate-plan",
+  "usage": {
+    "cost_usd_micros": 200992,
+    "input_tokens": 4273,
+    "output_tokens": 9195,
+    "reasoning_tokens": 5954
+  }
+}

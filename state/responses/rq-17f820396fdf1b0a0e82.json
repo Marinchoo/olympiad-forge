@@ -1,0 +1,58 @@
+{
+  "at": "2026-12-04T15:14:38Z",
+  "candidate_id": "s-c063ca8537",
+  "cost_usd": 0.128564,
+  "effort": "high",
+  "evidence": {},
+  "input_sha256": "b9ece9e4e8942dbb046927d8c12f71a00f1cdd38925d77fc9e4fa5dd9136fbac",
+  "model": "claude-opus-5-5",
+  "model_served": "anthropic/claude-opus-5.5",
+  "output": {
+    "experiments": [
+      {
+        "code": "from math import gcd\nfrom sympy import primerange, n_order\nfrom collections import Counter\nP=list(primerange(3,200))\no={p:n_order(2,p) for p in P}\nC=Counter();best=[]\nfor i,p in enumerate(P):\n for q in P[i+1:]:\n  L=o[p]*o[q]//gcd(o[p],o[q]);r=(p-1)*(q-1)//L\n  C[r]+=1\n  if r==2:best.append((p,q,L))\nprint(sorted(C.items())[:25])\nmissing=[r for r in range(1,40) if C[r]==0]\nprint('r never attained (<40):',missing)\nprint(len(best),best[:30])",
+        "purpose": "Distribution of the index r = (p-1)(q-1)/ord_{pq}(2), and the list of pairs attaining the maximal possible order (r = 2). This shows how often the maximum is reached and which small r never occur."
+      },
+      {
+        "code": "from math import gcd\nfrom sympy import primerange, n_order\nfrom itertools import product\nP=list(primerange(3,600))\no={p:n_order(2,p) for p in P}\npairs=[]\nfor i,p in enumerate(P):\n for q in P[i+1:]:\n  pairs.append((p,q,o[p]*o[q]//gcd(o[p],o[q])))\nres={}\nfor A,B,C in product(range(-2,3),range(-2,3),range(-4,5)):\n if A==0 and B==0:continue\n s=[(p,q) for p,q,L in pairs if L==A*p+B*q+C]\n if s:res[(A,B,C)]=s\nfor k,v in sorted(res.items(),key=lambda t:len(t[1])):print(k,len(v),v[:8])",
+        "purpose": "Search all small linear relations ord_{pq}(2) = A p + B q + C over pairs below 600. Print the relations with few solutions (candidate sporadic olympiad equations) and the ones with many (families)."
+      },
+      {
+        "code": "from math import gcd\nfrom sympy import primerange, n_order\nP=list(primerange(5,400))\no2={p:n_order(2,p) for p in P};o3={p:n_order(3,p) for p in P};o6={p:n_order(6,p) for p in P}\nl=lambda a,b:a*b//gcd(a,b)\neq=[];hidden=[];triple=[]\nfor i,p in enumerate(P):\n for q in P[i+1:]:\n  a=l(o2[p],o2[q]);b=l(o3[p],o3[q]);c=l(o6[p],o6[q])\n  if a==b:\n   eq.append((p,q))\n   if o2[p]!=o3[p] or o2[q]!=o3[q]:hidden.append((p,q,o2[p],o3[p],o2[q],o3[q],a))\n   if c==a:triple.append((p,q))\nprint(len(eq),len(hidden),len(triple))\nprint(hidden[:25])\nprint([t for t in eq if t not in triple][:20])",
+        "purpose": "Pairs where ord_{pq}(2) = ord_{pq}(3) although ord_p 2 != ord_p 3 or ord_q 2 != ord_q 3, i.e. the lcm hides the difference. Also check whether 6 shares the same order."
+      },
+      {
+        "code": "from sympy import primerange\nP=list(primerange(3,1000))\nF={'n+1':lambda p,q:p*q+1,'p+q':lambda p,q:p+q,'p+q-2':lambda p,q:p+q-2,'p+q+2':lambda p,q:p+q+2,'q-p':lambda p,q:q-p,'n-p-q':lambda p,q:p*q-p-q,'(p+1)(q+1)':lambda p,q:(p+1)*(q+1)}\nfor name,f in F.items():\n s=[]\n for i,p in enumerate(P):\n  for q in P[i+1:]:\n   e=f(p,q)\n   if e>0 and pow(2,e,p*q)==1:s.append((p,q))\n print(name,len(s),s[:12])",
+        "purpose": "Test divisibility-type conditions 2^e = 1 mod pq for exponents e in {pq+1, p+q, p+q-2, p+q+2, q-p, pq-p-q, (p+1)(q+1)}, looking for sporadic versus infinite behaviour."
+      },
+      {
+        "code": "from math import gcd,isqrt\nfrom sympy import primerange, n_order\nP=list(primerange(3,300))\nl=lambda a,b:a*b//gcd(a,b)\nfor b in range(2,13):\n Q=[p for p in P if b%p]\n o={p:n_order(b,p) for p in Q}\n tot=full=0;small=[]\n for i,p in enumerate(Q):\n  for q in Q[i+1:]:\n   L=l(o[p],o[q]);tot+=1\n   if L==l(p-1,q-1):full+=1\n   small.append((L/(p*q)**0.5,p,q,L))\n small.sort()\n print(b,round(full/tot,3),[(p,q,L) for _,p,q,L in small[:4]])",
+        "purpose": "Compare bases 2..12: the fraction of pairs where ord_{pq}(b) equals lambda(pq) = lcm(p-1,q-1), and the smallest value of ord_{pq}(b)/sqrt(pq). This checks whether base 2 is special and whether orders can be abnormally small."
+      }
+    ],
+    "notes": [
+      "Starting from ord_{pq}(b) = lcm(ord_p b, ord_q b). In the scripts I compute it from orders modulo the primes, not by brute force modulo pq, so the searches stay fast up to p, q < 600-1000.",
+      "Set aside as known/textbook: the bound ord_{pq}(2) <= (p-1)(q-1)/2, Fermat pseudoprimes 2^{pq-1} = 1 (mod pq), and Zsigmondy-type questions about which orders occur.",
+      "Main bet: some rigid linear relation ord_{pq}(2) = Ap+Bq+C, or 2^{p+q} = 1 (mod pq), has a small sporadic solution set. That would give a 'find all pairs' problem whose proof is divisibility plus a size squeeze. Experiments 2 and 4 are designed to show which relations behave this way.",
+      "Experiment 3 is a side bet on a less standard angle: two bases have equal order modulo pq without having equal order modulo each prime.",
+      "Given the owner's wish for unexpected ideas and the committee's dislike of mechanical computation, I will discard any relation whose solution set is an obvious infinite family or whose proof is pure case-bashing."
+    ],
+    "question": "For n = pq, a product of two distinct odd primes, how does the multiplicative order of a small base (mainly 2) relate to simple expressions in p and q? Which linear identities such as ord_{pq}(2) = Ap + Bq + C have only finitely many or sporadic solutions? When do two bases have the same order modulo pq even though they have different orders modulo p or modulo q?",
+    "tempting_claim": "ord_{pq}(2) = p+q has no solutions with p<q odd primes. Any exact linear identity ord_{pq}(2) = Ap+Bq+C with small coefficients has at most a handful of solutions, all with tiny p.",
+    "why_worth_answering": "The standard facts here are textbook material: ord_{pq}(b) = lcm(ord_p b, ord_q b), the bound by the Carmichael function, and Fermat pseudoprimes. A question built on them alone would be rejected as known. A rigid equation such as ord_{pq}(2) = p+q, or ord_{pq}(2) dividing p+q, could have a short list of sporadic solutions. Pinning that list down would use the divisibilities ord_p 2 | p-1 and ord_p 2 | (the target), and then a size squeeze. That is one real idea plus careful execution, which fits national-easy. The surprise would be in which relations actually have solutions, and I can't predict that without computing."
+  },
+  "prompt_version": "ideate-plan/1",
+  "provider": "openrouter",
+  "provider_request_id": "gen-1796397202-7xkJeuZ91LKvRgwXrEBU",
+  "request_id": "rq-17f820396fdf1b0a0e82",
+  "role": "setter",
+  "stage": "ideate",
+  "status": "completed",
+  "step": "ideate-plan",
+  "usage": {
+    "cost_usd_micros": 128564,
+    "input_tokens": 2076,
+    "output_tokens": 6013,
+    "reasoning_tokens": 3219
+  }
+}

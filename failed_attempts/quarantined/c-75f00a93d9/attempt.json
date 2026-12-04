@@ -1,0 +1,36 @@
+{
+  "band_committee": "",
+  "band_requested": "national-easy",
+  "band_setter": "national-easy",
+  "batch_id": "b-6e957edd",
+  "category": "shelved by the owner",
+  "closed": "2026-12-04T15:11:58Z",
+  "cost_usd": 1.4567,
+  "created": "2026-11-10T20:07:55Z",
+  "fixture": false,
+  "id": "c-75f00a93d9",
+  "idea_family": "hidden fixed point via reflection across the tangent line",
+  "opening": "Circles $\\omega_1$ and $\\omega_2$ touch each other externally at $T$; both lie on the same side of a line $\\ell$ and touch $\\ell$ at $A$ ...",
+  "outcome": "quarantined",
+  "parent": "",
+  "reasons": [
+    "shelved by the owner: set aside to save credits"
+  ],
+  "reopen_stage": "prior_art",
+  "route": "exploration",
+  "seed": {
+    "cards": [],
+    "object": "two circles tangent to a common line and to each other, and a third object built from them"
+  },
+  "stages_run": [
+    "develop",
+    "static",
+    "originality",
+    "verify",
+    "solve",
+    "shelve"
+  ],
+  "statement_form": "angle sum equals a constant",
+  "stopped_at": "shelve",
+  "subject": "geometry"
+}

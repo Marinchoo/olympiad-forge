@@ -32,7 +32,7 @@ Requirements live in `PROJECT_BRIEF.md` (verbatim owner prompt). Usage is in `RE
 | 5 | Persistent generation and publishing | `pytest tests/test_budget.py tests/test_resume.py tests/test_publish.py` | done |
 | 6 | Continuous operation | `pytest tests/test_workflow.py tests/test_scheduled.py`; `forge controls` | workflows pushed; **`forge.yml` has not completed a run and the live pilot has not run** (no API key secret yet) |
 
-Last full run on the build machine: `pytest` 156 passed; `forge controls` 6/6.
+Last full run on the build machine: `pytest` 158 passed; `forge controls` 6/6.
 
 ## Controls (`forge controls`)
 
@@ -185,11 +185,22 @@ for Claude (if not, `require_parameters` gives a 404 and `forge check` says so);
 search reports `web_search_requests` and citations (if not, every online check is judged
 incomplete and candidates are quarantined rather than accepted); that `usage.cost` is present.
 
+## First OpenRouter pilot (2026-12-04)
+
+`forge check` passed (structured output and web search work through OpenRouter; exact cost reported).
+The first ideation session planned and ran 10 experiments on the multiplicative order of 2 modulo pq,
+then its sketch call hit the 40,000-token output limit ($0.86, nothing usable): the model's reasoning
+counts against the limit. The runner then opened a second session, which the owner stopped at the
+same step. Run total $3.16, no sketches. Fixed: the sketch call has its own 64,000-token limit and one
+retry at 80,000 with a request for at most 6 short sketches; the prompt asks for 8-12 brief sketches;
+a failed session now stops the run (`session_failed`) instead of opening another; OpenRouter calls
+wait up to 30 minutes. Both sessions are open at the sketch step with their experiments saved.
+
 ## Next action
 
-Owner, in their own shell with `OPENROUTER_API_KEY` set: `forge check` (a few cents). If it passes,
-`forge generate --difficulty national-easy --count 1 --max-cost-usd 6`. Coding agent: compare the
-run's real costs with `forge estimate`, and fix whatever `forge check` reports.
+Owner: `forge resume --max-cost-usd 8` (resumes both open sessions; expect $1-1.5 per sketch call,
+then triage, probe and full reviews of up to two picks per session). Coding agent: check the sketch
+calls' token use against the new limit and how many sketches survive triage.
 
 ## Log
 
@@ -232,3 +243,4 @@ run's real costs with `forge estimate`, and fix whatever `forge check` reports.
   owner ratings. Offline tests only.
 - 2026-12-04: OpenRouter provider, pilot profile, estimate/check/shelve commands. The owner's first OpenRouter
   attempt stopped at the missing-key check ($0 spent).
+- 2026-12-04: first OpenRouter pilot stopped at a too-small sketch limit ($3.16); limit, retry and stop-on-failure fixed.
